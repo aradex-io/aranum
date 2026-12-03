@@ -43,6 +43,11 @@ OUT=""               # operator-chosen output file (default: stdout)
 SUMMARY=1            # print per-category counts at the end
 MODE="both"          # both | weak | secrets
 HISTORY=0            # --history: also scan standard shell-history/log locations
+BATTERY_SAFE=0       # provenance-only stdout + complete harvest records
+HARVEST_FD="${ARANUM_HARVEST_FD:-}"  # caller-opened JSONL descriptor (never a target path)
+HARVEST_PREFIX="${ARANUM_HARVEST_PREFIX:-}"
+SOURCE_HOST="${ARANUM_SOURCE_HOST:-$(hostname 2>/dev/null || printf unknown)}"
+FS_ROOT="${ARANUM_FS_ROOT:-/}"
 declare -a INPUTS=()
 
 usage() {
@@ -56,6 +61,8 @@ USAGE:
 
 OPTIONS:
     --history       also scan standard *nix shell-history + /var/log locations
+    --battery-safe  emit every matched secret to ARANUM_HARVEST_FD and print
+                    provenance only (never the token or matching source line)
     --weak-only     scan only the weak-password bank
     --secrets-only  scan only the secret/credential-exposure bank
     --min-len N     ignore tokens shorter than N chars        (default $MINLEN)
@@ -91,10 +98,97 @@ EOF
 
 die() { printf '%s: %s\n' "$PROG" "$*" >&2; exit 2; }
 
+json_escape() {
+    local value="$1"
+    value="${value//\\/\\\\}"
+    value="${value//\"/\\\"}"
+    value="${value//$'\n'/\\n}"
+    value="${value//$'\r'/\\r}"
+    value="${value//$'\t'/\\t}"
+    printf '%s' "$value"
+}
+
+logical_path() {
+    local path="$1" root="${FS_ROOT%/}"
+    if [[ -n "$root" && "$root" != "/" && "$path" == "$root"/* ]]; then
+        printf '/%s' "${path#"$root"/}"
+    else
+        printf '%s' "$path"
+    fi
+}
+
+emit_harvest_password() {
+    local category="$1" file="$2" line_no="$3" token="$4"
+    [[ "$HARVEST_FD" =~ ^[0-9]+$ ]] || return 0
+    [[ -e "/proc/$$/fd/$HARVEST_FD" || -e "/dev/fd/$HARVEST_FD" ]] || return 0
+    [[ "$category" != "private-key-header" && "$category" != "putty-key" ]] || return 0
+
+    local src secret="$token" principal="" user="" scope="unknown" bound=false host=""
+    local domain="" authority="" credential_type="evidence" proof=""
+    src=$(sed -n "${line_no}p" "$file" 2>/dev/null || true)
+    case "$category" in
+        cmdline-sshpass)
+            secret="${token#* -p}"; secret="${secret# }"
+            if [[ "$src" =~ ssh[[:space:]]+([^@[:space:]]+)@([^[:space:]]+) ]]; then
+                principal="${BASH_REMATCH[1]}"; host="${BASH_REMATCH[2]}"; host="${host%%:*}"
+                case "${host,,}" in
+                    localhost|127.0.0.1|::1|"${SOURCE_HOST,,}")
+                        scope="local"; authority="$SOURCE_HOST"; bound=true
+                        credential_type="os-auth"; proof="ssh-command" ;;
+                    *)
+                        scope="machine"; authority="$host"; bound=true
+                        credential_type="os-auth"; proof="ssh-command" ;;
+                esac
+            fi
+            ;;
+        url-with-creds)
+            if [[ "$token" =~ ://([^:@/[:space:]]+):([^@/[:space:]]+)@([^/[:space:]]+) ]]; then
+                principal="${BASH_REMATCH[1]}"; secret="${BASH_REMATCH[2]}"
+                host="${BASH_REMATCH[3]}"; host="${host%%:*}"
+                authority="$host"; credential_type="service"; bound=false
+            fi
+            ;;
+        env-secret|generic-secret-assign)
+            secret="${token#*=}"
+            [[ "$secret" != "$token" ]] || secret="${token#*:}"
+            credential_type="service"
+            ;;
+        cmdline-*|conn-string-pw|auth-header|proxy-auth-header)
+            credential_type="service" ;;
+    esac
+    secret="${secret#\'}"; secret="${secret#\"}"
+    secret="${secret%\'}"; secret="${secret%\"}"
+    (( ${#secret} >= MINLEN && ${#secret} <= MAXLEN && ${#secret} <= 4096 )) || return 0
+    if [[ "$principal" == *\\* ]]; then
+        domain="${principal%%\\*}"; user="${principal#*\\}"
+        if [[ "$scope" == machine ]]; then authority="$domain"; domain=""; fi
+        if [[ "$scope" == local ]]; then
+            scope="domain"; authority="$domain"
+        fi
+    elif [[ "$principal" == *@* ]]; then
+        user="${principal%@*}"; domain="${principal##*@}"
+        scope="domain"; authority="$domain"
+    else
+        user="$principal"
+    fi
+    local secret_b64 confidence path
+    secret_b64=$(printf '%s' "$secret" | base64 | tr -d '\n')
+    confidence=medium
+    [[ "$category" == cmdline-* || "$category" == url-with-creds || "$category" == env-secret ]] \
+        && confidence=high
+    path=$(logical_path "$file")
+    printf '%s{"schema":"harvest-1","kind":"password","user":"%s","principal":"%s","auth_scope":"%s","domain":"%s","authority":"%s","credential_type":"%s","os_auth_proof":"%s","secret_b64":"%s","source_host":"%s","source_path":"%s","confidence":"%s","bound":%s}\n' \
+        "$HARVEST_PREFIX" "$(json_escape "$user")" "$(json_escape "$principal")" "$scope" \
+        "$(json_escape "$domain")" "$(json_escape "$authority")" "$credential_type" "$proof" "$secret_b64" \
+        "$(json_escape "$SOURCE_HOST")" "$(json_escape "$path")" "$confidence" "$bound" \
+        >&"$HARVEST_FD"
+}
+
 # ---- arg parse ------------------------------------------------------------
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --history)     HISTORY=1; shift ;;
+        --battery-safe) BATTERY_SAFE=1; shift ;;
         --weak-only)   MODE="weak"; shift ;;
         --secrets-only) MODE="secrets"; shift ;;
         --min-len)     MINLEN="${2:?--min-len needs a value}"; shift 2 ;;
@@ -267,8 +361,21 @@ for entry in "${BANK[@]}"; do
     n=0
     while IFS= read -r row; do
         # row is already "file:line<TAB>token[<TAB>src]"; just prefix the category.
-        if [[ -n "$OUT" ]]; then printf '%s\t%s\n' "$cat" "$row" >> "$OUT"
-        else printf '%s\t%s\n' "$cat" "$row"; fi
+        harvest_loc="${row%%$'\t'*}"
+        harvest_token="${row#*$'\t'}"; harvest_token="${harvest_token%%$'\t'*}"
+        harvest_file="${harvest_loc%:*}"; harvest_line="${harvest_loc##*:}"
+        emit_harvest_password "$cat" "$harvest_file" "$harvest_line" "$harvest_token"
+        if [[ "$BATTERY_SAFE" -eq 1 ]]; then
+            if [[ -n "$OUT" ]]; then
+                printf '%s\t%s\t[REDACTED]\n' "$cat" "$harvest_loc" >> "$OUT"
+            else
+                printf '%s\t%s\t[REDACTED]\n' "$cat" "$harvest_loc"
+            fi
+        elif [[ -n "$OUT" ]]; then
+            printf '%s\t%s\n' "$cat" "$row" >> "$OUT"
+        else
+            printf '%s\t%s\n' "$cat" "$row"
+        fi
         n=$((n+1))
     done < <(scan_one "$regex")
     COUNTS["$cat"]=$(( ${COUNTS["$cat"]:-0} + n ))

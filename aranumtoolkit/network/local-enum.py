@@ -62,6 +62,7 @@ WIN_PRIVESC = PROJECT_ROOT / "standalones" / "windows" / "Invoke-PrivEscEnum.ps1
 WIN_POSTURE = PROJECT_ROOT / "standalones" / "windows" / "Invoke-HostPosture.ps1"
 MANIFEST_MODULE = HERE / "manifest.py"
 AUTH_SCOPE_MODULE = HERE / "auth_scope.py"
+HARVEST_MODULE = HERE / "harvest.py"
 
 BULK_ROOT_MARKER = "_aranum_bulk_root"
 PATHWAYS = ("local", "ssh", "winrm", "exec", "rdp", "vnc")
@@ -146,6 +147,16 @@ def _load_auth_scope_module():
 
 
 AUTH_SCOPE = _load_auth_scope_module()
+
+
+def _load_harvest_module():
+    """Load the sibling harvester by path for direct/isolated execution."""
+    spec = importlib.util.spec_from_file_location("aranum_harvest_local_enum", HARVEST_MODULE)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"could not load harvester: {HARVEST_MODULE}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def username_form(user: str) -> str:
@@ -849,6 +860,8 @@ def run_linux_engine(group: list, cred: Cred, out: Path, gid: int, args) -> dict
             "--with-posture", "-P", str(args.parallel),
             "--connect-timeout", str(args.connect_timeout),
             "--host-timeout", str(args.host_timeout)]
+    if args.with_battery:
+        argv.append("--with-battery")
     if cred.key:
         argv += ["-k", cred.key]
     if cred.password:
@@ -1272,6 +1285,8 @@ def build_parser() -> argparse.ArgumentParser:
     tun.add_argument("--linux-script", help="override the Linux privesc collector (self-scan)")
     tun.add_argument("--linux-posture-script", help="override the Linux posture collector (self-scan)")
     tun.add_argument("--windows-script", help="override the Windows privesc collector (self-scan)")
+    tun.add_argument("--with-battery", action="store_true",
+                     help="append the read-only Linux battery and harvest readable artifacts")
     tun.add_argument("--dry-run", action="store_true", help="print the PLAN rows, open nothing")
     ap.add_argument("-o", "--output", required=True, help="results dir (bulk layout)")
     return ap
@@ -1349,7 +1364,11 @@ def main(argv: Optional[list] = None) -> int:
         return 2
 
     out = Path(args.output).resolve()
-    out.mkdir(parents=True, exist_ok=True)
+    # Process-local umask: every directory/file created during collection is
+    # private from its first write, before the post-run harvester reinforces it.
+    os.umask(0o077)
+    out.mkdir(parents=True, exist_ok=True, mode=0o700)
+    out.chmod(0o700)
     run_id, minted = _stage_run_id(out)
     MANIFEST.stage_begin(out, "local", run_id, mint=minted,
                          invocation=invocation_for(default, args))
@@ -1370,6 +1389,9 @@ def main(argv: Optional[list] = None) -> int:
     if args.self_scan and "local" in allowed:
         run_self_scan(out, args, default)
     execute_plans(plans, out, allowed, args.win_exec, probe, args.tls, args)
+    if args.with_battery:
+        harvested = _load_harvest_module().harvest_tree(out)
+        log(f"credential harvest: {len(harvested)} untrusted evidence record(s)")
     log(f"local-enum complete -> {out}")
     MANIFEST.stage_end(out, "local", 0)
     return 0

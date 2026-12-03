@@ -193,6 +193,7 @@ def _parse_inventory(source: Path, inventory_path: Path) -> dict:
         temporary.unlink(missing_ok=True)
         raise DiscoveryError(f"invalid inventory contract produced from {source}")
     temporary.replace(inventory_path)
+    inventory_path.chmod(0o600)
     return inventory
 
 
@@ -213,7 +214,8 @@ def discover(
     selected_kind = classify_input(target, kind)
     discovery_dir = Path(out_dir) / "discovery"
     try:
-        discovery_dir.mkdir(parents=True, exist_ok=True)
+        discovery_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
+        discovery_dir.chmod(0o700)
     except OSError as exc:
         raise DiscoveryError(f"cannot create discovery output {discovery_dir}: {exc}") from exc
     inventory_path = discovery_dir / "inventory.json"
@@ -253,6 +255,7 @@ def discover(
             )
         try:
             temporary_source.replace(source)
+            source.chmod(0o600)
         except OSError as exc:
             raise DiscoveryError(
                 f"cannot promote discovery XML to {source}: {exc}"

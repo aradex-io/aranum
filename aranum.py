@@ -100,7 +100,7 @@ _LOCAL_ENUM_VALUE_FLAGS = {
 }
 _LOCAL_ENUM_BOOL_FLAGS = {
     "--local", "--self", "--use-smb-admin", "--ad", "--desktop-ok",
-    "--vnc-automate", "--tls",
+    "--vnc-automate", "--tls", "--with-battery",
 }
 # Passed to BOTH auto-enum and local-enum when `run --local` is used.
 _LOCAL_SHARED_VALUE_FLAGS = {"-u", "--user", "-p", "--password", "--pass",
@@ -200,7 +200,8 @@ def _session_dirs(session: str) -> dict[str, Path]:
         "reports": base / "reports",
     }
     for path in dirs.values():
-        path.mkdir(parents=True, exist_ok=True)
+        path.mkdir(parents=True, exist_ok=True, mode=0o700)
+        path.chmod(0o700)
     return dirs
 
 
@@ -865,6 +866,13 @@ def _sweep_parser() -> argparse.ArgumentParser:
     access.add_argument("--win-exec", choices=("wmiexec", "smbexec", "psexec"))
     access.add_argument("--use-smb-admin", action="store_true")
     access.add_argument("--ad", action="store_true")
+    access.add_argument("--with-battery", action="store_true",
+                        help="run the read-only Linux battery and store untrusted harvest evidence")
+    access.add_argument(
+        "--propagate-harvested", action="store_true",
+        help=("allow the recursion engine to try provenance-unverified harvested "
+              "credentials (separate from --propagate for operator-supplied creds)"),
+    )
     access.add_argument("-P", "--parallel", type=int)
     access.add_argument("--connect-timeout", type=int)
     access.add_argument("--host-timeout", type=int)
@@ -923,6 +931,8 @@ def _run_sweep(args: Sequence[str], session: str) -> int:
 
     dirs = _session_dirs(session)
     outdir = Path(options.output).resolve() if options.output else dirs["raw"]
+    outdir.mkdir(parents=True, exist_ok=True, mode=0o700)
+    outdir.chmod(0o700)
     top_ports = options.top_ports
     if options.ports is None and top_ports is None and options.nmap_args is None:
         top_ports = 1000
@@ -974,6 +984,7 @@ def _run_sweep(args: Sequence[str], session: str) -> int:
         (options.local_auth, "--local-auth"),
         (options.use_smb_admin, "--use-smb-admin"),
         (options.ad, "--ad"),
+        (options.with_battery, "--with-battery"),
         (options.dry_run, "--dry-run"),
     ):
         if enabled:
