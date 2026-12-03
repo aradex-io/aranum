@@ -105,7 +105,7 @@ WITH_BATTERY=0
 
 usage() {
     cat <<EOF
-Usage: $0 (--targets <file> | --authorized-pairs <jsonl>) [-o <outdir>] [options]
+Usage: ${ARANUM_PROG:-$(basename "$0")} (--targets <file> | --authorized-pairs <jsonl>) [-o <outdir>] [options]
 
 Required:
   --targets FILE         one host per line. Format: 'host', 'user@host', or
@@ -160,10 +160,10 @@ Tuning:
   -h, --help             show this help
 
 Examples:
-  $0 --targets prod.txt -u jay -k ~/.ssh/id_rsa -o ./prod
-  $0 --targets lab.txt --user lab --pass 'Hunter2!' --throttle -o ./lab
-  $0 --targets dev.txt -P 8 --jump bastion.corp -o ./dev
-  $0 --targets prev.txt --resume -o ./prev    # continue an interrupted run
+  ${ARANUM_PROG:-$(basename "$0")} --targets prod.txt -u jay -k ~/.ssh/id_rsa -o ./prod
+  ${ARANUM_PROG:-$(basename "$0")} --targets lab.txt --user lab --pass 'Hunter2!' --throttle -o ./lab
+  ${ARANUM_PROG:-$(basename "$0")} --targets dev.txt -P 8 --jump bastion.corp -o ./dev
+  ${ARANUM_PROG:-$(basename "$0")} --targets prev.txt --resume -o ./prev    # continue an interrupted run
 
 Per-host status (in _summary.tsv / _meta.json):
   OK  AUTH_LOCKOUT  AUTH_FAIL  UNREACHABLE  TIMEOUT  HOST_TIMEOUT  REMOTE_ERR

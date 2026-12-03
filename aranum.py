@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import os
 import shlex
 import shutil
 import socket
@@ -115,6 +116,8 @@ def _build_help() -> str:
         "Usage: aranum <subcommand> [args...]\n"
         "\n"
         "Examples:\n"
+        "  aranum sweep 10.0.0.0/24 --creds creds.txt -o out   # discover -> enumerate -> report\n"
+        "  sweep is the recommended one-command path.\n"
         "  aranum run scan01 -report --session-name acme   # generates artifacts, non-blocking\n"
         "  aranum run scan01 -serve  --session-name acme   # also serves the dashboard (blocks)\n"
         "  aranum iter --session-name acme\n"
@@ -145,6 +148,12 @@ def build_command(command: str, args: Sequence[str]) -> list[str]:
         raise FileNotFoundError(f"script not found: {script}")
 
     return _to_runner(runner) + [str(script)] + list(args)
+
+
+def _subcommand_env(command: str) -> dict[str, str]:
+    env = os.environ.copy()
+    env["ARANUM_PROG"] = f"aranum {command}"
+    return env
 
 
 def _session_default() -> str:
@@ -567,7 +576,7 @@ def _run_dashboard(args: Sequence[str], session: str | None = None) -> int:
     if rules is not None:
         cmd += ["--rules", str(rules)]
 
-    rc = subprocess.run(cmd).returncode
+    rc = subprocess.run(cmd, env=_subcommand_env("dashboard")).returncode
     if rc != 0 or not serve:
         if rc == 0 and open_after:
             webbrowser.open((output / "index.html").resolve().as_uri())
@@ -702,7 +711,7 @@ def _run_report_chain(outdir: Path, session: str, dirs: dict, serve_dashboard: b
     so the auto-enum and access-layer paths produce the identical report chain
     (and, for `run --local`, one chain over the mixed tree)."""
     report_cmd = build_command("report", [str(outdir), "--label", session])
-    report_rc = subprocess.run(report_cmd).returncode
+    report_rc = subprocess.run(report_cmd, env=_subcommand_env("report")).returncode
     stage_rcs = [*prior_stage_rcs, ("report", report_rc)]
     if report_rc not in {0, 1}:
         return _chain_exit_code(outdir, stage_rcs)
@@ -772,7 +781,9 @@ def _run_auto_enum(args: Sequence[str], session: str) -> int:
     run_args, generate_report, serve_dashboard = _prepare_run_args(args)
     run_args = _add_default_output(run_args, dirs["raw"])
     _copy_input_artifact(_extract_option(run_args, {"-i", "--input"}), dirs["inputs"])
-    rc = subprocess.run(build_command("run", run_args)).returncode
+    rc = subprocess.run(
+        build_command("run", run_args), env=_subcommand_env("run")
+    ).returncode
     if rc not in {0, 4} or not generate_report:
         return rc
 
@@ -789,7 +800,9 @@ def _run_auto_enum_local(args: Sequence[str], session: str) -> int:
     run_args, generate_report, serve_dashboard = _prepare_run_args(auto_args)
     run_args = _add_default_output(run_args, dirs["raw"])
     _copy_input_artifact(_extract_option(run_args, {"-i", "--input"}), dirs["inputs"])
-    rc = subprocess.run(build_command("run", run_args)).returncode
+    rc = subprocess.run(
+        build_command("run", run_args), env=_subcommand_env("run")
+    ).returncode
     if rc not in {0, 4}:
         return rc
     run_rc = rc
@@ -800,7 +813,9 @@ def _run_auto_enum_local(args: Sequence[str], session: str) -> int:
     if inv.is_file() and not _has_option(local_args, {"--from-inventory"}) \
             and not _has_option(local_args, {"--targets"}):
         local_args += ["--from-inventory", str(inv)]
-    rc = subprocess.run(build_command("local", local_args)).returncode
+    rc = subprocess.run(
+        build_command("local", local_args), env=_subcommand_env("local")
+    ).returncode
     if rc != 0:
         return _chain_exit_code(raw, (("run", run_rc), ("local", rc)))
     if not generate_report:
@@ -825,7 +840,9 @@ def _run_local(args: Sequence[str], session: str) -> int:
         else:
             local_args.append(arg)
     local_args = _add_default_output(local_args, dirs["raw"])
-    rc = subprocess.run(build_command("local", local_args)).returncode
+    rc = subprocess.run(
+        build_command("local", local_args), env=_subcommand_env("local")
+    ).returncode
     if rc != 0 or not generate_report:
         return rc
     outdir = Path(_extract_option(local_args, {"-o", "--output"}) or dirs["raw"])
@@ -1161,7 +1178,9 @@ def _run_sweep(args: Sequence[str], session: str) -> int:
             local_args.append(flag)
     local_args += ["-o", str(outdir)]
 
-    rc = subprocess.run(build_command("local", local_args)).returncode
+    rc = subprocess.run(
+        build_command("local", local_args), env=_subcommand_env("local")
+    ).returncode
     if rc != 0:
         return _chain_exit_code(outdir, (("sweep", rc),))
     return _run_report_chain(
@@ -1175,14 +1194,18 @@ def _run_iterative(args: Sequence[str], session: str) -> int:
     iter_args = _add_default_output(args, dirs["inputs"])
     if not _has_option(iter_args, {"--enum-output"}) and (dirs["raw"] / "inventory.json").is_file():
         iter_args += ["--enum-output", str(dirs["raw"])]
-    return subprocess.run(build_command("iter", iter_args)).returncode
+    return subprocess.run(
+        build_command("iter", iter_args), env=_subcommand_env("iter")
+    ).returncode
 
 
 def _run_bulk(command: str, args: Sequence[str], session: str) -> int:
     dirs = _session_dirs(session)
     default = dirs["raw"] / command
     bulk_args = _add_default_output(args, default)
-    return subprocess.run(build_command(command, bulk_args)).returncode
+    return subprocess.run(
+        build_command(command, bulk_args), env=_subcommand_env(command)
+    ).returncode
 
 
 def _read_version() -> str:
@@ -1268,7 +1291,7 @@ def run(command: str, args: Sequence[str], session: str, session_explicit: bool 
         print(f"[!] {e}", file=sys.stderr)
         return 2
 
-    return subprocess.run(cmd).returncode
+    return subprocess.run(cmd, env=_subcommand_env(command)).returncode
 
 
 def print_help() -> None:

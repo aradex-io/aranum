@@ -47,7 +47,7 @@ AGGRESSIVE_ENABLED=""
 
 usage() {
     cat <<EOF
-Usage: $0 -i <nmap-output> [-o <outdir>] [options]
+Usage: ${ARANUM_PROG:-$(basename "$0")} -i <nmap-output> [-o <outdir>] [options]
 
 Required:
   -i, --input         nmap output file (.xml | .gnmap | .nmap)
@@ -123,11 +123,11 @@ Opt-in aggressive probes (E4 — disabled by default):
   -h, --help          show this help
 
 Examples:
-  $0 -i scan.xml -o /tmp/enum -u 'CORP\\jay' -p 'Hunter2!' -d CORP.LOCAL --dc-ip 10.0.0.1
-  $0 -i scan.gnmap --only smb,winrm
-  $0 -i scan.xml -u jay -H aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0
-  $0 -i scan.xml --ike --radius         (enable IKE + RADIUS aggressive probes)
-  $0 -i scan.xml --aggressive           (enable all three aggressive UDP probes)
+  ${ARANUM_PROG:-$(basename "$0")} -i scan.xml -o /tmp/enum -u 'CORP\\jay' -p 'Hunter2!' -d CORP.LOCAL --dc-ip 10.0.0.1
+  ${ARANUM_PROG:-$(basename "$0")} -i scan.gnmap --only smb,winrm
+  ${ARANUM_PROG:-$(basename "$0")} -i scan.xml -u jay -H aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0
+  ${ARANUM_PROG:-$(basename "$0")} -i scan.xml --ike --radius         (enable IKE + RADIUS aggressive probes)
+  ${ARANUM_PROG:-$(basename "$0")} -i scan.xml --aggressive           (enable all three aggressive UDP probes)
 
 Env knobs (pass-through to dispatchers):
   NO_NUCLEI=1           skip nuclei in http/unknown dispatchers

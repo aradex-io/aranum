@@ -279,7 +279,7 @@ def _exercise_single_pass(module, root: Path):
 
     commands = []
 
-    def run(command):
+    def run(command, **_kwargs):
         commands.append([str(item) for item in command])
         output = Path(command[command.index("-o") + 1])
         output.mkdir(parents=True, exist_ok=True)

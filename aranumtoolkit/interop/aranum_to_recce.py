@@ -576,6 +576,7 @@ def _resolve_source(source: str) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
+        prog=os.environ.get("ARANUM_PROG") or "aranum_to_recce.py",
         description="Ingest aranum output (findings + full port inventory) into a "
                     "recce engagement workbook.")
     ap.add_argument("source", help="aranum findings.json, or a session dir "

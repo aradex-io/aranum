@@ -1253,7 +1253,7 @@ def execute_plans(plans: list, out: Path, allowed: set, win_exec: Optional[str],
 # --------------------------------------------------------------------- CLI
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
-        prog="local-enum.py",
+        prog=os.environ.get("ARANUM_PROG") or "local-enum.py",
         description=__doc__.split("\n\n")[0],
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="Authorized testing only. See aranumtoolkit/docs/ADR-007-26OCT2026-"

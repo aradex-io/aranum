@@ -368,7 +368,7 @@ def test_sweep_forwards_access_flags_and_reuses_report_chain(
 
     monkeypatch.setattr(ARANUM, "_load_sweep_discover", lambda: FakeDiscovery)
     monkeypatch.setattr(ARANUM, "OUTPUTS_DIR", tmp_path / "outputs")
-    monkeypatch.setattr(ARANUM.subprocess, "run", lambda argv: calls.append(argv) or Result())
+    monkeypatch.setattr(ARANUM.subprocess, "run", lambda argv, **_kwargs: calls.append(argv) or Result())
     monkeypatch.setattr(
         ARANUM,
         "_run_report_chain",

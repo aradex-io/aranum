@@ -775,6 +775,7 @@ def _run_log(out_dir: Path, msg: str) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(
+        prog=os.environ.get("ARANUM_PROG") or "bulk-enum-windows.py",
         description=__doc__.split("\n\n")[0],
         epilog=(
             "TRANSPORT-VALIDATION CAVEAT (ADR-003 / ADR-006):\n"

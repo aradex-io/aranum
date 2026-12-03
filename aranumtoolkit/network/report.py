@@ -3704,7 +3704,8 @@ def collect(out_dir: Path, rules, service_metadata: "dict | None" = None,
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
+    ap = argparse.ArgumentParser(prog=os.environ.get("ARANUM_PROG") or "report.py",
+                                 description=__doc__.split("\n\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("out_dir", help="auto-enum output directory (the one passed to -o)")
     ap.add_argument("--label", default="", help="run label (default: dir name)")
