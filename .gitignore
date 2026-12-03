@@ -64,3 +64,6 @@ error.log
 .env
 .env.*
 !.env.example
+
+# graphify knowledge-graph output (generated)
+graphify-out/
