@@ -523,6 +523,7 @@ obj = {
     "host": host,
     "user": user,
     "port": int(port),
+    "transport": "ssh",
     "rc": int(rc),
     "status": status,
     "fail_reason": fail_reason,

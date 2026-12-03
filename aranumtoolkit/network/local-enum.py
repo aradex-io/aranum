@@ -63,6 +63,7 @@ WIN_POSTURE = PROJECT_ROOT / "standalones" / "windows" / "Invoke-HostPosture.ps1
 MANIFEST_MODULE = HERE / "manifest.py"
 AUTH_SCOPE_MODULE = HERE / "auth_scope.py"
 HARVEST_MODULE = HERE / "harvest.py"
+LOCKOUT_MODULE = HERE / "lockout.py"
 
 BULK_ROOT_MARKER = "_aranum_bulk_root"
 PATHWAYS = ("local", "ssh", "winrm", "exec", "rdp", "vnc")
@@ -89,11 +90,6 @@ VIA_BY_PORT.update({p: "vnc" for p in range(5900, 5911)})
 NOT_WINDOWS_PRODUCT = re.compile(r"samba|xrdp|linux|ubuntu|debian|red ?hat|centos|"
                                  r"fedora|freebsd|openbsd|alpine|suse", re.I)
 HOST_RE = re.compile(r"^[A-Za-z0-9._:-]+$")
-AUTH_LOCKOUT_RE = re.compile(
-    r"status_account_locked_out|account (?:is )?locked(?:.?out)?|0xc0000234|"
-    r"data 775|the referenced account is currently locked out",
-    re.I,
-)
 NT_RE = re.compile(r"^[0-9a-fA-F]{32}$")
 
 
@@ -147,6 +143,18 @@ def _load_auth_scope_module():
 
 
 AUTH_SCOPE = _load_auth_scope_module()
+
+
+def _load_lockout_module():
+    """Share the recursion accountant's lockout signal contract."""
+    spec = importlib.util.spec_from_file_location("aranum_lockout_local_enum", LOCKOUT_MODULE)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["aranum_lockout_local_enum"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+AUTH_LOCKOUT_RE = _load_lockout_module().AUTH_LOCKOUT_RE
 
 
 def _load_harvest_module():
@@ -816,7 +824,7 @@ def _spec_line(user: str, host: str, port: Optional[int]) -> str:
 
 
 def _collect_engine_dirs(engine_out: Path, root: Path, cred: Optional[Cred] = None,
-                         args=None) -> dict:
+                         args=None, transport: Optional[str] = None) -> dict:
     """Move every engine host dir that has _meta.json up into the OS root;
     return {(host, user): dest_dir}."""
     found = {}
@@ -836,6 +844,9 @@ def _collect_engine_dirs(engine_out: Path, root: Path, cred: Optional[Cred] = No
         if cred is not None and args is not None:
             meta["domain"] = cred.domain
             meta["invocation"] = invocation_for(cred, args)
+        if transport is not None:
+            meta["transport"] = transport
+        if (cred is not None and args is not None) or transport is not None:
             write_json_atomic(dest / "_meta.json", meta)
         found[(str(meta.get("host", "")), str(meta.get("user", "")))] = dest
     return found
@@ -860,6 +871,9 @@ def run_linux_engine(group: list, cred: Cred, out: Path, gid: int, args) -> dict
             "--with-posture", "-P", str(args.parallel),
             "--connect-timeout", str(args.connect_timeout),
             "--host-timeout", str(args.host_timeout)]
+    if getattr(args, "propagation_cell", False):
+        # A propagation reservation authorizes one wire authentication only.
+        argv += ["--no-preflight", "--retries", "1"]
     if args.with_battery:
         argv.append("--with-battery")
     if cred.key:
@@ -871,7 +885,7 @@ def run_linux_engine(group: list, cred: Cred, out: Path, gid: int, args) -> dict
                                 stderr_path=work / "engine.err")
     if rc != 0:
         warn(f"bulk-enum-linux.sh exited rc={rc} (group g{gid}); see {work / 'engine.err'}")
-    return _collect_engine_dirs(eng_out, root, cred, args)
+    return _collect_engine_dirs(eng_out, root, cred, args, transport="ssh")
 
 
 def run_windows_engine(group: list, cred: Cred, transports: list, tls: bool,
@@ -1288,6 +1302,7 @@ def build_parser() -> argparse.ArgumentParser:
     tun.add_argument("--with-battery", action="store_true",
                      help="append the read-only Linux battery and harvest readable artifacts")
     tun.add_argument("--dry-run", action="store_true", help="print the PLAN rows, open nothing")
+    tun.add_argument("--propagation-cell", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("-o", "--output", required=True, help="results dir (bulk layout)")
     return ap
 

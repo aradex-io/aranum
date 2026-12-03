@@ -32,7 +32,7 @@ import sys
 import webbrowser
 from datetime import datetime
 from pathlib import Path
-from typing import Sequence
+from typing import Optional, Sequence
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 SCRIPT_DIR = PROJECT_ROOT / "aranumtoolkit" / "network"
@@ -879,6 +879,28 @@ def _sweep_parser() -> argparse.ArgumentParser:
     access.add_argument("--dry-run", action="store_true",
                         help="print discovery/local plans and open no network connection")
 
+    recursion = parser.add_argument_group("gated recursion (off by default)")
+    recursion.add_argument(
+        "--propagate", action="store_true",
+        help="enable lockout-aware credential propagation waves",
+    )
+    recursion.add_argument(
+        "--max-waves", type=int, default=4,
+        help="hard recursion cap (default: 4; fixed-point detection normally stops earlier)",
+    )
+    recursion.add_argument(
+        "--lockout-threshold", type=int, metavar="K",
+        help="operator-known lockout policy; allows at most K-1 failed auths/account",
+    )
+    recursion.add_argument(
+        "--rediscover", action="store_true",
+        help="rescan only the original declared scope between propagation waves",
+    )
+    recursion.add_argument(
+        "--reset", action="store_true",
+        help="discard the prior propagation journal and start a fresh recursion run",
+    )
+
     parser.add_argument("-o", "--output", help="results tree (default: session raw directory)")
     parser.add_argument("-serve", "--serve", action="store_true",
                         help="serve the generated dashboard after the report chain")
@@ -891,6 +913,29 @@ def _load_sweep_discover():
     spec = importlib.util.spec_from_file_location("aranum_sweep_discover", path)
     if spec is None or spec.loader is None:
         raise RuntimeError(f"could not load sweep discovery helper: {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _load_sweep_engine():
+    """Load the gated recursion engine only when ``--propagate`` is active."""
+    path = _script_path("sweep.py")
+    spec = importlib.util.spec_from_file_location("aranum_sweep_engine", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"could not load sweep recursion engine: {path}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["aranum_sweep_engine"] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def _load_sweep_harvest():
+    """Load the S2 harvester by path for the recursion engine."""
+    path = _script_path("harvest.py")
+    spec = importlib.util.spec_from_file_location("aranum_sweep_harvest", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"could not load sweep harvester: {path}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -913,13 +958,134 @@ def _parse_sweep_options(parser: argparse.ArgumentParser, args: Sequence[str]):
     return parser.parse_args(argv)
 
 
+def _run_propagating_sweep(options, session: str, dirs: dict, outdir: Path,
+                           top_ports: Optional[int], sweep_discover) -> int:
+    """Run gated recursion under one lock, reusing inventory on resume."""
+    try:
+        sweep_engine = _load_sweep_engine()
+        harvest = _load_sweep_harvest()
+    except (OSError, RuntimeError) as exc:
+        print(f"[!] sweep recursion: {exc}", file=sys.stderr)
+        return 2
+
+    try:
+        with sweep_engine.SweepRunLock(outdir / "sweep.lock") as run_lock:
+            kind = sweep_discover.classify_input(options.target, options.input_kind)
+            state_path = outdir / "sweep-state.json"
+            persisted_inventory = outdir / "discovery" / "inventory.json"
+            if state_path.exists() and not options.reset:
+                # Resume never refreshes discovery implicitly.  The engine's
+                # explicit rediscoverer performs a scoped merge before dispatch.
+                inventory = persisted_inventory
+            else:
+                inventory = sweep_discover.discover(
+                    options.target,
+                    outdir,
+                    kind,
+                    options.nmap_args,
+                    options.ports,
+                    top_ports,
+                )
+
+            operator_creds = sweep_engine.operator_credentials(
+                user=options.user or "",
+                password=options.password,
+                key=options.key,
+                nthash=options.nthash,
+                domain=options.domain or "",
+                auth_scope=options.auth_scope,
+                local_auth=options.local_auth,
+                creds_path=options.creds,
+            )
+            initial_inventory = sweep_engine.load_inventory(Path(inventory))
+            initial_hosts = {
+                str(entry.get("ip", ""))
+                for entry in initial_inventory.get("entries", [])
+                if isinstance(entry, dict) and entry.get("ip")
+            }
+            authorized_scope = sweep_engine.AuthorizedScope.from_target(
+                options.target, kind, initial_hosts
+            )
+
+            rediscoverer = None
+            if options.rediscover:
+                def rediscoverer(wave: int) -> dict:
+                    rediscovery_root = outdir / "rediscovery" / f"wave-{wave:02d}"
+                    rediscovered = sweep_discover.discover(
+                        options.target,
+                        rediscovery_root,
+                        kind,
+                        options.nmap_args,
+                        options.ports,
+                        top_ports,
+                    )
+                    return sweep_engine.load_inventory(Path(rediscovered))
+
+            executor = sweep_engine.LocalEnumCellExecutor(
+                with_battery=options.with_battery,
+                ad=options.ad,
+                connect_timeout=options.connect_timeout,
+                host_timeout=options.host_timeout,
+            )
+            engine = sweep_engine.SweepEngine(
+                out_dir=outdir,
+                inventory_path=Path(inventory),
+                credentials=operator_creds,
+                threshold=options.lockout_threshold,
+                max_waves=options.max_waves,
+                propagate_harvested=options.propagate_harvested,
+                reset=options.reset,
+                transports=sweep_engine.parse_transports(
+                    options.transport,
+                    win_exec=options.win_exec,
+                    use_smb_admin=options.use_smb_admin,
+                ),
+                executor=executor,
+                harvester=lambda root: harvest.harvest_tree(root),
+                rediscoverer=rediscoverer,
+                authorized_scope=authorized_scope,
+                run_lock=run_lock,
+            )
+            engine.run()
+            # Reporting consumes and mutates the same output tree.  Keep the
+            # exclusive run lock until the complete report/dashboard chain (or
+            # serving session) exits.
+            return _run_report_chain(
+                outdir, session, dirs, options.serve,
+                (("sweep", 0),),
+            )
+    except sweep_discover.DiscoveryError as exc:
+        print(f"[!] sweep discovery: {exc}", file=sys.stderr)
+        return 2
+    except (OSError, RuntimeError, ValueError) as exc:
+        print(f"[!] sweep recursion: {exc}", file=sys.stderr)
+        return 2
+
+
 def _run_sweep(args: Sequence[str], session: str) -> int:
-    """Single-pass discovery -> existing local access -> shared report chain."""
+    """Single pass by default; explicitly gated recursion when requested."""
     parser = _sweep_parser()
     try:
         options = _parse_sweep_options(parser, args)
     except SystemExit as exc:
         return int(exc.code or 0)
+
+    if not options.propagate and (
+            options.propagate_harvested or options.rediscover or options.reset):
+        print(
+            "[!] --propagate-harvested, --rediscover, and --reset require --propagate",
+            file=sys.stderr,
+        )
+        return 2
+    if options.propagate and options.dry_run:
+        print("[!] --propagate cannot be combined with --dry-run", file=sys.stderr)
+        return 2
+    if options.max_waves < 1:
+        print("[!] --max-waves must be at least 1", file=sys.stderr)
+        return 2
+    if options.lockout_threshold is not None and options.lockout_threshold < 1:
+        print("[!] --lockout-threshold must be at least 1", file=sys.stderr)
+        return 2
 
     # Load only for this handler so all other aranum commands remain a thin,
     # dependency-free dispatcher.
@@ -936,6 +1102,10 @@ def _run_sweep(args: Sequence[str], session: str) -> int:
     top_ports = options.top_ports
     if options.ports is None and top_ports is None and options.nmap_args is None:
         top_ports = 1000
+    if options.propagate:
+        return _run_propagating_sweep(
+            options, session, dirs, outdir, top_ports, sweep_discover
+        )
     try:
         kind = sweep_discover.classify_input(options.target, options.input_kind)
         if options.dry_run and kind != "nmap":

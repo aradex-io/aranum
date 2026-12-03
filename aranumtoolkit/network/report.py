@@ -3201,7 +3201,7 @@ def _summary(findings: list[dict], out_dir: Path | None = None) -> dict:
     coverage_counts: dict[str, int] = defaultdict(int)
     for record in coverage:
         coverage_counts[str(record.get("status", "unassessed"))] += 1
-    return {
+    summary = {
         "hosts": sorted(hosts),
         "services": sorted(services),
         "hosts_assessed": sorted({c["host"] for c in coverage
@@ -3215,6 +3215,46 @@ def _summary(findings: list[dict], out_dir: Path | None = None) -> dict:
         "counts": dict(counts),
         "by_service": {s: dict(v) for s, v in by_service.items()},
     }
+    if out_dir is not None:
+        sweep = _load_sweep_summary(out_dir)
+        if sweep is not None:
+            summary["sweep"] = sweep
+    return summary
+
+
+def _load_sweep_summary(out_dir: Path) -> dict | None:
+    """Read the small recursion summary defensively for report rendering."""
+    path = out_dir / "sweep-summary.json"
+    if not path.is_file():
+        return None
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return None
+    if not isinstance(value, dict) or value.get("schema") != "sweep-summary-1":
+        return None
+    if (not isinstance(value.get("waves"), int) or isinstance(value["waves"], bool)
+            or value["waves"] < 0):
+        return None
+    if (not isinstance(value.get("propagated_cred_count"), int)
+            or isinstance(value["propagated_cred_count"], bool)
+            or value["propagated_cred_count"] < 0):
+        return None
+    owned_per_wave = value.get("owned_per_wave")
+    halted = value.get("lockout_halted_accounts")
+    if not isinstance(owned_per_wave, list) or not isinstance(halted, list):
+        return None
+    for row in owned_per_wave:
+        if (not isinstance(row, dict) or not isinstance(row.get("wave"), int)
+                or not isinstance(row.get("hosts"), list)
+                or not all(isinstance(host, str) for host in row["hosts"])):
+            return None
+    for account in halted:
+        if (not isinstance(account, dict)
+                or not isinstance(account.get("auth_scope"), str)
+                or not isinstance(account.get("account"), str)):
+            return None
+    return value
 
 
 def _md_text(s: object) -> str:
@@ -3330,6 +3370,24 @@ def render_markdown(findings: list[dict], summary: dict, run_label: str,
         n = summary["counts"].get(sev, 0)
         out.append(f"  - {sev}: {n}")
     out.append("")
+
+    sweep = summary.get("sweep")
+    if isinstance(sweep, dict):
+        out.append("## Sweep recursion")
+        out.append("")
+        out.append(f"- **Waves completed**: {sweep.get('waves', 0)}")
+        out.append(
+            f"- **Credentials propagated**: {sweep.get('propagated_cred_count', 0)}"
+        )
+        out.append(
+            "- **Lockout-halted accounts**: "
+            f"{len(sweep.get('lockout_halted_accounts', []))}"
+        )
+        out.append("- **Newly owned hosts by wave**:")
+        for row in sweep.get("owned_per_wave", []):
+            hosts = ", ".join(redactor(str(host)) for host in row.get("hosts", [])) or "none"
+            out.append(f"  - wave {row.get('wave', '?')}: {hosts}")
+        out.append("")
 
     # Per-host verdict table — bulk-enum mode only. Shown BEFORE the
     # service breakdown because for bulk-enum the operator's first question
@@ -3597,7 +3655,11 @@ def collect(out_dir: Path, rules, service_metadata: "dict | None" = None,
         # any non-root top-level dir is still a service dir. "mixed" when both
         # kinds coexist, else "bulk-enum". per_host is the unified table filtered
         # to the bulk hosts (service findings have no bulk per-host verdict).
-        exclude = {r.name for r in roots}
+        # Propagation cells are an append-only audit tree.  Only their single
+        # owned-host copies under the marked OS roots are report evidence; if
+        # the raw cell tree were treated as a service directory, failed/retried
+        # cells would be double-ingested under a fake "propagation" service.
+        exclude = {r.name for r in roots} | {"propagation", "rediscovery"}
         service_dirs = [p for p in out_dir.iterdir()
                         if p.is_dir() and not p.is_symlink()
                         and p.name not in exclude
@@ -3742,6 +3804,8 @@ def main() -> int:
         redactor.set_known_hosts(list(summary.get("hosts", []))
                                  + _posture_identities(posture, quarantined)
                                  + [str(item.get("host", "")) for item in auth_outcomes]
+                                 + [str(host) for host in summary.get("sweep", {}).get(
+                                     "discovered", [])]
                                  + outcome_identities)
         for f in findings_json["findings"]:
             f["host"] = redactor(f["host"])
@@ -3773,6 +3837,17 @@ def main() -> int:
             findings_json["summary"][field] = [redactor(h) for h in summary.get(field, [])]
         for record in findings_json["summary"].get("coverage", []):
             record["host"] = redactor(str(record.get("host", "")))
+        sweep_summary = findings_json["summary"].get("sweep")
+        if isinstance(sweep_summary, dict):
+            for field in ("owned", "discovered", "rediscovery_rejected"):
+                sweep_summary[field] = [
+                    redactor(str(host)) for host in sweep_summary.get(field, [])
+                ]
+            for row in sweep_summary.get("owned_per_wave", []):
+                if isinstance(row, dict):
+                    row["hosts"] = [
+                        redactor(str(host)) for host in row.get("hosts", [])
+                    ]
         if per_host:
             findings_json["per_host"] = {redactor(h): v for h, v in findings_json["per_host"].items()}
     (out_dir / "findings.json").write_text(json.dumps(findings_json, indent=2))
