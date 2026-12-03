@@ -9,6 +9,8 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.35.0] — 2026-12-03
+
 ### Added
 - `README.md`, `USAGE.md`, `aranumtoolkit/docs/{README.md,ADR-008-03DEC2026-recursive-sweep.md}`, `standalones/linux/README.md`: documented the recursive sweep workflow, discovery and recursion gates, fail-closed lockout model, untrusted harvested-credential boundary, and Linux battery entry point. Refs: PLAN-003 S4 / REVIEW-017.
 - `aranum.py`, `network/{sweep,lockout,report}.py`: added the opt-in `--propagate` fixed-point sweep engine with one-transport credential cells, K-1 fail-closed lockout accounting, atomic attempt journaling/resume, in-scope-only `--rediscover`, and recursion summaries rendered into reports. Refs: PLAN-003 S3 / REVIEW-013 / REVIEW-014.

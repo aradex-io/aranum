@@ -429,3 +429,35 @@ before the tag.
 **Delegation DAG (orchestrator view):** S1 impl→audit→merge · S2 impl→audit→merge ·
 S3 impl→audit→merge · S4 docs→audit→merge · S5 walkthrough→triage→impl→audit→merge ·
 release. Author = Claude subagent; auditor = Codex (independent family); integrator = me.
+
+## Phase 8 — OUTCOME (measured, 03DEC2026) + merge ledger
+
+All five sprints shipped to `main` (local FF merges; pushed + tagged at release). Each
+sprint: Codex-implemented → independent Codex-Sol diff audit (9 audit rounds total across
+S1–S3, catching real §9/injection/lockout defects) → full regression verified by the lead
+→ merged. Regression grew 672→768 passing (0 failures), PRE-2 (flaky winrm) compared by
+signature throughout.
+
+| AC | target | outcome |
+|----|--------|---------|
+| AC1 CIDR → report in one cmd | present | `aranum sweep <cidr>` runs nmap discovery → inventory (test_sweep) |
+| AC2 nmap-file / host-list front door | present | input classifier + `--input-kind` (test_sweep) |
+| AC3 OS-aware access + local save | present | reuses local-enum ladder; bulk layout per host |
+| AC4 expanded Linux battery | +15 read-only collectors | `--with-battery` (test_bulk_enum_linux_battery) |
+| AC5 harvest + propagate | present, **untrusted by default** | `_harvest.jsonl`→store; `--propagate` (operator creds), `--propagate-harvested` (off) |
+| AC6 lockout-safe reuse | fail-closed K−1 | `lockout.py`; unknown policy sprays nothing (test_lockout) |
+| AC7 resumable/idempotent | present | tamper-evident journal + run lock + reconcile (test_sweep_resume) |
+| AC8 one report + wave accounting | present | shared report chain + `sweep-summary` section (report.py) |
+
+Beyond-plan UX (S5): consistent `aranum <subcmd>` help with no install-path leak; `sweep`
+showcased in top-level help.
+
+**Merge ledger (rollback points):** S1 `ec333ab` · S2 `51247c7` (feat) `c124e5e` (docs) ·
+S3 `10c2a05` (feat) `b558e95` (docs) · S4 `919ff52` · S5 `9e82afb` (feat) `10bd1f9` (docs) ·
+release `v0.35.0`.
+
+**Reviews:** REVIEW-013/014 (plan, 2 rounds) · 015 (S1) · 016/017 (S2, incl. structural
+untrusted-harvest escalation) · 018/019 (S3, incl. structural journal tamper-evidence) ·
+CLI-WALKTHROUGH (S5). All blocker/high resolved or structurally superseded; documented
+residual = operator-local journal tampering (= host compromise, out of the accountant's
+threat model).
