@@ -1,0 +1,2 @@
+base SHA: 19beab776444f65debf4d675fbe2d8ac732adbf8
+cmd: python3 -m pytest aranumtoolkit/tests/ -q --tb=no

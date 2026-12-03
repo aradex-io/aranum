@@ -1,0 +1,297 @@
+# PLAN-003 — robust, iterative, recursive enumeration sweep (03DEC2026)
+
+**Path:** full dev-methodology cycle (multi-item, cross-module, new CLI command,
+§9-adjacent). Gap analysis: `docs/research/GAP-ANALYSIS-03DEC2026-recursive-enum-sweep.md`.
+**Base SHA:** `19beab776444f65debf4d675fbe2d8ac732adbf8` (main). **Author:** `d0sf3t
+<github@aradex.io>`; no attribution trailers; conventional commits scope `network`;
+CHANGELOG same-commit; stdlib-only Python 3.9+; `set -uo pipefail` bash.
+**Owner constraints (not re-litigated):** D1 full credential propagation · D2 gated
++ lockout-aware reuse · D3 new `aranum sweep` command · D4 expanded Linux battery.
+
+## Phase 4 — Research (cited, on-disk first)
+
+- **`local-enum.py`** (`aranumtoolkit/network/local-enum.py`) is the reusable per-host
+  access engine: `load_inventory()` reads `nmap-parse.py --json` → `HostSpec`
+  (ip, ports→`via`, inferred OS, winrm_port); `plan_host()` builds the ladder
+  (linux `ssh`; windows `winrm→ssh→exec`); `resolve_cred()` picks host→`*`→default;
+  `execute_plans()` groups by cred and runs `bulk-enum-linux.sh`/`-windows.py
+  --with-posture`; per-host `_meta.json`/`SKIPPED` saved in the bulk layout. **Reuse
+  wholesale** — the sweep orchestrates it, does not reimplement it. Its `main()` is
+  importable (hyphenated filename → load via `importlib`, as it already loads its own
+  siblings). **Verified** by read this session.
+- **`auto-enum.sh`** requires `-i <nmap-output>`; it does **not** scan a CIDR. So the
+  front-door runs nmap itself. `nmap` is installed (`/usr/bin/nmap`); `masscan` is
+  **not** → nmap is the engine, missing scanner fails loud (CLAUDE.md §8). Verified.
+- **`nmap-parse.py`** `<input> --json` → inventory envelope (`schema_version "1"`,
+  `entries[]` of `{ip,port,proto,state,service,product,…}`) — exactly what
+  `local-enum.load_inventory()` consumes. The discovery→access seam already exists;
+  the sweep supplies the nmap run that produces `<input>`. Verified.
+- **`bulk-enum-linux.sh`** `--with-posture` builds `_payload.sh` = `( <linenum-fast> )
+  </dev/null` + `<host-posture>`, piped over SSH stdin (never lands on disk). The
+  expanded battery (G6) plugs in here as additional stdin-isolated `( <script> )
+  </dev/null` segments. Verified (lines 304–318).
+- **Harvest sources (on disk):** `standalones/linux/juicy-files-hunt.sh` (finds
+  readable keys/configs), `standalones/passwords/password-scrape.sh` (weak-pw +
+  secret key-terms, TSV/CSV), `standalones/linux/*` battery, and the windows
+  `winenum.txt` (`whoami /priv`, cached/LSA material). `ssh-key-triage.py` already
+  inventories **operator-held** keys → reused as the *validator* for harvested keys,
+  not the harvester.
+- **Lockout accountant (recorded):** purplesploit `core/reuse_campaign.py::
+  LockoutAccountant` — deterministic, **count-based**: skip a cell at threshold-1
+  attempts/account, halt that account on an observed lockout string; zero inference.
+  Port the pattern (not the code — different repo). aranum already recognizes the
+  `AUTH_LOCKOUT` string set (`local-enum.AUTH_LOCKOUT_RE`, `report.py` auth_outcomes).
+  See memory [[plan002-interop-state]].
+- **`iterative-enum.sh` (G8)** — mine its default-cred/FS-scrape logic into the S2
+  harvester; do not re-wire the old `ENUM_*`-env script (the graph flagged those vars
+  as orphaned). document-and-move-on.
+- **Online:** none required; discovery uses the installed nmap, verified by `--help`
+  at run time rather than a doc's version claim.
+
+## Phase 5 — Plan
+
+### S1 — `aranum sweep` front-door + discovery  (closes G1, G2; AC1–AC3, AC8-report)
+
+**Problem.** No single command takes `creds + (CIDR|nmap-file|list)` to a finished
+per-host enumeration + report. Operators must hand-run nmap, then `aranum run --local`.
+
+**Decisions (open → weighed):**
+- **D-S1.1 Where discovery lives.** (a) a sweep-owned discovery step that shells to
+  nmap → XML → `nmap-parse --json`; **(b)** teach `auto-enum.sh --cidr`. → **Choose
+  (a).** auto-enum stays single-responsibility (service dispatch from an inventory);
+  the sweep owns "range→inventory". *Flip if* operators want CIDR scanning available
+  outside the sweep — then promote the step into a shared helper.
+- **D-S1.2 Command surface.** (a) new module `aranumtoolkit/network/sweep.py` invoked
+  by `aranum sweep`; (b) pure arg-munging inside `aranum.py`. → **Choose (a)** — a
+  real, unit-testable module; `aranum.py` only adds the `sweep` dispatch row (mirrors
+  every other subcommand). 
+- **D-S1.3 nmap flag set.** Default `nmap -Pn -sV --top-ports 1000 -oX <xml>` over the
+  CIDR/list (service/version needed for OS + `via` inference); operator override via
+  `--nmap-args "<...>"` and `--ports`/`--top-ports`. Rationale: `-sV` is what
+  `infer_os()`/`VIA_BY_PORT` consume; `-Pn` because engagement hosts often drop ping.
+  *Alternative* `-sS` SYN (needs root) — not defaulted; passed through if the operator
+  supplies it. **No host-discovery-only mode by default** (we need ports).
+- **D-S1.4 list input.** A plain host list has no ports → run the same nmap service
+  scan over the listed hosts (consistent with the CIDR path). A `.xml/.gnmap/.nmap`
+  file skips scanning and parses directly. Input kind auto-detected (file exists +
+  extension → nmap-file; contains `/` or a range → CIDR; else host list), overridable
+  with `--input-kind {cidr,nmap,list}`.
+
+**Sub-components / files / contracts / failure modes:**
+- `aranumtoolkit/network/sweep.py` (new): `main(argv)`; input classify → `discover()`
+  (shells nmap when needed, writes `<out>/discovery/scan.xml` + `inventory.json`) →
+  invoke `local-enum.main(["--from-inventory", inv, "--creds"/-u/-p/..., "-o", out, …])`
+  → invoke the existing report chain over `<out>`. **Contract:** output tree is the
+  bulk layout `local-enum` already writes + `discovery/`. **Failure modes:** nmap
+  missing → exit 2 loud; nmap exits nonzero → keep partial XML, surface rc, continue
+  only if ≥1 host parsed; empty inventory → clear "no reachable services" message, rc 0.
+- `aranum.py`: add `"sweep": ("python", _script_path("sweep.py"))` to `_COMMANDS` and
+  a help row. **Contract:** additive; no existing subcommand changes.
+- **§9:** discovery is read-only scanning; access uses only existing gated transports.
+  No new write path. Creds never echoed (reuse `local-enum`'s masking).
+
+**Test plan (Phase 7):**
+- *Regression surface:* `aranum.py` dispatch tests, `test_nmap_parse.py`,
+  `test_local_access.py` (unchanged behavior). 
+- *New behavior (AC1–AC3):* hermetic `tests/test_sweep.py` — (i) `--input-kind nmap`
+  with a fixture `.gnmap` + `--dry-run` drives discovery=skip and emits the
+  `local-enum` PLAN rows (no socket opened); (ii) input classifier unit tests
+  (cidr/nmap/list) ; (iii) nmap invocation is **built but not executed** under
+  `--dry-run` and asserted (argv contains `-sV -oX`), with a **stubbed nmap** on PATH
+  for a non-dry hermetic run that asserts `discovery/inventory.json` is produced and
+  handed to `local-enum`. 
+- *New gate:* `--dry-run` plan determinism check (new acceptance mechanism) — shown RED
+  by a fixture whose expected PLAN omits a host that the code includes.
+- *Failure mode:* stub a missing nmap (`PATH=`) → assert exit 2 + loud message.
+
+**Baselines (captured at base SHA `19beab7`, before any code change — DONE):**
+- Regression manifest: `python3 -I -m pytest aranumtoolkit/tests/ -v --tb=no` @
+  `19beab7` → **672 passed / 5 skipped / 1 failed**; raw:
+  `docs/test-strategy/raw/sweep-base-19beab7/pytest-verbose.txt`.
+  **PRE-2 (pre-existing, out of scope):** `test_dispatcher_contract.py::
+  TestDispatcherContract::test_hints_optional_dispatchers[winrm]` SUBFAILs **only under
+  the contended full-suite run**; **passes in isolation** (19 subtests). Flaky under
+  resource contention (`enum-winrm.sh`), present at base, not caused by this effort —
+  compared by **signature** in Phase 7(a), never absorbed into a sprint.
+- Benefit baseline: `aranum sweep` → "unknown command" (capability absent). measured.
+
+**Rollback:** delete `sweep.py` + revert the one `aranum.py` row; purely additive.
+
+### S2 — deeper per-host yield + credential harvesting  (closes G6, G3; AC4, AC5-harvest)
+
+**Problem.** The remote Linux sweep runs only `linenum-fast` + `host-posture`, and
+nothing turns enumeration output back into reusable credentials.
+
+**Decisions (open → weighed):**
+- **D-S2.1 Battery wiring (G6).** (a) extend `bulk-enum-linux.sh --with-posture` payload
+  to append the battery segments; **(b)** a new `--battery` flag on `bulk-enum-linux.sh`
+  selecting the extra scripts. → **Choose (b)** — keep `--with-posture` byte-stable
+  (its contract is tested), add an **opt-in `--with-battery`** that appends
+  `pwnkit/looney/overlayfs/capabilities/writable-files/group-enum/juicy-files/
+  apt-source/io-uring` as `( <script> ) </dev/null` segments. `sweep.py`/`local-enum`
+  pass it through. *Flip if* payload size over SSH becomes a problem → ship a curated
+  subset. **Each script already `set -uo pipefail` + read-only** (verified class).
+- **D-S2.2 Harvest mechanism (G3).** (a) parse the **existing** per-host output
+  (keys from `juicy-files`, secrets from `password-scrape`, NT hashes/`$krb5*$` from
+  `winenum.txt`) with a new parser; (b) add a structured `HARVEST|<kind>|<value>|<src>`
+  emission to the collectors (like `POSTURE|`). → **Choose (a)** for S2 — additive,
+  **no collector contract change** (lowest blast radius), and the formats are stable.
+  *Alternative (b)* recorded; flip to it in a later effort if text-parsing proves
+  brittle. Parser lives in `aranumtoolkit/network/harvest.py`.
+- **D-S2.3 Store format.** `<out>/harvested/creds.jsonl` — one record per credential:
+  `{kind: key|password|nthash, user, secret_ref, domain, source_host, source_path,
+  confidence, discovered_wave}`. **Secrets by reference** where possible (key file
+  copied into `<out>/harvested/keys/<sha>.pem`, mode 600; passwords/hashes stored
+  inline but the store file is `chmod 600` and the dir `0700`). Reuses the
+  `local-enum.Cred` shape so S3 can load it directly. Dedup on `(kind,user,secret,domain)`.
+
+**Sub-components / files / contracts / failure modes:**
+- `bulk-enum-linux.sh`: add `--with-battery` (payload append only; default off; posture
+  payload unchanged when off). Contract additive. Failure mode: a battery script
+  missing → warn + skip that segment, never abort the host.
+- `aranumtoolkit/network/harvest.py` (new): `harvest_tree(out_dir) -> list[dict]`
+  (pure/deterministic/forgiving — a malformed file yields `[]`, never raises; mirrors
+  `report.py` promoter discipline). Writes `creds.jsonl`. **§9:** reads only files the
+  sweep already produced; copies a discovered key into the operator's own output tree
+  (not a target write, not exfil); no network.
+- `local-enum.py`/`sweep.py`: pass `--with-battery` through; call `harvest_tree` after
+  a wave (S2 ships it as a **post-run artifact**; S3 consumes it).
+
+**Test plan:** fixtures under `tests/fixtures/harvest/` — a juicy-files key blob, a
+password-scrape TSV with a secret, a winenum NT-hash line, plus a malformed file.
+`tests/test_harvest.py`: each source kind yields exactly its expected normalized
+record; malformed → `[]` no raise; dedup collapses a key seen twice; store file is
+mode 600. Battery: `test_bulk_enum_linux_battery.py` asserts `--with-battery` appends
+the segments to `_payload.sh` and `--with-posture` alone is byte-identical to base.
+**New gate:** harvester "absent-at-base" RED proof — the NT-hash/key records are absent
+at S2 base and present after (per-kind). RED via each fixture.
+
+**Baselines:** deferred to S2 Phase 6 (branches off S1 tip) per Rule 3 — capture the
+pytest manifest at S1-integrated SHA + the harvest benefit baseline (0 creds harvested)
+immediately before S2's first edit.
+
+**Rollback:** revert branch; `--with-battery` default-off and `harvest.py` additive.
+
+### S3 — recursion engine  (closes G4, G5, G7; AC5-propagate, AC6, AC7, AC8-waves)
+
+**Problem.** The sweep is single-pass; harvested creds are never re-applied; there is
+no lockout governor and no resumable state.
+
+**Decisions (open → weighed):**
+- **D-S3.1 Recursion model.** **(a) wave-based fixed point** — plan→run→harvest→expand
+  owned-set→re-plan only not-yet-owned + newly-discovered hosts→repeat until a wave
+  gains no new owned host AND no new credential, or `--max-waves` hit; (b) event-driven
+  queue. → **Choose (a)** — deterministic, bounded, matches purplesploit's declarative
+  matrix, trivially resumable and testable. *Flip* never for this effort.
+- **D-S3.2 Propagation targeting.** retry harvested creds against (a) SKIPPED
+  (no-credentials) + newly-discovered hosts only; (b) all hosts. → **Choose (a)** —
+  never re-hit an owned host (idempotency + noise). Owned-set lives in the ledger.
+- **D-S3.3 Lockout governor (G5).** port purplesploit's **count-based** accountant:
+  per `(domain,account)`, allow ≤ `--lockout-threshold` − 1 failed auth attempts
+  (default conservative, e.g. 3), **halt that account** on any observed `AUTH_LOCKOUT`
+  string; zero inference. *Alternative* time-based backoff — **rejected**: offline we
+  cannot read domain lockout policy; a count cap is safe and matches the known pattern.
+- **D-S3.4 Gate + safety.** propagation runs **only** under `--propagate`; without it
+  the sweep is S1+S2 single-pass. Harvested-cred auth uses only existing gated
+  transports (§9 unchanged — authentication, not a new write). A `--max-waves` (default
+  e.g. 4) and the per-host `--host-timeout` bound wall-clock.
+- **D-S3.5 Ledger (G7).** `<out>/sweep-state.json`: `{wave, owned:[host], attempted:
+  [(host,account)], lockout_halted:[account], discovered:[host]}`, rewritten atomically
+  per wave. A re-run loads it and resumes (skips owned + already-attempted cells).
+
+**Sub-components / files / contracts / failure modes:**
+- `sweep.py`: the wave loop + `--propagate`/`--max-waves`/`--lockout-threshold`.
+  **Contract:** without `--propagate`, byte-identical to S1+S2 behavior.
+- `aranumtoolkit/network/lockout.py` (new): `LockoutAccountant` (pure, count-based,
+  `allow(account)->bool`, `record(account, outcome)`). Unit-tested in isolation.
+- Ledger read/write in `sweep.py` (atomic write helper reused). Failure mode: a corrupt
+  ledger → start fresh wave 0 with a warning, never crash.
+- **AC8 report accounting:** emit a `sweep-summary.json` + a section the existing report
+  renders (waves, owned-per-wave, propagated creds count, lockout-halted accounts).
+
+**Test plan:** `tests/test_lockout.py` (threshold boundary: 3rd attempt allowed, 4th
+skipped; halt on observed lockout — pure unit). `tests/test_sweep_recursion.py`
+(hermetic, stubbed `local-enum`/engines): a 2-host fixture where host A yields a cred
+that owns host B → wave 1 owns A, harvest, wave 2 owns B, wave 3 no-change → fixed
+point; `--propagate` off → single pass; resume from a written ledger skips owned A.
+**New gates:** (1) lockout cap — RED via a mutation that lets the 4th attempt through;
+(2) fixed-point termination — RED via a fixture that would loop forever if the
+no-change check were removed (bounded by `--max-waves` assertion); (3) resume idempotency
+— RED if a re-run re-enumerates an owned host.
+
+**Baselines:** deferred to S3 Phase 6 (branches off S2 tip) per Rule 3.
+
+**Rollback:** `--propagate` default-off; `lockout.py` + ledger additive; revert branch.
+
+## Phase 5 — Peer-review gate
+
+Independent cyber peer (Daybreak Blue `gpt-daybreak-blue-latest`, `xhigh`), file
+handoff, non-interactive. Declared out-of-scope repeated in the prompt (tool-hardening,
+desktop transports, new write behavior, masscan, Windows battery). **Status: PENDING** —
+filled below after the review; no blocker/high unresolved before Phase 6.
+
+## Phase 8 — Benefit (pre-registered)
+
+Capability acceptance (this is new capability; the "metric" is AC coverage + the
+recursion demonstration), measured on a hermetic multi-host fixture:
+
+| metric | baseline @19beab7 | target | harness |
+|---|---|---|---|
+| `creds+CIDR` → report in one command | absent (no `sweep`) | AC1–AC3 pass | `test_sweep.py` + a stubbed-nmap hermetic run |
+| remote Linux privesc battery depth | 2 collectors | +≥8 battery scripts on the wire | `test_bulk_enum_linux_battery.py` |
+| creds harvested from enum output | 0 (no harvester) | key+password+nthash kinds parsed | `test_harvest.py` |
+| recursion to fixed point | single pass | owns host B via host-A cred in a later wave; terminates | `test_sweep_recursion.py` |
+| lockout safety | none | ≤threshold−1 attempts/account; halt on lockout | `test_lockout.py` |
+| resume idempotency | re-runs everything | owned hosts skipped on re-run | `test_sweep_recursion.py` |
+
+Regression gate (Phase 7a) vs the `19beab7` manifest, PRE-2 compared by signature.
+Combined effort number re-measured after S1–S3 integrate. PR/merge per CLAUDE.md after
+each sprint's Phase 8; record each merge SHA here.
+
+## Goal extension (03DEC2026) — S4, S5, release
+
+Session goal added items beyond the sweep mechanism (S1–S3): docs refresh, a manual
+CLI walkthrough with UX/functionality improvements, and a release cut. These sequence
+**after** S1–S3 (you cannot document or walk through commands that are not built yet).
+Each gets its own Phase-6 independent diff audit regardless of this plan-level review.
+
+### S4 — docs / help / README refresh  (short path)
+**Problem.** README, `USAGE.md`, per-tool docs, and `aranum`/`local-enum`/`sweep`
+`--help` must reflect the new `sweep` command, `--with-battery`, harvesting, and
+`--propagate`/lockout/resume. CLAUDE.md §10 also requires touched sub-tool READMEs to
+move with behavior.
+**Scope.** `README.md` (add a "Recursive sweep" section + the one-command example),
+`USAGE.md`, `aranumtoolkit/docs/` (an ADR-008 for the sweep + a short sweep guide),
+`standalones/*/README.md` only where S2 changed behavior, and every new `--help`/epilog
+string. No code-behavior change. **Exit:** docs describe the shipped behavior exactly;
+every documented flag exists (a doc/flag cross-check script is the S4 gate); `make test`
+green. **Audit:** codex doc-accuracy pass against the real `--help` output. **Rollback:**
+revert branch (docs only).
+
+### S5 — CLI walkthrough → UX / functionality improvements  (discovery → plan → implement)
+**This sprint's content is discovered, not pre-specified.** Run every aranum subcommand
+(`plan, run, report, dashboard, merge, iter, bulk-linux, bulk-windows, ssh-triage,
+ssh-key-triage, local, sweep, queue, version, selftest, deps-check`) against the
+hermetic fixtures / `--dry-run` / localhost `--self`, capture each command's real output,
+and record friction in a dated walkthrough doc (`docs/reviews/CLI-WALKTHROUGH-<date>.md`)
+as its own Phase-1 inventory (IDs, evidence = the captured output). Then triage those
+findings (UX: confusing help, inconsistent flags, poor error messages, missing progress;
+functionality: missing-but-expected capability), plan the worthwhile ones (VALUE GATE —
+skip cosmetic churn), and implement them as sub-sprints with the same execute→audit→test
+loop. **Exit:** walkthrough doc complete; every P0/P1 UX/functionality finding either
+fixed+tested or explicitly deferred with a reason; `make test` green. **Delegation:** a
+subagent runs the walkthrough and drafts the findings doc; I triage and gate; a subagent
+implements accepted fixes; codex audits.
+
+### Release cut (after S1–S5 integrate)
+Per CLAUDE.md §5/§6 and memory [[aranum-fp-ad-local-effort]] (v0.35.0 was already the
+pending next-minor): roll `[Unreleased]` CHANGELOG entries into a dated `[v0.35.0]`
+block, bump `VERSION`, annotated tag `v0.35.0`, PR/merge, push tag. MINOR bump (new
+`sweep` command + new capabilities, no breaking CLI change). Use the `/version-bump`-style
+discipline but aranum has no plugin manifest — it is VERSION + CHANGELOG + tag. Final
+effort-level Phase 8 benefit table (AC coverage across S1–S3 + UX deltas from S5) recorded
+before the tag.
+
+**Delegation DAG (orchestrator view):** S1 impl→audit→merge · S2 impl→audit→merge ·
+S3 impl→audit→merge · S4 docs→audit→merge · S5 walkthrough→triage→impl→audit→merge ·
+release. Author = Claude subagent; auditor = Codex (independent family); integrator = me.
