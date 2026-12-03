@@ -1,0 +1,3 @@
+S3 base SHA: c124e5e2539f15c65809d677112b6a9ed924e11f
+Regression manifest at base = docs/test-strategy/raw/sweep-s2-final/pytest.txt (714 passed / 5 skipped / 0 failed); code tree identical to the S2 feature tip (51247c7).
+Recursion benefit baseline: single pass only; no --propagate wave loop; no lockout accountant.
