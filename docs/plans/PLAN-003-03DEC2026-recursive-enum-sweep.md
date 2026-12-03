@@ -100,8 +100,11 @@ per-host enumeration + report. Operators must hand-run nmap, then `aranum run --
   `--dry-run` and asserted (argv contains `-sV -oX`), with a **stubbed nmap** on PATH
   for a non-dry hermetic run that asserts `discovery/inventory.json` is produced and
   handed to `local-enum`. 
-- *New gate:* `--dry-run` plan determinism check (new acceptance mechanism) — shown RED
-  by a fixture whose expected PLAN omits a host that the code includes.
+- *New gate (REVISED per REVIEW-013 F6):* the capability itself is the gate — proven RED
+  by **base-SHA failure**: at `19beab7` `aranum sweep …` exits "unknown command" and the
+  stubbed-nmap→inventory→`local` hand-off does not exist; the new `test_sweep.py` cases
+  (4) + (6) **fail at base SHA and pass after**. Do **not** use a manufactured expected-PLAN
+  omission as the RED proof (it is an artificial failure, not an absent-capability proof).
 - *Failure mode:* stub a missing nmap (`PATH=`) → assert exit 2 + loud message.
 
 **Baselines (captured at base SHA `19beab7`, before any code change — DONE):**
@@ -126,18 +129,42 @@ nothing turns enumeration output back into reusable credentials.
 - **D-S2.1 Battery wiring (G6).** (a) extend `bulk-enum-linux.sh --with-posture` payload
   to append the battery segments; **(b)** a new `--battery` flag on `bulk-enum-linux.sh`
   selecting the extra scripts. → **Choose (b)** — keep `--with-posture` byte-stable
-  (its contract is tested), add an **opt-in `--with-battery`** that appends
-  `pwnkit/looney/overlayfs/capabilities/writable-files/group-enum/juicy-files/
-  apt-source/io-uring` as `( <script> ) </dev/null` segments. `sweep.py`/`local-enum`
-  pass it through. *Flip if* payload size over SSH becomes a problem → ship a curated
-  subset. **Each script already `set -uo pipefail` + read-only** (verified class).
-- **D-S2.2 Harvest mechanism (G3).** (a) parse the **existing** per-host output
-  (keys from `juicy-files`, secrets from `password-scrape`, NT hashes/`$krb5*$` from
-  `winenum.txt`) with a new parser; (b) add a structured `HARVEST|<kind>|<value>|<src>`
-  emission to the collectors (like `POSTURE|`). → **Choose (a)** for S2 — additive,
-  **no collector contract change** (lowest blast radius), and the formats are stable.
-  *Alternative (b)* recorded; flip to it in a later effort if text-parsing proves
-  brittle. Parser lives in `aranumtoolkit/network/harvest.py`.
+  (its contract is tested), add an **opt-in `--with-battery`** that appends read-only
+  enumeration segments as `( <script> ) </dev/null`. Battery set (from
+  `standalones/linux/`): `pwnkit-check, looney-check, overlayfs-check, capabilities-enum,
+  writable-files, group-enum, sudo-enum, suid-gtfobins, cron-enum, apt-source-check,
+  io-uring-check, namespaces-check, container-detect, proc-hardening-check, imds-check`,
+  **plus the harvest producers** `creds-hunt` + the bounded key extractor and
+  `password-scrape.sh` (which gains the `HARVEST|` emission — see D-S2.2). `sweep`/
+  `local-enum` pass `--with-battery` through. *Flip if* payload size over SSH becomes a
+  problem → ship a curated subset. The implementer **must verify each added segment is
+  read-only** (no write/network syscalls) before including it — asserted in the battery
+  test. **Each script already uses `set -uo pipefail`.**
+- **D-S2.2 Harvest mechanism (G3) — FLIPPED per REVIEW-013 F3.** Original plan chose
+  "(a) parse existing output". **Rejected on review evidence:** the existing collectors
+  have **no matching producer** for reusable secrets — the battery omitted
+  `password-scrape.sh`; `juicy-files-hunt.sh` prints *filenames + sample lines*, not
+  complete private-key blobs (juicy-files-hunt.sh:52); and `Invoke-PrivEscEnum.ps1`
+  reports credential *presence*, not NT hashes/`$krb5*$` (Invoke-PrivEscEnum.ps1:273).
+  Parsing them would let synthetic fixtures pass while no real sweep ever produces the
+  records. → **Choose (b): structured, framed collector emission now.** A
+  `HARVEST|<kind>|<user>|<secret-or-ref>|<scope>|<source>` line (same discipline as
+  `POSTURE|`), emitted by:
+  - `password-scrape.sh` **wired into the battery** and extended to emit `HARVEST|password`
+    for credential tokens it already finds (its TSV content is the source);
+  - a **bounded multiline private-key extractor** (new, in `juicy-files-hunt.sh` or a
+    small `creds-hunt.sh` sibling) that emits `HARVEST|key` with the **complete** key blob
+    (size-bounded) for keys the compromised user can read;
+  - config/unattend-embedded creds/hashes found in **readable** files → `HARVEST|password`
+    / `HARVEST|nthash`.
+  **§9 boundary (sharpened):** harvesting collects credentials **found lying in readable
+  artifacts** only. It does **NOT** add active credential dumping — no secretsdump, no
+  SAM/LSASS/DRSUAPI extraction. That is credential theft beyond aranum's enumeration
+  mandate and is **out of scope**; the earlier "NT-hash via Invoke-PrivEscEnum" idea is
+  dropped. `aranumtoolkit/network/harvest.py` parses the `HARVEST|` lines out of the enum
+  tree (pure/deterministic/forgiving) into the store — and a test drives the **real
+  collector output** through `harvest_tree()` into a `Cred` the S3 adapter consumes
+  (producer↔consumer proven, not stubbed).
 - **D-S2.3 Store format.** `<out>/harvested/creds.jsonl` — one record per credential:
   `{kind: key|password|nthash, user, secret_ref, domain, source_host, source_path,
   confidence, discovered_wave}`. **Secrets by reference** where possible (key file
@@ -157,14 +184,20 @@ nothing turns enumeration output back into reusable credentials.
 - `local-enum.py`/`sweep.py`: pass `--with-battery` through; call `harvest_tree` after
   a wave (S2 ships it as a **post-run artifact**; S3 consumes it).
 
-**Test plan:** fixtures under `tests/fixtures/harvest/` — a juicy-files key blob, a
-password-scrape TSV with a secret, a winenum NT-hash line, plus a malformed file.
-`tests/test_harvest.py`: each source kind yields exactly its expected normalized
-record; malformed → `[]` no raise; dedup collapses a key seen twice; store file is
-mode 600. Battery: `test_bulk_enum_linux_battery.py` asserts `--with-battery` appends
-the segments to `_payload.sh` and `--with-posture` alone is byte-identical to base.
-**New gate:** harvester "absent-at-base" RED proof — the NT-hash/key records are absent
-at S2 base and present after (per-kind). RED via each fixture.
+**Test plan (REVISED per REVIEW-013 F3/F6 — producer↔consumer proven):** seed a fixture
+filesystem (`tests/fixtures/harvest/root/`) with a readable private key, a log line with
+a scraped password, and a config file with an embedded cred. **Run the real collectors**
+(`password-scrape.sh`, the key extractor) against it, capture their **actual `HARVEST|`
+output**, and feed THAT through `harvest_tree()` → assert the exact `Cred` records
+(kind/user/secret/scope/source). This is a collector→harvester **integration** test, not
+a hand-authored fixture (closes the "vacuous fixture" gap). Also: a multiline key blob is
+extracted whole (bounded); a malformed/empty file → `[]` no raise; dedup collapses the
+same secret seen twice; the store file is mode 600, dir 0700. Battery:
+`test_bulk_enum_linux_battery.py` asserts `--with-battery` appends the segments to
+`_payload.sh`, `--with-posture` alone is byte-identical to base, and each segment is
+read-only (no write syscall patterns). **New gate (base-SHA RED):** at the S2 base SHA no
+`HARVEST|` producer exists and `harvest_tree()` yields 0 creds on the seeded tree;
+after S2 it yields the key+password+embedded-cred records. RED = the base-SHA run.
 
 **Baselines:** deferred to S2 Phase 6 (branches off S1 tip) per Rule 3 — capture the
 pytest manifest at S1-integrated SHA + the harvest benefit baseline (0 creds harvested)
@@ -177,27 +210,50 @@ immediately before S2's first edit.
 **Problem.** The sweep is single-pass; harvested creds are never re-applied; there is
 no lockout governor and no resumable state.
 
-**Decisions (open → weighed):**
+**Decisions (open → weighed; REVISED per REVIEW-013 F1/F2/F4/F5):**
 - **D-S3.1 Recursion model.** **(a) wave-based fixed point** — plan→run→harvest→expand
-  owned-set→re-plan only not-yet-owned + newly-discovered hosts→repeat until a wave
-  gains no new owned host AND no new credential, or `--max-waves` hit; (b) event-driven
-  queue. → **Choose (a)** — deterministic, bounded, matches purplesploit's declarative
-  matrix, trivially resumable and testable. *Flip* never for this effort.
-- **D-S3.2 Propagation targeting.** retry harvested creds against (a) SKIPPED
-  (no-credentials) + newly-discovered hosts only; (b) all hosts. → **Choose (a)** —
-  never re-hit an owned host (idempotency + noise). Owned-set lives in the ledger.
-- **D-S3.3 Lockout governor (G5).** port purplesploit's **count-based** accountant:
-  per `(domain,account)`, allow ≤ `--lockout-threshold` − 1 failed auth attempts
-  (default conservative, e.g. 3), **halt that account** on any observed `AUTH_LOCKOUT`
-  string; zero inference. *Alternative* time-based backoff — **rejected**: offline we
-  cannot read domain lockout policy; a count cap is safe and matches the known pattern.
-- **D-S3.4 Gate + safety.** propagation runs **only** under `--propagate`; without it
-  the sweep is S1+S2 single-pass. Harvested-cred auth uses only existing gated
-  transports (§9 unchanged — authentication, not a new write). A `--max-waves` (default
-  e.g. 4) and the per-host `--host-timeout` bound wall-clock.
-- **D-S3.5 Ledger (G7).** `<out>/sweep-state.json`: `{wave, owned:[host], attempted:
-  [(host,account)], lockout_halted:[account], discovered:[host]}`, rewritten atomically
-  per wave. A re-run loads it and resumes (skips owned + already-attempted cells).
+  owned-set→re-plan→repeat until a wave gains no new owned host AND no new credential, or
+  `--max-waves` hit; (b) event-driven queue. → **Choose (a)** — deterministic, bounded,
+  resumable, testable. Termination is by **no-change detection** (owned-set and
+  cred-set both unchanged), with `--max-waves` only a hard safety cap, not the stop
+  condition.
+- **D-S3.2 Execution model — NOT wholesale `local-enum` (F4).** The wave engine drives a
+  **`cred_id × unowned-host` cell matrix**, each cell an **isolated** access attempt
+  (its own artifact dir, so a retry never overwrites a prior host dir), with the cell's
+  `_meta.json` outcome **ingested immediately**. **Ownership predicate = {`OK`,
+  authenticated `REMOTE_ERR`}** (REMOTE_ERR means auth succeeded but the collector erred
+  — the host IS owned). Targets = **every discovered-but-unowned host, including prior
+  `AUTH_FAIL` hosts** (the prime reuse candidates) — not only `SKIPPED(no-credentials)`.
+  Each cell uses **one stable credential** (no `resolve_cred` merge-to-first collapse);
+  the matrix enumerates every untried `cred_id` per host. Owned hosts are never re-hit.
+- **D-S3.3 Lockout governor (G5) — fail-closed (F1).** Per **normalized `(scope,account)`**:
+  `--lockout-threshold K` is the **operator-supplied, known** AD/local policy threshold;
+  the accountant allows at most **K−1 failed** authentications/account and **halts** that
+  account on any observed `AUTH_LOCKOUT` string. For an account whose threshold is
+  **unknown, propagation fails closed** (that account is not sprayed) unless the operator
+  passes an explicit threshold — there is **no guessed default** (zero inference means we
+  do not invent a safe number). Budget is **reserved atomically before each real
+  password/hash authentication**, and because one `local-enum` cell may try **WinRM then
+  SSH** after an AUTH_FAIL, propagation **serializes per account** (different accounts
+  still run in parallel) and counts at **wire-attempt** granularity, so the WinRM→SSH
+  fallback consumes two reservations. *Alternative* time-based backoff — rejected (can't
+  read policy offline). Accountant lives in `aranumtoolkit/network/lockout.py` (pure).
+- **D-S3.4 Gate + scope + new-host discovery (F5).** Propagation runs **only** under
+  `--propagate`; without it the sweep is the S1+S2 single pass. New-host discovery is
+  **default OFF**; `--rediscover` rescans **only the original authorized CIDR/list**
+  between waves and unions the resulting inventory — candidate hosts are **rejected if
+  outside the operator's original declared scope** (never widen scope). Harvested-cred
+  auth uses only existing gated transports (§9 unchanged — authentication, not a write).
+  `--max-waves` (default 4) + per-host `--host-timeout` bound wall-clock.
+- **D-S3.5 Attempt journal + ledger (G7) — restorable + fail-closed (F2).** State is an
+  **append-then-finalize attempt journal**, written **before dispatch** (reservation
+  recorded) **and after outcome** (not only per wave): each entry
+  `{cred_id, scope, account, host, transport, reserved:bool, outcome, failure_count,
+  owned_wave}`, plus the derived `owned`, `lockout_halted`, `discovered` sets. On resume
+  the accountant is **reconstructed from the journal**; an **unresolved reservation is
+  treated pessimistically** (counted as a used attempt). A **corrupt journal under
+  `--propagate` fails closed** (operator must pass `--reset` to start fresh) — never a
+  silent fresh start that re-hits hosts and resets lockout history. Atomic writes.
 
 **Sub-components / files / contracts / failure modes:**
 - `sweep.py`: the wave loop + `--propagate`/`--max-waves`/`--lockout-threshold`.
@@ -209,15 +265,38 @@ no lockout governor and no resumable state.
 - **AC8 report accounting:** emit a `sweep-summary.json` + a section the existing report
   renders (waves, owned-per-wave, propagated creds count, lockout-halted accounts).
 
-**Test plan:** `tests/test_lockout.py` (threshold boundary: 3rd attempt allowed, 4th
-skipped; halt on observed lockout — pure unit). `tests/test_sweep_recursion.py`
-(hermetic, stubbed `local-enum`/engines): a 2-host fixture where host A yields a cred
-that owns host B → wave 1 owns A, harvest, wave 2 owns B, wave 3 no-change → fixed
-point; `--propagate` off → single pass; resume from a written ledger skips owned A.
-**New gates:** (1) lockout cap — RED via a mutation that lets the 4th attempt through;
-(2) fixed-point termination — RED via a fixture that would loop forever if the
-no-change check were removed (bounded by `--max-waves` assertion); (3) resume idempotency
-— RED if a re-run re-enumerates an owned host.
+**Test plan (REVISED per REVIEW-013 F1/F2/F4/F6):**
+- `tests/test_lockout.py` (pure unit): at **K=3, exactly two** failing authentications
+  are allowed and the **third is blocked** (K−1 boundary, not "4th"); an observed
+  `AUTH_LOCKOUT` string **halts** the account immediately regardless of count; an account
+  with **unknown threshold fails closed** (not sprayed); a reservation that is taken but
+  whose outcome is unresolved counts as a **used** attempt. Concurrency: two accounts run
+  in parallel but **one account's** WinRM-then-SSH fallback consumes **two** reservations
+  (wire-attempt granularity), proven with a per-attempt reservation counter.
+- `tests/test_sweep_recursion.py` (hermetic, stubbed cell executor): 2-host inventory, B
+  initially **unowned/AUTH_FAIL**; wave 1 owns A (cred harvested), wave 2 reuses A's cred
+  to own B (proving **AUTH_FAIL hosts are retried** and **REMOTE_ERR counts as owned**),
+  wave 3 no-change → **fixed point detected and loop stops on the first no-change wave,
+  strictly before `--max-waves`**; `--propagate` off → byte-identical single pass; each
+  retry writes an **isolated** artifact dir (no overwrite); a user with **two secrets** is
+  tried as two cells (no merge-to-first). `--rediscover`: a host absent from the initial
+  inventory but in the authorized CIDR enters a later wave; an out-of-scope candidate is
+  rejected.
+- Resume (`tests/test_sweep_resume.py`): a journal written **before dispatch** lets a
+  simulated crash mid-wave resume without re-sending a completed attempt; a **corrupt
+  journal under `--propagate` fails closed** (requires `--reset`); the accountant's
+  failure counts are **restored** from the journal on resume; owned hosts are skipped.
+
+**New gates (base-SHA / falsification REDs, per F6):**
+1. **Lockout cap** — RED by a mutation that lets the **third** failing attempt through at
+   K=3 (the correct boundary falsifier), and separately by removing the unknown-threshold
+   fail-closed (an unknown account then gets sprayed).
+2. **Fixed-point detection** — RED by removing the no-change check: the two-host fixture
+   must then run to `--max-waves` instead of stopping at the first no-change wave (assert
+   the **wave count at stop < max-waves**, so the cap is not what stopped it).
+3. **Resume integrity** — RED by (a) a re-run re-enumerating an owned host (missing
+   owned-skip), and (b) a corrupt journal silently starting fresh instead of failing
+   closed (missing fail-closed). Mutations run in a disposable worktree; record RED→GREEN.
 
 **Baselines:** deferred to S3 Phase 6 (branches off S2 tip) per Rule 3.
 
@@ -227,8 +306,18 @@ no-change check were removed (bounded by `--max-waves` assertion); (3) resume id
 
 Independent cyber peer (Daybreak Blue `gpt-daybreak-blue-latest`, `xhigh`), file
 handoff, non-interactive. Declared out-of-scope repeated in the prompt (tool-hardening,
-desktop transports, new write behavior, masscan, Windows battery). **Status: PENDING** —
-filled below after the review; no blocker/high unresolved before Phase 6.
+desktop transports, new write behavior, masscan, Windows battery).
+
+**Round 1: DONE — verdict REVISE, 3 BLOCKER + 3 HIGH, all accepted + folded above.**
+Record: `docs/review/REVIEW-013-03DEC2026-plan003-peer-round1.md`. Outcome:
+- **S1 gate GREEN** — no S1 design finding (nmap-parse→local-enum connection and
+  `local-enum.main()` single-pass reuse confirmed sound); only F6's S1 RED-proof method
+  was corrected. **S1 executes now.**
+- **S2 + S3** — the BLOCKERs were structural (harvester-without-producer, lockout
+  non-safety, non-restorable state, `local-enum`-as-recursion-executor). Revised above;
+  a **round-2 peer pass on the revised S2/S3 design is required before S2/S3 code**
+  (runs in parallel with S1 execution). No blocker/high unresolved before each sprint's
+  Phase 6.
 
 ## Phase 8 — Benefit (pre-registered)
 
