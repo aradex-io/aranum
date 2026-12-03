@@ -147,30 +147,47 @@ nothing turns enumeration output back into reusable credentials.
   complete private-key blobs (juicy-files-hunt.sh:52); and `Invoke-PrivEscEnum.ps1`
   reports credential *presence*, not NT hashes/`$krb5*$` (Invoke-PrivEscEnum.ps1:273).
   Parsing them would let synthetic fixtures pass while no real sweep ever produces the
-  records. → **Choose (b): structured, framed collector emission now.** A
-  `HARVEST|<kind>|<user>|<secret-or-ref>|<scope>|<source>` line (same discipline as
-  `POSTURE|`), emitted by:
-  - `password-scrape.sh` **wired into the battery** and extended to emit `HARVEST|password`
-    for credential tokens it already finds (its TSV content is the source);
-  - a **bounded multiline private-key extractor** (new, in `juicy-files-hunt.sh` or a
-    small `creds-hunt.sh` sibling) that emits `HARVEST|key` with the **complete** key blob
-    (size-bounded) for keys the compromised user can read;
-  - config/unattend-embedded creds/hashes found in **readable** files → `HARVEST|password`
-    / `HARVEST|nthash`.
+  records. → **Choose (b): structured collector emission now — a versioned JSONL stream, NOT a
+  pipe line (REVIEW-014 N2).** A `POSTURE|`-style pipe line cannot carry a complete
+  multiline private key or a delimiter-bearing secret and has no record provenance. Each
+  producer appends to a dedicated per-host **`_harvest.jsonl`** (schema `harvest-1`): one
+  record `{kind: key|password|nthash, user, auth_scope, principal, secret_b64 (base64,
+  length-bounded), source_host, source_path, confidence}` — secret **bytes base64-encoded**
+  so multiline/binary/delimiter content is carried safely; strict schema validation on read.
+  Emitted by:
+  - `password-scrape.sh` **wired into the battery**, extended to append a `password` record
+    for credential tokens it already finds (its TSV content is the source) **only when a
+    principal can be bound** (else evidence-only, see D-S2.3/N1);
+  - a **bounded multiline private-key extractor** (new, in `juicy-files-hunt.sh` or a small
+    `creds-hunt.sh` sibling) that appends a `key` record with the **complete** key blob
+    (base64, size-bounded) for keys the compromised user can read;
+  - config/unattend-embedded creds/hashes found in **readable** files → `password`/`nthash`
+    records.
   **§9 boundary (sharpened):** harvesting collects credentials **found lying in readable
   artifacts** only. It does **NOT** add active credential dumping — no secretsdump, no
   SAM/LSASS/DRSUAPI extraction. That is credential theft beyond aranum's enumeration
   mandate and is **out of scope**; the earlier "NT-hash via Invoke-PrivEscEnum" idea is
-  dropped. `aranumtoolkit/network/harvest.py` parses the `HARVEST|` lines out of the enum
-  tree (pure/deterministic/forgiving) into the store — and a test drives the **real
-  collector output** through `harvest_tree()` into a `Cred` the S3 adapter consumes
-  (producer↔consumer proven, not stubbed).
-- **D-S2.3 Store format.** `<out>/harvested/creds.jsonl` — one record per credential:
-  `{kind: key|password|nthash, user, secret_ref, domain, source_host, source_path,
-  confidence, discovered_wave}`. **Secrets by reference** where possible (key file
-  copied into `<out>/harvested/keys/<sha>.pem`, mode 600; passwords/hashes stored
-  inline but the store file is `chmod 600` and the dir `0700`). Reuses the
-  `local-enum.Cred` shape so S3 can load it directly. Dedup on `(kind,user,secret,domain)`.
+  dropped. `aranumtoolkit/network/harvest.py` reads + schema-validates the `_harvest.jsonl`
+  records out of the enum tree (pure/deterministic/forgiving — a bad record is skipped,
+  never raises) into the store — and a test drives the **real collector output** through
+  `harvest_tree()` into a `Cred` the S3 adapter consumes (producer↔consumer proven, not
+  stubbed), with forged / delimiter / multiline / oversized-secret cases asserted.
+- **D-S2.3 Store format + identity binding + secret containment (REVIEW-014 N1/N3).** The
+  promoted store `<out>/harvested/creds.jsonl` — one record per credential:
+  `{kind, user, principal, auth_scope (local|domain|machine|unknown), secret_ref, domain,
+  source_host, source_path, confidence, bound (bool), discovered_wave}`. **Identity binding
+  (N1):** a record is **`bound`** only when a principal AND an `auth_scope` are proven from
+  the source (e.g. a key under `~user/.ssh`, a `user:pass` connection string) **or
+  operator-mapped**; `password-scrape` tokens with no reliably-bound principal are stored
+  **`bound:false` = evidence-only** and are **never** fed to S3 propagation (the lockout
+  accountant keys on `(auth_scope,account)` and must not infer one). **Secret containment
+  (N3):** the whole sweep output tree is created **mode 0700 before collection**; key files
+  are copied into `<out>/harvested/keys/<sha>` (mode 600), the store file is `chmod 600`;
+  after promotion the harvester **redacts the raw secret bytes from the ordinary enum
+  artifacts** (`linenum.txt`/`_harvest.jsonl` source lines) so a reusable secret lives only
+  in the mode-600 store, not in world-/group-readable output. Store maps to the
+  `local-enum.Cred` shape (+ `auth_scope`) so S3 loads bound records directly. Dedup on
+  `(kind, principal, auth_scope, secret)`.
 
 **Sub-components / files / contracts / failure modes:**
 - `bulk-enum-linux.sh`: add `--with-battery` (payload append only; default off; posture
@@ -226,6 +243,13 @@ no lockout governor and no resumable state.
   `AUTH_FAIL` hosts** (the prime reuse candidates) — not only `SKIPPED(no-credentials)`.
   Each cell uses **one stable credential** (no `resolve_cred` merge-to-first collapse);
   the matrix enumerates every untried `cred_id` per host. Owned hosts are never re-hit.
+  **Eligibility (REVIEW-014 N1):** only **`bound:true`** harvested creds (proven/operator-
+  mapped `(auth_scope, principal)`) enter the matrix; `bound:false` evidence-only tokens
+  are never auto-tried. **One transport per cell (REVIEW-014 F1-residual):** a propagation
+  cell dispatches a **single** transport (`--transport winrm`, then — if unowned — a
+  separate `--transport ssh` cell), each reserved + journaled **before** dispatch; the
+  engine's opaque multi-transport fallback is not used inside a propagation cell, so one
+  cell = one wire attempt = one reservation.
 - **D-S3.3 Lockout governor (G5) — fail-closed (F1).** Per **normalized `(scope,account)`**:
   `--lockout-threshold K` is the **operator-supplied, known** AD/local policy threshold;
   the accountant allows at most **K−1 failed** authentications/account and **halts** that
@@ -233,11 +257,13 @@ no lockout governor and no resumable state.
   **unknown, propagation fails closed** (that account is not sprayed) unless the operator
   passes an explicit threshold — there is **no guessed default** (zero inference means we
   do not invent a safe number). Budget is **reserved atomically before each real
-  password/hash authentication**, and because one `local-enum` cell may try **WinRM then
-  SSH** after an AUTH_FAIL, propagation **serializes per account** (different accounts
-  still run in parallel) and counts at **wire-attempt** granularity, so the WinRM→SSH
-  fallback consumes two reservations. *Alternative* time-based backoff — rejected (can't
-  read policy offline). Accountant lives in `aranumtoolkit/network/lockout.py` (pure).
+  password/hash authentication**. Because each propagation cell is a **single transport**
+  (D-S3.2), one cell = one reservation; the WinRM and SSH attempts against a host are two
+  separate cells → two reservations, so the count matches real wire attempts without any
+  opaque in-engine fallback. Propagation **serializes per account** (different accounts
+  still run in parallel) so a reservation is always taken-then-resolved before the next
+  attempt for that account. *Alternative* time-based backoff — rejected (can't read policy
+  offline). Accountant lives in `aranumtoolkit/network/lockout.py` (pure).
 - **D-S3.4 Gate + scope + new-host discovery (F5).** Propagation runs **only** under
   `--propagate`; without it the sweep is the S1+S2 single pass. New-host discovery is
   **default OFF**; `--rediscover` rescans **only the original authorized CIDR/list**
@@ -260,8 +286,10 @@ no lockout governor and no resumable state.
   **Contract:** without `--propagate`, byte-identical to S1+S2 behavior.
 - `aranumtoolkit/network/lockout.py` (new): `LockoutAccountant` (pure, count-based,
   `allow(account)->bool`, `record(account, outcome)`). Unit-tested in isolation.
-- Ledger read/write in `sweep.py` (atomic write helper reused). Failure mode: a corrupt
-  ledger → start fresh wave 0 with a warning, never crash.
+- Journal read/write in `sweep.py` (atomic write helper reused). Failure mode
+  (REVIEW-014 F2-residual): a corrupt journal under `--propagate` **refuses and exits**
+  with a message to pass `--reset` — it never silently starts fresh (which would re-hit
+  hosts and reset lockout history). Without `--propagate` there is no journal dependency.
 - **AC8 report accounting:** emit a `sweep-summary.json` + a section the existing report
   renders (waves, owned-per-wave, propagated creds count, lockout-halted accounts).
 
@@ -314,10 +342,18 @@ Record: `docs/review/REVIEW-013-03DEC2026-plan003-peer-round1.md`. Outcome:
   `local-enum.main()` single-pass reuse confirmed sound); only F6's S1 RED-proof method
   was corrected. **S1 executes now.**
 - **S2 + S3** — the BLOCKERs were structural (harvester-without-producer, lockout
-  non-safety, non-restorable state, `local-enum`-as-recursion-executor). Revised above;
-  a **round-2 peer pass on the revised S2/S3 design is required before S2/S3 code**
-  (runs in parallel with S1 execution). No blocker/high unresolved before each sprint's
-  Phase 6.
+  non-safety, non-restorable state, `local-enum`-as-recursion-executor). Revised above.
+
+**Round 2: DONE — verdict REVISE; F3/F4/F5/F6 CLOSED, F1/F2 residuals + 3 new (1 BLOCKER,
+2 HIGH) all folded.** Record: `docs/review/REVIEW-014-03DEC2026-plan003-peer-round2.md`.
+New points folded: identity-binding so only `bound` creds propagate (N1); a versioned
+`_harvest.jsonl` stream with base64 secret bytes instead of a pipe line (N2); 0700 output
+tree + secret redaction from ordinary artifacts (N3); one-transport-per-cell reservation
+(F1-residual); corrupt-journal fail-closed everywhere (F2-residual). **Decision:** round-2
+fixes are deterministic applications of the reviewer's prescriptions, so the S2/S3 design
+is **settled for execution — no round-3 plan review**; the S2/S3 **diff audits** are the
+gate, and any recurrence of N1–N3/F1–F2 in a diff escalates per the 3-round rule. No
+blocker/high unresolved before S2/S3 Phase 6.
 
 ## Phase 8 — Benefit (pre-registered)
 
