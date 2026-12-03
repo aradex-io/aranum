@@ -1,0 +1,78 @@
+usage: local-enum.py [-h] [--targets TARGETS]
+                     [--from-inventory FROM_INVENTORY] [--self] [-u USER]
+                     [-p PASSWORD] [--key KEY] [-H NTHASH] [-d DOMAIN]
+                     [--auth-scope {local,domain,machine}] [--local-auth]
+                     [--creds CREDS] [--transport TRANSPORT]
+                     [--win-exec {wmiexec,smbexec,psexec}] [--use-smb-admin]
+                     [--tls] [--ad] [--desktop-ok] [-P PARALLEL]
+                     [--connect-timeout CONNECT_TIMEOUT]
+                     [--host-timeout HOST_TIMEOUT]
+                     [--linux-script LINUX_SCRIPT]
+                     [--linux-posture-script LINUX_POSTURE_SCRIPT]
+                     [--windows-script WINDOWS_SCRIPT] [--with-battery]
+                     [--dry-run] -o OUTPUT
+
+local-enum.py -- aranum `--local` access layer (PLAN-001 S4, ADR-007).
+
+options:
+  -h, --help            show this help message and exit
+  -o OUTPUT, --output OUTPUT
+                        results dir (bulk layout)
+
+targets:
+  --targets TARGETS     file: '[user@]host[:port] [os=] [via=] [user=]' per
+                        line
+  --from-inventory FROM_INVENTORY
+                        auto-enum inventory.json (nmap-parse.py --json)
+  --self                also enumerate THIS machine directly (no transport)
+
+credentials (operator-supplied only):
+  -u USER, --user USER  default username
+  -p PASSWORD, --password PASSWORD, --pass PASSWORD
+                        default password
+  --key KEY             default SSH private key path
+  -H NTHASH, --hash NTHASH
+                        default NT hash (exec methods only)
+  -d DOMAIN, --domain DOMAIN
+                        default domain (windows)
+  --auth-scope {local,domain,machine}
+                        operator-declared account scope (never inferred)
+  --local-auth          nxc local authentication; implies local scope
+  --creds CREDS         per-host creds file: '<host|*> <user> <secret>' per
+                        line
+
+pathway selection:
+  --transport TRANSPORT
+                        comma list over {auto,local,ssh,winrm,exec,rdp,vnc};
+                        SELECTS allowed pathways (never reorders). Default
+                        auto = local(+--self),winrm,ssh (+exec only with
+                        --win-exec and --use-smb-admin).
+  --win-exec {wmiexec,smbexec,psexec}
+                        exec method for the windows compact probe
+  --use-smb-admin       explicit consent for the exec methods (they write to
+                        the target via their own mechanism; see ADR-007
+                        section 9). Required with exec.
+  --tls                 winrm over HTTPS:5986
+  --ad                  also run read-only AD posture checks
+  --desktop-ok          (reserved) acknowledge rdp/vnc desktop pathways -- not
+                        yet available; arrives in PLAN-001 S5
+
+tuning:
+  -P PARALLEL, --parallel PARALLEL
+                        parallel workers (default 4, capped 16)
+  --connect-timeout CONNECT_TIMEOUT
+                        seconds (default 10)
+  --host-timeout HOST_TIMEOUT
+                        per-host wall-clock cap, seconds (default 600; 0 =
+                        unlimited)
+  --linux-script LINUX_SCRIPT
+                        override the Linux privesc collector (self-scan)
+  --linux-posture-script LINUX_POSTURE_SCRIPT
+                        override the Linux posture collector (self-scan)
+  --windows-script WINDOWS_SCRIPT
+                        override the Windows privesc collector (self-scan)
+  --with-battery        append the read-only Linux battery and harvest
+                        readable artifacts
+  --dry-run             print the PLAN rows, open nothing
+
+Authorized testing only. See aranumtoolkit/docs/ADR-007-26OCT2026-local-access-layer.md (section 9 on the exec methods' target-side writes).

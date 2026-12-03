@@ -1,0 +1,3 @@
+Usage: aranum queue <outdir> [--list] [--status STATUS]
+
+Reads <outdir>/queue.jsonl and prints a compact operator queue view.

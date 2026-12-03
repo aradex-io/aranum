@@ -1,0 +1,91 @@
+Usage: /srv/share/dev/aranum/aranumtoolkit/network/auto-enum.sh -i <nmap-output> [-o <outdir>] [options]
+
+Required:
+  -i, --input         nmap output file (.xml | .gnmap | .nmap)
+
+Output:
+  -o, --output        results dir (default: ./enum-results)
+
+Auth (optional — falls back to unauth):
+  -u, --user          username (CORP\user or user@domain or user)
+  -p, --password      password
+  -H, --hash          NTLM hash (use instead of password)
+  -d, --domain        domain (e.g. CORP.LOCAL)
+  --auth-scope SCOPE  declared account scope: local, domain, or machine
+  --local-auth        nxc local authentication (implies local scope)
+  --dc-ip             domain controller IP (for Kerberos enum)
+
+Tuning:
+  -P, --parallel N    parallel hosts per service (default: 4)
+  --service-parallel N  run N service dispatchers concurrently (default: 1 =
+                      serial). Overlaps disjoint host:port sets; keep 1 for
+                      throttled/OT runs. Batched — waits every N launches.
+  --only LIST         comma-sep services to run (e.g. smb,ldap,winrm)
+  --exclude LIST      comma-sep services to skip
+  --proxy HOST:PORT   route web analysis (curl / httpx / nuclei / ffuf / whatweb
+                      and the python HTTP tools) through an intercepting proxy,
+                      e.g. Burp: --proxy 127.0.0.1:8080. Accepts host:port or a
+                      full URL (http://user:pass@host:port, socks5://…). Exports
+                      ENUM_PROXY + HTTP(S)_PROXY to every dispatcher.
+  --no-rpc            disable RPC enumeration: skip the msrpc dispatcher and set
+                      NO_RPC=1 so smb/other dispatchers skip their rpcclient
+                      calls (the RPC analogue of excluding web with --exclude http)
+  --dry-run           print plan, don't execute
+  --resume            skip services that already have a .done marker
+                      (set by a prior successful auto-enum.sh run)
+  --throttle          gentle-mode for sensitive environments (OT/legacy/lab).
+                      Sets ENUM_THROTTLE=1 and applies these defaults to ANY
+                      knob the operator did NOT set explicitly:
+                        ENUM_PARALLEL    1
+                        NUCLEI_RATE      20
+                        NO_FFUF          1
+                        NO_NIKTO         1
+                      Explicit CLI args win — e.g. -P 4 --throttle keeps -P 4
+                      and warns. Use --dry-run --throttle to preview the
+                      effective environment without scanning.
+  --profile NAME      build/use aranumtoolkit/network/plan.py operator profile metadata
+  --phase LIST        build/use planner phase filter (e.g. 1,2 or 1-3)
+  --plan-only         write plan.json + queue.jsonl + guidance.json and exit
+  --queue FILE        dispatch each selected planner task independently using
+                      its exact endpoint, phase, protocol, risk, and priority
+  --skip-low-priority N
+                      with --profile/--phase/--queue, skip planner items below N
+
+Opt-in aggressive probes (E4 — disabled by default):
+  --ike               enable enum-ike.sh (UDP 500 — IKEv1 main-mode probe).
+                      DOUBLY-AGGRESSIVE: aggressive-mode hash-harvest requires
+                      also setting ENUM_IKE_AGGRESSIVE_MODE=1.
+  --slp               enable enum-slp.sh (UDP 427 — SLP discovery).
+                      Amplification surface; NOT for arbitrary internet hosts.
+  --ntp               enable enum-ntp.sh (UDP 123 — mode-6 readvar + mode-7
+                      monlist; CVE-2013-5211 amplification precondition).
+  --ssdp              enable enum-ssdp.sh (UDP 1900 — UPnP M-SEARCH discovery;
+                      CVE-2020-12695 CallStranger surface).
+  --radius            enable enum-radius.sh (UDP 1812/1813 — RADIUS probe +
+                      BlastRADIUS CVE-2024-3596 precondition check).
+  --aggressive        shorthand for --ike --slp --radius (all three).
+
+  OPSEC / aggressive probes: ike, slp, and radius are stripped from the
+  auto-derived service list unless explicitly opted in via the flags above.
+  Each dispatcher also checks an ENUM_RUN_X=1 env gate (set automatically
+  when you use the flag); direct manual invocation without the env var will
+  refuse to run and print a reminder.
+
+  -h, --help          show this help
+
+Examples:
+  /srv/share/dev/aranum/aranumtoolkit/network/auto-enum.sh -i scan.xml -o /tmp/enum -u 'CORP\jay' -p 'Hunter2!' -d CORP.LOCAL --dc-ip 10.0.0.1
+  /srv/share/dev/aranum/aranumtoolkit/network/auto-enum.sh -i scan.gnmap --only smb,winrm
+  /srv/share/dev/aranum/aranumtoolkit/network/auto-enum.sh -i scan.xml -u jay -H aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0
+  /srv/share/dev/aranum/aranumtoolkit/network/auto-enum.sh -i scan.xml --ike --radius         (enable IKE + RADIUS aggressive probes)
+  /srv/share/dev/aranum/aranumtoolkit/network/auto-enum.sh -i scan.xml --aggressive           (enable all three aggressive UDP probes)
+
+Env knobs (pass-through to dispatchers):
+  NO_NUCLEI=1           skip nuclei in http/unknown dispatchers
+  NO_FFUF=1             skip ffuf in http dispatcher
+  NO_WHATWEB=1          skip whatweb
+  WEB_PROBE_ONLY=1      http: httpx-only alive check (implies NO_NUCLEI/NO_FFUF/NO_WHATWEB)
+  RUN_NIKTO=1           enable nikto (off by default — slow)
+  NUCLEI_TIMEOUT=600    hard wall-clock cap on nuclei (default 600s)
+  NUCLEI_RATE=150       nuclei -rate-limit (default 150)
+  NUCLEI_TEMPLATES=DIR  override nuclei templates dir (default ~/nuclei-templates)

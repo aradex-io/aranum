@@ -1,0 +1,30 @@
+usage: plan.py [-h] [-i INPUT_OPT] [--output OUTPUT] [--profile PROFILE]
+               [--phase PHASE] [--shard SHARD]
+               [--service-metadata SERVICE_METADATA]
+               [--engagement-profiles ENGAGEMENT_PROFILES]
+               [input]
+
+Build an operator plan from nmap output.
+
+positional arguments:
+  input                 Nmap output file (.xml/.gnmap/.nmap)
+
+options:
+  -h, --help            show this help message and exit
+  -i INPUT_OPT, --input INPUT_OPT
+                        Nmap output file (.xml/.gnmap/.nmap)
+  --output OUTPUT, -o OUTPUT
+                        Directory for plan.json / queue.jsonl / guidance.json
+  --profile PROFILE     Engagement profile name (default from engagement-
+                        profiles.json)
+  --phase PHASE         Comma-separated phase filter, e.g. 1,2 or 1-3; all=all
+                        phases
+  --shard SHARD         Shard selector for queue partitioning, e.g. 2/5
+  --service-metadata SERVICE_METADATA
+                        Path to service metadata JSON (default:
+                        /srv/share/dev/aranum/aranumtoolkit/network/service-
+                        metadata.json)
+  --engagement-profiles ENGAGEMENT_PROFILES
+                        Path to engagement profile JSON (default: /srv/share/d
+                        ev/aranum/aranumtoolkit/network/engagement-
+                        profiles.json)

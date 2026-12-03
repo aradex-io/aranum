@@ -1,0 +1,70 @@
+Usage: /srv/share/dev/aranum/aranumtoolkit/network/bulk-enum-linux.sh (--targets <file> | --authorized-pairs <jsonl>) [-o <outdir>] [options]
+
+Required:
+  --targets FILE         one host per line. Format: 'host', 'user@host', or
+                         'user@host:port'. Lines starting with '#' are skipped.
+                         A bare host uses --user (or current $USER).
+  --authorized-pairs FILE
+                         versioned JSON Lines emitted by ssh-key-triage.py;
+                         each row supplies its own key, user, bare host, and port
+
+Output:
+  -o, --output DIR       results dir (default: ./bulk-enum-results)
+
+Auth (KEY / PASS / KEY_THEN_PASS — see header), or rely on ssh-agent:
+  -u, --user USER        default username for bare-host lines
+  -k, --key FILE         SSH private key (-i FILE). For passphrase-encrypted
+                         keys prefer ssh-agent (ssh-add) — see header note.
+  --pass PASSWORD        password via sshpass (sshpass MUST be installed)
+                         WARNING: visible in 'ps'; prefer --key or ssh-agent
+                         --key + --pass = try key first, fall back to password.
+
+Connection:
+  --port N               default SSH port (default: 22)
+  --connect-timeout SEC  ssh ConnectTimeout (default: 10)
+  --ssh-opt 'K=V'        repeatable extra '-o K=V' (e.g. ProxyJump=bastion)
+  --jump HOST            shorthand for --ssh-opt 'ProxyJump=HOST'
+
+Reliability:
+  --preflight            auth-probe the first host before the fan-out (default on)
+  --no-preflight         skip the preflight probe
+  --retries N            attempts per host (default: 1). Retries only
+                         TIMEOUT/UNREACHABLE — never AUTH_FAIL (lockout risk).
+  --host-timeout SEC     wall-clock cap per host for auth+enum (default:
+                         600, 0=unlimited). A slow/tarpit/NFS host that
+                         exceeds it is killed and marked HOST_TIMEOUT (partial
+                         output kept). Needs coreutils 'timeout'.
+
+Tuning:
+  -P, --parallel N       parallel hosts (default: 4, hard-capped at 16
+                         to protect operator's local-side resource limits)
+  --throttle             gentle mode: collapses to -P 1 + ENUM_THROTTLE_DELAY
+                         seconds between hosts. Operator -P wins over default.
+  --with-posture         also run standalones/linux/host-posture.sh (read-only
+                         POSTURE|<check>|<status>|<detail> lines) after
+                         linenum-fast.sh in the same session; output stays in
+                         linenum.txt. The combined payload is ./bulk-enum-results/_payload.sh.
+  --with-battery         append the read-only Linux enumeration battery and
+                         harvest producers (default off). Structured harvest-1
+                         records are captured per host in _harvest.jsonl.
+  --dry-run              print plan + effective env, don't connect
+  --resume               skip hosts that have a .done marker from a prior run
+
+  -h, --help             show this help
+
+Examples:
+  /srv/share/dev/aranum/aranumtoolkit/network/bulk-enum-linux.sh --targets prod.txt -u jay -k ~/.ssh/id_rsa -o ./prod
+  /srv/share/dev/aranum/aranumtoolkit/network/bulk-enum-linux.sh --targets lab.txt --user lab --pass 'Hunter2!' --throttle -o ./lab
+  /srv/share/dev/aranum/aranumtoolkit/network/bulk-enum-linux.sh --targets dev.txt -P 8 --jump bastion.corp -o ./dev
+  /srv/share/dev/aranum/aranumtoolkit/network/bulk-enum-linux.sh --targets prev.txt --resume -o ./prev    # continue an interrupted run
+
+Per-host status (in _summary.tsv / _meta.json):
+  OK  AUTH_LOCKOUT  AUTH_FAIL  UNREACHABLE  TIMEOUT  HOST_TIMEOUT  REMOTE_ERR
+
+Per ADR-002:
+  - linenum-fast.sh is piped over stdin (never lands on target disk)
+  - known_hosts is per-engagement ($OUTDIR/known_hosts) — not ~/.ssh/known_hosts
+  - StrictHostKeyChecking=accept-new on first contact; verified thereafter
+
+After the run:
+  aranumtoolkit/network/report.py $OUTDIR        # findings.json + report.md + report.html

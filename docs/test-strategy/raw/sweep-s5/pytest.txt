@@ -1,0 +1,37 @@
+........................................................................ [  9%]
+................sss..s.................................................. [ 18%]
+..................................................................................................... [ 31%]
+.......................................... [ 37%]
+........................................................................ [ 46%]
+.......................s................................................ [ 55%]
+........................................................................ [ 65%]
+........................................................................ [ 74%]
+........................................ [ 79%]
+.............................................................. [ 87%]
+............................F..............F...................... [ 96%]
+..............................                                      [100%]
+=================================== FAILURES ===================================
+___________ test_sweep_forwards_access_flags_and_reuses_report_chain ___________
+aranumtoolkit/tests/test_sweep.py:379: in test_sweep_forwards_access_flags_and_reuses_report_chain
+    rc = ARANUM.main([
+aranum.py:1344: in main
+    return run(cmd, cmd_args, session, session_explicit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aranum.py:1276: in run
+    return _run_sweep(args, session)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+aranum.py:1181: in _run_sweep
+    rc = subprocess.run(
+E   TypeError: test_sweep_forwards_access_flags_and_reuses_report_chain.<locals>.<lambda>() got an unexpected keyword argument 'env'
+________________ test_propagate_off_is_byte_identical_to_s2_tip ________________
+aranumtoolkit/tests/test_sweep_recursion.py:318: in test_propagate_off_is_byte_identical_to_s2_tip
+    current_digest, current_commands = _exercise_single_pass(
+aranumtoolkit/tests/test_sweep_recursion.py:297: in _exercise_single_pass
+    rc = module._run_sweep([
+aranum.py:1181: in _run_sweep
+    rc = subprocess.run(
+E   TypeError: _exercise_single_pass.<locals>.run() got an unexpected keyword argument 'env'
+=========================== short test summary info ============================
+FAILED aranumtoolkit/tests/test_sweep.py::test_sweep_forwards_access_flags_and_reuses_report_chain
+FAILED aranumtoolkit/tests/test_sweep_recursion.py::test_propagate_off_is_byte_identical_to_s2_tip
+2 failed, 766 passed, 5 skipped, 126 subtests passed in 299.99s (0:04:59)

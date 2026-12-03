@@ -1,0 +1,30 @@
+usage: aranum_to_recce.py [-h] [-o OUTPUT] [--nmap NMAP]
+                          [--inventory INVENTORY] [--raw-dir RAW_DIR]
+                          [--no-autodiscover] [--label LABEL]
+                          [--recce-path RECCE_PATH] [-q]
+                          source
+
+Ingest aranum output (findings + full port inventory) into a recce engagement
+workbook.
+
+positional arguments:
+  source                aranum findings.json, or a session dir
+                        (outputs/<session>/) to auto-discover it
+
+options:
+  -h, --help            show this help message and exit
+  -o OUTPUT, --output OUTPUT
+                        recce engagement dir to create/update (default:
+                        ./recce-from-aranum)
+  --nmap NMAP           nmap .xml aranum scanned (full port/product/OS)
+  --inventory INVENTORY
+                        aranum `nmap-parse --json` inventory.json (every
+                        discovered open port)
+  --raw-dir RAW_DIR     aranum raw output tree (<service>/<ip>_<port>/)
+  --no-autodiscover     don't auto-locate companion scan/inventory/raw next to
+                        findings.json
+  --label LABEL         engagement title (default: findings.json label)
+  --recce-path RECCE_PATH
+                        dir containing the recce/ package, if recce is not
+                        already importable
+  -q, --quiet

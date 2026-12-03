@@ -1,0 +1,25 @@
+Usage: /srv/share/dev/aranum/aranumtoolkit/network/ssh-triage.sh (--targets FILE | --nmap FILE | --nxc FILE|-) --output DIR [options]
+
+Input (exactly one; --nxc - or a bare pipe reads stdin):
+  --targets FILE     host / user@host / host:port / user@host:port per line
+  --nmap FILE        .xml/.gnmap/.nmap — ssh-category open ports extracted
+  --nxc FILE|-       `nxc ssh` / `netexec ssh` stdout (OS label trusted)
+
+Output:
+  -o, --output DIR   results dir (classification.tsv + dispatch tree)
+
+Creds (forwarded verbatim to bulk-enum-linux.sh / bulk-enum-windows.py, and
+used for this script's own ambiguous-banner auth probe):
+  -u, --user USER
+  -k, --key FILE
+  --pass PASSWORD    WARNING: visible in 'ps'; prefer --key or ssh-agent
+  -P, --parallel N
+
+  --dry-run          classify + print the dispatch plan; don't run the
+                     bulk tools or touch --output beyond classification.tsv
+  -h, --help
+
+Examples:
+  /srv/share/dev/aranum/aranumtoolkit/network/ssh-triage.sh --targets hosts.txt -o ./triage -u jay -k ~/.ssh/id_ed25519
+  /srv/share/dev/aranum/aranumtoolkit/network/ssh-triage.sh --nmap scan.xml -o ./triage --dry-run
+  nxc ssh targets.txt -u a -p b | /srv/share/dev/aranum/aranumtoolkit/network/ssh-triage.sh -o ./triage -u a --pass b

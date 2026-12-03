@@ -1,0 +1,20 @@
+usage: report.py [-h] [--label LABEL] [--severity-rules SEVERITY_RULES]
+                 [--redact] [--no-html] [--findings-only] [--sarif]
+                 out_dir
+
+report.py — unified findings report from an auto-enum output tree.
+
+positional arguments:
+  out_dir               auto-enum output directory (the one passed to -o)
+
+options:
+  -h, --help            show this help message and exit
+  --label LABEL         run label (default: dir name)
+  --severity-rules SEVERITY_RULES
+                        one JSON object per line — adds custom severity rules
+  --redact              replace IP addresses with <TARGET-N> for shareable
+                        output
+  --no-html             skip report.html
+  --findings-only       just write findings.json (no .md or .html)
+  --sarif               also write findings.sarif (SARIF 2.1.0 for CI / code-
+                        scanning)

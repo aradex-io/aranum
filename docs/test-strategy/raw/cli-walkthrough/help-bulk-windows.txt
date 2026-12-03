@@ -1,0 +1,76 @@
+usage: bulk-enum-windows.py [-h] --targets TARGETS [-u USER] [-p PASSWORD]
+                            [--key KEY] [--transport TRANSPORT]
+                            [--auth {ntlm,basic,kerberos,credssp}]
+                            [--port PORT] [--ssh-port SSH_PORT] [--tls]
+                            [--connect-timeout CONNECT_TIMEOUT]
+                            [--script SCRIPT] [--use-smb-admin] -o OUTPUT
+                            [-P PARALLEL] [--throttle] [--with-posture] [--ad]
+                            [--dry-run] [--resume]
+
+bulk-enum-windows.py — run Invoke-PrivEscEnum.ps1 against many Windows
+hosts in parallel over WinRM, Windows OpenSSH, or SMB/WMI. Per ADR-003 +
+ADR-006 (Workstream 1c: multi-transport).
+
+options:
+  -h, --help            show this help message and exit
+  --targets TARGETS     one host or user@host[:port] per line; '#' comments OK
+  -u USER, --user USER  default username for bare-host lines
+  -p PASSWORD, --pass PASSWORD
+                        password (NTLM/Basic/CredSSP/ssh-password/SMB all use
+                        this)
+  --key KEY             SSH private key path (ssh transport only; KEY /
+                        KEY_THEN_PASS modes per the ADR-006 SSH-option-spec
+                        table). Ignored by other transports.
+  --transport TRANSPORT
+                        {auto,winrm,ssh,smb} — comma-list or repeatable.
+                        Default: auto (winrm -> ssh, +smb only if --use-smb-
+                        admin). auto/explicit list tries each in order until
+                        one AUTHENTICATES (rc doesn't matter past that point);
+                        smb is never added silently — see --use-smb-admin.
+  --auth {ntlm,basic,kerberos,credssp}
+                        winrm auth method (default: ntlm). basic requires
+                        --tls.
+  --port PORT           default WinRM port (auto: 5986 if --tls else 5985)
+  --ssh-port SSH_PORT   ssh transport port (default: 22)
+  --tls                 use HTTPS:5986 for winrm
+                        (server_cert_validation=ignore by default)
+  --connect-timeout CONNECT_TIMEOUT
+                        seconds (default: 10)
+  --script SCRIPT       PowerShell script to ship (default: Invoke-
+                        PrivEscEnum.ps1)
+  --use-smb-admin       Explicit consent to use the smb transport (impacket-
+                        wmiexec) at all — REQUIRES admin creds + --pass; per
+                        ADR-003 D2 / ADR-006. Without this flag, smb is
+                        refused if requested via --transport and never added
+                        to the auto default. BREAKS the no-on-disk-artifact
+                        guarantee winrm/ssh keep — see module docstring SMB
+                        CAVEAT. Delivers the script as an in-memory powershell
+                        -EncodedCommand; fits smaller --scripts only (the
+                        default is too large for the WMI cmdline — it then
+                        returns rc=126 + guidance).
+  -o OUTPUT, --output OUTPUT
+                        results dir
+  -P PARALLEL, --parallel PARALLEL
+                        parallel workers (default 4, capped at 16)
+  --throttle            gentle mode: -P 1 + ENUM_THROTTLE_DELAY between hosts
+  --with-posture        also run Invoke-HostPosture.ps1 after --script (read-
+                        only)
+  --ad                  with --with-posture: opt in to the read-only AD domain
+                        checks
+  --dry-run             print plan, no connections
+  --resume              skip hosts with .done from a prior run
+
+TRANSPORT-VALIDATION CAVEAT (ADR-003 / ADR-006):
+  winrm (pywinrm against live Windows 5985/5986), ssh (Windows
+  OpenSSH Server port 22), and smb (impacket-wmiexec) are NOT
+  exercised against live Windows in this codebase's CI — no
+  domain-joined Windows host is available. Mock-transport unit
+  tests cover target parsing, IPv6 bracketing, output layout,
+  --transport ordering/fallthrough, dependency-absent
+  degradation, ssh argv construction (incl. the BatchMode/
+  sshpass regression check), and status classification. The
+  actual transports are verified by the operator's first real
+  run against a known-good host per transport. Treat that as
+  engagement prep, not the engagement.
+  See: aranumtoolkit/docs/ADR-003-20MAY2026-windows-bulk-enum-design.md
+       aranumtoolkit/docs/ADR-006-28JUL2026-bulk-enum-overhaul.md

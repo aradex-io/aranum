@@ -1,0 +1,2 @@
+[*] discovery: using nmap file aranumtoolkit/network/test.gnmap
+[!] creds file not found: /dev/null

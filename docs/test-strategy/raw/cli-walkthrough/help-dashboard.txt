@@ -1,0 +1,7 @@
+Usage: aranum dashboard [outdir] [-o DIR] [--bulk] [--rules FILE]
+                         [--bind ADDR] [--port N] [--open] [--no-serve]
+
+Generates the report-dashboard.py static HTML dashboard and starts a local report server.
+If outdir is omitted, aranum uses the newest scan-looking directory in cwd.
+Default dashboard output is a sibling directory: <outdir>-dashboard.
+Default server bind is 127.0.0.1 with the first free port at or above 8765.

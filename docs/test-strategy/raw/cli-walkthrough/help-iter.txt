@@ -1,0 +1,35 @@
+Usage: /srv/share/dev/aranum/aranumtoolkit/network/iterative-enum.sh [-i nmap.xml] [--enum-output DIR] [-o DIR] [options]
+
+Inputs:
+  -i, --input FILE        nmap output (.xml/.gnmap/.nmap). If omitted, reads
+                          --enum-output/inventory.json.
+  --enum-output DIR       existing auto-enum output tree to mine for URLs,
+                          SMB output, SANs, and prior usernames.
+
+Auth:
+  -u, --user USER         SMB/AD username
+  -p, --password PASS     SMB/AD password
+  -H, --hash HASH         NTLM hash
+  -d, --domain DOMAIN     AD/Windows domain
+  --dc-ip IP              domain controller IP
+  --ssh-user USER         SSH username for filesystem scraping
+  --ssh-key FILE          SSH key for filesystem scraping
+  --ssh-pass PASS         SSH password via sshpass for filesystem scraping
+  --ssh-port N            default SSH port (default: 22)
+
+Tuning:
+  -P, --parallel N        parallelism for per-host phases (default: 4)
+  --mount-shares          mount readable SMB shares read-only under /mnt/aranum_*
+                          and run grep/filename searches. Requires root/sudo.
+  --no-default-creds      skip standalones/creds/default-creds-sweep.py
+  --no-fs-scrape          skip SSH stdin-piped juicy filesystem scraping
+  --dry-run               print commands/targets without connecting or mounting
+  -h, --help              show this help
+
+Outputs:
+  <outdir>/hostnames.tsv          ip, hostname, source
+  <outdir>/etc-hosts.add          /etc/hosts-ready entries
+  <outdir>/http/source_products.tsv
+  <outdir>/default-creds.json
+  <outdir>/smb/{shares,spider,users}.*
+  <outdir>/mounts/* and <outdir>/filesystem/*

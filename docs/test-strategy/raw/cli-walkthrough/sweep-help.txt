@@ -1,0 +1,75 @@
+usage: aranum sweep [-h] [--input-kind {cidr,nmap,list}]
+                    [--nmap-args NMAP_ARGS]
+                    [--ports PORTS | --top-ports TOP_PORTS] [-u USER]
+                    [-p PASSWORD] [--key KEY] [-H NTHASH] [-d DOMAIN]
+                    [--creds CREDS] [--auth-scope {local,domain,machine}]
+                    [--local-auth] [--transport TRANSPORT]
+                    [--win-exec {wmiexec,smbexec,psexec}] [--use-smb-admin]
+                    [--ad] [--with-battery] [--propagate-harvested]
+                    [-P PARALLEL] [--connect-timeout CONNECT_TIMEOUT]
+                    [--host-timeout HOST_TIMEOUT] [--dry-run] [--propagate]
+                    [--max-waves MAX_WAVES] [--lockout-threshold K]
+                    [--rediscover] [--reset] [-o OUTPUT] [-serve]
+                    target
+
+Discover a CIDR/host list (or parse existing nmap output), run the existing
+credentialed local-enum access layer, and build one report.
+
+positional arguments:
+  target                CIDR, nmap .xml/.gnmap/.nmap file, or host list
+
+options:
+  -h, --help            show this help message and exit
+  --input-kind {cidr,nmap,list}
+                        override automatic input classification
+  --nmap-args NMAP_ARGS
+                        replace default -Pn -sV scan arguments (shell-style
+                        string)
+  --ports PORTS         nmap -p expression
+  --top-ports TOP_PORTS
+                        nmap top-port count (default: 1000)
+  -o OUTPUT, --output OUTPUT
+                        results tree (default: session raw directory)
+  -serve, --serve       serve the generated dashboard after the report chain
+
+credentials (operator-supplied only):
+  -u USER, --user USER
+  -p PASSWORD, --password PASSWORD, --pass PASSWORD
+  --key KEY
+  -H NTHASH, --hash NTHASH
+  -d DOMAIN, --domain DOMAIN
+  --creds CREDS
+  --auth-scope {local,domain,machine}
+  --local-auth
+
+existing local-enum access controls:
+  --transport TRANSPORT
+  --win-exec {wmiexec,smbexec,psexec}
+  --use-smb-admin
+  --ad
+  --with-battery        run the read-only Linux battery and store untrusted
+                        harvest evidence
+  --propagate-harvested
+                        allow the recursion engine to try provenance-
+                        unverified harvested credentials (separate from
+                        --propagate for operator-supplied creds)
+  -P PARALLEL, --parallel PARALLEL
+  --connect-timeout CONNECT_TIMEOUT
+  --host-timeout HOST_TIMEOUT
+  --dry-run             print discovery/local plans and open no network
+                        connection
+
+gated recursion (off by default):
+  --propagate           enable lockout-aware credential propagation waves
+  --max-waves MAX_WAVES
+                        hard recursion cap (default: 4; fixed-point detection
+                        normally stops earlier)
+  --lockout-threshold K
+                        operator-known lockout policy; allows at most K-1
+                        failed auths/account
+  --rediscover          rescan only the original declared scope between
+                        propagation waves
+  --reset               discard the prior propagation journal and start a
+                        fresh recursion run
+
+Authorized, explicitly scoped enumeration only.

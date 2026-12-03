@@ -1,0 +1,32 @@
+usage: ssh-key-triage.py [-h] --keys KEYS [--targets TARGETS] [--nmap NMAP]
+                         [--users USERS] [--passwords PASSWORDS] [--port PORT]
+                         [--connect-timeout CONNECT_TIMEOUT]
+                         [--parallel PARALLEL] [--max-per-user MAX_PER_USER]
+                         [--throttle THROTTLE] [--ssh-opt SSH_OPT]
+                         [--ssh-bin SSH_BIN] [--dry-run] [--output OUTPUT]
+
+Inventory unknown SSH keys and matrix-probe them (publickey-only, non-
+destructive) against authorized hosts.
+
+options:
+  -h, --help            show this help message and exit
+  --keys KEYS           directory OR glob of private keys
+  --targets TARGETS     host list file (host | host:port per line)
+  --nmap NMAP           nmap .xml/.gnmap/.nmap (hosts w/ 22 open via nmap-
+                        parse.py)
+  --users USERS         comma-list of usernames (default: root + current user)
+  --passwords PASSWORDS
+                        file of candidate key passphrases (one/line)
+  --port PORT           default SSH port (22)
+  --connect-timeout CONNECT_TIMEOUT
+                        ssh ConnectTimeout
+  --parallel PARALLEL   parallel probes (cap 16)
+  --max-per-user MAX_PER_USER
+                        max key attempts per user@host (lockout hygiene; 0 =
+                        unlimited)
+  --throttle THROTTLE   minimum seconds between global probe starts
+                        (independent of --parallel)
+  --ssh-opt SSH_OPT     extra -o K=V (repeatable)
+  --ssh-bin SSH_BIN     ssh binary (default: ssh on PATH)
+  --dry-run             inventory + print plan, no probes
+  --output OUTPUT       output directory
