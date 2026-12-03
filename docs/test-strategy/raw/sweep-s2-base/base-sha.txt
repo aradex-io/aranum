@@ -1,0 +1,4 @@
+S2 base SHA: ec333aba3fca71a737402a5dbc18c0d944ac03f3
+Regression manifest at base = docs/test-strategy/raw/sweep-s1-fixed/pytest-verbose.txt (699 passed / 5 skipped / 0 failed); tree byte-identical to the fixed-S1 run.
+Runnable mutation falsifier: aranumtoolkit/tests/test_harvest.py::test_base_collector_to_current_consumer_red_then_current_producer_green
+The test materializes the real password-scrape.sh at ec333ab, runs it over an sshpass fixture, feeds its real output to the current strict consumer, and asserts RED usable=0. It then runs the current producer over the identical fixture and asserts GREEN usable=1. Run with pytest -s to print both measured counts.

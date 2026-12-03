@@ -175,12 +175,15 @@ nothing turns enumeration output back into reusable credentials.
 - **D-S2.3 Store format + identity binding + secret containment (REVIEW-014 N1/N3).** The
   promoted store `<out>/harvested/creds.jsonl` — one record per credential:
   `{kind, user, principal, auth_scope (local|domain|machine|unknown), secret_ref, domain,
-  source_host, source_path, confidence, bound (bool), discovered_wave}`. **Identity binding
-  (N1):** a record is **`bound`** only when a principal AND an `auth_scope` are proven from
-  the source (e.g. a key under `~user/.ssh`, a `user:pass` connection string) **or
-  operator-mapped**; `password-scrape` tokens with no reliably-bound principal are stored
-  **`bound:false` = evidence-only** and are **never** fed to S3 propagation (the lockout
-  accountant keys on `(auth_scope,account)` and must not infer one). **Secret containment
+  source_host, source_path, confidence, bound (bool), discovered_wave}`. **Untrusted
+  provenance (REVISED — REVIEW-017 structural):** a host that may be compromised controls its
+  producers' output, so **no producer-asserted field grants usability** — `harvest.py` strips
+  the untrusted `credential_type`/`os_auth_proof`/`bound` claims and stores **every** harvested
+  record as `usable=False` evidence with its `source_host`, deriving an account/authority
+  *shape* only for classification. Nothing harvested is auto-tried by default; S3 consumes
+  harvested creds only under the explicit `--propagate-harvested` gate (D-S3.2). Service/DB/
+  HTTP/connection-string secrets are always evidence. (This supersedes the earlier `bound:true`
+  label model, which the round-2 re-audit showed was forgeable.) **Secret containment
   (N3):** the whole sweep output tree is created **mode 0700 before collection**; key files
   are copied into `<out>/harvested/keys/<sha>` (mode 600), the store file is `chmod 600`;
   after promotion the harvester **redacts the raw secret bytes from the ordinary enum
@@ -243,9 +246,15 @@ no lockout governor and no resumable state.
   `AUTH_FAIL` hosts** (the prime reuse candidates) — not only `SKIPPED(no-credentials)`.
   Each cell uses **one stable credential** (no `resolve_cred` merge-to-first collapse);
   the matrix enumerates every untried `cred_id` per host. Owned hosts are never re-hit.
-  **Eligibility (REVIEW-014 N1):** only **`bound:true`** harvested creds (proven/operator-
-  mapped `(auth_scope, principal)`) enter the matrix; `bound:false` evidence-only tokens
-  are never auto-tried. **One transport per cell (REVIEW-014 F1-residual):** a propagation
+  **Eligibility (REVISED — REVIEW-017 structural):** operator-supplied creds (`--creds`/CLI)
+  are the trusted auto-propagation set under `--propagate`. **Harvested creds are untrusted
+  provenance** (a host that may be compromised controls what its producers emit, so no
+  producer label/tag authenticates origin): `harvest_tree()` returns every harvested record
+  as **`usable=False` evidence by default**, and they enter the cell matrix **only** under a
+  separate explicit **`--propagate-harvested`** gate (off by default), tagged with their
+  `source_host`, still lockout- and scope-bounded. This removes the forgeable-label→auto-spray
+  class structurally (supersedes the earlier REVIEW-014-N1 `bound:true` label model). Service/
+  DB/HTTP/connection-string secrets are always evidence-only. **One transport per cell (REVIEW-014 F1-residual):** a propagation
   cell dispatches a **single** transport (`--transport winrm`, then — if unowned — a
   separate `--transport ssh` cell), each reserved + journaled **before** dispatch; the
   engine's opaque multi-transport fallback is not used inside a propagation cell, so one
