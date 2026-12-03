@@ -16,15 +16,19 @@ Subcommands:
   bulk-windows-> aranumtoolkit/network/bulk-enum-windows.py
   ssh-triage  -> aranumtoolkit/network/ssh-triage.sh
   ssh-key-triage -> aranumtoolkit/network/ssh-key-triage.py
+  sweep       -> discovery + local access + shared report chain
 """
 
 from __future__ import annotations
 
-import subprocess
-import sys
+import argparse
+import importlib.util
 import json
+import shlex
 import shutil
 import socket
+import subprocess
+import sys
 import webbrowser
 from datetime import datetime
 from pathlib import Path
@@ -54,6 +58,8 @@ _COMMANDS = {
     "ssh-triage": ("bash", _script_path("ssh-triage.sh")),
     "ssh-key-triage": ("python", _script_path("ssh-key-triage.py")),
     "local": ("python", _script_path("local-enum.py")),
+    # Orchestrated here so sweep can reuse the shared report chain.
+    "sweep": ("handler", None),
     "export-recce": ("python", INTEROP_DIR / "aranum_to_recce.py"),
 }
 _LOCAL_COMMANDS = {"queue", "version", "selftest", "deps-check"}
@@ -133,6 +139,8 @@ def build_command(command: str, args: Sequence[str]) -> list[str]:
         raise ValueError(f"unknown subcommand: {command}")
 
     runner, script = _COMMANDS[command]
+    if runner == "handler" or script is None:
+        raise ValueError(f"subcommand is handled internally: {command}")
     if not script.exists():
         raise FileNotFoundError(f"script not found: {script}")
 
@@ -823,6 +831,164 @@ def _run_local(args: Sequence[str], session: str) -> int:
     return _run_report_chain(outdir, session, dirs, serve_dashboard, (("local", rc),))
 
 
+def _sweep_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="aranum sweep",
+        description=(
+            "Discover a CIDR/host list (or parse existing nmap output), run the "
+            "existing credentialed local-enum access layer, and build one report."
+        ),
+        epilog="Authorized, explicitly scoped enumeration only.",
+    )
+    parser.add_argument("target", help="CIDR, nmap .xml/.gnmap/.nmap file, or host list")
+    parser.add_argument("--input-kind", choices=("cidr", "nmap", "list"),
+                        help="override automatic input classification")
+    parser.add_argument("--nmap-args",
+                        help="replace default -Pn -sV scan arguments (shell-style string)")
+    port_group = parser.add_mutually_exclusive_group()
+    port_group.add_argument("--ports", help="nmap -p expression")
+    port_group.add_argument("--top-ports", type=int,
+                            help="nmap top-port count (default: 1000)")
+
+    credentials = parser.add_argument_group("credentials (operator-supplied only)")
+    credentials.add_argument("-u", "--user")
+    credentials.add_argument("-p", "--password", "--pass", dest="password")
+    credentials.add_argument("--key")
+    credentials.add_argument("-H", "--hash", dest="nthash")
+    credentials.add_argument("-d", "--domain")
+    credentials.add_argument("--creds")
+    credentials.add_argument("--auth-scope", choices=("local", "domain", "machine"))
+    credentials.add_argument("--local-auth", action="store_true")
+
+    access = parser.add_argument_group("existing local-enum access controls")
+    access.add_argument("--transport")
+    access.add_argument("--win-exec", choices=("wmiexec", "smbexec", "psexec"))
+    access.add_argument("--use-smb-admin", action="store_true")
+    access.add_argument("--ad", action="store_true")
+    access.add_argument("-P", "--parallel", type=int)
+    access.add_argument("--connect-timeout", type=int)
+    access.add_argument("--host-timeout", type=int)
+    access.add_argument("--dry-run", action="store_true",
+                        help="print discovery/local plans and open no network connection")
+
+    parser.add_argument("-o", "--output", help="results tree (default: session raw directory)")
+    parser.add_argument("-serve", "--serve", action="store_true",
+                        help="serve the generated dashboard after the report chain")
+    return parser
+
+
+def _load_sweep_discover():
+    """Load the sibling helper by path (works under Python isolated mode)."""
+    path = _script_path("sweep_discover.py")
+    spec = importlib.util.spec_from_file_location("aranum_sweep_discover", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"could not load sweep discovery helper: {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _parse_sweep_options(parser: argparse.ArgumentParser, args: Sequence[str]):
+    """Let the documented ``--nmap-args "-sS ..."`` form reach argparse.
+
+    Argparse otherwise mistakes a quoted value beginning with ``-`` for a new
+    option. Folding only non-sweep option tokens into ``--nmap-args=<value>``
+    preserves its normal missing-value errors for actual sweep flags.
+    """
+    argv = list(args)
+    try:
+        index = argv.index("--nmap-args")
+    except ValueError:
+        return parser.parse_args(argv)
+    if index + 1 < len(argv) and argv[index + 1] not in parser._option_string_actions:
+        argv[index:index + 2] = [f"--nmap-args={argv[index + 1]}"]
+    return parser.parse_args(argv)
+
+
+def _run_sweep(args: Sequence[str], session: str) -> int:
+    """Single-pass discovery -> existing local access -> shared report chain."""
+    parser = _sweep_parser()
+    try:
+        options = _parse_sweep_options(parser, args)
+    except SystemExit as exc:
+        return int(exc.code or 0)
+
+    # Load only for this handler so all other aranum commands remain a thin,
+    # dependency-free dispatcher.
+    try:
+        sweep_discover = _load_sweep_discover()
+    except (OSError, RuntimeError) as exc:
+        print(f"[!] sweep discovery: {exc}", file=sys.stderr)
+        return 2
+
+    dirs = _session_dirs(session)
+    outdir = Path(options.output).resolve() if options.output else dirs["raw"]
+    top_ports = options.top_ports
+    if options.ports is None and top_ports is None and options.nmap_args is None:
+        top_ports = 1000
+    try:
+        kind = sweep_discover.classify_input(options.target, options.input_kind)
+        if options.dry_run and kind != "nmap":
+            xml_path = outdir / "discovery" / "scan.xml"
+            command = sweep_discover.build_nmap_command(
+                options.target,
+                xml_path,
+                kind,
+                options.nmap_args,
+                options.ports,
+                top_ports,
+            )
+            print(f"DISCOVERY PLAN|{shlex.join(command)}")
+            return 0
+        inventory = sweep_discover.discover(
+            options.target,
+            outdir,
+            kind,
+            options.nmap_args,
+            options.ports,
+            top_ports,
+        )
+    except sweep_discover.DiscoveryError as exc:
+        print(f"[!] sweep discovery: {exc}", file=sys.stderr)
+        return 2
+
+    local_args = ["--from-inventory", str(inventory)]
+    value_flags = (
+        ("-u", options.user),
+        ("-p", options.password),
+        ("--key", options.key),
+        ("-H", options.nthash),
+        ("-d", options.domain),
+        ("--creds", options.creds),
+        ("--auth-scope", options.auth_scope),
+        ("--transport", options.transport),
+        ("--win-exec", options.win_exec),
+        ("-P", options.parallel),
+        ("--connect-timeout", options.connect_timeout),
+        ("--host-timeout", options.host_timeout),
+    )
+    for flag, value in value_flags:
+        if value is not None:
+            local_args += [flag, str(value)]
+    for enabled, flag in (
+        (options.local_auth, "--local-auth"),
+        (options.use_smb_admin, "--use-smb-admin"),
+        (options.ad, "--ad"),
+        (options.dry_run, "--dry-run"),
+    ):
+        if enabled:
+            local_args.append(flag)
+    local_args += ["-o", str(outdir)]
+
+    rc = subprocess.run(build_command("local", local_args)).returncode
+    if rc != 0:
+        return _chain_exit_code(outdir, (("sweep", rc),))
+    return _run_report_chain(
+        outdir, session, dirs, options.serve and not options.dry_run,
+        (("sweep", rc),),
+    )
+
+
 def _run_iterative(args: Sequence[str], session: str) -> int:
     dirs = _session_dirs(session)
     iter_args = _add_default_output(args, dirs["inputs"])
@@ -902,6 +1068,8 @@ def run(command: str, args: Sequence[str], session: str, session_explicit: bool 
         return _run_auto_enum(args, session)
     if command == "local":
         return _run_local(args, session)
+    if command == "sweep":
+        return _run_sweep(args, session)
     if command == "iter":
         return _run_iterative(args, session)
     if command in {"bulk-linux", "bulk-windows"}:
@@ -937,6 +1105,8 @@ def print_help() -> None:
             print("  - dashboard: wrapper for report-dashboard.py with safe defaults")
         elif c == "run":
             print("  - run: bash auto-enum.sh; -report chains report + dashboard (non-blocking), -serve also serves it")
+        elif c == "sweep":
+            print("  - sweep: CIDR/nmap/list discovery -> local access -> one report chain")
         else:
             runner, script = _COMMANDS[c]
             print(f"  - {c}: {runner} {script.name}")
@@ -962,7 +1132,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except ValueError as e:
         print(f"[!] {e}", file=sys.stderr)
         return 2
-    if cmd in {"run", "local"}:
+    if cmd in {"run", "local", "sweep"}:
         auth_error = _validate_auth_scope(cmd_args)
         if auth_error:
             print(f"[!] {auth_error}", file=sys.stderr)
