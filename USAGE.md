@@ -6,7 +6,14 @@ Use the top-level CLI:
 python3 ./aranum.py run scan.xml --session-name acme -report
 python3 ./aranum.py iter --session-name acme
 python3 ./aranum.py dashboard --session-name acme
+python3 ./aranum.py sweep 10.10.0.0/24 --creds creds.txt --with-battery --output ./sweep-out
+python3 ./aranum.py sweep hosts.txt --input-kind list --creds creds.txt --propagate --lockout-threshold 5 --max-waves 4 --output ./sweep-out
 ```
+
+The first sweep performs discovery, OS-aware credentialed access, the read-only
+Linux battery, and the shared report chain. The second opts into lockout-aware,
+wave-based propagation of operator-supplied credentials; harvested credentials
+remain evidence-only unless the separate `--propagate-harvested` gate is added.
 
 If `--session-name` is omitted, `aranum.py` creates a date-based session under:
 

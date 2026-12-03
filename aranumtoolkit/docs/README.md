@@ -8,6 +8,7 @@ TESTPLANs record test campaigns. Newest-first within each type.
 
 | Doc | Date | Topic |
 |---|---|---|
+| [ADR-008](ADR-008-03DEC2026-recursive-sweep.md) | 03 Dec 2026 | Recursive discover → access → harvest → propagate sweep |
 | [ADR-005](ADR-005-22MAY2026-ot-ics-safety-scope.md) | 22 May 2026 | OT/ICS read-side safety scope + typed-confirmation gate |
 | [ADR-004](ADR-004-20MAY2026-ad-depth-tool-deps.md) | 20 May 2026 | AD-depth (D1) optional-tool dependency / detect-and-skip policy |
 | [ADR-003](ADR-003-20MAY2026-windows-bulk-enum-design.md) | 20 May 2026 | Windows bulk-enum (WinRM) design + validation gaps |

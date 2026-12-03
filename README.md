@@ -316,6 +316,55 @@ dispatcher invocation already performs its complete assessment. A phase filter
 selects a monolithic service only when it includes every phase declared for that
 service; unsupported staged queue records fail before the dispatcher starts.
 
+## Recursive sweep — `aranum sweep`
+
+`aranum sweep` is the one-command path from credentials plus a CIDR, existing nmap
+file, or host list to discovery, credentialed host enumeration, and one report:
+
+```text
+creds + (CIDR | nmap file | host list)
+  -> nmap discovery
+  -> OS-aware access (Linux: ssh; Windows: winrm -> ssh -> gated exec)
+  -> privesc + posture evidence saved locally
+  -> one report
+```
+
+Input type is detected automatically or fixed with `--input-kind {cidr,nmap,list}`.
+CIDRs and host lists are scanned; an existing `.xml`, `.gnmap`, or `.nmap` file is
+parsed without rescanning. The default discovery scan is bounded to the top 1000
+ports. Use `--ports` or `--top-ports` to change that selection. `--nmap-args` replaces
+the default scan arguments, but accepts only the read-only discovery, version,
+timing, port, and host-discovery allowlist enforced by the CLI.
+
+```bash
+python3 ./aranum.py sweep 10.10.0.0/24 --creds creds.txt --with-battery --output ./sweep-out
+python3 ./aranum.py sweep scan.xml --input-kind nmap --creds creds.txt --output ./sweep-out
+```
+
+`--with-battery` opts Linux SSH hosts into the 15 read-only collectors and their
+structured harvest producers. The bulk enumerator's existing `--with-posture`
+payload is unchanged when selected alone; the sweep continues to request posture
+through the local-access layer as before.
+The producers inspect only artifacts the remote account can already read. Per-host
+`_harvest.jsonl` records are schema-validated, promoted into the mode-600 credential
+store, and redacted from ordinary output. Harvested credentials are evidence by
+default: a potentially compromised host supplied them, so their provenance is
+untrusted and they are not tried automatically.
+
+Recursive propagation is also off by default. `--propagate` tries only
+operator-supplied credentials in lockout-aware waves until a fixed point or the
+`--max-waves` cap. Spraying is fail-closed: `--lockout-threshold K` is required to
+permit any spray attempt, uses the operator-known policy, and permits at most K-1
+failed authentications per account; there is no guessed default. `--rediscover` rescans only the originally
+declared scope between waves; `--reset` discards the prior propagation journal and
+starts a fresh run. The separate `--propagate-harvested` gate is off by default and
+requires `--propagate`; enabling it accepts the risk of trying credentials emitted
+by an untrusted host, still bounded by the declared scope and lockout accountant.
+
+OPSEC / §9: the sweep is authorized, explicitly scoped enumeration only. It is
+lockout-aware, writes results locally, and performs no credential dumping (no
+SAM/LSASS/DRSUAPI or equivalent extraction).
+
 ## Unified report (iteration E)
 
 After `auto-enum.sh` finishes, generate the consolidated report:
@@ -556,6 +605,9 @@ aranum run scan.gnmap --local --creds creds.txt -report  # auto-enum + access la
 
 `run --local` runs auto-enum and then the access layer over the **same** output tree and
 produces one report over the resulting mixed tree (service findings + per-host posture).
+For Linux SSH pathways, add `--with-battery` to append the read-only collector battery and
+store readable-artifact harvest records as untrusted evidence; the normal local-access and
+posture behavior is unchanged when the flag is absent.
 
 ## Bulk-enum overhaul — password auth, transports, triage (iteration 28JUL / ADR-006)
 

@@ -10,6 +10,7 @@ See `CLAUDE.md` §6 for the entry style guide.
 ## [Unreleased]
 
 ### Added
+- `README.md`, `USAGE.md`, `aranumtoolkit/docs/{README.md,ADR-008-03DEC2026-recursive-sweep.md}`, `standalones/linux/README.md`: documented the recursive sweep workflow, discovery and recursion gates, fail-closed lockout model, untrusted harvested-credential boundary, and Linux battery entry point. Refs: PLAN-003 S4 / REVIEW-017.
 - `aranum.py`, `network/{sweep,lockout,report}.py`: added the opt-in `--propagate` fixed-point sweep engine with one-transport credential cells, K-1 fail-closed lockout accounting, atomic attempt journaling/resume, in-scope-only `--rediscover`, and recursion summaries rendered into reports. Refs: PLAN-003 S3 / REVIEW-013 / REVIEW-014.
 - `network/bulk-enum-linux.sh`, `network/local-enum.py`, `aranum.py`: added opt-in `--with-battery` Linux SSH enumeration with fifteen passive privilege/posture collectors plus structured readable-artifact credential producers, threaded through `aranum local`, `run --local`, and `sweep`. Refs: PLAN-003 S2.
 - `network/harvest.py`, `standalones/linux/{creds-hunt,key-harvest}.sh`, `standalones/passwords/password-scrape.sh`: added strict `harvest-1` JSONL production and deterministic promotion of identity-bound keys/passwords/NT hashes into a mode-600 credential store; unbound tokens remain evidence-only. Refs: PLAN-003 S2 / REVIEW-014 N1-N3.
