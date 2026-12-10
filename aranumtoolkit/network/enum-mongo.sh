@@ -49,21 +49,21 @@ if [ -n "$MONGO_CMD" ]; then
         # Server info
         timeout 8 "$MONGO_CMD" "$uri" --quiet --eval \
             "JSON.stringify(db.adminCommand({serverStatus:1, asserts:0}), null, 2)" \
-            > "$OUT/$ip/serverStatus_${port}.txt" 2>&1 || true
+            > "$OUT/$ip/serverStatus_${port}.json" 2>&1 || true
 
         # Database list — works only if anon listDatabases is allowed
         timeout 8 "$MONGO_CMD" "$uri" --quiet --eval \
             "JSON.stringify(db.adminCommand({listDatabases:1}), null, 2)" \
-            > "$OUT/$ip/listDatabases_${port}.txt" 2>&1 || true
+            > "$OUT/$ip/listDatabases_${port}.json" 2>&1 || true
 
-        if grep -q '"databases"' "$OUT/$ip/listDatabases_${port}.txt" 2>/dev/null \
-           && ! grep -qi 'requires authentication\|not authorized' "$OUT/$ip/listDatabases_${port}.txt" 2>/dev/null; then
+        if grep -q '"databases"' "$OUT/$ip/listDatabases_${port}.json" 2>/dev/null \
+           && ! grep -qi 'requires authentication\|not authorized' "$OUT/$ip/listDatabases_${port}.json" 2>/dev/null; then
             hit "UNAUTH: $ip:$port allows listDatabases without credentials"
             # Per-db collection enum (limit to first 10 dbs and 50 collections each)
             dbs=$(python3 -c "
 import json, sys
 try:
-    d = json.load(open('$OUT/$ip/listDatabases_${port}.txt'))
+    d = json.load(open('$OUT/$ip/listDatabases_${port}.json'))
     for x in (d.get('databases') or [])[:10]:
         print(x['name'])
 except Exception as e: pass
@@ -72,7 +72,7 @@ except Exception as e: pass
                 [[ "$db" =~ ^(admin|local|config)$ ]] && continue
                 timeout 6 "$MONGO_CMD" "${uri}${db}" --quiet --eval \
                     "db.getCollectionNames().slice(0,50).forEach(function(c){ print(c + ': ' + db.getCollection(c).estimatedDocumentCount()); });" \
-                    > "$OUT/$ip/db_${db}_${port}.txt" 2>&1 || true
+                    > "$OUT/$ip/db_${db}_${port}.json" 2>&1 || true
             done
         fi
     done < "$TARGETS"
@@ -95,7 +95,7 @@ if [ -n "${ENUM_USER:-}" ] && [ -n "${ENUM_PASS:-}" ] && [ -n "$MONGO_CMD" ]; th
         uri="mongodb://${enc_user}:${enc_pass}@${host_ref}:${port}/admin"
         timeout 10 "$MONGO_CMD" "$uri" --quiet --eval \
             "JSON.stringify({usersInfo: db.adminCommand({usersInfo: 1}), rolesInfo: db.adminCommand({rolesInfo: 1})}, null, 2)" \
-            > "$OUT/$ip/auth_users_roles_${port}.txt" 2>&1 || true
+            > "$OUT/$ip/auth_users_roles_${port}.json" 2>&1 || true
     done < "$TARGETS"
 fi
 

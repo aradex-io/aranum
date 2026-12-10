@@ -44,7 +44,12 @@ while read -r target; do
     # equals 200). One GET captures the status code and the body.
     code=$(curl -ks --connect-timeout 5 --max-time 10 \
                 -o "$out_dir/version.json" -w '%{http_code}' "$base/version" 2>/dev/null)
-    [ "$code" = "000" ] && { rm -f "$out_dir/version.json"; continue; }
+    # Non-200 (or 000): not a reachable Docker API — drop the error body and move
+    # on, so a non-Docker service's response is neither graded nor left behind.
+    if [ "$code" != "200" ]; then
+        rm -f "$out_dir/version.json"
+        continue
+    fi
     curl -ks --connect-timeout 5 --max-time 10 "$base/info" \
         > "$out_dir/info.json" 2>/dev/null || true
     curl -ks --connect-timeout 5 --max-time 10 "$base/_ping" \

@@ -64,7 +64,12 @@ while read -r target; do
         # below (code never equals 200). One GET captures the status and the body.
         code=$(curl -ks "${AUTH[@]}" --connect-timeout 5 --max-time 15 \
                     -o "$out_dir/${safe}.json" -w '%{http_code}' "$base/$ep" 2>/dev/null)
-        [ "$code" = "000" ] && { rm -f "$out_dir/${safe}.json"; continue; }
+        # Findings below require an exact :200; drop every other response body so a
+        # non-200 artifact is not left behind.
+        if [ "$code" != "200" ]; then
+            rm -f "$out_dir/${safe}.json"
+            continue
+        fi
 
         case "$port:$code" in
             "8080:200")
