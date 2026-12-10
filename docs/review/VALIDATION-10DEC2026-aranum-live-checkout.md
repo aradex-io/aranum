@@ -117,3 +117,12 @@ Verdict: Gap 3 **CLOSED**; Gaps 1 & 2 **NOT-CLOSED** (both real edges the first-
 - **Gap 3 — command-journal exclusion:** confirmed CLOSED (file-scoped `_nmap_commands.log` exclusion in both walk loops; ISO line-shape marker removed; ISO-prefixed criticals preserved).
 
 Full regression after round 3: **804 passed, 1 skipped, 126 subtests.** A round-4 focused re-review of the Gap 1 + Gap 2 resolutions is in progress before the v0.35.1 cut.
+
+### Independent re-review round 4 (Daybreak Blue) + resolutions — 10DEC
+Verdict: Gaps 1 & 2 **NOT-CLOSED** — two more real edges the round-3 fixes missed. Both resolved:
+
+- **Gap 1a — migration produced an unsorted owned set:** the validator requires `owned` in canonical (sorted) order, but migration rebuilt it in attempt order, so a legacy journal whose hosts were owned out of lexical order still failed resume. **Fix:** migration now sorts the recomputed owned set.
+- **Gap 1b — malformed-field laundering:** migration overwrote `owned_wave`/`chain_count` *before* the strict checks ran, so a malformed legacy entry (`owned_wave={"bad":true}`, missing field, bad `chain_count`) was sanitized through instead of rejected. **Fix:** migration now verifies exact attempt fields + `owned_wave`/`chain_count` types *before* transforming; a malformed journal is rejected.
+- **Gap 2 — Windows false-demotion:** a genuine Windows host (`Microsoft Windows Server 2022`) running `Red Hat JBoss EAP` was demoted to Linux because `red hat` is in the non-Windows regex. **Fix:** OS evidence is now graded strongest-first in both paths — literal `windows` wins; `samba`/`xrdp` (non-Windows servers) outrank `microsoft-ds`; a bare `microsoft` is Windows; generic OS/distro tokens decide last. Samba→linux and IIS→windows controls still hold; the JBoss-on-Windows case is now windows + seeded.
+
+Full regression after round 4: **808 passed, 1 skipped, 126 subtests.** A round-5 focused re-review of the Gap 1 + Gap 2 resolutions is in progress before the v0.35.1 cut.
