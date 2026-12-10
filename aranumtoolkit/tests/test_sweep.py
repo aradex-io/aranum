@@ -510,21 +510,28 @@ def _legacy_credential():
         secret="Operator-Secret!", domain="essos.local")
 
 
-def _legacy_journal_value(cred=None):
-    """A structurally valid pre-REVIEW-020 sweep-state-1 journal: one OK attempt
-    and one REMOTE_ERR attempt that legacy semantics marked owned, with a correctly
-    sealed append-only chain and real credential identity."""
+def _reseal_legacy(value):
+    """Re-seal a hand-built legacy journal's append-only chain in place."""
     J = SWEEP.SweepJournal
-    cred = cred or _legacy_credential()
-    runid = "a" * 32
+    prev = J.CHAIN_ROOT
+    for e in value["attempts"]:
+        e["prev"] = prev
+        e.pop("self", None)
+        e["self"] = J._entry_hash(e)
+        prev = e["self"]
+    value["chain_count"] = len(value["attempts"])
+    value["last_hash"] = prev
 
-    def seal(entry, prev):
-        entry["prev"] = prev
-        entry.pop("self", None)
-        entry["self"] = J._entry_hash(entry)
-        return entry
 
+def _legacy_journal_value(cred=None, specs=None, owned=None):
+    """A structurally valid pre-REVIEW-020 sweep-state-1 journal from a list of
+    (host, outcome, owned_wave) specs (defaults to one OK + one legacy-owned
+    REMOTE_ERR), with a correctly sealed append-only chain and real credential
+    identity. `owned` overrides the recorded (legacy) owned set."""
     import hashlib as _hl
+    cred = cred or _legacy_credential()
+    specs = specs or [("10.0.0.1", "OK", 1), ("10.0.0.2", "REMOTE_ERR", 1)]
+    runid = "a" * 32
 
     def attempt(host, outcome, owned_wave):
         digest = _hl.sha256(json.dumps(
@@ -537,17 +544,20 @@ def _legacy_journal_value(cred=None):
             "artifact_dir": f"propagation/{runid}/wave-01/cell-{digest}",
         }
 
-    a = seal(attempt("10.0.0.1", "OK", 1), J.CHAIN_ROOT)
-    b = seal(attempt("10.0.0.2", "REMOTE_ERR", 1), a["self"])  # legacy: REMOTE_ERR owned
-    return {
+    attempts = [attempt(*s) for s in specs]
+    legacy_owned = owned if owned is not None else [
+        h for (h, o, _w) in specs if o in {"OK", "REMOTE_ERR"}]
+    value = {
         "schema": "sweep-state-1", "run_id": runid,
-        "owned": ["10.0.0.1", "10.0.0.2"],
-        "discovered": ["10.0.0.1", "10.0.0.2"],
+        "owned": legacy_owned,
+        "discovered": sorted({s[0] for s in specs}),
         "known_cred_ids": [], "propagated_cred_ids": [],
-        "attempts": [a, b], "chain_count": 2, "last_hash": b["self"],
+        "attempts": attempts, "chain_count": len(attempts), "last_hash": None,
         "active_wave": None, "completed_waves": 1, "fixed_point": True,
-        "lockout_halted": [], "reservations_charged": 2,
+        "lockout_halted": [], "reservations_charged": len(attempts),
     }
+    _reseal_legacy(value)
+    return value
 
 
 def test_legacy_journal_loads_and_migrates_through_strict_validation(tmp_path):
@@ -610,42 +620,61 @@ def test_windows_host_running_a_redhat_app_is_not_demoted_or_unseeded():
     assert host.ports.get("winrm") == 5985
 
 
+def test_linux_host_running_microsoft_sql_is_not_promoted_or_seeded():
+    # REVIEW-020 r5: a Linux host (explicit "Ubuntu Linux" banner + SSH) running
+    # Microsoft SQL Server must stay linux and must NOT be WinRM-seeded, not be
+    # promoted to windows because the bare "microsoft" app token is present.
+    inventory = {"entries": [
+        {"ip": "10.0.0.8", "port": 22, "state": "open", "proto": "tcp",
+         "service": "ssh", "product": "OpenSSH 9.2 Ubuntu Linux"},
+        {"ip": "10.0.0.8", "port": 1433, "state": "open", "proto": "tcp",
+         "service": "ms-sql-s", "product": "Microsoft SQL Server 2022"},
+    ]}
+    host = SWEEP._host_records(inventory)["10.0.0.8"]
+    assert host.os_name == "linux"
+    assert "winrm" not in host.ports
+
+
 def test_legacy_migration_sorts_the_owned_set():
-    # REVIEW-020 r4: owned is rebuilt in attempt order but the validator requires
-    # canonical (sorted) order, so migration must sort it.
+    # REVIEW-020 r4/r5: owned is rebuilt from attempts but the validator requires
+    # canonical (sorted) order. Own hosts in a genuinely non-lexical order
+    # (10.0.0.2 first, then 10.0.0.1) and confirm migration sorts the result.
     J = SWEEP.SweepJournal
-    cred = _legacy_credential()
-    value = _legacy_journal_value(cred)
-    # Make BOTH attempts OK but in an order whose hosts are not already sorted.
-    value["attempts"][0]["outcome"] = "OK"   # host 10.0.0.1 (already OK)
-    value["attempts"][1]["outcome"] = "OK"   # host 10.0.0.2
-    # Re-seal so the hand-built journal is chain-valid before migration.
-    prev = J.CHAIN_ROOT
-    for e in value["attempts"]:
-        e["prev"] = prev
-        e.pop("self", None)
-        e["self"] = J._entry_hash(e)
-        prev = e["self"]
-    value["last_hash"] = prev
-    value["owned"] = ["10.0.0.2", "10.0.0.1"]   # non-canonical input
+    value = _legacy_journal_value(
+        specs=[("10.0.0.2", "OK", 1), ("10.0.0.1", "OK", 1)],
+        owned=["10.0.0.2", "10.0.0.1"])
     J._migrate_legacy_ownership(value)
-    assert value["owned"] == ["10.0.0.1", "10.0.0.2"]   # sorted
+    assert value["owned"] == ["10.0.0.1", "10.0.0.2"]   # sorted, not attempt order
 
 
-def test_legacy_migration_rejects_malformed_owned_wave():
-    # REVIEW-020 r4: migration must REJECT a malformed field, not launder it to a
-    # valid value before the strict checks run.
+def test_legacy_migration_rejects_malformed_owned_wave_type():
+    # REVIEW-020 r4: a non-int owned_wave is rejected, not laundered.
     J = SWEEP.SweepJournal
-    cred = _legacy_credential()
-    value = _legacy_journal_value(cred)
-    value["attempts"][1]["owned_wave"] = {"bad": True}   # malformed
-    prev = J.CHAIN_ROOT
-    for e in value["attempts"]:
-        e["prev"] = prev
-        e.pop("self", None)
-        e["self"] = J._entry_hash(e)
-        prev = e["self"]
-    value["last_hash"] = prev
+    value = _legacy_journal_value()
+    value["attempts"][1]["owned_wave"] = {"bad": True}
+    _reseal_legacy(value)
+    with pytest.raises(ValueError):
+        J._migrate_legacy_ownership(value)
+
+
+def test_legacy_migration_rejects_owned_wave_not_equal_to_wave():
+    # REVIEW-020 r5: the legacy marker had to be a positive int EQUAL to the wave.
+    # A REMOTE_ERR carrying owned_wave=9 (or 0) is malformed and must be rejected,
+    # not silently cleared and laundered past strict validation.
+    J = SWEEP.SweepJournal
+    for bad in (9, 0):
+        value = _legacy_journal_value(
+            specs=[("10.0.0.1", "REMOTE_ERR", bad)], owned=["10.0.0.1"])
+        with pytest.raises(ValueError):
+            J._migrate_legacy_ownership(value)
+
+
+def test_legacy_migration_rejects_malformed_owned_field():
+    # REVIEW-020 r5: the original top-level owned field must be validated (a list of
+    # strings) before being replaced, not laundered.
+    J = SWEEP.SweepJournal
+    value = _legacy_journal_value(owned=[])
+    value["owned"] = {"bad": True}
     with pytest.raises(ValueError):
         J._migrate_legacy_ownership(value)
 

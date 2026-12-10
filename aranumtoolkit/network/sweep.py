@@ -52,9 +52,6 @@ OWNED_OUTCOMES = {"OK"}
 # is not Windows even when it exposes an SMB/445 (`exec`) port, so the port signal
 # must not relabel it Windows (and seed a synthetic WinRM endpoint). Mirrors
 # local-enum's NOT_WINDOWS_PRODUCT. See REVIEW-020.
-# Non-Windows SMB/RDP *server* implementations: OS-level evidence that outranks
-# the generic "microsoft-ds" SMB service name (which is present on Samba too).
-_NONWIN_SERVER_PRODUCT = re.compile(r"samba|xrdp", re.I)
 _NOT_WINDOWS_PRODUCT = re.compile(
     r"samba|xrdp|linux|ubuntu|debian|red ?hat|centos|fedora|freebsd|openbsd|"
     r"alpine|suse", re.I)
@@ -408,20 +405,18 @@ def _host_records(inventory: dict) -> dict[str, Host]:
             continue
         products = " ".join(record["products"])
         # Graded OS evidence, strongest first (REVIEW-020): the literal "windows"
-        # wins even beside a non-Windows app banner; Samba/xrdp are non-Windows
-        # SMB/RDP servers that outrank the generic "microsoft-ds" service name;
-        # a bare "microsoft" (IIS/SQL or microsoft-ds) is Windows; only then do
-        # generic non-Windows OS tokens decide, then the port signal. This keeps a
-        # Samba host off the WinRM seed without demoting a Windows host that merely
-        # runs a Java/RedHat app.
+        # wins even beside a non-Windows app banner (a Windows host running Red Hat
+        # JBoss stays Windows); then any explicit non-Windows OS/server banner
+        # (samba/xrdp/linux/ubuntu/...) outranks both the generic "microsoft-ds"
+        # service name and a bare "microsoft" APP banner, so a Linux host running
+        # Microsoft SQL/IIS is not promoted to Windows (and not WinRM-seeded); only
+        # a bare "microsoft" with no OS banner is Windows; then the port signal.
         if "windows" in products:
-            os_name = "windows"
-        elif _NONWIN_SERVER_PRODUCT.search(products):
-            os_name = "linux"
-        elif "microsoft" in products:
             os_name = "windows"
         elif _NOT_WINDOWS_PRODUCT.search(products):
             os_name = "linux"
+        elif "microsoft" in products:
+            os_name = "windows"
         elif "winrm" in record["ports"] or "exec" in record["ports"]:
             os_name = "windows"
         elif "ssh" in record["ports"]:
@@ -620,13 +615,24 @@ class SweepJournal:
                 or isinstance(value.get("chain_count"), bool)
                 or value["chain_count"] != len(attempts)):
             raise ValueError("legacy chain count mismatch")
+        if not isinstance(value.get("owned"), list) or not all(
+                isinstance(host, str) for host in value["owned"]):
+            raise ValueError("malformed legacy owned set")
         previous = cls.CHAIN_ROOT
         for entry in attempts:
             if not isinstance(entry, dict) or set(entry) != cls.ATTEMPT_FIELDS:
                 raise ValueError("malformed legacy attempt fields")
+            wave = entry["wave"]
+            if not isinstance(wave, int) or isinstance(wave, bool) or wave < 1:
+                raise ValueError("malformed legacy wave")
+            # The legacy ownership marker was a positive int equal to the attempt's
+            # wave (set only for an owned outcome) or None. Enforce that exact rule
+            # here so a bogus marker (0, a mismatched wave, ...) is rejected rather
+            # than silently cleared below and laundered past strict validation.
             owned_wave = entry["owned_wave"]
-            if owned_wave is not None and (not isinstance(owned_wave, int)
-                                           or isinstance(owned_wave, bool)):
+            if owned_wave is not None and (
+                    not isinstance(owned_wave, int) or isinstance(owned_wave, bool)
+                    or owned_wave != wave):
                 raise ValueError("malformed legacy owned_wave")
             if entry.get("prev") != previous or entry.get("self") != cls._entry_hash(entry):
                 raise ValueError("broken legacy attempt hash chain")

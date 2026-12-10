@@ -315,25 +315,26 @@ def infer_os(ports: set, products: list) -> str:
     Windows evidence when no product on the host names a non-Windows stack
     (Samba on 445, xrdp on 3389)."""
     text = " ".join(products)
-    # OS evidence is graded, strongest first, so an application banner never
-    # overturns an explicit OS banner (REVIEW-020):
+    # OS evidence is graded, strongest first, so a cross-platform APPLICATION
+    # banner never overturns an explicit OS banner (REVIEW-020):
     #   1. the literal word "windows" is unambiguous Windows-OS evidence and wins
-    #      even next to a non-Windows app (e.g. "Microsoft Windows Server" + "Red
+    #      even beside a non-Windows app (e.g. "Microsoft Windows Server" + "Red
     #      Hat JBoss EAP" is a Windows host running a Java app);
-    #   2. Samba/xrdp are non-Windows SMB/RDP *server* implementations — OS-level
-    #      evidence that outranks the generic "microsoft-ds" SMB service name;
-    #   3. a bare "microsoft" (Microsoft IIS/SQL, or the microsoft-ds service name
-    #      with no distinguishing product) is Windows evidence;
-    #   4. only then do generic non-Windows OS/distro tokens (linux/ubuntu/red hat/
-    #      ...) decide, so they do not demote a host that showed Windows evidence.
+    #   2. an explicit non-Windows OS/server banner (samba/xrdp/linux/ubuntu/red
+    #      hat/... — NOT_WINDOWS_PRODUCT) is the next-strongest signal; it outranks
+    #      both the generic "microsoft-ds" SMB service name AND a bare "microsoft"
+    #      APPLICATION banner, so a Linux host running Microsoft SQL/IIS (e.g.
+    #      "OpenSSH Ubuntu Linux" + "Microsoft SQL Server") is not promoted to
+    #      Windows;
+    #   3. only a bare "microsoft" with no OS banner at all (IIS/SQL, or the
+    #      microsoft-ds service name with no product) is taken as Windows;
+    #   4. then the port signal decides.
     if re.search(r"windows", text, re.I):
-        return "windows"
-    if re.search(r"samba|xrdp", text, re.I):
-        return "linux"
-    if re.search(r"microsoft", text, re.I):
         return "windows"
     if NOT_WINDOWS_PRODUCT.search(text):
         return "linux"
+    if re.search(r"microsoft", text, re.I):
+        return "windows"
     if ports & WIN_SIGNAL_PORTS:
         return "windows"
     if 22 in ports:

@@ -137,6 +137,16 @@ class TestInferOS(unittest.TestCase):
                          "Red Hat JBoss EAP 7.4"]),
             "windows")
 
+    def test_linux_host_running_microsoft_sql_is_not_promoted(self):
+        # REVIEW-020 r5: an explicit non-Windows OS banner must outrank a bare
+        # "microsoft" APPLICATION banner. A Linux host running Microsoft SQL Server
+        # must stay linux, not be promoted to windows (and routed to the Windows
+        # engine) because "microsoft" is present.
+        self.assertEqual(
+            le.infer_os({22, 1433},
+                        ["OpenSSH 9.2 Ubuntu Linux", "Microsoft SQL Server 2022"]),
+            "linux")
+
     def test_unknown_when_no_signal(self):
         self.assertEqual(le.infer_os({8080}, ["nginx"]), "unknown")
 
