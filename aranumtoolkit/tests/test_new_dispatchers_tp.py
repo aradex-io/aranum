@@ -76,6 +76,26 @@ class TestNewDispatcherTruePositives(unittest.TestCase):
             srv.shutdown()
         self.assertIn("UNAUTH Couchbase", out, out)
 
+    def test_elastic_unauth_detected_via_get_not_head(self):
+        # REVIEW-020 follow-up (docker validation): Elasticsearch returns 405 for
+        # HEAD on its JSON APIs, so a HEAD status-gate misses an unauth cluster.
+        # The _Stub implements do_GET only (HEAD -> 501), so this fixture passes
+        # ONLY if enum-elastic probes with GET. Verified live: ES 8.11.3 returns
+        # HEAD=405 / GET=200 on _cluster/state and _cat/indices.
+        routes = {
+            "/_cluster/state": (200, b'{"cluster_name":"docker-cluster"}'),
+            "/_cat/indices?v": (200, b"health status index\n"),
+            "/_cluster/health": (200, b'{"status":"green"}'),
+            "/": (200, b'{"version":{"number":"8.11.3"}}'),
+        }
+        srv, port = _serve(routes)
+        try:
+            out = self._run_dispatcher("enum-elastic.sh", port)
+        finally:
+            srv.shutdown()
+        self.assertIn("UNAUTH", out, out)
+        self.assertIn("_cluster/state", out, out)
+
 
 if __name__ == "__main__":
     unittest.main()
