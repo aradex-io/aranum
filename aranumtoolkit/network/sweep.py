@@ -52,6 +52,9 @@ OWNED_OUTCOMES = {"OK"}
 # is not Windows even when it exposes an SMB/445 (`exec`) port, so the port signal
 # must not relabel it Windows (and seed a synthetic WinRM endpoint). Mirrors
 # local-enum's NOT_WINDOWS_PRODUCT. See REVIEW-020.
+# Non-Windows SMB/RDP *server* implementations: OS-level evidence that outranks
+# the generic "microsoft-ds" SMB service name (which is present on Samba too).
+_NONWIN_SERVER_PRODUCT = re.compile(r"samba|xrdp", re.I)
 _NOT_WINDOWS_PRODUCT = re.compile(
     r"samba|xrdp|linux|ubuntu|debian|red ?hat|centos|fedora|freebsd|openbsd|"
     r"alpine|suse", re.I)
@@ -404,15 +407,21 @@ def _host_records(inventory: dict) -> dict[str, Host]:
         if not record["ports"]:
             continue
         products = " ".join(record["products"])
-        if _NOT_WINDOWS_PRODUCT.search(products):
-            # Positive non-Windows banner (Samba on 445, xrdp, a linux/* string)
-            # checked FIRST: it must beat both the generic "microsoft-ds" SMB service
-            # name (which carries the "microsoft" substring) and the SMB/exec or
-            # WinRM port signal, or a Samba-only Linux host is relabelled Windows and
-            # seeded a synthetic WinRM 5985 below.
-            os_name = "linux"
-        elif "windows" in products or "microsoft" in products:
+        # Graded OS evidence, strongest first (REVIEW-020): the literal "windows"
+        # wins even beside a non-Windows app banner; Samba/xrdp are non-Windows
+        # SMB/RDP servers that outrank the generic "microsoft-ds" service name;
+        # a bare "microsoft" (IIS/SQL or microsoft-ds) is Windows; only then do
+        # generic non-Windows OS tokens decide, then the port signal. This keeps a
+        # Samba host off the WinRM seed without demoting a Windows host that merely
+        # runs a Java/RedHat app.
+        if "windows" in products:
             os_name = "windows"
+        elif _NONWIN_SERVER_PRODUCT.search(products):
+            os_name = "linux"
+        elif "microsoft" in products:
+            os_name = "windows"
+        elif _NOT_WINDOWS_PRODUCT.search(products):
+            os_name = "linux"
         elif "winrm" in record["ports"] or "exec" in record["ports"]:
             os_name = "windows"
         elif "ssh" in record["ports"]:
@@ -603,24 +612,36 @@ class SweepJournal:
         attempts = value.get("attempts")
         if not isinstance(attempts, list):
             raise ValueError("bad attempts")
-        # 1) Verify integrity of the chain as stored.
+        # 1) Verify the stored chain AND the structural soundness of every field
+        #    this migration relies on, BEFORE transforming anything — so a tampered
+        #    or malformed legacy journal is rejected, never silently sanitized
+        #    (laundered) past the strict checks by the re-seal below.
+        if (not isinstance(value.get("chain_count"), int)
+                or isinstance(value.get("chain_count"), bool)
+                or value["chain_count"] != len(attempts)):
+            raise ValueError("legacy chain count mismatch")
         previous = cls.CHAIN_ROOT
         for entry in attempts:
-            if (not isinstance(entry, dict) or entry.get("prev") != previous
-                    or entry.get("self") != cls._entry_hash(entry)):
+            if not isinstance(entry, dict) or set(entry) != cls.ATTEMPT_FIELDS:
+                raise ValueError("malformed legacy attempt fields")
+            owned_wave = entry["owned_wave"]
+            if owned_wave is not None and (not isinstance(owned_wave, int)
+                                           or isinstance(owned_wave, bool)):
+                raise ValueError("malformed legacy owned_wave")
+            if entry.get("prev") != previous or entry.get("self") != cls._entry_hash(entry):
                 raise ValueError("broken legacy attempt hash chain")
             previous = entry["self"]
         if value.get("last_hash") != previous:
             raise ValueError("legacy hash chain head mismatch")
         # 2) Recompute ownership under the current predicate; drop stale markers.
-        owned: list = []
+        #    owned is kept canonically sorted, matching normal finalization.
+        owned: set = set()
         for entry in attempts:
-            if entry.get("outcome") in OWNED_OUTCOMES:
-                if entry.get("host") not in owned:
-                    owned.append(entry["host"])
+            if entry["outcome"] in OWNED_OUTCOMES:
+                owned.add(entry["host"])
             else:
                 entry["owned_wave"] = None
-        value["owned"] = owned
+        value["owned"] = sorted(owned)
         value["schema"] = STATE_SCHEMA
         # 3) Re-seal the append-only chain over the migrated entries.
         previous = cls.CHAIN_ROOT

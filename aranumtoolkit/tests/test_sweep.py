@@ -595,6 +595,61 @@ def test_legacy_journal_tamper_is_rejected_before_migration():
         J._migrate_legacy_ownership(value)
 
 
+def test_windows_host_running_a_redhat_app_is_not_demoted_or_unseeded():
+    # REVIEW-020 r4: a Windows host (explicit "windows" banner) running Red Hat
+    # JBoss must stay Windows and keep its WinRM seed, not be demoted to linux by
+    # the "red hat" token in a non-Windows application banner.
+    inventory = {"entries": [
+        {"ip": "10.0.0.9", "port": 445, "state": "open", "proto": "tcp",
+         "service": "microsoft-ds", "product": "Microsoft Windows Server 2022"},
+        {"ip": "10.0.0.9", "port": 8080, "state": "open", "proto": "tcp",
+         "service": "http", "product": "Red Hat JBoss EAP 7.4"},
+    ]}
+    host = SWEEP._host_records(inventory)["10.0.0.9"]
+    assert host.os_name == "windows"
+    assert host.ports.get("winrm") == 5985
+
+
+def test_legacy_migration_sorts_the_owned_set():
+    # REVIEW-020 r4: owned is rebuilt in attempt order but the validator requires
+    # canonical (sorted) order, so migration must sort it.
+    J = SWEEP.SweepJournal
+    cred = _legacy_credential()
+    value = _legacy_journal_value(cred)
+    # Make BOTH attempts OK but in an order whose hosts are not already sorted.
+    value["attempts"][0]["outcome"] = "OK"   # host 10.0.0.1 (already OK)
+    value["attempts"][1]["outcome"] = "OK"   # host 10.0.0.2
+    # Re-seal so the hand-built journal is chain-valid before migration.
+    prev = J.CHAIN_ROOT
+    for e in value["attempts"]:
+        e["prev"] = prev
+        e.pop("self", None)
+        e["self"] = J._entry_hash(e)
+        prev = e["self"]
+    value["last_hash"] = prev
+    value["owned"] = ["10.0.0.2", "10.0.0.1"]   # non-canonical input
+    J._migrate_legacy_ownership(value)
+    assert value["owned"] == ["10.0.0.1", "10.0.0.2"]   # sorted
+
+
+def test_legacy_migration_rejects_malformed_owned_wave():
+    # REVIEW-020 r4: migration must REJECT a malformed field, not launder it to a
+    # valid value before the strict checks run.
+    J = SWEEP.SweepJournal
+    cred = _legacy_credential()
+    value = _legacy_journal_value(cred)
+    value["attempts"][1]["owned_wave"] = {"bad": True}   # malformed
+    prev = J.CHAIN_ROOT
+    for e in value["attempts"]:
+        e["prev"] = prev
+        e.pop("self", None)
+        e["self"] = J._entry_hash(e)
+        prev = e["self"]
+    value["last_hash"] = prev
+    with pytest.raises(ValueError):
+        J._migrate_legacy_ownership(value)
+
+
 def test_ownership_requires_a_clean_ok_outcome():
     """REVIEW-020: ownership must require a positively-established OK. REMOTE_ERR
     (which any unclassified transport error / pre-connection refuse collapses to)

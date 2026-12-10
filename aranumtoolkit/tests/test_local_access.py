@@ -127,6 +127,16 @@ class TestInferOS(unittest.TestCase):
         # / SQL banner (no literal "windows") still resolves to windows.
         self.assertEqual(le.infer_os({80}, ["Microsoft IIS httpd 10.0"]), "windows")
 
+    def test_windows_host_running_a_redhat_app_is_not_demoted(self):
+        # REVIEW-020 r4: an explicit "windows" OS banner must outrank a non-Windows
+        # APPLICATION banner. A Windows host running Red Hat JBoss must stay windows,
+        # not be demoted to linux because "red hat" is in the non-Windows regex.
+        self.assertEqual(
+            le.infer_os({445, 8080},
+                        ["microsoft-ds", "Microsoft Windows Server 2022",
+                         "Red Hat JBoss EAP 7.4"]),
+            "windows")
+
     def test_unknown_when_no_signal(self):
         self.assertEqual(le.infer_os({8080}, ["nginx"]), "unknown")
 

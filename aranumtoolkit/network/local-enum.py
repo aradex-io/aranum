@@ -315,17 +315,25 @@ def infer_os(ports: set, products: list) -> str:
     Windows evidence when no product on the host names a non-Windows stack
     (Samba on 445, xrdp on 3389)."""
     text = " ".join(products)
-    # A positive non-Windows product banner (Samba, xrdp, a linux/ubuntu/... string)
-    # is checked FIRST and wins over the Windows signal: nmap labels the SMB service
-    # on 445 "microsoft-ds" on Samba hosts too, so both the "microsoft" substring and
-    # the 445 port are ambiguous — only the product distinguishes. Resolving a Samba
-    # host to linux (not unknown/windows) keeps it out of the explicit-Windows-
-    # transport promotion in plan_host, which would otherwise relabel it Windows
-    # (V-FINDING-1). See REVIEW-020.
+    # OS evidence is graded, strongest first, so an application banner never
+    # overturns an explicit OS banner (REVIEW-020):
+    #   1. the literal word "windows" is unambiguous Windows-OS evidence and wins
+    #      even next to a non-Windows app (e.g. "Microsoft Windows Server" + "Red
+    #      Hat JBoss EAP" is a Windows host running a Java app);
+    #   2. Samba/xrdp are non-Windows SMB/RDP *server* implementations — OS-level
+    #      evidence that outranks the generic "microsoft-ds" SMB service name;
+    #   3. a bare "microsoft" (Microsoft IIS/SQL, or the microsoft-ds service name
+    #      with no distinguishing product) is Windows evidence;
+    #   4. only then do generic non-Windows OS/distro tokens (linux/ubuntu/red hat/
+    #      ...) decide, so they do not demote a host that showed Windows evidence.
+    if re.search(r"windows", text, re.I):
+        return "windows"
+    if re.search(r"samba|xrdp", text, re.I):
+        return "linux"
+    if re.search(r"microsoft", text, re.I):
+        return "windows"
     if NOT_WINDOWS_PRODUCT.search(text):
         return "linux"
-    if re.search(r"windows|microsoft", text, re.I):
-        return "windows"
     if ports & WIN_SIGNAL_PORTS:
         return "windows"
     if 22 in ports:
