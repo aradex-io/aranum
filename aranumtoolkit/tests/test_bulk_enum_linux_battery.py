@@ -53,8 +53,24 @@ def _segments(payload: str) -> dict[str, str]:
 
 def test_with_posture_alone_is_byte_identical_to_s1_payload(tmp_path):
     payload = _payload(tmp_path, "--with-posture")
-    expected = b"(\n" + LINENUM.read_bytes() + b"\n) </dev/null\n" + POSTURE.read_bytes()
+    expected = (b"(\n" + LINENUM.read_bytes() + b"\n) </dev/null\n"
+                + POSTURE.read_bytes() + b"\nexit 0\n")
     assert payload == expected
+
+
+def test_composed_payload_ends_with_exit_0(tmp_path):
+    # REVIEW-020 follow-up: the composed payload's exit status must reflect that
+    # the battery ran to completion, not a collector's own finding-signal exit
+    # code (e.g. password-scrape exits 1 when it scrapes a secret). Without the
+    # trailing `exit 0`, that 1 becomes the payload rc -> SSH transport REMOTE_ERR
+    # -> a Linux host with any findable secret is never owned under
+    # --propagate --with-battery. The trailing `exit 0` must come AFTER the last
+    # battery segment.
+    for flags in (("--with-posture",), ("--with-battery",)):
+        payload = _payload(tmp_path, *flags).decode("utf-8")
+        assert payload.rstrip().endswith("exit 0"), (flags, payload[-120:])
+    battery = _payload(tmp_path, "--with-battery").decode("utf-8")
+    assert battery.index("password-scrape") < battery.rindex("exit 0")
 
 
 def test_with_battery_appends_every_contained_segment(tmp_path):

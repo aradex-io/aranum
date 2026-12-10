@@ -375,6 +375,18 @@ if [ "$WITH_POSTURE" = 1 ] || [ "$WITH_BATTERY" = 1 ]; then
                 append_battery_segment "$battery_script"
             done
         fi
+        # The composed payload's exit status must reflect that the battery RAN to
+        # completion (code execution succeeded) — not a collector's own exit code.
+        # Several standalone collectors signal findings through their exit status
+        # (e.g. password-scrape exits 1 when it scrapes any secret); as the last
+        # command in the payload that would otherwise become the whole payload's
+        # rc, which the SSH transport classifies REMOTE_ERR and sweep then treats
+        # as NOT owned (OWNED_OUTCOMES={"OK"}) — so a Linux host with any findable
+        # secret would never be owned under --propagate --with-battery. Findings
+        # live in the per-collector output and the harvest FD, never the rc, so
+        # force a clean completion status. A genuine mid-payload crash still leaves
+        # a non-zero rc because this line is never reached. See REVIEW-020 follow-up.
+        printf '\nexit 0\n'
     } > "$PAYLOAD" || { err "cannot write payload: $PAYLOAD"; exit 2; }
     [ "$WITH_POSTURE" = 1 ] && run_log "with-posture: payload=$PAYLOAD ($(wc -l < "$PAYLOAD") lines)"
     [ "$WITH_BATTERY" = 1 ] && run_log "with-battery: payload=$PAYLOAD ($(wc -l < "$PAYLOAD") lines)"
