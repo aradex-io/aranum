@@ -109,9 +109,12 @@ class TestInferOS(unittest.TestCase):
     def test_winrm_port_implies_windows(self):
         self.assertEqual(le.infer_os({5985}, []), "windows")
 
-    def test_samba_on_445_is_not_windows(self):
-        # 445 is a Windows signal port, but a Samba product overrides it.
-        self.assertEqual(le.infer_os({445}, ["Samba smbd 4.15"]), "unknown")
+    def test_samba_on_445_is_linux_not_windows(self):
+        # 445 is a Windows signal port, but a Samba product overrides it. A
+        # positive non-Windows banner resolves to linux (REVIEW-020) so the host
+        # is never captured by the explicit-Windows-transport promotion and
+        # relabelled Windows; previously this returned "unknown".
+        self.assertEqual(le.infer_os({445}, ["Samba smbd 4.15"]), "linux")
 
     def test_unknown_when_no_signal(self):
         self.assertEqual(le.infer_os({8080}, ["nginx"]), "unknown")
@@ -307,6 +310,15 @@ class TestPlanHost(unittest.TestCase):
         self.assertTrue(any(
             r.startswith("PLAN|192.0.2.50|windows|winrm|full|bulk-enum-windows.py|")
             and "os=assumed-windows" in r for r in rows))
+
+    def test_v1_linux_host_is_never_promoted_by_explicit_windows_transport(self):
+        # REVIEW-020: the promotion fires only for os=unknown. A host resolved to
+        # linux (e.g. a Samba box via infer_os) must never be flipped to Windows by
+        # an explicit --transport exec/winrm, so it is never wmiexec'd.
+        spec = le.HostSpec(host="192.0.2.70", os="linux")
+        cred = le.Cred(user="admin", password="pw")
+        le.plan_host(spec, cred, {"exec"}, "wmiexec", None)
+        self.assertEqual(spec.os, "linux")
 
     def test_v1_promotion_persists_to_spec_os_for_execution_routing(self):
         # V-FINDING-1 execution-routing guard: the promotion must write back to

@@ -83,7 +83,11 @@ def _harvest_record(source_host: str = "192.0.2.10") -> dict:
     }
 
 
-def test_wave_fixed_point_retries_auth_fail_and_remote_err_owns(tmp_path):
+def test_wave_retries_harvested_cred_but_remote_err_does_not_own(tmp_path):
+    # REVIEW-020: ownership requires a clean OK. A host that only ever returns
+    # REMOTE_ERR (an ambiguous error that does not establish authenticated
+    # control) must NOT be owned, even though the wave still retries it with a
+    # harvested credential. Only the cleanly-OK host is owned.
     out = tmp_path / "out"
     inventory = _inventory(out / "discovery" / "inventory.json", [
         ("192.0.2.10", 22, "ssh"), ("192.0.2.11", 22, "ssh"),
@@ -95,6 +99,7 @@ def test_wave_fixed_point_retries_auth_fail_and_remote_err_owns(tmp_path):
         if cell.credential.source == "operator":
             status = "OK" if cell.host.name == "192.0.2.10" else "AUTH_FAIL"
         else:
+            # The harvested cred reaches .11 but its enum only ever errors.
             status = "REMOTE_ERR" if cell.host.name == "192.0.2.11" else "AUTH_FAIL"
         _write_meta(cell, status)
 
@@ -109,9 +114,10 @@ def test_wave_fixed_point_retries_auth_fail_and_remote_err_owns(tmp_path):
     )
     summary = engine.run()
 
-    assert summary["waves"] == 3
-    assert summary["waves"] < 6
-    assert summary["owned"] == ["192.0.2.10", "192.0.2.11"]
+    # Only the cleanly-OK host is owned; REMOTE_ERR on .11 never confers ownership.
+    assert summary["owned"] == ["192.0.2.10"]
+    assert summary["waves"] < 6  # still reaches a fixed point
+    # The wave did retry .11 with both the operator and a harvested credential.
     assert any(
         cell.host.name == "192.0.2.11" and cell.credential.source == "operator"
         for cell in calls

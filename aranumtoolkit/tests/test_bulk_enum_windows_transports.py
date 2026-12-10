@@ -376,25 +376,21 @@ class TestStatusClassification(unittest.TestCase):
         status, _reason = W._classify_winrm(1, "")
         self.assertEqual(status, "REMOTE_ERR")
 
-    def test_winrm_stage_required_refuse_is_unreachable_not_owned(self):
-        # V-FINDING-8 false-ownership guard: the over-budget --winrm-stage refuse
-        # (rc=126) is returned BEFORE any WinRM session is opened — no connection,
-        # no auth, no code execution. It must be UNREACHABLE, never REMOTE_ERR,
-        # because sweep counts REMOTE_ERR as an OWNED outcome; a non-staged
-        # propagation wave would otherwise falsely own the host.
-        status, reason = W._classify_winrm(126, W.WINRM_STAGE_REQUIRED_MESSAGE)
-        self.assertEqual(status, "UNREACHABLE")
-        self.assertIn("winrm-stage", reason)
+    def test_winrm_rc126_is_remote_err(self):
+        # rc 126 is left REMOTE_ERR (not special-cased): ownership safety is
+        # enforced at the sweep level (OWNED_OUTCOMES={"OK"}), so a non-staged
+        # refuse never confers ownership regardless of this classification, and
+        # overloading 126 onto a reachable status would mis-report a remote exit
+        # code of 126. See REVIEW-020.
+        status, _reason = W._classify_winrm(126, W.WINRM_STAGE_REQUIRED_MESSAGE)
+        self.assertEqual(status, "REMOTE_ERR")
 
     def test_smb_ok(self):
         self.assertEqual(W._classify_smb(0, ""), ("OK", ""))
 
-    def test_smb_oversized_script_is_unreachable_not_owned(self):
-        # Same V-FINDING-8 guard for the exec path: a command too large for the
-        # SMB/WMI command line is a pre-connection local refuse, not code
-        # execution, so it must be UNREACHABLE (non-owned), not REMOTE_ERR.
+    def test_smb_oversized_script_is_remote_err(self):
         status, _reason = W._classify_smb(126, "too large")
-        self.assertEqual(status, "UNREACHABLE")
+        self.assertEqual(status, "REMOTE_ERR")
 
     def test_smb_missing_binary_is_unreachable(self):
         status, _reason = W._classify_smb(127, "impacket-wmiexec not on PATH")

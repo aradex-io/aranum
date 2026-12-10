@@ -322,6 +322,14 @@ def infer_os(ports: set, products: list) -> str:
         return "windows"
     if 22 in ports:
         return "linux"
+    # Positive non-Windows product evidence (Samba on 445, xrdp on 3389, an
+    # explicit linux/ubuntu/debian/... banner) resolves to linux even without an
+    # open SSH port. Returning "unknown" here let a Samba-only host be captured by
+    # the explicit-Windows-transport promotion in plan_host (V-FINDING-1) and
+    # permanently relabelled Windows; a host that announced a non-Windows stack is
+    # never that. See REVIEW-020.
+    if non_windows:
+        return "linux"
     return "unknown"
 
 

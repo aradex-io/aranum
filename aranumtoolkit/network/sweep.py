@@ -32,7 +32,23 @@ LOCAL_ENUM = HERE / "local-enum.py"
 LOCKOUT_MODULE = HERE / "lockout.py"
 STATE_SCHEMA = "sweep-state-1"
 SUMMARY_SCHEMA = "sweep-summary-1"
-OWNED_OUTCOMES = {"OK", "REMOTE_ERR"}
+# Ownership requires a POSITIVELY established authenticated enumeration: a clean
+# OK (the enum script ran to completion, which cannot happen without auth + code
+# execution). Every error status is ambiguous about whether we gained control —
+# an unclassified transport exception, a TLS/DNS error, or a pre-connection
+# payload refuse all surface as REMOTE_ERR, and counting any of those as owned
+# lets a propagation wave claim hosts it never authenticated to (false ownership,
+# premature fixed point, credentials sprayed onward on a false premise). For a
+# credential-propagation engine, under-claiming an authenticated-but-enum-errored
+# host is a tolerable recall cost; false ownership is not. See REVIEW-020.
+OWNED_OUTCOMES = {"OK"}
+# Positive non-Windows product evidence: a host advertising one of these stacks
+# is not Windows even when it exposes an SMB/445 (`exec`) port, so the port signal
+# must not relabel it Windows (and seed a synthetic WinRM endpoint). Mirrors
+# local-enum's NOT_WINDOWS_PRODUCT. See REVIEW-020.
+_NOT_WINDOWS_PRODUCT = re.compile(
+    r"samba|xrdp|linux|ubuntu|debian|red ?hat|centos|fedora|freebsd|openbsd|"
+    r"alpine|suse", re.I)
 TRANSPORT_ORDER = ("winrm", "ssh")
 EXEC_METHODS = ("wmiexec", "smbexec", "psexec")
 JOURNAL_TRANSPORTS = TRANSPORT_ORDER + EXEC_METHODS
@@ -382,8 +398,14 @@ def _host_records(inventory: dict) -> dict[str, Host]:
         if not record["ports"]:
             continue
         products = " ".join(record["products"])
-        if ("windows" in products or "microsoft" in products
-                or "winrm" in record["ports"] or "exec" in record["ports"]):
+        if "windows" in products or "microsoft" in products:
+            os_name = "windows"
+        elif _NOT_WINDOWS_PRODUCT.search(products):
+            # Positive non-Windows banner (Samba on 445, xrdp, a linux/* string):
+            # must beat the SMB/exec or WinRM port signal, or a Samba-only Linux
+            # host is relabelled Windows and seeded a synthetic WinRM 5985 below.
+            os_name = "linux"
+        elif "winrm" in record["ports"] or "exec" in record["ports"]:
             os_name = "windows"
         elif "ssh" in record["ports"]:
             os_name = "linux"

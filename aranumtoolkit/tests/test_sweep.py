@@ -489,6 +489,27 @@ def test_linux_host_is_not_given_a_winrm_candidate():
     assert "winrm" not in host.ports
 
 
+def test_samba_linux_host_is_not_classified_windows_or_seeded():
+    """REVIEW-020: a Samba host (445/exec, non-Windows product, no SSH) must be
+    classified linux, not Windows — so it never receives the synthetic WinRM 5985
+    candidate. The SMB/445 port signal must not override a non-Windows banner."""
+    inventory = {"entries": [
+        {"ip": "10.0.0.7", "port": 445, "state": "open", "proto": "tcp",
+         "service": "netbios-ssn", "product": "Samba smbd 4.6.2"},
+    ]}
+    host = SWEEP._host_records(inventory)["10.0.0.7"]
+    assert host.os_name == "linux"
+    assert "winrm" not in host.ports
+
+
+def test_ownership_requires_a_clean_ok_outcome():
+    """REVIEW-020: ownership must require a positively-established OK. REMOTE_ERR
+    (which any unclassified transport error / pre-connection refuse collapses to)
+    must NOT confer ownership, or a non-authenticated host is falsely owned."""
+    assert SWEEP.OWNED_OUTCOMES == {"OK"}
+    assert "REMOTE_ERR" not in SWEEP.OWNED_OUTCOMES
+
+
 def test_discovered_winrm_port_is_preserved_over_the_seed():
     """When discovery actually observes WinRM (e.g. 5986/WSMan over HTTPS), that
     real port must win over the 5985 candidate default (setdefault semantics)."""
