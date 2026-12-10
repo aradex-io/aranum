@@ -81,9 +81,25 @@ class TestNoiseLinePredicate(unittest.TestCase):
             with self.subTest(line=line):
                 self.assertTrue(R._is_noise_line(line), repr(line))
 
+    def test_matches_dispatcher_section_dividers(self):
+        # REVIEW-020 follow-up: dispatchers echo "=== <label> ===" section dividers
+        # into probe-output evidence files (e.g. enum-activemq "=== unauth GET / ===").
+        # The label text matched the generic keyword rules (UNAUTH) and surfaced as a
+        # false finding; a "=== … ===" divider is never a detection.
+        for line in (
+            "=== unauth GET / ===",
+            "=== Jolokia /list (cred=admin:admin) ===",
+            "  === HEAD / ===",
+            "==== admin:admin auth probe ====",
+        ):
+            with self.subTest(line=line):
+                self.assertTrue(R._is_noise_line(line), repr(line))
+
     def test_does_not_match_real_content(self):
         for line in (
             "[!] CRITICAL: real content",
+            "=== not a divider (no closing ===)",   # one-sided, keep
+            "config === value === something",        # not an anchored divider
             "[!] HIGH: 10.0.0.10 has 3 account(s) with UNCONSTRAINED DELEGATION",
             "[!] CRITICAL:",          # colon present: not the bare shape
             "[!] CRITICAL foo",       # trailing content

@@ -146,6 +146,44 @@ class TestNewDispatcherTruePositives(unittest.TestCase):
             srv.shutdown()
         self.assertIn("NATS", out, out)
 
+    def test_http_idrac_not_falsely_detected_on_path_echoing_404(self):
+        # REVIEW-020 follow-up: enum-http's Dell iDRAC probe matched the literal
+        # "restgui" anywhere in the /restgui/start.html response. A generic 404
+        # page that echoes the requested URI (e.g. ZooKeeper's embedded Jetty
+        # AdminServer on :8080, seen live) therefore falsely flagged iDRAC. The fix
+        # requires a 200 + a real iDRAC marker. Serve a Jetty-style 404 that echoes
+        # the path and confirm no false iDRAC detection.
+        class _Jetty(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *a): pass
+            def do_GET(self):
+                if self.path == "/":
+                    body = b"<html><body>ZooKeeper AdminServer</body></html>"
+                    self.send_response(200)
+                else:  # Jetty-style 404 echoes the requested URI in the body
+                    body = (b"<html><head><title>Error 404 Not Found</title></head>"
+                            b"<body><h2>HTTP ERROR 404 Not Found</h2><tr><th>URI:</th>"
+                            + self.path.encode() + b"</tr></body></html>")
+                    self.send_response(404)
+                self.send_header("Content-Type", "text/html")
+                self.end_headers()
+                self.wfile.write(body)
+        srv = http.server.HTTPServer(("127.0.0.1", 0), _Jetty)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        port = srv.server_address[1]
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                tgt = Path(td) / "t.txt"; tgt.write_text(f"127.0.0.1:{port}\n")
+                out = Path(td) / "out"
+                r = subprocess.run(
+                    ["bash", str(NET / "enum-http.sh"), "--targets", str(tgt),
+                     "--output", str(out)],
+                    capture_output=True, text=True, timeout=120,
+                    env={**__import__("os").environ, "NO_COLOR": "1", "NO_NUCLEI": "1"})
+                combined = r.stdout + r.stderr
+        finally:
+            srv.shutdown()
+        self.assertNotIn("iDRAC", combined, combined)
+
     def test_couchdb_admin_party_detected_via_get_not_head(self):
         routes = {
             "/": (200, b'{"couchdb":"Welcome","version":"3.3.3"}'),

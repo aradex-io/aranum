@@ -820,10 +820,21 @@ elif [ -s "$LIVE_URLS" ]; then
            || echo "$bmc_root_body" | grep -qE '"iDRAC[0-9]?"'; then
             hit "BMC Dell iDRAC detected: ${url}"
         else
-            idrac_rest=$(curl -ks "${CURL_ARGS[@]}" --connect-timeout "$HTTP_CONNECT_TIMEOUT" --max-time "$HTTP_MAX_TIME" \
+            # Fetch /restgui/start.html and require BOTH a 200 AND a real iDRAC
+            # marker in the body. The path keyword "restgui" must NOT be in the
+            # match set: a generic 404 page (e.g. Jetty's) echoes the requested URI
+            # back in its error body, so matching "restgui" there falsely flags any
+            # server that 404s that path as an iDRAC (seen live on ZooKeeper's
+            # embedded Jetty AdminServer). (REVIEW-020 follow-up.)
+            idrac_rest_code=$(curl -ks "${CURL_ARGS[@]}" --connect-timeout "$HTTP_CONNECT_TIMEOUT" --max-time "$HTTP_MAX_TIME" \
+                -o "$OUT/prod_idrac_restgui_${safe}.txt" -w '%{http_code}' \
                 "${url}/restgui/start.html" 2>/dev/null)
-            if echo "$idrac_rest" | grep -qiE '(iDRAC|Integrated Dell Remote Access Controller|Dell Remote Access Controller|restgui)'; then
+            if [ "$idrac_rest_code" = "200" ] \
+               && grep -qiE '(iDRAC|Integrated Dell Remote Access Controller|Dell Remote Access Controller)' \
+                    "$OUT/prod_idrac_restgui_${safe}.txt" 2>/dev/null; then
                 hit "BMC Dell iDRAC detected: ${url}"
+            else
+                rm -f "$OUT/prod_idrac_restgui_${safe}.txt"
             fi
         fi
 

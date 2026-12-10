@@ -1118,13 +1118,20 @@ def _classify_line(line: str, rules: "list[Rule]") -> "Rule | None":
 _NOISE_COMMENT_RE = re.compile(r"^\s*#")
 _NOISE_BARE_MARKER_RE = re.compile(
     r"^\s*\[!\]\s*(?:CRITICAL|HIGH|MEDIUM|LOW|INFO)\s*$", re.I)
+# Dispatcher section dividers echoed into probe-output evidence files, e.g.
+# enum-activemq.sh "=== unauth GET / ===" / "=== Jolokia /list ===". They label a
+# captured probe, not a detection, but the generic keyword rules match words like
+# "UNAUTH" inside the label. A "=== … ===" divider is never a finding — real
+# detections carry a [!!]/[+]/[-] marker. (REVIEW-020 follow-up.)
+_NOISE_SECTION_DIVIDER_RE = re.compile(r"^\s*={2,}\s.*\s={2,}\s*$")
 
 
 def _is_noise_line(line: str) -> bool:
     cleaned = _clean_line(line)
     return (not cleaned.strip()
             or _NOISE_COMMENT_RE.match(cleaned) is not None
-            or _NOISE_BARE_MARKER_RE.match(cleaned) is not None)
+            or _NOISE_BARE_MARKER_RE.match(cleaned) is not None
+            or _NOISE_SECTION_DIVIDER_RE.match(cleaned) is not None)
 
 
 def _load_rules(path: Path | None) -> "list[Rule]":
