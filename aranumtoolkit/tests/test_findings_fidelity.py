@@ -127,6 +127,37 @@ class TestGuardSuppressesMissLogFalsePositives(unittest.TestCase):
             self.assertFalse(any("baseline:" in f["line"] for f in findings),
                              "command-journal echo must never become a finding")
 
+    def test_hints_file_guidance_excluded_from_walk(self):
+        # REVIEW-020 follow-up (docker dispatcher validation): ~66 dispatchers
+        # append operator follow-up GUIDANCE to a top-level _hints.txt via heredoc
+        # ("CORS reflection — see cors_*.txt; ACAC=true … critical", "JWTs found …
+        # alg=none", "CVE-2022-0543 … unauth RCE"). On a benign/default service
+        # these describe what to CHECK, not what was FOUND, yet the walker graded
+        # them CRITICAL/HIGH (a false CRITICAL CORS on a default nginx; 17/21
+        # findings in the docker sweep). Real detections carry a target endpoint
+        # and come from _dispatcher.log/_findings.txt, never _hints.txt.
+        self.assertIn("_hints.txt", R._SKIP_SCAN_NAMES)
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            svc = out / "http"
+            (svc / "10.0.0.1_80").mkdir(parents=True)
+            # a real detection (dispatcher log) ...
+            (svc / "_dispatcher.log").write_text(
+                "[+] UNAUTH: 10.0.0.1:80 server banner leaks version\n")
+            # ... and the operator follow-up guidance block.
+            (svc / "_hints.txt").write_text(
+                "iteration-C HTTP follow-ups:\n"
+                "  * CORS reflection — see cors_*.txt; ACAC=true + reflected Origin is critical.\n"
+                "  * JWTs found — see _jwts.txt. alg=none = forge any token; HS* = brute-secret.\n")
+            findings = list(R.walk_findings(out, _RULES))
+            self.assertTrue(any("UNAUTH" in f["line"] for f in findings),
+                            "a real _dispatcher.log detection must survive")
+            self.assertFalse(
+                any("CORS reflection" in f["line"] or "JWTs found" in f["line"]
+                    for f in findings),
+                "operator follow-up guidance must never become a finding")
+
     def test_v3_real_finding_with_iso_timestamp_is_not_suppressed(self):
         # The ISO-8601 marker was dropped in favour of the file exclusion, so a
         # genuine finding carrying an ISO timestamp is classified normally — whether

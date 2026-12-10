@@ -909,13 +909,22 @@ _ANSI_RE = re.compile(r"(?:\x1b)?\[[0-9;]*m")
 # finding text. Line-scanning them double-counts against sibling .txt and lets the
 # broad LOW banner rule match JSON keys.
 _SKIP_SCAN_SUFFIXES = {".json", ".xml", ".pem"}
-# Command/metadata journals a walker must not scan for findings: they echo the
-# literal commands the dispatchers ran (e.g. enum-unknown.sh `log_nmap_cmd` →
-# `_nmap_commands.log`, lines like "[<ISO>] baseline: timeout … nmap …"). That
-# echoed command text can incidentally match a severity rule and surface as a
-# false finding. These are runner provenance, not finding evidence. See
-# REVIEW-020 / V-FINDING-3.
-_SKIP_SCAN_NAMES = {"_nmap_commands.log"}
+# Top-level `_*` files a walker must NOT line-scan for findings — runner metadata
+# and operator guidance, not detections, whose descriptive text can incidentally
+# match a severity rule and surface as a false finding:
+#   _nmap_commands.log — the dispatch runner's command journal (enum-unknown.sh
+#     `log_nmap_cmd`: "[<ISO>] baseline: timeout … nmap …"). See V-FINDING-3.
+#   _hints.txt — operator hints/follow-up GUIDANCE only. Dispatchers emit real
+#     findings to STDOUT via _lib.sh crit()/hit()/warn()/err() ([!!]/[+]/[-]
+#     markers), captured to `_dispatcher.log`; `_hints.txt` is written solely by
+#     `echo "Hint: …"` and "<service> follow-ups:" heredocs (~66 dispatchers),
+#     e.g. "* CORS reflection — see cors_*.txt; … critical", "* JWTs found …
+#     alg=none", "* CVE-2022-0543 … unauth RCE". On a benign/default service those
+#     describe what to CHECK, not what was FOUND, yet graded CRITICAL/HIGH (a false
+#     CRITICAL CORS on a default nginx; 17/21 findings in the docker dispatcher
+#     sweep). No dispatcher writes a crit()/hit() finding to _hints.txt.
+#     See REVIEW-020 follow-up (docker service-dispatcher validation).
+_SKIP_SCAN_NAMES = {"_nmap_commands.log", "_hints.txt"}
 
 
 def _clean_line(line: str) -> str:
@@ -2632,7 +2641,10 @@ def walk_findings(out_dir: Path, rules, service_metadata: dict | None = None,
                         protocol,
                         rule_id=matched.rule_id,
                     )
-        # Also scan top-level _dispatcher.log / _hints.txt / _findings.txt
+        # Also scan top-level dispatcher output (_dispatcher.log / _findings.txt).
+        # _hints.txt (operator hints/guidance) and _nmap_commands.log (command
+        # journal) are runner metadata, not detections, and are skipped via
+        # _SKIP_SCAN_NAMES.
         for top_fp in sorted(svc_dir.glob("_*")):
             if not top_fp.is_file():
                 continue

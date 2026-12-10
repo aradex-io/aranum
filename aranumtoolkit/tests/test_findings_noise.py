@@ -128,7 +128,11 @@ class TestWalkerSkipsNoise(unittest.TestCase):
             svc = out / "ldap"
             (svc / "10.0.0.10").mkdir(parents=True)
             (svc / "10.0.0.10" / "placeholder.txt").write_text("nothing here\n")
-            (svc / "_hints.txt").write_text("\n".join([
+            # _dispatcher.log is the scanned top-level `_*` file that carries real
+            # dispatcher findings (crit()/hit()/err() go to stdout -> this log).
+            # (_hints.txt is operator guidance and is skipped via _SKIP_SCAN_NAMES;
+            # REVIEW-020 follow-up.)
+            (svc / "_dispatcher.log").write_text("\n".join([
                 "# filter: (msDS-AllowedToActOnBehalfOfOtherIdentity=*)",
                 "[!] CRITICAL",
                 "",
