@@ -9,6 +9,8 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.35.1] — 2026-12-10
+
 ### Fixed
 - `network/bulk-enum-windows.py`, `network/{local-enum,sweep}.py`, `aranum.py`: replaced the dead large-payload WSMan stdin path with owner-approved, explicitly gated `--winrm-stage` delivery. Over-budget WinRM payloads now fail closed without consent; with consent they are exclusively staged under a random target TEMP name via bounded base64 append commands, executed with `powershell -File`, recorded in `_meta.json`, and removed plus deletion-checked from `finally`, while preserving V-4 domain-qualified NTLM and V-6 operation-timeout re-polling. Refs: PLAN-001 N1, CLAUDE.md §9.
 - `network/bulk-enum-windows.py`: WinRM NTLM now qualifies bare accounts with an explicitly declared domain before calling pywinrm, and UPN credentials survive the local-enum target handoff without changing the resolved host. nxc/LDAP domain behavior remains declaration-only. Refs: V-FINDING-4, PLAN-002 A3.
