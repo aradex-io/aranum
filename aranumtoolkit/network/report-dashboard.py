@@ -889,7 +889,10 @@ def render_index(model: dict) -> str:
     # number matches the hosts.html row count, not just hosts with findings.
     n_hosts_with_findings = len(summary['hosts'])
     n_hosts_total = len(set(list(model["by_host"].keys()) + list(model["services_per_host"].keys())))
-    n_services = len(set(list(model["by_service"].keys()) + list(model["hosts_per_service"].keys())))
+    n_services = len(set(model["by_service"].keys())
+                     | set(model["hosts_per_service"].keys())
+                     | {svc for svcs in model["services_per_host"].values() for svc in svcs}
+                     | {r["service"] for r in model["inventory"] if r.get("service")})
     n_findings = len(findings)
     n_events = len(model['events'])
     n_ports = len(model["inventory"])
@@ -2911,7 +2914,18 @@ def main() -> int:
     for host in all_hosts:
         pages.append((f"host_{safe_name(host)}.html", render_host_detail(model, host)))
 
-    all_services = sorted(set(list(model["by_service"].keys()) + list(model["hosts_per_service"].keys())))
+    # V-FINDING-5: generate a detail page for EVERY service that any page can
+    # link. The authoritative link source is the inventory (every open-port
+    # (host,port,service) record) — host port×service tables, inventory.html and
+    # hosts.html link service_<svc>.html from inventory rows for services that
+    # have no findings, no evidence dir, and no services_per_host entry (e.g. an
+    # open kerberos/rdp/winrm/mssql port that was never enumerated). Union the
+    # inventory services in so those links resolve instead of 404ing.
+    all_services = sorted(
+        set(model["by_service"].keys())
+        | set(model["hosts_per_service"].keys())
+        | {svc for svcs in model["services_per_host"].values() for svc in svcs}
+        | {r["service"] for r in model["inventory"] if r.get("service")})
     for svc in all_services:
         pages.append((f"service_{safe_name(svc)}.html", render_service_detail(model, svc)))
 

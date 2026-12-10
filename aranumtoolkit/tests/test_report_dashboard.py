@@ -13,10 +13,21 @@ import tempfile
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from unittest import mock
 
 REPO = Path(__file__).resolve().parents[2]
 NET = REPO / "aranumtoolkit" / "network"
 PY = sys.executable
+
+
+def _load_dashboard():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "report_dashboard_test", NET / "report-dashboard.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["report_dashboard_test"] = mod
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def _assert_wellformed(testcase: unittest.TestCase, out: Path) -> None:
@@ -82,6 +93,74 @@ class TestReportDashboard(unittest.TestCase):
             svc = out / "service_redis.html"
             self.assertTrue(svc.exists())
             self.assertIn('href="wiki_redis.html"', svc.read_text())
+
+    def test_service_only_in_services_per_host_gets_detail_page(self):
+        dash = _load_dashboard()
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            scan = root / "scan"
+            scan.mkdir()
+            model = dash.build_index(scan, False, None)
+            model["services_per_host"] = {"10.0.0.8": ["winrm"]}
+
+            self.assertEqual(model["findings"], [])
+            self.assertNotIn("winrm", model["hosts_per_service"])
+            self.assertFalse((scan / "winrm").exists())
+
+            out = root / "dash"
+            argv = ["report-dashboard.py", str(scan), "--output", str(out)]
+            with mock.patch.object(dash, "build_index", return_value=model), \
+                    mock.patch.object(sys, "argv", argv):
+                self.assertEqual(dash.main(), 0)
+
+            host_page = (out / "host_10.0.0.8.html").read_text()
+            self.assertIn('href="service_winrm.html"', host_page)
+            service_page = out / "service_winrm.html"
+            self.assertTrue(service_page.is_file())
+            self.assertIn("no findings emitted for this service", service_page.read_text())
+            self.assertIn(
+                '<tr><td>Services exercised</td><td class="num">1</td></tr>',
+                (out / "index.html").read_text(),
+            )
+
+    def test_inventory_only_service_gets_detail_page_no_404(self):
+        # V-FINDING-5 (live case): kerberos/rdp/winrm/mssql appeared as open-port
+        # INVENTORY records only — no findings, no evidence dir, not in
+        # services_per_host/hosts_per_service — yet host/inventory/hosts pages link
+        # service_<svc>.html for them. The page-write loop must union inventory
+        # services so those links resolve instead of 404ing.
+        dash = _load_dashboard()
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            scan = root / "scan"
+            scan.mkdir()
+            model = dash.build_index(scan, False, None)
+            # An open-port service known ONLY through the inventory.
+            model["inventory"] = [{
+                "host": "10.0.0.9", "port": 88, "service": "kerberos",
+                "n_findings": 0, "max_severity": "info", "findings": [],
+                "evidence_files": [], "evidence_previews": [], "state": "probed",
+            }]
+            model["inventory_by_host"] = {"10.0.0.9": model["inventory"]}
+            self.assertEqual(model["by_service"], {})
+            self.assertNotIn("kerberos", model["hosts_per_service"])
+
+            out = root / "dash"
+            argv = ["report-dashboard.py", str(scan), "--output", str(out)]
+            with mock.patch.object(dash, "build_index", return_value=model), \
+                    mock.patch.object(sys, "argv", argv):
+                self.assertEqual(dash.main(), 0)
+
+            # The link exists somewhere AND its target page is generated (no 404).
+            self.assertTrue((out / "service_kerberos.html").is_file(),
+                            "inventory-only service must get a detail page")
+            # No dangling service_<svc>.html link anywhere in the dashboard.
+            import re as _re
+            linked = set()
+            for html in out.glob("*.html"):
+                linked |= set(_re.findall(r'service_([a-z0-9_]+)\.html', html.read_text()))
+            missing = [s for s in linked if not (out / f"service_{s}.html").is_file()]
+            self.assertEqual(missing, [], f"dangling service links (404): {missing}")
 
 
 class TestReportRobustness(unittest.TestCase):
