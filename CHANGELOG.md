@@ -9,6 +9,14 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+### Fixed
+- `network/enum-neo4j.sh`: the gated-off "default-cred attempt skipped" note is emitted via `log()` (classifier-suppressed) instead of a scanned `.txt`, so it no longer grades as a false HIGH finding for a check that did not run. Refs: REVIEW-020 follow-up.
+- `network/enum-http.sh`: the Dell iDRAC probe now requires HTTP 200 + a real iDRAC body marker; it no longer matches the literal path "restgui" echoed back by a generic 404 page (ZooKeeper's Jetty AdminServer falsely flagged as iDRAC, seen live). Refs: REVIEW-020 follow-up.
+- `network/report.py`: dispatcher `=== <label> ===` section dividers echoed into probe-output evidence (e.g. enum-activemq `=== unauth GET / ===`) are treated as noise, so the keyword in the label no longer grades as a finding. Refs: REVIEW-020 follow-up.
+
+### Added
+- `docs/review/DISPATCHER-VALIDATION-MATRIX-10DEC2026.md`: the validation status of every `enum-*.sh` dispatcher (41 detection-proven via live container / GOAD / Linux host / protocol stub, 76/76 structurally contract-tested, with imageable-deferred and genuinely-infeasible — hardware/broadcast/licensing — services documented with reasons).
+
 ## [v0.35.3] — 2026-12-10
 
 ### Fixed
