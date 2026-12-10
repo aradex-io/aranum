@@ -116,6 +116,17 @@ class TestInferOS(unittest.TestCase):
         # relabelled Windows; previously this returned "unknown".
         self.assertEqual(le.infer_os({445}, ["Samba smbd 4.15"]), "linux")
 
+    def test_samba_with_microsoft_ds_service_is_linux(self):
+        # nmap labels the SMB service "microsoft-ds" on Samba hosts too; that
+        # "microsoft" substring must not win over the Samba product banner.
+        self.assertEqual(le.infer_os({445}, ["microsoft-ds", "Samba smbd 4.15"]),
+                         "linux")
+
+    def test_microsoft_product_without_windows_word_is_windows(self):
+        # The legitimate "microsoft" Windows signal is preserved: a Microsoft IIS
+        # / SQL banner (no literal "windows") still resolves to windows.
+        self.assertEqual(le.infer_os({80}, ["Microsoft IIS httpd 10.0"]), "windows")
+
     def test_unknown_when_no_signal(self):
         self.assertEqual(le.infer_os({8080}, ["nginx"]), "unknown")
 

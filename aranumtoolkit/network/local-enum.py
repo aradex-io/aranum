@@ -315,20 +315,20 @@ def infer_os(ports: set, products: list) -> str:
     Windows evidence when no product on the host names a non-Windows stack
     (Samba on 445, xrdp on 3389)."""
     text = " ".join(products)
+    # A positive non-Windows product banner (Samba, xrdp, a linux/ubuntu/... string)
+    # is checked FIRST and wins over the Windows signal: nmap labels the SMB service
+    # on 445 "microsoft-ds" on Samba hosts too, so both the "microsoft" substring and
+    # the 445 port are ambiguous — only the product distinguishes. Resolving a Samba
+    # host to linux (not unknown/windows) keeps it out of the explicit-Windows-
+    # transport promotion in plan_host, which would otherwise relabel it Windows
+    # (V-FINDING-1). See REVIEW-020.
+    if NOT_WINDOWS_PRODUCT.search(text):
+        return "linux"
     if re.search(r"windows|microsoft", text, re.I):
         return "windows"
-    non_windows = bool(NOT_WINDOWS_PRODUCT.search(text))
-    if not non_windows and ports & WIN_SIGNAL_PORTS:
+    if ports & WIN_SIGNAL_PORTS:
         return "windows"
     if 22 in ports:
-        return "linux"
-    # Positive non-Windows product evidence (Samba on 445, xrdp on 3389, an
-    # explicit linux/ubuntu/debian/... banner) resolves to linux even without an
-    # open SSH port. Returning "unknown" here let a Samba-only host be captured by
-    # the explicit-Windows-transport promotion in plan_host (V-FINDING-1) and
-    # permanently relabelled Windows; a host that announced a non-Windows stack is
-    # never that. See REVIEW-020.
-    if non_windows:
         return "linux"
     return "unknown"
 

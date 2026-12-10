@@ -30,7 +30,13 @@ from typing import Callable, Iterable, Optional, Sequence
 HERE = Path(__file__).resolve().parent
 LOCAL_ENUM = HERE / "local-enum.py"
 LOCKOUT_MODULE = HERE / "lockout.py"
-STATE_SCHEMA = "sweep-state-1"
+# sweep-state-2 narrowed ownership to a clean OK (REVIEW-020). A v0.35.0
+# "sweep-state-1" journal could persist a REMOTE_ERR attempt carrying an
+# owned_wave, which the current validator would otherwise reject as corrupt,
+# forcing a history-destroying --reset. _load migrates such a journal in place
+# (ownership recomputed from OK; attempts/reservations/lockout preserved).
+STATE_SCHEMA = "sweep-state-2"
+_MIGRATABLE_STATE_SCHEMAS = {"sweep-state-1"}
 SUMMARY_SCHEMA = "sweep-summary-1"
 # Ownership requires a POSITIVELY established authenticated enumeration: a clean
 # OK (the enum script ran to completion, which cannot happen without auth + code
@@ -398,13 +404,15 @@ def _host_records(inventory: dict) -> dict[str, Host]:
         if not record["ports"]:
             continue
         products = " ".join(record["products"])
-        if "windows" in products or "microsoft" in products:
-            os_name = "windows"
-        elif _NOT_WINDOWS_PRODUCT.search(products):
-            # Positive non-Windows banner (Samba on 445, xrdp, a linux/* string):
-            # must beat the SMB/exec or WinRM port signal, or a Samba-only Linux
-            # host is relabelled Windows and seeded a synthetic WinRM 5985 below.
+        if _NOT_WINDOWS_PRODUCT.search(products):
+            # Positive non-Windows banner (Samba on 445, xrdp, a linux/* string)
+            # checked FIRST: it must beat both the generic "microsoft-ds" SMB service
+            # name (which carries the "microsoft" substring) and the SMB/exec or
+            # WinRM port signal, or a Samba-only Linux host is relabelled Windows and
+            # seeded a synthetic WinRM 5985 below.
             os_name = "linux"
+        elif "windows" in products or "microsoft" in products:
+            os_name = "windows"
         elif "winrm" in record["ports"] or "exec" in record["ports"]:
             os_name = "windows"
         elif "ssh" in record["ports"]:
@@ -580,6 +588,50 @@ class SweepJournal:
         self.data["chain_count"] = len(attempts)
         self.data["last_hash"] = previous
 
+    @classmethod
+    def _migrate_legacy_ownership(cls, value: dict) -> None:
+        """Migrate a pre-REVIEW-020 journal to the current ownership predicate.
+
+        Verifies the stored append-only hash chain over the attempts exactly as
+        written (a tampered legacy journal is still rejected), then drops the
+        ownership marker from every attempt whose outcome is no longer an owned
+        outcome, recomputes the owned set from OK-only, re-seals the chain and
+        stamps the current schema. Attempt identities, reservation counts and
+        lockout history are preserved, so resume keeps its tried-cell and
+        lockout accounting instead of being forced through a lossy --reset.
+        """
+        attempts = value.get("attempts")
+        if not isinstance(attempts, list):
+            raise ValueError("bad attempts")
+        # 1) Verify integrity of the chain as stored.
+        previous = cls.CHAIN_ROOT
+        for entry in attempts:
+            if (not isinstance(entry, dict) or entry.get("prev") != previous
+                    or entry.get("self") != cls._entry_hash(entry)):
+                raise ValueError("broken legacy attempt hash chain")
+            previous = entry["self"]
+        if value.get("last_hash") != previous:
+            raise ValueError("legacy hash chain head mismatch")
+        # 2) Recompute ownership under the current predicate; drop stale markers.
+        owned: list = []
+        for entry in attempts:
+            if entry.get("outcome") in OWNED_OUTCOMES:
+                if entry.get("host") not in owned:
+                    owned.append(entry["host"])
+            else:
+                entry["owned_wave"] = None
+        value["owned"] = owned
+        value["schema"] = STATE_SCHEMA
+        # 3) Re-seal the append-only chain over the migrated entries.
+        previous = cls.CHAIN_ROOT
+        for entry in attempts:
+            entry["prev"] = previous
+            entry.pop("self", None)
+            entry["self"] = cls._entry_hash(entry)
+            previous = entry["self"]
+        value["chain_count"] = len(attempts)
+        value["last_hash"] = previous
+
     def _load(self) -> dict:
         try:
             value = json.loads(self.path.read_text(encoding="utf-8"))
@@ -588,8 +640,16 @@ class SweepJournal:
                 f"corrupt sweep journal {self.path}; pass --reset to start fresh"
             ) from exc
         try:
-            if not isinstance(value, dict) or value.get("schema") != STATE_SCHEMA:
+            schema = value.get("schema") if isinstance(value, dict) else None
+            if not isinstance(value, dict) or (
+                    schema != STATE_SCHEMA and schema not in _MIGRATABLE_STATE_SCHEMAS):
                 raise ValueError("bad schema")
+            if schema in _MIGRATABLE_STATE_SCHEMAS:
+                # Verify the legacy append-only chain (so a tampered journal is
+                # still rejected), then recompute ownership under the current
+                # OWNED_OUTCOMES and re-seal as the current schema. Attempts,
+                # reservations and lockout accounting are preserved untouched.
+                self._migrate_legacy_ownership(value)
             if (not isinstance(value.get("run_id"), str)
                     or re.fullmatch(r"[0-9a-f]{32}", value["run_id"]) is None):
                 raise ValueError("bad run id")

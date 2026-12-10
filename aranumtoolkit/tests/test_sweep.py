@@ -493,13 +493,106 @@ def test_samba_linux_host_is_not_classified_windows_or_seeded():
     """REVIEW-020: a Samba host (445/exec, non-Windows product, no SSH) must be
     classified linux, not Windows — so it never receives the synthetic WinRM 5985
     candidate. The SMB/445 port signal must not override a non-Windows banner."""
+    # Use service "microsoft-ds" (nmap's SMB service name on Samba hosts too): its
+    # "microsoft" substring must NOT win over the Samba product banner.
     inventory = {"entries": [
         {"ip": "10.0.0.7", "port": 445, "state": "open", "proto": "tcp",
-         "service": "netbios-ssn", "product": "Samba smbd 4.6.2"},
+         "service": "microsoft-ds", "product": "Samba smbd 4.6.2"},
     ]}
     host = SWEEP._host_records(inventory)["10.0.0.7"]
     assert host.os_name == "linux"
     assert "winrm" not in host.ports
+
+
+def _legacy_credential():
+    return SWEEP._make_credential(
+        user="administrator", auth_scope="domain", kind="password",
+        secret="Operator-Secret!", domain="essos.local")
+
+
+def _legacy_journal_value(cred=None):
+    """A structurally valid pre-REVIEW-020 sweep-state-1 journal: one OK attempt
+    and one REMOTE_ERR attempt that legacy semantics marked owned, with a correctly
+    sealed append-only chain and real credential identity."""
+    J = SWEEP.SweepJournal
+    cred = cred or _legacy_credential()
+    runid = "a" * 32
+
+    def seal(entry, prev):
+        entry["prev"] = prev
+        entry.pop("self", None)
+        entry["self"] = J._entry_hash(entry)
+        return entry
+
+    import hashlib as _hl
+
+    def attempt(host, outcome, owned_wave):
+        digest = _hl.sha256(json.dumps(
+            [cred.cred_id, host, "winrm"], separators=(",", ":")).encode()).hexdigest()[:24]
+        return {
+            "cred_id": cred.cred_id, "auth_scope": cred.auth_scope,
+            "account": cred.account, "host": host,
+            "transport": "winrm", "reserved": True, "outcome": outcome,
+            "failure_count": 0, "owned_wave": owned_wave, "wave": 1,
+            "artifact_dir": f"propagation/{runid}/wave-01/cell-{digest}",
+        }
+
+    a = seal(attempt("10.0.0.1", "OK", 1), J.CHAIN_ROOT)
+    b = seal(attempt("10.0.0.2", "REMOTE_ERR", 1), a["self"])  # legacy: REMOTE_ERR owned
+    return {
+        "schema": "sweep-state-1", "run_id": runid,
+        "owned": ["10.0.0.1", "10.0.0.2"],
+        "discovered": ["10.0.0.1", "10.0.0.2"],
+        "known_cred_ids": [], "propagated_cred_ids": [],
+        "attempts": [a, b], "chain_count": 2, "last_hash": b["self"],
+        "active_wave": None, "completed_waves": 1, "fixed_point": True,
+        "lockout_halted": [], "reservations_charged": 2,
+    }
+
+
+def test_legacy_journal_loads_and_migrates_through_strict_validation(tmp_path):
+    # End-to-end: a v0.35.0 journal on disk loads via SweepJournal (migration +
+    # full strict validation), resumes, and reports only the OK host as owned.
+    cred = _legacy_credential()
+    path = tmp_path / "sweep-state.json"
+    path.write_text(json.dumps(_legacy_journal_value(cred)), encoding="utf-8")
+    journal = SWEEP.SweepJournal(
+        path, discovered=["10.0.0.1", "10.0.0.2"], credentials={cred.cred_id: cred})
+    assert journal.resumed is True
+    assert journal.data["schema"] == "sweep-state-2"
+    assert journal.data["owned"] == ["10.0.0.1"]
+    assert len(journal.data["attempts"]) == 2          # history preserved
+    assert journal.data["reservations_charged"] == 2
+
+
+def test_legacy_sweep_state_1_ownership_is_migrated_not_rejected():
+    # REVIEW-020 resume regression: a v0.35.0 journal that owned a host via
+    # REMOTE_ERR must migrate (not be rejected), preserving attempts/reservations.
+    J = SWEEP.SweepJournal
+    value = _legacy_journal_value()
+    J._migrate_legacy_ownership(value)
+    assert value["schema"] == "sweep-state-2"
+    assert value["owned"] == ["10.0.0.1"]              # REMOTE_ERR host no longer owned
+    assert value["attempts"][1]["owned_wave"] is None  # stale ownership marker cleared
+    assert len(value["attempts"]) == 2                 # attempts preserved
+    assert value["reservations_charged"] == 2          # reservation history preserved
+    # the chain is correctly re-sealed over the migrated entries
+    prev = J.CHAIN_ROOT
+    for e in value["attempts"]:
+        assert e["prev"] == prev
+        assert e["self"] == J._entry_hash(e)
+        prev = e["self"]
+    assert value["last_hash"] == prev
+
+
+def test_legacy_journal_tamper_is_rejected_before_migration():
+    # Integrity is preserved across the migration: a tampered legacy chain is
+    # still rejected rather than silently re-sealed.
+    J = SWEEP.SweepJournal
+    value = _legacy_journal_value()
+    value["attempts"][0]["outcome"] = "AUTH_FAIL"  # mutate a hashed field, leave self
+    with pytest.raises(ValueError):
+        J._migrate_legacy_ownership(value)
 
 
 def test_ownership_requires_a_clean_ok_outcome():
