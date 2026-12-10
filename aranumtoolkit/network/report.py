@@ -972,6 +972,18 @@ def _classify(line: str, rules: "list[Rule]") -> "Rule | None":
 _SUPPRESS_MARKERS: tuple = (
     re.compile(r"^\s*\[-\]\s"),                            # _lib.sh miss  → [-] ...
     re.compile(r"^\s*\[\d{2}:\d{2}:\d{2}\]\s"),            # _lib.sh log   → [HH:MM:SS] ...
+    # V-FINDING-3: the dispatch runner's command journal (enum-unknown.sh
+    # `log_nmap_cmd` → _nmap_commands.log) echoes each command as
+    # "[<ISO-8601>] <label>: <args>" (e.g. "[2026-12-10T01:04:44-05:00] baseline:
+    # nmap ..."). That echoed command text can incidentally match a generic
+    # severity rule and surface as a false finding. Suppress only this exact
+    # command-journal shape: a full ISO-8601 timestamp followed by a bare
+    # `<label>:` word. The `<label>:` requirement keeps the marker from swallowing
+    # a genuine finding that merely carries an ISO timestamp — a real dispatcher
+    # finding leads with a `[!]`/`[+]`/`[-]` marker (e.g. "[<ISO>] [!] CRITICAL:"),
+    # which is not a `[\w-]+:` label and so is never matched here.
+    re.compile(r"^\s*\[\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}"
+               r"(?:[.,]\d+)?(?:Z|[+-]\d{2}:?\d{2})?\]\s+[\w-]+:\s"),  # dispatch runner command journal
     re.compile(r"^\S+\s+\S+\s+\d{1,5}\s+\S+\s+\[-\]\s"),   # NetExec       → PROTO host port name [-] ...
 )
 
