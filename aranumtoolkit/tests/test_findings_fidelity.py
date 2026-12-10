@@ -101,29 +101,41 @@ class TestGuardSuppressesMissLogFalsePositives(unittest.TestCase):
                 offenders.append((r["file"], r["line"], r["text"]))
         self.assertEqual(offenders, [], f"non-miss_ok survivors: {offenders}")
 
-    def test_v3_dispatch_runner_iso8601_command_echo_suppressed(self):
+    def test_v3_command_journal_excluded_from_walk(self):
         # V-FINDING-3: the dispatch runner writes each command to _nmap_commands.log
         # with a full ISO-8601 timestamp prefix. That echoed command text matched a
-        # generic severity rule and surfaced as a false HIGH finding (3 FPs live vs
-        # GOAD). The ISO-8601 runner-log marker must suppress it.
-        echo = ("[2026-12-10T01:04:44-05:00] baseline: timeout --kill-after=10 420s "
-                "nmap --unprivileged -sT -Pn -n -sV --version-all -sC -p 593,9389,49669 "
-                "192.168.56.11 -oN /out/x.txt")
-        self.assertIsNone(R._classify_line(echo, _RULES),
-                          "ISO-8601 dispatch runner command echo must be suppressed")
-        # UTC 'Z' form is covered too.
-        self.assertIsNone(
-            R._classify_line("[2026-12-10T01:04:44Z] run: nmap -sV 10.0.0.1", _RULES))
+        # generic severity rule and surfaced as false HIGH findings (3 FPs live vs
+        # GOAD). The journal is runner provenance, not finding text, so the walker
+        # must not scan it at all (file-scoped exclusion — never a line-shape rule
+        # that could also swallow a genuine finding).
+        self.assertIn("_nmap_commands.log", R._SKIP_SCAN_NAMES)
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            svc = out / "unknown"
+            (svc / "10.0.0.1_80").mkdir(parents=True)
+            # a real finding under a host dir ...
+            (svc / "10.0.0.1_80" / "nse.txt").write_text(
+                "UNAUTH Redis on 10.0.0.1\n")
+            # ... and the command journal directly under the service dir.
+            (svc / "_nmap_commands.log").write_text(
+                "[2026-12-10T01:04:44-05:00] baseline: timeout 420s nmap "
+                "--unprivileged -sT -Pn -sV 10.0.0.1\n")
+            findings = list(R.walk_findings(out, _RULES))
+            self.assertTrue(any("UNAUTH Redis" in f["line"] for f in findings),
+                            "real finding under host dir must survive")
+            self.assertFalse(any("baseline:" in f["line"] for f in findings),
+                             "command-journal echo must never become a finding")
 
-    def test_v3_real_finding_with_iso_timestamp_critical_floor_preserved(self):
-        # Forgiving-by-default: a genuinely critical-marked line is never dropped.
-        # A dispatcher critical finding keeps its [!]-style marker, not a bare
-        # command-journal <label>:, so real criticals are unaffected by the V-3
-        # marker -- even when they ALSO carry a full ISO-8601 timestamp prefix
-        # (the adversarial case the regex must not over-suppress).
+    def test_v3_real_finding_with_iso_timestamp_is_not_suppressed(self):
+        # The ISO-8601 marker was dropped in favour of the file exclusion, so a
+        # genuine finding carrying an ISO timestamp is classified normally — whether
+        # it leads with a [!]/[+] marker OR an unmarked severity word (the
+        # adversarial case a line-shape label regex would have over-suppressed).
         for line in ("[!] CRITICAL: UNAUTH Docker API on 10.0.0.5",
                      "UNAUTH Redis on 10.0.0.9", "admin:admin WORKS",
                      "[2026-12-10T01:04:44Z] [!] CRITICAL: UNAUTH Docker API",
+                     "[2026-12-10T01:04:44Z] CRITICAL: UNAUTH Docker API",
                      "[2026-12-10T01:04:44-05:00] [+] admin:admin WORKS"):
             g = R._classify_line(line, _RULES)
             self.assertIsNotNone(g, f"real finding suppressed: {line!r}")

@@ -909,6 +909,13 @@ _ANSI_RE = re.compile(r"(?:\x1b)?\[[0-9;]*m")
 # finding text. Line-scanning them double-counts against sibling .txt and lets the
 # broad LOW banner rule match JSON keys.
 _SKIP_SCAN_SUFFIXES = {".json", ".xml", ".pem"}
+# Command/metadata journals a walker must not scan for findings: they echo the
+# literal commands the dispatchers ran (e.g. enum-unknown.sh `log_nmap_cmd` →
+# `_nmap_commands.log`, lines like "[<ISO>] baseline: timeout … nmap …"). That
+# echoed command text can incidentally match a severity rule and surface as a
+# false finding. These are runner provenance, not finding evidence. See
+# REVIEW-020 / V-FINDING-3.
+_SKIP_SCAN_NAMES = {"_nmap_commands.log"}
 
 
 def _clean_line(line: str) -> str:
@@ -972,18 +979,12 @@ def _classify(line: str, rules: "list[Rule]") -> "Rule | None":
 _SUPPRESS_MARKERS: tuple = (
     re.compile(r"^\s*\[-\]\s"),                            # _lib.sh miss  → [-] ...
     re.compile(r"^\s*\[\d{2}:\d{2}:\d{2}\]\s"),            # _lib.sh log   → [HH:MM:SS] ...
-    # V-FINDING-3: the dispatch runner's command journal (enum-unknown.sh
-    # `log_nmap_cmd` → _nmap_commands.log) echoes each command as
-    # "[<ISO-8601>] <label>: <args>" (e.g. "[2026-12-10T01:04:44-05:00] baseline:
-    # nmap ..."). That echoed command text can incidentally match a generic
-    # severity rule and surface as a false finding. Suppress only this exact
-    # command-journal shape: a full ISO-8601 timestamp followed by a bare
-    # `<label>:` word. The `<label>:` requirement keeps the marker from swallowing
-    # a genuine finding that merely carries an ISO timestamp — a real dispatcher
-    # finding leads with a `[!]`/`[+]`/`[-]` marker (e.g. "[<ISO>] [!] CRITICAL:"),
-    # which is not a `[\w-]+:` label and so is never matched here.
-    re.compile(r"^\s*\[\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}"
-               r"(?:[.,]\d+)?(?:Z|[+-]\d{2}:?\d{2})?\]\s+[\w-]+:\s"),  # dispatch runner command journal
+    # V-FINDING-3: the dispatch runner's ISO-8601 command journal
+    # (`_nmap_commands.log`) is excluded from finding-walking at the source
+    # (_SKIP_SCAN_NAMES), which is file-scoped and cannot suppress a real finding.
+    # A line-shape marker here was dropped: requiring a `<label>:` after the
+    # timestamp still over-suppressed a genuine unmarked finding whose text begins
+    # with a severity word (e.g. "[<ISO>] CRITICAL: ..."). See REVIEW-020.
     re.compile(r"^\S+\s+\S+\s+\d{1,5}\s+\S+\s+\[-\]\s"),   # NetExec       → PROTO host port name [-] ...
 )
 
@@ -2608,6 +2609,8 @@ def walk_findings(out_dir: Path, rules, service_metadata: dict | None = None,
                 # the walker always claimed to do; the filter was missing.)
                 if fp.suffix.lower() in _SKIP_SCAN_SUFFIXES:
                     continue
+                if fp.name in _SKIP_SCAN_NAMES:
+                    continue
                 try:
                     text = fp.read_text(errors="replace")
                 except Exception:
@@ -2632,6 +2635,12 @@ def walk_findings(out_dir: Path, rules, service_metadata: dict | None = None,
         # Also scan top-level _dispatcher.log / _hints.txt / _findings.txt
         for top_fp in sorted(svc_dir.glob("_*")):
             if not top_fp.is_file():
+                continue
+            # Command/metadata journals (e.g. _nmap_commands.log) and structured
+            # artifacts are runner provenance, not finding text — their echoed
+            # commands can incidentally match a severity rule (V-FINDING-3).
+            if (top_fp.name in _SKIP_SCAN_NAMES
+                    or top_fp.suffix.lower() in _SKIP_SCAN_SUFFIXES):
                 continue
             try:
                 text = top_fp.read_text(errors="replace")
