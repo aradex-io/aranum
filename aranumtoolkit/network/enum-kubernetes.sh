@@ -59,11 +59,12 @@ while read -r target; do
     base="${scheme}://${h}:${port}"
     for ep in "${endpoints[@]}"; do
         safe=$(echo "$ep" | sed 's|[/?&=]|_|g')
-        code=$(curl -ksI "${AUTH[@]}" --connect-timeout 5 --max-time 10 \
-                    -o /dev/null -w '%{http_code}' "$base/$ep" 2>/dev/null)
-        [ "$code" = "000" ] && continue
-        curl -ks "${AUTH[@]}" --connect-timeout 5 --max-time 15 "$base/$ep" \
-            > "$out_dir/${safe}.json" 2>/dev/null || true
+        # GET, not HEAD: the kube-apiserver / kubelet REST APIs return 405 (or 401)
+        # for HEAD, so a HEAD status-gate would miss the anonymous-access findings
+        # below (code never equals 200). One GET captures the status and the body.
+        code=$(curl -ks "${AUTH[@]}" --connect-timeout 5 --max-time 15 \
+                    -o "$out_dir/${safe}.json" -w '%{http_code}' "$base/$ep" 2>/dev/null)
+        [ "$code" = "000" ] && { rm -f "$out_dir/${safe}.json"; continue; }
 
         case "$port:$code" in
             "8080:200")

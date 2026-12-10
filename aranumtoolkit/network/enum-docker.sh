@@ -39,12 +39,12 @@ while read -r target; do
     base="${scheme}://${h}:${port}"
 
     # ---------- /version + /info ----------
-    code=$(curl -ksI --connect-timeout 5 --max-time 10 \
-                -o /dev/null -w '%{http_code}' "$base/version" 2>/dev/null)
-    [ "$code" = "000" ] && continue
-
-    curl -ks --connect-timeout 5 --max-time 10 "$base/version" \
-        > "$out_dir/version.json" 2>/dev/null || true
+    # GET, not HEAD: the Docker Engine API returns 405 for HEAD on /version, so a
+    # HEAD status-gate would miss the UNAUTH-daemon CRITICAL below (code never
+    # equals 200). One GET captures the status code and the body.
+    code=$(curl -ks --connect-timeout 5 --max-time 10 \
+                -o "$out_dir/version.json" -w '%{http_code}' "$base/version" 2>/dev/null)
+    [ "$code" = "000" ] && { rm -f "$out_dir/version.json"; continue; }
     curl -ks --connect-timeout 5 --max-time 10 "$base/info" \
         > "$out_dir/info.json" 2>/dev/null || true
     curl -ks --connect-timeout 5 --max-time 10 "$base/_ping" \

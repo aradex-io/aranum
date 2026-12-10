@@ -24,9 +24,13 @@ while read -r target; do
     if have curl; then
         for scheme in http https; do
             base="${scheme}://${h}:${port}"
-            code=$(curl -ksI --connect-timeout 5 --max-time 10 \
-                        -o /dev/null -w '%{http_code}' "$base/varz" 2>/dev/null)
-            [ "$code" = "000" ] && continue
+            # GET, not HEAD: the NATS monitoring endpoints answer GET only and
+            # return 405 for HEAD, so a HEAD status-gate would miss the INFO/banner
+            # findings below. One GET captures the status and the body.
+            code=$(curl -ks --connect-timeout 5 --max-time 10 \
+                        -o "$out_dir/varz_${scheme}.json" -w '%{http_code}' \
+                        "$base/varz" 2>/dev/null)
+            [ "$code" = "000" ] && { rm -f "$out_dir/varz_${scheme}.json"; continue; }
             if [ "$code" = "200" ]; then
                 for ep in varz connz routez subsz; do
                     curl -ks --connect-timeout 5 --max-time 10 "$base/$ep" \

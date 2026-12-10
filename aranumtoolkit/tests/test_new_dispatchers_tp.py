@@ -84,7 +84,8 @@ class TestNewDispatcherTruePositives(unittest.TestCase):
         # HEAD=405 / GET=200 on _cluster/state and _cat/indices.
         routes = {
             "/_cluster/state": (200, b'{"cluster_name":"docker-cluster"}'),
-            "/_cat/indices?v": (200, b"health status index\n"),
+            # dispatcher now requests _cat/indices?format=json (prefix match)
+            "/_cat/indices": (200, b'[{"index":"critical-logs","status":"open"}]'),
             "/_cluster/health": (200, b'{"status":"green"}'),
             "/": (200, b'{"version":{"number":"8.11.3"}}'),
         }
@@ -95,6 +96,54 @@ class TestNewDispatcherTruePositives(unittest.TestCase):
             srv.shutdown()
         self.assertIn("UNAUTH", out, out)
         self.assertIn("_cluster/state", out, out)
+
+    # REVIEW-020 follow-up: these REST/JSON services answer GET but return 405 for
+    # HEAD, so a HEAD status-gate missed them (confirmed live: etcd /version
+    # HEAD=405/GET=200). The _Stub implements do_GET only (HEAD -> 501), so each
+    # passes ONLY if the dispatcher probes with GET.
+    def test_etcd_unauth_detected_via_get_not_head(self):
+        routes = {
+            "/version": (200, b'{"etcdserver":"3.5.12","etcdcluster":"3.5.0"}'),
+            "/v2/keys/?recursive=true": (200, b'{"action":"get","node":{"key":"/","dir":true}}'),
+            "/v2/keys": (200, b'{"action":"get","node":{"key":"/","dir":true}}'),
+        }
+        srv, port = _serve(routes)
+        try:
+            out = self._run_dispatcher("enum-etcd.sh", port)
+        finally:
+            srv.shutdown()
+        self.assertIn("etcd v2 unauth read", out, out)
+
+    def test_docker_daemon_detected_via_get_not_head(self):
+        routes = {"/version": (200, b'{"Version":"24.0.7","ApiVersion":"1.43","Os":"linux"}')}
+        srv, port = _serve(routes)
+        try:
+            out = self._run_dispatcher("enum-docker.sh", port)
+        finally:
+            srv.shutdown()
+        self.assertIn("Docker daemon", out, out)
+
+    def test_nats_detected_via_get_not_head(self):
+        routes = {"/varz": (200, b'{"server_id":"NABC","version":"2.10.7","port":4222}')}
+        srv, port = _serve(routes)
+        try:
+            out = self._run_dispatcher("enum-nats.sh", port)
+        finally:
+            srv.shutdown()
+        self.assertIn("NATS", out, out)
+
+    def test_couchdb_admin_party_detected_via_get_not_head(self):
+        routes = {
+            "/": (200, b'{"couchdb":"Welcome","version":"3.3.3"}'),
+            "/_all_dbs": (200, b'["_replicator","_users","secrets"]'),
+        }
+        srv, port = _serve(routes)
+        try:
+            out = self._run_dispatcher("enum-couchdb.sh", port)
+        finally:
+            srv.shutdown()
+        self.assertIn("UNAUTH", out, out)
+        self.assertIn("admin party", out, out)
 
 
 if __name__ == "__main__":

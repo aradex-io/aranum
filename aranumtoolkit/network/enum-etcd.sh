@@ -29,13 +29,18 @@ while read -r target; do
     for scheme in http https; do
         base="${scheme}://${h}:${port}"
         # ---------- version ----------
-        code=$(curl -ksI --connect-timeout 5 --max-time 10 \
-                    -o /dev/null -w '%{http_code}' "$base/version" 2>/dev/null)
-        [ "$code" = "000" ] && continue
+        # GET, not HEAD: etcd's HTTP gateway returns 405 for HEAD on /version
+        # (confirmed live: HEAD=405/GET=200), so a HEAD status-gate would skip the
+        # whole probe — including the v2-keys unauth-read CRITICAL below — on a
+        # reachable cluster. One GET captures the status and the body.
+        code=$(curl -ks --connect-timeout 5 --max-time 10 \
+                    -o "$out_dir/version_${scheme}.json" -w '%{http_code}' \
+                    "$base/version" 2>/dev/null)
+        if [ "$code" = "000" ] || [ "$code" != "200" ]; then
+            rm -f "$out_dir/version_${scheme}.json"
+            continue
+        fi
         if [ "$code" = "200" ]; then
-            curl -ks --connect-timeout 5 --max-time 10 "$base/version" \
-                > "$out_dir/version_${scheme}.json" 2>/dev/null || true
-
             # ---------- v2 keys (legacy etcd v2 API) ----------
             curl -ks --connect-timeout 5 --max-time 15 \
                 "$base/v2/keys/?recursive=true" \
