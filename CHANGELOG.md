@@ -9,6 +9,11 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+### Fixed
+- `network/report.py`: dispatcher operator-guidance in `_hints.txt` is no longer graded as findings. ~66 dispatchers append follow-up GUIDANCE to a top-level `_hints.txt` ("<service> follow-ups:" heredocs / `echo "Hint: …"`), e.g. "* CORS reflection — see cors_*.txt; … critical", "* JWTs found … alg=none", "* CVE-2022-0543 … unauth RCE". The report walker line-scanned that text and its keywords matched severity rules, so descriptions of what to CHECK graded as what was FOUND — a false CRITICAL (CORS) on a default nginx, 17 of 21 findings false in the docker dispatcher sweep. `_hints.txt` is guidance-only (dispatchers emit real findings to STDOUT via `_lib.sh` `crit()/hit()/miss()/err()` → `_dispatcher.log`), so it is added to `_SKIP_SCAN_NAMES` alongside `_nmap_commands.log`. Real detections (target-bearing, from `_dispatcher.log`/`_findings.txt`/service dirs) are unaffected. Found via live docker service-dispatcher validation. Refs: REVIEW-020 follow-up.
+- `network/enum-{elastic,etcd,docker,kubernetes,nats,couchdb}.sh`: REST/JSON service dispatchers now gate their findings on a GET status, not a HEAD one. These APIs return 405 for HEAD while GET returns 200 (confirmed live: Elasticsearch and etcd both HEAD=405/GET=200), so the HEAD status-gate silently missed reachable/unauthenticated services — e.g. unauth Elasticsearch (`_cluster/state`), unauth etcd (`/v2/keys` + `/metrics`), and the unauth-Docker-daemon host-RCE CRITICAL. Each dispatcher now issues one GET that captures the status code and the body, dropping the artifact on a non-200. Found + proven live via docker containers (the fixed dispatchers emit the UNAUTH findings they previously missed). Refs: REVIEW-020 follow-up.
+- `network/enum-elastic.sh`: Elasticsearch probe response bodies are saved as `.json` (requesting `?format=json` from the `_cat` endpoints), so the report walker suffix-excludes them from line-scanning. The bodies carry operator-controlled names — an index literally named `critical-logs`/`unauth-events` would otherwise match the generic CRITICAL/UNAUTH rules and surface a false finding (independent of auth state). The real UNAUTH detection is a marker on `_dispatcher.log`, unaffected. Refs: REVIEW-020 follow-up.
+
 ## [v0.35.2] — 2026-12-10
 
 ### Fixed
