@@ -375,8 +375,10 @@ if [ "$WITH_POSTURE" = 1 ] || [ "$WITH_BATTERY" = 1 ]; then
                 append_battery_segment "$battery_script"
             done
         fi
-        # The composed payload's exit status must reflect that the battery RAN to
-        # completion (code execution succeeded) — not a collector's own exit code.
+        # The composed payload's exit status must reflect that the posture/battery
+        # payload RAN to completion (code execution succeeded) — not any collector's
+        # own exit code. (Applies to both compositions; posture already exits 0, so
+        # this is the robust, consistent "ran to completion" contract.)
         # Several standalone collectors signal findings through their exit status
         # (e.g. password-scrape exits 1 when it scrapes any secret); as the last
         # command in the payload that would otherwise become the whole payload's
