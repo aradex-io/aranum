@@ -158,6 +158,30 @@ class TestGuardSuppressesMissLogFalsePositives(unittest.TestCase):
                     for f in findings),
                 "operator follow-up guidance must never become a finding")
 
+    def test_json_evidence_body_content_is_not_graded(self):
+        # REVIEW-020 follow-up: dispatcher response BODIES are operator-controlled
+        # data (e.g. an Elasticsearch _cat/indices row for an index literally named
+        # "critical-logs"/"unauth-events"). They are saved with machine-readable
+        # suffixes (.json) so the walker never line-scans their CONTENT — else the
+        # index NAME would match the generic CRITICAL/UNAUTH rules and surface a
+        # false finding. The real detection is a marker in _dispatcher.log.
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            svc = out / "elastic"
+            (svc / "http_10.0.0.1_9200").mkdir(parents=True)
+            (svc / "http_10.0.0.1_9200" / "_cat_indices_format_json.json").write_text(
+                '[{"health":"green","status":"open","index":"critical-logs"},'
+                '{"status":"open","index":"unauth-events"}]\n')
+            (svc / "_dispatcher.log").write_text(
+                "[+] UNAUTH http://10.0.0.1:9200 -> _cluster/state\n")
+            findings = list(R.walk_findings(out, _RULES))
+            self.assertTrue(any("UNAUTH" in f["line"] for f in findings),
+                            "the real _dispatcher.log UNAUTH detection must survive")
+            self.assertFalse(
+                any(f["severity"] == "critical" for f in findings),
+                "an operator-controlled index name must not grade as a finding")
+
     def test_v3_real_finding_with_iso_timestamp_is_not_suppressed(self):
         # The ISO-8601 marker was dropped in favour of the file exclusion, so a
         # genuine finding carrying an ISO timestamp is classified normally — whether

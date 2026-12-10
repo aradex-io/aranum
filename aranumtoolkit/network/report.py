@@ -915,7 +915,7 @@ _SKIP_SCAN_SUFFIXES = {".json", ".xml", ".pem"}
 #   _nmap_commands.log — the dispatch runner's command journal (enum-unknown.sh
 #     `log_nmap_cmd`: "[<ISO>] baseline: timeout … nmap …"). See V-FINDING-3.
 #   _hints.txt — operator hints/follow-up GUIDANCE only. Dispatchers emit real
-#     findings to STDOUT via _lib.sh crit()/hit()/warn()/err() ([!!]/[+]/[-]
+#     findings to STDOUT via _lib.sh crit()/hit()/miss()/err() ([!!]/[+]/[-]/[!]
 #     markers), captured to `_dispatcher.log`; `_hints.txt` is written solely by
 #     `echo "Hint: …"` and "<service> follow-ups:" heredocs (~66 dispatchers),
 #     e.g. "* CORS reflection — see cors_*.txt; … critical", "* JWTs found …
