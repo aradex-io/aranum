@@ -741,6 +741,25 @@ def plan_host(spec: HostSpec, cred: Cred, allowed: set, win_exec: Optional[str],
     hp = HostPlan(spec, cred)
     host_via = spec.via if spec.via is not None else set(PATHWAYS)
     osn = spec.os
+    # V-FINDING-1: a plain-IP target has os=unknown, whose ladder is ssh-only, so
+    # an explicit Windows-only --transport (winrm/exec, with ssh dropped) is never
+    # tried and the host is skipped as "no-pathway". When the operator has
+    # explicitly selected only Windows pathways, treat an unknown-OS host as
+    # windows so the selected transport runs. execute_plans has no runtime pathway
+    # fallback (it routes a host by its FIRST pathway), so the Windows transport
+    # must be the claiming pathway -- appending winrm after ssh would let a dead
+    # ssh pathway swallow the host. Scoped to the unambiguous case: ssh not
+    # selected AND winrm/exec selected (auto mode keeps ssh, so is unaffected).
+    os_assumed_windows = (
+        osn == "unknown" and "ssh" not in allowed and bool({"winrm", "exec"} & allowed)
+    )
+    if os_assumed_windows:
+        osn = "windows"
+        # Persist the promotion to the spec: execute_plans() otherwise re-resolves
+        # an os=unknown host by SSH banner and, on an unreadable banner (a WinRM/
+        # exec-only Windows host has no SSH), assumes linux and routes it to the
+        # linux engine -- silently overriding this explicit Windows-only transport.
+        spec.os = "windows"
     ladder = ["winrm", "ssh", "exec"] if osn == "windows" else ["ssh"]
     reasons = []
     for pw in ladder:
@@ -791,6 +810,8 @@ def plan_host(spec: HostSpec, cred: Cred, allowed: set, win_exec: Optional[str],
         note = f"user={cred.user} auth={cred.auth_label()}"
         if osn == "unknown":
             note += " os=resolve-by-ssh-banner"
+        elif os_assumed_windows:
+            note += " os=assumed-windows(explicit --transport)"
         hp.rows.append(PlanRow(spec.host, osn, pw, "full", engine, note))
     offered_desktop = sorted(host_via & set(DESKTOP))
     if not hp.pathways:

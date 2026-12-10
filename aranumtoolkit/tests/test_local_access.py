@@ -295,6 +295,41 @@ class TestPlanHost(unittest.TestCase):
         hp = le.plan_host(spec, le.Cred(), {"ssh"}, None, None)
         self.assertEqual(hp.skip, "no-credentials")
 
+    def test_v1_unknown_os_promoted_to_windows_for_explicit_winrm(self):
+        # V-FINDING-1: a plain-IP target (os=unknown) with an explicit Windows-only
+        # --transport (winrm, ssh dropped) must be attempted over winrm, not
+        # skipped as "no-pathway".
+        spec = le.HostSpec(host="192.0.2.50", os="unknown")
+        cred = le.Cred(user="admin", password="pw")
+        hp = le.plan_host(spec, cred, {"winrm"}, None, None)
+        rows = [r.line() for r in hp.rows]
+        self.assertIn("winrm", hp.pathways)
+        self.assertTrue(any(
+            r.startswith("PLAN|192.0.2.50|windows|winrm|full|bulk-enum-windows.py|")
+            and "os=assumed-windows" in r for r in rows))
+
+    def test_v1_promotion_persists_to_spec_os_for_execution_routing(self):
+        # V-FINDING-1 execution-routing guard: the promotion must write back to
+        # spec.os, not just a local var. execute_plans() re-resolves an os=unknown
+        # host by SSH banner and, on an unreadable banner, assumes linux — which
+        # would silently override the explicit Windows-only transport. Pinning
+        # spec.os prevents that re-resolution.
+        spec = le.HostSpec(host="192.0.2.52", os="unknown")
+        cred = le.Cred(user="admin", password="pw")
+        le.plan_host(spec, cred, {"winrm"}, None, None)
+        self.assertEqual(spec.os, "windows")
+
+    def test_v1_unknown_os_not_promoted_in_auto_mode(self):
+        # Control: auto mode keeps ssh in `allowed`, so os stays unknown and the
+        # host resolves OS by the SSH banner (unchanged pre-fix behavior).
+        spec = le.HostSpec(host="192.0.2.51", os="unknown")
+        cred = le.Cred(user="admin", password="pw")
+        hp = le.plan_host(spec, cred, {"ssh", "winrm"}, None, None)
+        rows = [r.line() for r in hp.rows]
+        self.assertNotIn("winrm", hp.pathways)
+        self.assertTrue(any("|unknown|ssh|full|" in r and "os=resolve-by-ssh-banner" in r
+                            for r in rows))
+
 
 # --------------------------------------------------------------- resolve_allowed
 class TestResolveAllowed(unittest.TestCase):
