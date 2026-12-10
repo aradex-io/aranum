@@ -126,3 +126,11 @@ Verdict: Gaps 1 & 2 **NOT-CLOSED** — two more real edges the round-3 fixes mis
 - **Gap 2 — Windows false-demotion:** a genuine Windows host (`Microsoft Windows Server 2022`) running `Red Hat JBoss EAP` was demoted to Linux because `red hat` is in the non-Windows regex. **Fix:** OS evidence is now graded strongest-first in both paths — literal `windows` wins; `samba`/`xrdp` (non-Windows servers) outrank `microsoft-ds`; a bare `microsoft` is Windows; generic OS/distro tokens decide last. Samba→linux and IIS→windows controls still hold; the JBoss-on-Windows case is now windows + seeded.
 
 Full regression after round 4: **808 passed, 1 skipped, 126 subtests.** A round-5 focused re-review of the Gap 1 + Gap 2 resolutions is in progress before the v0.35.1 cut.
+
+### Independent re-review round 5 (Daybreak Blue) + resolutions — 10DEC
+Verdict: Gap 2 **release-blocking**, Gap 1 **low-severity**. Both resolved:
+
+- **Gap 2 (release-blocking — Windows false-PROMOTION, the mirror of round-4's demotion):** a Linux host running Microsoft SQL Server (`OpenSSH Ubuntu Linux` + `Microsoft SQL Server 2022`) was promoted to Windows because a bare `microsoft` app token was graded above explicit Linux OS tokens → routed to the Windows engine (local) / WinRM-seeded (sweep). **Fix:** reorder both classifiers so an explicit non-Windows OS banner outranks a bare `microsoft` app banner (while a literal `windows` still wins outright). The rule is now symmetric — an OS banner beats a cross-platform app banner in either direction. Test: Linux+MSSQL → linux (+ control: Windows+JBoss → windows).
+- **Gap 1 (low operational severity — the reviewer's own grading; migration recomputes safe state, never creates ownership, so no false ownership):** closed anyway — migration now rejects a legacy `owned_wave` that is not `None`-or-a-positive-int-equal-to-`wave`, and a top-level `owned` that is not a list of strings, both *before* the ownership recompute, so a malformed journal is rejected rather than laundered. Fixed a weak sort test (now genuinely out-of-order).
+
+Full regression after round 5: **812 passed, 1 skipped, 126 subtests.** A round-6 confirmation re-review is in progress; v0.35.1 ships on GO or negligible-only findings.
