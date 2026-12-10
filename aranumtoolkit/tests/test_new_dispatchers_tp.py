@@ -114,6 +114,20 @@ class TestNewDispatcherTruePositives(unittest.TestCase):
             srv.shutdown()
         self.assertIn("etcd v2 unauth read", out, out)
 
+    def test_etcd_v2_disabled_does_not_false_positive(self):
+        # REVIEW-020 follow-up: etcd 3.5 defaults --enable-v2=false (removed in
+        # 3.6), so /v2/keys answers HTTP 404 "404 page not found" — a non-empty
+        # body with no auth phrase. Requiring 200 + the etcd v2 JSON envelope must
+        # keep that from falsely reporting "etcd v2 unauth read". /version is 200
+        # (reachable); /v2/keys has no route -> stub 404.
+        routes = {"/version": (200, b'{"etcdserver":"3.5.12"}')}
+        srv, port = _serve(routes)
+        try:
+            out = self._run_dispatcher("enum-etcd.sh", port)
+        finally:
+            srv.shutdown()
+        self.assertNotIn("etcd v2 unauth read", out, out)
+
     def test_docker_daemon_detected_via_get_not_head(self):
         routes = {"/version": (200, b'{"Version":"24.0.7","ApiVersion":"1.43","Os":"linux"}')}
         srv, port = _serve(routes)
