@@ -9,6 +9,8 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.35.2] — 2026-12-10
+
 ### Fixed
 - `network/bulk-enum-linux.sh`: the composed `--with-posture`/`--with-battery` payload now ends with an explicit `exit 0`, so its status reflects that the battery ran to completion (code execution succeeded) rather than a collector's own finding-signal exit code. The last battery segment (`password-scrape`) exits 1 when it scrapes any secret; as the payload's final command that became the whole payload's rc, which the SSH transport classified `REMOTE_ERR` — a misleading status for `aranum local`, and under `sweep --propagate --with-battery` it meant a Linux host with any findable secret was never owned (ownership requires a clean `OK`), the Linux mirror of the V-FINDING-8 Windows blinding. Per-collector findings remain in the output and the harvest FD; a genuine mid-payload crash still yields a non-zero rc. Proven live vs a docker Ubuntu 22.04 target (status `OK`, 43 `LIN-` posture checks + privesc + 187 harvested records preserved). Refs: REVIEW-020 follow-up.
 
