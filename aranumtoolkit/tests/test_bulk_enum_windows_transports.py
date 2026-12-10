@@ -52,6 +52,7 @@ def _args(**overrides) -> argparse.Namespace:
     base = dict(
         password=None, key=None, auth="ntlm", tls=False, connect_timeout=10,
         ssh_port=22, output="/tmp/does-not-matter", use_smb_admin=False,
+        winrm_stage=False,
         script=str(W.DEFAULT_SCRIPT),
     )
     base.update(overrides)

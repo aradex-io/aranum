@@ -23,18 +23,35 @@ verdicts via `report.py`. The transport must respect CLAUDE.md §9 invariants
 
 ## Decisions
 
-### D1 — WinRM (`pywinrm`) is the default and only transport
+### D1 — WinRM (`pywinrm`) is the default transport; large payload writes are gated
 
-**Decision:** `aranumtoolkit/network/bulk-enum-windows.py` connects via WinRM (port 5985 HTTP
-or 5986 HTTPS) using the `pywinrm` Python package. The remote script is sent
-inside an `Invoke-Command -ScriptBlock { ... }`-equivalent payload and stdout
-streams back over the same WinRM session.
+**Decision (amended 2026-12-10 after live GOAD validation):**
+`aranumtoolkit/network/bulk-enum-windows.py` connects via WinRM (port 5985 HTTP
+or 5986 HTTPS) using `pywinrm`. A script that fits the conservative 7,500-character
+single-command budget uses `powershell -EncodedCommand`. A larger script fails
+closed unless the operator explicitly passes `--winrm-stage`, with this exact
+guidance: `full posture over winrm requires --winrm-stage (writes+removes a
+transient target temp file)`.
+
+With consent, aranum generates a local random 16-hex leaf name, exclusively
+creates `$env:TEMP\aranum-<16hex>.ps1` with `FileMode.CreateNew`, appends the
+UTF-8 script as independently decoded base64 slices whose commands stay below
+the budget, and executes it via `powershell -File`. A `finally` always attempts
+`Remove-Item -Force -ErrorAction SilentlyContinue` and verifies absence with
+`Test-Path`, including when command output polling raises. `_meta.json` records
+`transient_target_file_used` and a human-readable `transport_note`.
+
+Live validation rejected both formerly assumed no-disk large-payload routes:
+WinRS still crossed cmd.exe's ~8,191-character limit despite
+`skip_cmd_shell`, and WSMan stdin to `powershell -Command -` deadlocked for the
+full payload. Neither is retained as a fallback.
 
 **Reason:**
-1. **Symmetric to ADR-002 D1.** Like SSH stdin-pipe, WinRM PSRP keeps the
-   script in the remote process's memory — `Invoke-Command -ScriptBlock`
-   never writes the script to disk on the target. Same OPSEC property:
-   no on-disk forensic trail, no AV/EDR signature target on disk.
+1. **Fail closed at the real transport ceiling.** Small payloads remain
+   command-only. The full posture payload cannot be carried without a target
+   write, so no write occurs unless the operator supplies the dedicated gate.
+   The randomized transient file is a documented CLAUDE.md §9 exception, like
+   the separately gated exec tier, and is not described as memory-only.
 2. **One protocol, one set of failure modes.** Operators who run
    `bulk-enum-linux.sh` already understand the SSH-fails-cleanly model;
    WinRM with `pywinrm` gives them the same shape. SMB+wmiexec, RDP+xfreerdp,
@@ -85,7 +102,7 @@ $OUT/
   <host>/
     winenum.txt        # raw stdout from Invoke-PrivEscEnum.ps1
     winenum.err        # WinRM faults + script warnings
-    _meta.json         # rc, timing, transport (winrm|smb-admin), session details
+    _meta.json         # rc, timing, transport, transient-file use, session details
     .done              # rc=0 marker for --resume
 ```
 
@@ -154,11 +171,13 @@ sending a hashed cred to a different listener than the operator intended.
 ticket cache, the proxy chain, and the listener configuration. We expose
 the choice and refuse on auth failure rather than silently retrying.
 
-### D8 — Read-only by default; gate flag vocabulary already covers it
+### D8 — Read-only collection; target writes require explicit transport consent
 
 **Decision:** bulk-enum-windows runs `Invoke-PrivEscEnum.ps1` only. The
-script is enumeration-only (verified by the G.8 audit). No write
-operations on the target beyond the WinRM session's own logging.
+script is enumeration-only (verified by the G.8 audit). Small WinRM commands
+and SSH do not stage the payload. The full WinRM posture payload requires
+`--winrm-stage`, the explicit §9 transient-write gate defined in D1. Without
+that gate it is refused before a WinRM session or target write is opened.
 
 If the operator wants to ship something OTHER than `Invoke-PrivEscEnum.ps1`
 they pass `--script PATH` — but the operator-supplied script falls
@@ -178,7 +197,10 @@ own gates per G.8.
 on Fedora Linux with no domain-joined Windows hosts available for testing.
 The bulk-enum-windows orchestrator's transport layer has been validated by:
 
-1. Unit tests with `pywinrm` mocked at the `Session.run_ps` level.
+1. Unit tests with `pywinrm` mocked at the low-level `Session.protocol` boundary,
+   including exclusive randomized creation, bounded base64 appends, `-File`
+   execution, V-6 operation-timeout re-polling, fail-closed consent, and cleanup
+   attempts when output collection raises.
 2. Synthetic `Invoke-PrivEscEnum.ps1` output as report.py fixtures.
 3. `--dry-run` end-to-end (no actual WinRM connections).
 

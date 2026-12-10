@@ -3,17 +3,19 @@
 
 Per ADR-003 'WHAT THIS ADR DOES NOT VALIDATE': this codebase ships with no
 real Windows host for CI. These tests therefore mock pywinrm at the
-`Session.run_ps` boundary and validate everything the orchestrator does
-*outside* the WinRM transport (target parsing, IPv6 bracketing, output
-layout, dry-run, --throttle precedence, arg-validation refusals, per-host
-file writes).
+`Session.protocol` boundary and validate gated temp-file staging plus everything
+the orchestrator does outside the live WinRM transport (target parsing, IPv6
+bracketing, output layout, dry-run, --throttle precedence, arg-validation
+refusals, per-host file writes).
 
 Run with: python3 -m unittest tests.test_bulk_enum_windows
 """
 from __future__ import annotations
 
+import base64
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -64,6 +66,11 @@ class TestParseSpec(unittest.TestCase):
         t = W.parse_spec("svc@srv1:5986", "alice", 5985)
         self.assertEqual((t.user, t.host, t.port), ("svc", "srv1", 5986))
 
+    def test_upn_user_does_not_change_target_host(self):
+        t = W.parse_spec("administrator@essos.local@192.0.2.23", "alice", 5985)
+        self.assertEqual((t.user, t.host, t.port),
+                         ("administrator@essos.local", "192.0.2.23", 5985))
+
     def test_ipv6_bracketed_no_port(self):
         t = W.parse_spec("[2001:db8::1]", "alice", 5985)
         self.assertEqual((t.user, t.host, t.port), ("alice", "2001:db8::1", 5985))
@@ -97,10 +104,7 @@ class TestWinRMEndpoint(unittest.TestCase):
             def __init__(self, endpoint, **kwargs):
                 captured["endpoint"] = endpoint
                 captured["kwargs"] = kwargs
-            def run_ps(self, script):
-                r = mock.Mock(); r.status_code = 0
-                r.std_out = b"PROBE_OK"; r.std_err = b""
-                return r
+                self.protocol = _StubProtocol(stdout=b"PROBE_OK")
         with mock.patch.object(W, "HAS_PYWINRM", True), \
              mock.patch("winrm.Session", FakeSession):
             W._winrm_run(target, "probe", password="pw", auth="ntlm",
@@ -121,6 +125,266 @@ class TestWinRMEndpoint(unittest.TestCase):
         t = W.Target("u", "win1.corp", 5986, "u@win1.corp:5986")
         self.assertEqual(self._capture_endpoint(t, tls=True),
                          "https://win1.corp:5986/wsman")
+
+
+class _StubProtocol:
+    """Minimal pywinrm Protocol double used by the hermetic transport tests."""
+
+    def __init__(self, *, stdout=b"", stderr=b"", rc=0):
+        self.stdout = stdout
+        self.stderr = stderr
+        self.rc = rc
+        self.calls = []
+
+    def open_shell(self, **kwargs):
+        self.calls.append(("open_shell", kwargs))
+        return "shell-1"
+
+    def run_command(self, shell_id, command, arguments=(), **kwargs):
+        self.calls.append(("run_command", shell_id, command, tuple(arguments), kwargs))
+        return "command-1"
+
+    def get_command_output(self, shell_id, command_id):
+        self.calls.append(("output", shell_id, command_id))
+        return self.stdout, self.stderr, self.rc
+
+    def cleanup_command(self, shell_id, command_id):
+        self.calls.append(("cleanup", shell_id, command_id))
+
+    def close_shell(self, shell_id):
+        self.calls.append(("close", shell_id))
+
+
+class TestWinRMTransport(unittest.TestCase):
+    def test_ntlm_bare_user_is_qualified_by_explicit_domain(self):
+        captured = {}
+
+        class FakeSession:
+            def __init__(self, endpoint, **kwargs):
+                captured["endpoint"] = endpoint
+                captured["auth"] = kwargs["auth"]
+                self.protocol = _StubProtocol(stdout=b"ok")
+
+        target = W.Target("administrator", "192.0.2.23", 5985,
+                          "administrator@192.0.2.23")
+        args = mock.Mock(password="pw", auth="ntlm", tls=False, connect_timeout=10,
+                         domain="essos.local", auth_scope="domain", local_auth=False)
+        with mock.patch.object(W, "HAS_PYWINRM", True), \
+             mock.patch.object(W, "winrm", mock.Mock(Session=FakeSession), create=True):
+            result = W.WinRMTransport().run(target, "Write-Output ok", args)
+
+        self.assertEqual(result.rc, 0)
+        self.assertEqual(captured["auth"], ("administrator@essos.local", "pw"))
+
+    def test_ntlm_preserves_explicit_qualified_principals(self):
+        self.assertEqual(
+            W._winrm_principal("administrator", domain="essos.local"),
+            "administrator@essos.local",
+        )
+        self.assertEqual(
+            W._winrm_principal("administrator@essos.local", domain="other.local",
+                               auth_scope="domain"),
+            "administrator@essos.local",
+        )
+        self.assertEqual(
+            W._winrm_principal(r"ESSOS\administrator", domain="other.local",
+                               auth_scope="domain"),
+            r"ESSOS\administrator",
+        )
+
+    def test_ntlm_explicit_local_scope_keeps_bare_user(self):
+        self.assertEqual(
+            W._winrm_principal("administrator", domain="essos.local",
+                               auth_scope="local"),
+            "administrator",
+        )
+
+    def test_full_posture_requires_staging(self):
+        payload = W.build_posture_payload(
+            W.DEFAULT_SCRIPT.read_text(encoding="utf-8"),
+            W.POSTURE_SCRIPT.read_text(encoding="utf-8"),
+            ad=True,
+        )
+        session = mock.Mock(side_effect=AssertionError("fail-closed path opened a session"))
+        target = W.Target("u", "10.0.0.5", 5985, "u@10.0.0.5")
+        with mock.patch.object(W, "HAS_PYWINRM", True), \
+             mock.patch.object(W, "winrm", mock.Mock(Session=session), create=True):
+            rc, stdout, stderr = W._winrm_run(
+                target, payload, password="pw", auth="ntlm", tls=False,
+                timeout=10, stage=False)
+
+        self.assertEqual(rc, 126)
+        self.assertEqual(stdout, "")
+        self.assertEqual(stderr, W.WINRM_STAGE_REQUIRED_MESSAGE)
+        session.assert_not_called()
+
+    def test_staged_payload_uses_bounded_base64_appends_and_file(self):
+        payload = ("Write-Output 'payload'\n" * 6000) + "Write-Output 'π'\n"
+        self.assertTrue(W._winrm_requires_stage(payload))
+        protocol = _StubProtocol(stdout=b"batch-1\nbatch-2\n", stderr=b"warning\n")
+
+        class FakeSession:
+            def __init__(self, endpoint, **kwargs):
+                self.protocol = protocol
+
+            def run_ps(self, _script):
+                raise AssertionError("large payload must not use Session.run_ps")
+
+        target = W.Target("u", "10.0.0.5", 5985, "u@10.0.0.5")
+        with mock.patch.object(W, "HAS_PYWINRM", True), \
+             mock.patch.object(W, "winrm", mock.Mock(Session=FakeSession), create=True):
+            rc, stdout, stderr = W._winrm_run(
+                target, payload, password="pw", auth="ntlm", tls=False,
+                timeout=10, stage=True)
+
+        self.assertEqual((rc, stdout, stderr),
+                         (0, "batch-1\nbatch-2\n", "warning\n"))
+        self.assertEqual(protocol.calls[0], ("open_shell", {"codepage": 65001}))
+        runs = [call for call in protocol.calls if call[0] == "run_command"]
+        self.assertTrue(runs)
+        self.assertTrue(all(
+            W._winrm_command_chars(run[2], run[3]) <= W.WINRM_COMMAND_BUDGET
+            for run in runs
+        ))
+        create = next(run for run in runs if "CreateNew" in " ".join(run[3]))
+        self.assertIn("Join-Path $env:TEMP", " ".join(create[3]))
+        appends = [run for run in runs if "FromBase64String" in " ".join(run[3])]
+        self.assertGreater(len(appends), 1)
+        pieces = []
+        for run in appends:
+            match = re.search(r"FromBase64String\('([^']+)'\)", " ".join(run[3]))
+            self.assertIsNotNone(match)
+            pieces.append(match.group(1))
+        self.assertTrue(all(len(piece) <= W.WINRM_STAGE_B64_SLICE_CHARS
+                            for piece in pieces))
+        self.assertEqual(b"".join(base64.b64decode(piece) for piece in pieces),
+                         payload.encode("utf-8"))
+        execute = next(run for run in runs if "-File" in run[3])
+        file_arg = execute[3][execute[3].index("-File") + 1]
+        self.assertRegex(file_arg,
+                         r'^"%TEMP%\\aranum-[0-9a-f]{16}\.ps1"$')
+        filename = file_arg.removeprefix('"%TEMP%\\').removesuffix('"')
+        self.assertIn(filename, " ".join(create[3]))
+        self.assertTrue(all(filename in " ".join(run[3]) for run in appends))
+        delete = next(run for run in runs if "Remove-Item" in " ".join(run[3]))
+        self.assertIn(filename, " ".join(delete[3]))
+        self.assertIn("Test-Path", " ".join(delete[3]))
+        self.assertLess(runs.index(execute), runs.index(delete))
+        self.assertLess(protocol.calls.index(("cleanup", "shell-1", "command-1")),
+                        protocol.calls.index(("close", "shell-1")))
+
+    def test_temp_name_is_randomized(self):
+        names = {W._winrm_temp_filename() for _ in range(8)}
+        self.assertEqual(len(names), 8)
+        for name in names:
+            self.assertRegex(name, r"^aranum-[0-9a-f]{16}\.ps1$")
+
+    def test_delete_is_issued_when_execution_output_raises(self):
+        payload = "Write-Output 'large'\n" * 1000
+
+        class FailingExecutionProtocol(_StubProtocol):
+            def __init__(self):
+                super().__init__()
+                self.commands = {}
+
+            def run_command(self, shell_id, command, arguments=(), **kwargs):
+                command_id = f"command-{len(self.commands) + 1}"
+                self.commands[command_id] = (command, tuple(arguments))
+                self.calls.append(("run_command", shell_id, command,
+                                   tuple(arguments), kwargs))
+                return command_id
+
+            def get_command_output(self, shell_id, command_id):
+                self.calls.append(("output", shell_id, command_id))
+                _command, arguments = self.commands[command_id]
+                if "-File" in arguments:
+                    raise RuntimeError("synthetic output failure")
+                return b"", b"", 0
+
+        protocol = FailingExecutionProtocol()
+
+        class FakeSession:
+            def __init__(self, endpoint, **kwargs):
+                self.protocol = protocol
+
+        target = W.Target("u", "10.0.0.5", 5985, "u@10.0.0.5")
+        with mock.patch.object(W, "HAS_PYWINRM", True), \
+             mock.patch.object(W, "winrm", mock.Mock(Session=FakeSession), create=True):
+            rc, _stdout, stderr = W._winrm_run(
+                target, payload, password="pw", auth="ntlm", tls=False,
+                timeout=10, stage=True)
+
+        self.assertEqual(rc, 255)
+        self.assertIn("synthetic output failure", stderr)
+        runs = [call for call in protocol.calls if call[0] == "run_command"]
+        self.assertTrue(any("Remove-Item" in " ".join(run[3]) for run in runs))
+
+    @unittest.skipUnless(HAS_WINRM, "pywinrm not installed — timeout retry test skipped")
+    def test_operation_timeouts_repoll_until_command_output_completes(self):
+        timeout_count = 3
+        protocol = _StubProtocol(stdout=b"first\nsecond\n", stderr=b"warning\n", rc=0)
+        captured = {}
+
+        def timeout_then_output(shell_id, command_id):
+            protocol.calls.append(("output", shell_id, command_id))
+            output_calls = sum(call[0] == "output" for call in protocol.calls)
+            if output_calls <= timeout_count:
+                raise winrm.exceptions.WinRMOperationTimeoutError("keepalive")
+            return protocol.stdout, protocol.stderr, protocol.rc
+
+        protocol.get_command_output = timeout_then_output
+
+        class FakeSession:
+            def __init__(self, endpoint, **kwargs):
+                captured.update(kwargs)
+                self.protocol = protocol
+
+        target = W.Target("u", "10.0.0.5", 5985, "u@10.0.0.5")
+        with mock.patch.object(W, "HAS_PYWINRM", True), \
+             mock.patch.object(W.winrm, "Session", FakeSession):
+            rc, stdout, stderr = W._winrm_run(
+                target, "Write-Output ok", password="pw", auth="ntlm",
+                tls=False, timeout=10)
+
+        self.assertEqual((rc, stdout, stderr),
+                         (0, "first\nsecond\n", "warning\n"))
+        self.assertEqual(sum(call[0] == "output" for call in protocol.calls),
+                         timeout_count + 1)
+        self.assertEqual(captured["operation_timeout_sec"],
+                         W.WINRM_OPERATION_TIMEOUT_SEC)
+        self.assertGreater(captured["read_timeout_sec"],
+                           captured["operation_timeout_sec"])
+
+    def test_connect_error_remains_unreachable(self):
+        class FakeSession:
+            def __init__(self, endpoint, **kwargs):
+                raise ConnectionError("Connection refused")
+
+        target = W.Target("u", "10.0.0.5", 5985, "u@10.0.0.5")
+        args = mock.Mock(password="pw", auth="ntlm", tls=False, connect_timeout=10,
+                         domain="", auth_scope=None, local_auth=False)
+        with mock.patch.object(W, "HAS_PYWINRM", True), \
+             mock.patch.object(W, "winrm", mock.Mock(Session=FakeSession), create=True):
+            result = W.WinRMTransport().run(target, "Write-Output ok", args)
+
+        self.assertEqual(result.status, "UNREACHABLE")
+
+    def test_auth_error_remains_auth_fail(self):
+        class InvalidCredentialsError(Exception):
+            pass
+
+        class FakeSession:
+            def __init__(self, endpoint, **kwargs):
+                raise InvalidCredentialsError("credentials rejected")
+
+        target = W.Target("u", "10.0.0.5", 5985, "u@10.0.0.5")
+        args = mock.Mock(password="bad", auth="ntlm", tls=False, connect_timeout=10,
+                         domain="", auth_scope=None, local_auth=False)
+        with mock.patch.object(W, "HAS_PYWINRM", True), \
+             mock.patch.object(W, "winrm", mock.Mock(Session=FakeSession), create=True):
+            result = W.WinRMTransport().run(target, "Write-Output ok", args)
+
+        self.assertEqual(result.status, "AUTH_FAIL")
 
 
 # --------------------------------------------------------------------- end-to-end via mocked pywinrm
@@ -222,12 +486,8 @@ class TestEndToEndMocked(unittest.TestCase):
         get the expected contents."""
         canned_stdout = "FAKE_INVOKE_PRIVESC_OUTPUT\n[+] AlwaysInstallElevated ENABLED\n"
         class FakeSession:
-            def __init__(self, endpoint, **kwargs): pass
-            def run_ps(self, script):
-                r = mock.Mock(); r.status_code = 0
-                r.std_out = canned_stdout.encode()
-                r.std_err = b""
-                return r
+            def __init__(self, endpoint, **kwargs):
+                self.protocol = _StubProtocol(stdout=canned_stdout.encode())
         with tempfile.TemporaryDirectory() as td:
             tgts = Path(td) / "t.txt"
             tgts.write_text("a.example\n")
@@ -236,13 +496,16 @@ class TestEndToEndMocked(unittest.TestCase):
                  mock.patch("winrm.Session", FakeSession), \
                  mock.patch.object(sys, "argv",
                     ["bulk-enum-windows.py", "--targets", str(tgts),
-                     "-u", "alice", "-p", "pw", "-o", str(out)]):
+                     "-u", "alice", "-p", "pw", "--winrm-stage",
+                     "-o", str(out)]):
                 rc = W.main()
             self.assertEqual(rc, 0)
             self.assertEqual((out / "a.example" / "winenum.txt").read_text(), canned_stdout)
             meta = json.loads((out / "a.example" / "_meta.json").read_text())
             self.assertEqual(meta["rc"], 0)
             self.assertEqual(meta["transport"], "winrm")
+            self.assertTrue(meta["transient_target_file_used"])
+            self.assertIn("transient target temp file", meta["transport_note"])
             self.assertTrue((out / "a.example" / ".done").is_file())
 
 

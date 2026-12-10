@@ -337,14 +337,17 @@ the default scan arguments, but accepts only the read-only discovery, version,
 timing, port, and host-discovery allowlist enforced by the CLI.
 
 ```bash
-python3 ./aranum.py sweep 10.10.0.0/24 --creds creds.txt --with-battery --output ./sweep-out
-python3 ./aranum.py sweep scan.xml --input-kind nmap --creds creds.txt --output ./sweep-out
+python3 ./aranum.py sweep 10.10.0.0/24 --creds creds.txt --with-battery --winrm-stage --output ./sweep-out
+python3 ./aranum.py sweep scan.xml --input-kind nmap --creds creds.txt --winrm-stage --output ./sweep-out
 ```
 
 `--with-battery` opts Linux SSH hosts into the 15 read-only collectors and their
 structured harvest producers. The bulk enumerator's existing `--with-posture`
 payload is unchanged when selected alone; the sweep continues to request posture
 through the local-access layer as before.
+`--winrm-stage` is separate consent for Windows WinRM hosts: it authorizes the
+random transient target TEMP script needed by the full posture payload; without
+it, an over-budget WinRM attempt is refused before opening a session or writing.
 The producers inspect only artifacts the remote account can already read. Per-host
 `_harvest.jsonl` records are schema-validated, promoted into the mode-600 credential
 store, and redacted from ordinary output. Harvested credentials are evidence by
@@ -520,7 +523,7 @@ After `report.py` runs, `findings.json` adds a `per_host` map with each host's `
 
 ### Windows side — `aranumtoolkit/network/bulk-enum-windows.py` (iteration K, v0.16.0)
 
-Same shape, WinRM transport via `pywinrm`. `Invoke-Command -ScriptBlock` wraps the PowerShell so the script never lands on the victim's disk; output streams back over the same WSMan session. Per [`aranumtoolkit/docs/ADR-003-20MAY2026-windows-bulk-enum-design.md`](aranumtoolkit/docs/ADR-003-20MAY2026-windows-bulk-enum-design.md).
+Same shape, WinRM transport via `pywinrm`. Small scripts can use one bounded command, but the full posture payload cannot fit WinRS/cmd.exe's command-line budget and large WSMan stdin delivery deadlocks on validated GOAD targets. The full payload therefore requires explicit `--winrm-stage` consent: aranum exclusively creates a random `$env:TEMP\aranum-<16hex>.ps1`, appends bounded base64-decoded slices, runs it with `powershell -File`, and always attempts removal plus a deletion check in `finally`. Without the flag an over-budget WinRM run fails closed with `full posture over winrm requires --winrm-stage (writes+removes a transient target temp file)`. This transient write is the documented, gated §9 exception in [`aranumtoolkit/docs/ADR-003-20MAY2026-windows-bulk-enum-design.md`](aranumtoolkit/docs/ADR-003-20MAY2026-windows-bulk-enum-design.md).
 
 ```bash
 # Windows hosts file format — same as Linux side (user@host[:port]).
@@ -534,29 +537,30 @@ EOF
 ./aranumtoolkit/network/bulk-enum-windows.py \
     --targets windows-hosts.txt \
     --pass 'P@ssw0rd' \
+    --winrm-stage \
     --output ./prod-win \
     --parallel 8
 
 # WinRM HTTPS (5986). Cert validation is "ignore" by default for engagement
 # reality — flag if your env requires strict verification.
 ./aranumtoolkit/network/bulk-enum-windows.py --targets windows-hosts.txt --pass '...' \
-    --tls -o ./prod-win-tls
+    --tls --winrm-stage -o ./prod-win-tls
 
 # Kerberos (recommended for domain envs) — pre-existing krb5 ticket cache
 # (run `kinit` first). pywinrm picks up the cache automatically.
 ./aranumtoolkit/network/bulk-enum-windows.py --targets windows-hosts.txt --auth kerberos \
-    -o ./prod-win-krb5
+    --winrm-stage -o ./prod-win-krb5
 
 # Mixed estate — run BOTH orchestrators into the same $OUT. report.py
 # rolls them up into ONE per-host verdict table with an `os` column.
 ./aranumtoolkit/network/bulk-enum-linux.sh   --targets linux.txt   -u jay -k ~/.ssh/k -o ./estate
-./aranumtoolkit/network/bulk-enum-windows.py --targets windows.txt --pass '...' --tls -o ./estate
+./aranumtoolkit/network/bulk-enum-windows.py --targets windows.txt --pass '...' --tls --winrm-stage -o ./estate
 python3 ./aranumtoolkit/network/report.py ./estate    # one report, mixed-OS, worst-first
 ```
 
-**Authentication reach (read this before you trust the orchestrator at scale).** WinRM as a domain user requires "Remote Management Users" group membership on each target. That's uncommon in real environments — many domains gate WinRM to local Administrators only. If your engagement creds don't have that membership, bulk-enum-windows will fail clean (rc=255 per host with the pywinrm fault in `winenum.err`) and you'll need to fall back to the standalone `standalones/windows/*.ps1` scripts via WinRM/SMB transfer or remote desktop. `--use-smb-admin` now runs an `impacket-wmiexec` fallback when WinRM fails: it delivers the script as an in-memory `powershell -EncodedCommand` (no disk write, same OPSEC property as WinRM). Because WMI's command line is capped near 8 KB, this fits only smaller `--script`s — the default `Invoke-PrivEscEnum.ps1` is too large and returns `rc=126` with guidance (use WinRM, a smaller script, or `impacket-psexec/-smbexec` manually). Like the WinRM path, this transport is unvalidated in CI per ADR-003.
+**Authentication reach (read this before you trust the orchestrator at scale).** WinRM as a domain user requires "Remote Management Users" group membership on each target. That's uncommon in real environments — many domains gate WinRM to local Administrators only. If your engagement creds don't have that membership, bulk-enum-windows will fail clean (rc=255 per host with the pywinrm fault in `winenum.err`) and you'll need to fall back to the standalone `standalones/windows/*.ps1` scripts via WinRM/SMB transfer or remote desktop. `--use-smb-admin` runs an `impacket-wmiexec` fallback when WinRM fails. Its payload is an in-memory `powershell -EncodedCommand`, but wmiexec retrieves output through a transient ADMIN$ file, so it does not share the no-disk property. WMI's command line is capped near 8 KB, so this fits only smaller `--script`s — the default `Invoke-PrivEscEnum.ps1` is too large and returns `rc=126` with guidance. Like the WinRM path, this transport is unvalidated in CI per ADR-003.
 
-**Validation gap.** Per ADR-003 "WHAT THIS DOES NOT VALIDATE": this codebase ships on Fedora with no domain-joined Windows host in CI, so the WinRM transport is unverified pre-engagement. Mock-pywinrm unit tests cover everything OUTSIDE the transport (target parsing, IPv6 bracketing, output layout, arg validation, --dry-run, --throttle precedence). The operator's first real run against a known-good Windows VM is the transport validation. The ADR has a verification checklist.
+**Validation gap.** Per ADR-003 "WHAT THIS DOES NOT VALIDATE": this codebase ships on Fedora with no domain-joined Windows host in CI, so the WinRM transport is unverified pre-engagement. Mock-pywinrm unit tests cover exclusive randomized staging, bounded base64 append commands, `-File` execution, V-6 operation-timeout re-polling, unconditional cleanup attempts, fail-closed consent, target parsing, output layout and argument validation. The operator's first real run against a known-good Windows VM is the transport validation. The ADR has a verification checklist.
 
 ### Host posture — `--with-posture` (PLAN-001 S3)
 
@@ -581,7 +585,7 @@ the collector's own checks. Per host it tries, richest-first, **winrm → ssh �
 
 ```bash
 aranum local --self -report                              # posture of THIS box, then report + dashboard
-aranum local --targets hosts.txt --creds creds.txt -report
+aranum local --targets hosts.txt --creds creds.txt --winrm-stage -report  # consent for full WinRM payloads
 aranum local --targets hosts.txt --dry-run               # PLAN rows only; opens no connection
 aranum run scan.gnmap --local --creds creds.txt -report  # auto-enum + access layer, one mixed report
 ```
@@ -598,10 +602,13 @@ aranum run scan.gnmap --local --creds creds.txt -report  # auto-enum + access la
   core, so it is refused and you are routed to winrm/ssh). Every check the probe did not
   carry is recorded as `NA` in `winenum.txt` and `_meta.json`, so the posture matrix shows
   the gap rather than hiding it.
-- **Writes are gated.** `--self`, ssh, and winrm write nothing to a target. The exec methods
-  write via their own service/process mechanism (torn down by the method) and are refused
-  unless you pass both `--win-exec <method>` and `--use-smb-admin`. rdp/vnc desktop
-  pathways are refused until S5. There is no listener, upload endpoint, or phone-home.
+- **Writes are gated.** `--self` and ssh write nothing to a target. The full WinRM payload
+  exceeds the safe command budget and is refused unless you pass `--winrm-stage`; that flag
+  accepts a random transient target temp script which is removed and deletion-checked in
+  `finally`. The exec methods write via their own service/process mechanism (torn down by the
+  method) and are refused unless you pass both `--win-exec <method>` and `--use-smb-admin`.
+  rdp/vnc desktop pathways are refused until S5. There is no listener, upload endpoint, or
+  phone-home.
 
 `run --local` runs auto-enum and then the access layer over the **same** output tree and
 produces one report over the resulting mixed tree (service findings + per-host posture).

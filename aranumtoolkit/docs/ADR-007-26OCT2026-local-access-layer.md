@@ -274,7 +274,7 @@ directory, then the report and dashboard over the mixed tree.
 
 **Argument routing.** Arguments are partitioned by a declared table:
 - Local-only flags reach only `local-enum.py`: `--local`, `--self`, `--targets`,
-  `--creds`, `--key`, `--transport`, `--win-exec`, `--use-smb-admin`, `--ad`,
+  `--creds`, `--key`, `--transport`, `--win-exec`, `--use-smb-admin`, `--winrm-stage`, `--ad`,
   `--host-timeout`, `--connect-timeout`, `--linux-script`, `--windows-script`
   and `--desktop-ok`.
 - Credentials and `-P`/`--dry-run` go to both.
@@ -286,8 +286,15 @@ does not run.
 ## §9 analysis
 
 1. **No target write without an explicit flag.**
-   - local, ssh and winrm write nothing to the target. They pipe or carry the
-     script in memory, as in ADR-002 and ADR-006.
+   - local and ssh write nothing to the target. A WinRM payload within the safe
+     single-command budget also needs no target file.
+   - The full WinRM posture payload exceeds that budget. It fails closed unless
+     the operator passes `--winrm-stage`. That dedicated gate authorizes one
+     random `$env:TEMP\aranum-<16hex>.ps1`, created exclusively, populated by
+     bounded base64 append commands, run with `powershell -File`, and always
+     removal/deletion-checked in `finally`. `_meta.json` records this tradeoff.
+     This is a documented gated §9 transient-write exception, parallel to the
+     exec tier's distinct `--use-smb-admin` gate.
    - The exec methods do write, through **their own mechanism**:
      - wmiexec writes an output file to ADMIN$.
      - smbexec creates a service and writes a `.bat` file and an output file.
@@ -297,7 +304,8 @@ does not run.
      `--win-exec <method>` and `--use-smb-admin`, which is the ADR-003 D2 and
      ADR-006 explicit-consent flag. The `--help` text for that flag states these
      writes, and none of them is ever added automatically. They do not have the
-     no-on-disk-artifact property that winrm and ssh keep; this ADR and `--help`
+     no-on-disk-artifact property that ssh and small inline WinRM commands keep;
+     this ADR and `--help`
      say so plainly.
 2. **No exfiltration or phone-home.** There is no listener, relay, fetch server
    or upload endpoint. Output returns only through the transport that carried the

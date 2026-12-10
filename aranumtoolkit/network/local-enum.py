@@ -26,7 +26,9 @@ failed to authenticate):
 EXEC CAVEAT (ADR-007 section 9): the exec methods write to the target through
 their own mechanism (output file on ADMIN$; a service + batch file; an uploaded
 service binary + service) and remove it themselves. They run only with BOTH
---win-exec <method> and --use-smb-admin. local/ssh/winrm write nothing.
+--win-exec <method> and --use-smb-admin. local/ssh write nothing. Over-budget
+WinRM payloads require --winrm-stage, which gates a random transient target
+temp script that is removed and deletion-checked in finally.
 
 Exit codes: 0 = run completed (per-host status is in each _meta.json);
             2 = usage / configuration error.
@@ -823,6 +825,12 @@ def _spec_line(user: str, host: str, port: Optional[int]) -> str:
     return f"{user}@{h}" + (f":{port}" if port else "")
 
 
+def _host_spec_line(host: str, port: Optional[int]) -> str:
+    """Serialize an engine target without combining credentials into it."""
+    h = f"[{host}]" if ":" in host else host
+    return h + (f":{port}" if port else "")
+
+
 def _collect_engine_dirs(engine_out: Path, root: Path, cred: Optional[Cred] = None,
                          args=None, transport: Optional[str] = None) -> dict:
     """Move every engine host dir that has _meta.json up into the OS root;
@@ -905,10 +913,11 @@ def run_windows_engine(group: list, cred: Cred, transports: list, tls: bool,
         if (port is None and transports != ["ssh"] and hp.spec.winrm_port
                 and hp.spec.winrm_port != default_winrm):
             port = hp.spec.winrm_port
-        lines.append(_spec_line(user, hp.spec.host, port))
+        lines.append(_host_spec_line(hp.spec.host, port))
     tf.write_text("\n".join(lines) + "\n")
     eng_out = work / "out"
     argv = [sys.executable, str(WIN_ENGINE), "--targets", str(tf), "-o", str(eng_out),
+            "--user", user,
             "--transport", ",".join(transports), "--with-posture",
             "-P", str(args.parallel), "--connect-timeout", str(args.connect_timeout)]
     for extra in mapped["extra_args"]:
@@ -922,6 +931,8 @@ def run_windows_engine(group: list, cred: Cred, transports: list, tls: bool,
     argv += ["--invocation-json", json.dumps(invocation_for(cred, args), separators=(",", ":"))]
     if args.ad:
         argv.append("--ad")
+    if getattr(args, "winrm_stage", False) is True:
+        argv.append("--winrm-stage")
     if tls:
         argv.append("--tls")
     if cred.password:
@@ -1284,6 +1295,10 @@ def build_parser() -> argparse.ArgumentParser:
     sel.add_argument("--use-smb-admin", action="store_true",
                      help="explicit consent for the exec methods (they write to the target "
                           "via their own mechanism; see ADR-007 section 9). Required with exec.")
+    sel.add_argument("--winrm-stage", action="store_true",
+                     help="explicit consent for over-budget WinRM payloads to write a random "
+                          "transient target temp script; removed and deletion-checked in "
+                          "finally (ADR-007 section 9)")
     sel.add_argument("--tls", action="store_true", help="winrm over HTTPS:5986")
     sel.add_argument("--ad", action="store_true", help="also run read-only AD posture checks")
     sel.add_argument("--desktop-ok", action="store_true",

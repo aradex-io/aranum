@@ -768,10 +768,12 @@ class LocalEnumCellExecutor:
     """Dispatch one single-transport cell through the existing access layer."""
 
     def __init__(self, *, with_battery: bool = False, ad: bool = False,
+                 winrm_stage: bool = False,
                  connect_timeout: Optional[int] = None,
                  host_timeout: Optional[int] = None) -> None:
         self.with_battery = with_battery
         self.ad = ad
+        self.winrm_stage = winrm_stage
         self.connect_timeout = connect_timeout
         self.host_timeout = host_timeout
 
@@ -819,6 +821,8 @@ class LocalEnumCellExecutor:
             command.append("--with-battery")
         if self.ad:
             command.append("--ad")
+        if self.winrm_stage and cell.transport == "winrm":
+            command.append("--winrm-stage")
         if self.connect_timeout is not None:
             command += ["--connect-timeout", str(self.connect_timeout)]
         if self.host_timeout is not None:

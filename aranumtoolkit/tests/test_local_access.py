@@ -147,6 +147,35 @@ class TestCredentials(unittest.TestCase):
         self.assertEqual(c.user, "root")
         self.assertEqual(c.password, "rpw")
 
+    def test_upn_creds_user_survives_windows_engine_handoff(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            credf = root / "creds.txt"
+            credf.write_text("* administrator@essos.local pw\n")
+            os.chmod(credf, 0o600)
+            spec = le.HostSpec(host="192.0.2.23", os="windows")
+            cred = le.resolve_cred(spec, le.load_creds(credf), le.Cred())
+            hp = le.HostPlan(spec, cred)
+            args = mock.Mock(auth_scope=None, local_auth=False, parallel=1,
+                             connect_timeout=1, host_timeout=0, ad=False)
+            captured = {}
+
+            def fake_run(argv, **_kwargs):
+                target_path = Path(argv[argv.index("--targets") + 1])
+                captured["target"] = target_path.read_text().strip()
+                captured["user"] = argv[argv.index("--user") + 1]
+                return 0, "", "", False
+
+            with mock.patch.object(le, "run_bounded", side_effect=fake_run), \
+                 mock.patch.object(le, "_collect_engine_dirs", return_value={}):
+                le.run_windows_engine([hp], cred, ["winrm"], False, root, 1, args)
+
+            engine_target = le.WE.parse_spec(captured["target"], captured["user"], 5985)
+            self.assertEqual(cred.user, "administrator@essos.local")
+            self.assertEqual(captured["target"], "192.0.2.23")
+            self.assertEqual(engine_target.user, "administrator@essos.local")
+            self.assertEqual(engine_target.host, "192.0.2.23")
+
 
 # --------------------------------------------------------------- compact probe
 class TestCompactProbe(unittest.TestCase):
@@ -371,19 +400,40 @@ class TestADThreading(unittest.TestCase):
     def test_ad_flag_absent_when_unset(self):
         self.assertNotIn("--ad", self._capture_engine_argv(False))
 
+    def test_winrm_stage_flag_is_forwarded_only_with_consent(self):
+        args = self._fake_args(False)
+        args.winrm_stage = True
+        captured = {}
+
+        def fake_run_bounded(argv, **_kw):
+            captured["argv"] = argv
+            return (0, "", "", False)
+
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(le, "run_bounded", side_effect=fake_run_bounded), \
+                mock.patch.object(le, "_collect_engine_dirs", return_value={}):
+            spec = le.HostSpec(host="192.0.2.21", os="windows")
+            hp = le.HostPlan(spec, le.Cred(user="admin", password="pw"))
+            le.run_windows_engine([hp], le.Cred(user="admin", password="pw"),
+                                  ["winrm"], False, Path(d), 0, args)
+        self.assertIn("--winrm-stage", captured["argv"])
+
 
 # ----------------------------------------------------------- argv partitioning
 class TestPartitionLocal(unittest.TestCase):
     def test_shared_creds_go_to_both_local_only_stays_local(self):
         auto, local = aranum._partition_local(
             ["scan.gnmap", "--only", "ssh", "--local", "--self",
-             "--transport", "ssh", "-u", "jay", "-p", "pw", "--dry-run"])
+             "--transport", "ssh", "--winrm-stage", "-u", "jay", "-p", "pw",
+             "--dry-run"])
         self.assertNotIn("--local", auto)
         self.assertNotIn("--local", local)
         # local-only
         self.assertIn("--self", local)
         self.assertNotIn("--self", auto)
         self.assertIn("--transport", local)
+        self.assertIn("--winrm-stage", local)
+        self.assertNotIn("--winrm-stage", auto)
         self.assertNotIn("--transport", auto)
         # auto-only
         self.assertIn("--only", auto)

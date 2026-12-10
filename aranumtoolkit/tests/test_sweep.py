@@ -381,7 +381,7 @@ def test_sweep_forwards_access_flags_and_reuses_report_chain(
         "--key", str(tmp_path / "id_test"), "-H", "a" * 32,
         "-d", "LAB", "--creds", str(tmp_path / "creds.txt"),
         "--auth-scope", "local", "--local-auth", "--transport", "exec",
-        "--win-exec", "wmiexec", "--use-smb-admin", "--ad", "-P", "2",
+        "--win-exec", "wmiexec", "--use-smb-admin", "--winrm-stage", "--ad", "-P", "2",
         "--connect-timeout", "3", "--host-timeout", "4",
         "--session-name", "forwarding",
     ])
@@ -394,7 +394,7 @@ def test_sweep_forwards_access_flags_and_reuses_report_chain(
     for token in (
         "operator", secret, str(tmp_path / "id_test"), "a" * 32, "LAB",
         str(tmp_path / "creds.txt"), "local", "exec", "wmiexec", "2", "3", "4",
-        "--local-auth", "--use-smb-admin", "--ad",
+        "--local-auth", "--use-smb-admin", "--winrm-stage", "--ad",
     ):
         assert token in argv
     assert len(report_calls) == 1

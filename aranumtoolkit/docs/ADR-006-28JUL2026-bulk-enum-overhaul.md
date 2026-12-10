@@ -102,6 +102,9 @@ path is unverified and single-transport-brittle.
 Introduce `--transport {auto,winrm,ssh,smb}` (repeatable / comma-list; `auto`
 tries in order winrm→ssh→smb until one authenticates):
 - **winrm** — existing pywinrm path (5985/5986), keep ntlm/basic/kerberos/credssp.
+  Payloads above the safe single-command budget require the separate
+  `--winrm-stage` transient-target-file consent gate recorded by ADR-003's
+  2026-12-10 amendment; without it WinRM fails closed.
 - **ssh** — Windows OpenSSH Server (port 22): ship the PS script over stdin to
   `powershell -NoProfile -NonInteractive -Command -` exactly like the Linux
   stdin-pipe. Reuses the 1a-fixed SSH option logic (no on-disk artifact). This is
@@ -371,7 +374,7 @@ The 1a root cause is confirmed and the core fix is correct. Three integration/co
 ### Non-blocking recommendations
 
 1. **sshpass + encrypted key in the key+pass fallback misfires.** With `BatchMode=no` and a passphrase-protected key, ssh prompts `Enter passphrase for key …`; sshpass matches `assword` by default, so it will not answer the passphrase (hang/timeout) or, worse, feed the login password to the wrong prompt. Document the limitation and prefer agent-loaded keys for the fallback case.
-2. **SMB transport breaks the "no on-disk artifact" guarantee.** impacket `wmiexec`/`smbexec` retrieve output via a transient file on `ADMIN$` — unlike the SSH/WinRM stdin-pipe paths (ADR-002 D1). This is acceptable behind the admin-only `--transport smb` opt-in, but it must be stated plainly rather than implied to share the memory-only property; confirm the payload path leaves nothing behind.
+2. **SMB transport breaks the "no on-disk artifact" guarantee.** impacket `wmiexec`/`smbexec` retrieve output via a transient file on `ADMIN$` — unlike SSH stdin and small inline WinRM commands (ADR-002 D1). Full WinRM payload staging is now its own separately gated transient-write exception under ADR-003. SMB remains acceptable only behind the admin-only `--transport smb` opt-in, and its different output-file behavior must be stated plainly.
 3. **`ssh-key-triage` lockout hygiene.** Pubkey auth *failures* still increment PAM `pam_tally`/AD bad-password counters on some configs regardless of `MaxAuthTries`. Add a per-user attempt cap after inventory filtering, conservative default parallelism, global probe-start spacing under `--throttle`, `--dry-run` prints the plan, and a loud lockout warning. The `-o IdentitiesOnly=yes -o PreferredAuthentications=publickey -o PasswordAuthentication=no … true` probe is otherwise appropriately non-destructive.
 4. **Test the regression from blocking-issue 1.** T1 must add a `--key --pass` case asserting `-i` is present AND `PubkeyAuthentication` is *not* `no`; likewise T4 should assert the key-triage argv actually carries `IdentitiesOnly`/publickey-only (the safety-critical part), not just matrix assembly.
 5. **Land 1a first, on its own.** 1a is a self-contained `fix` (file-owned: script + test). Do not gate the CRITICAL fix behind the Windows-transport/new-tool integration pass and the WS5 offline packaging. Commit/merge it independently; the rest can follow into the same MINOR `v0.33.0`.

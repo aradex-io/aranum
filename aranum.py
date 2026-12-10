@@ -100,7 +100,7 @@ _LOCAL_ENUM_VALUE_FLAGS = {
     "--linux-script", "--linux-posture-script", "--windows-script",
 }
 _LOCAL_ENUM_BOOL_FLAGS = {
-    "--local", "--self", "--use-smb-admin", "--ad", "--desktop-ok",
+    "--local", "--self", "--use-smb-admin", "--winrm-stage", "--ad", "--desktop-ok",
     "--vnc-automate", "--tls", "--with-battery",
 }
 # Passed to BOTH auto-enum and local-enum when `run --local` is used.
@@ -882,6 +882,11 @@ def _sweep_parser() -> argparse.ArgumentParser:
     access.add_argument("--transport")
     access.add_argument("--win-exec", choices=("wmiexec", "smbexec", "psexec"))
     access.add_argument("--use-smb-admin", action="store_true")
+    access.add_argument(
+        "--winrm-stage", action="store_true",
+        help=("allow over-budget WinRM payloads to use a random transient target "
+              "temp script, removed and deletion-checked in finally"),
+    )
     access.add_argument("--ad", action="store_true")
     access.add_argument("--with-battery", action="store_true",
                         help="run the read-only Linux battery and store untrusted harvest evidence")
@@ -1041,6 +1046,7 @@ def _run_propagating_sweep(options, session: str, dirs: dict, outdir: Path,
             executor = sweep_engine.LocalEnumCellExecutor(
                 with_battery=options.with_battery,
                 ad=options.ad,
+                winrm_stage=getattr(options, "winrm_stage", False),
                 connect_timeout=options.connect_timeout,
                 host_timeout=options.host_timeout,
             )
@@ -1170,6 +1176,7 @@ def _run_sweep(args: Sequence[str], session: str) -> int:
     for enabled, flag in (
         (options.local_auth, "--local-auth"),
         (options.use_smb_admin, "--use-smb-admin"),
+        (options.winrm_stage, "--winrm-stage"),
         (options.ad, "--ad"),
         (options.with_battery, "--with-battery"),
         (options.dry_run, "--dry-run"),

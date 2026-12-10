@@ -127,6 +127,7 @@ def test_windows_engine_forwards_mapped_nxc_values(tmp_path, monkeypatch, scope,
         captured["argv"] = argv
         target_path = Path(argv[argv.index("--targets") + 1])
         captured["target"] = target_path.read_text().strip()
+        captured["user"] = argv[argv.index("--user") + 1]
         return 0, "", "", False
 
     monkeypatch.setattr(LOCAL, "run_bounded", fake_run)
@@ -136,7 +137,8 @@ def test_windows_engine_forwards_mapped_nxc_values(tmp_path, monkeypatch, scope,
     args = SimpleNamespace(auth_scope=scope, local_auth=False, parallel=1,
                            connect_timeout=1, host_timeout=0, ad=False)
     LOCAL.run_windows_engine([plan], cred, ["winrm"], False, tmp_path, 1, args)
-    assert captured["target"].startswith(f"{expected_user}@host.invalid")
+    assert captured["target"] == "host.invalid"
+    assert captured["user"] == expected_user
     assert expected_extra in captured["argv"]
     if scope in {"domain", "machine"}:
         assert "--nxc-extra-arg=LAB.INVALID" in captured["argv"]
