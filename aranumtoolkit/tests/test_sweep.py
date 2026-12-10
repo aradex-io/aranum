@@ -26,6 +26,26 @@ def _load(path: Path, name: str):
 
 
 ARANUM = _load(ARANUM_PATH, "aranum_sweep_tests")
+SWEEP_PATH = REPO / "aranumtoolkit" / "network" / "sweep.py"
+
+
+def _load_engine(path: Path, name: str):
+    """Load the sweep engine with sys.modules registration.
+
+    ``sweep.py`` defines frozen dataclasses whose resolution requires the module
+    to be registered in ``sys.modules`` before ``exec_module`` runs; otherwise
+    ``dataclasses`` raises ``AttributeError`` on ``cls.__module__``.
+    """
+    import sys as _sys
+    spec = importlib.util.spec_from_file_location(name, path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    _sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+SWEEP = _load_engine(SWEEP_PATH, "aranum_sweep_engine_tests")
 
 
 def _discover_module():
@@ -438,4 +458,45 @@ def test_sweep_help_and_command_table(capfd):
     assert rc == 0
     assert "usage: aranum sweep" in captured.out.lower()
     assert "--input-kind" in captured.out
+
+
+def test_windows_host_seeds_winrm_when_discovery_omits_it():
+    """A Windows host identified only by SMB/RDP/LDAP banners (all inside nmap's
+    top-1000) must still carry a candidate WinRM endpoint, because the default
+    discovery scan omits 5985/5986. Without this seed the propagation wave finds
+    no actionable WinRM transport and owns nothing on WinRM-only Windows hosts.
+    """
+    inventory = {"entries": [
+        {"ip": "10.0.0.5", "port": 445, "state": "open", "proto": "tcp",
+         "service": "microsoft-ds", "product": "Windows Server 2019"},
+        {"ip": "10.0.0.5", "port": 3389, "state": "open", "proto": "tcp",
+         "service": "ms-wbt-server", "product": "Microsoft Terminal Services"},
+    ]}
+    host = SWEEP._host_records(inventory)["10.0.0.5"]
+    assert host.os_name == "windows"
+    assert host.ports.get("winrm") == 5985
+
+
+def test_linux_host_is_not_given_a_winrm_candidate():
+    """The WinRM seed must be scoped to Windows hosts: a Linux/SSH host must not
+    acquire a bogus WinRM transport (which would waste a wave attempt)."""
+    inventory = {"entries": [
+        {"ip": "10.0.0.9", "port": 22, "state": "open", "proto": "tcp",
+         "service": "ssh", "product": "OpenSSH 9.2"},
+    ]}
+    host = SWEEP._host_records(inventory)["10.0.0.9"]
+    assert host.os_name == "linux"
+    assert "winrm" not in host.ports
+
+
+def test_discovered_winrm_port_is_preserved_over_the_seed():
+    """When discovery actually observes WinRM (e.g. 5986/WSMan over HTTPS), that
+    real port must win over the 5985 candidate default (setdefault semantics)."""
+    inventory = {"entries": [
+        {"ip": "10.0.0.5", "port": 5986, "state": "open", "proto": "tcp",
+         "service": "wsman", "product": "Microsoft HTTPAPI httpd"},
+    ]}
+    host = SWEEP._host_records(inventory)["10.0.0.5"]
+    assert host.os_name == "windows"
+    assert host.ports.get("winrm") == 5986
 

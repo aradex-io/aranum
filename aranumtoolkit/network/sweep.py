@@ -389,6 +389,20 @@ def _host_records(inventory: dict) -> dict[str, Host]:
             os_name = "linux"
         else:
             os_name = "unknown"
+        # Discovery's default nmap scan (top-1000 ports) omits WinRM (5985/5986),
+        # which rank well outside the top 1000 by frequency. A host is still
+        # classified Windows above when its SMB port (445, inside top-1000) seeds
+        # an `exec` entry or its service banners carry a windows/microsoft product
+        # string, so seed WinRM as a candidate endpoint: it is aranum's default
+        # Windows management transport. Without this, a WinRM-only Windows host
+        # carries no actionable transport and the propagation wave never attempts
+        # it (owning nothing). setdefault preserves a port the scan observed.
+        # NOTE: this only reaches hosts already classified Windows with >=1 port
+        # entry; a Windows host exposing only LDAP/RDP (no 445, no WinRM, no SSH)
+        # has no port entry and is dropped above — widening discovery port
+        # coverage is tracked separately, not in this transport-seeding fix.
+        if os_name == "windows":
+            record["ports"].setdefault("winrm", 5985)
         hosts[name] = Host(name=name, os_name=os_name, ports=record["ports"])
     return hosts
 
