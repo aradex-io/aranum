@@ -134,3 +134,26 @@ Verdict: Gap 2 **release-blocking**, Gap 1 **low-severity**. Both resolved:
 - **Gap 1 (low operational severity — the reviewer's own grading; migration recomputes safe state, never creates ownership, so no false ownership):** closed anyway — migration now rejects a legacy `owned_wave` that is not `None`-or-a-positive-int-equal-to-`wave`, and a top-level `owned` that is not a list of strings, both *before* the ownership recompute, so a malformed journal is rejected rather than laundered. Fixed a weak sort test (now genuinely out-of-order).
 
 Full regression after round 5: **812 passed, 1 skipped, 126 subtests.** A round-6 confirmation re-review is in progress; v0.35.1 ships on GO or negligible-only findings.
+
+### Docker service-dispatcher validation (non-AD dispatchers) — 10DEC → v0.35.3
+Addressed the goal's "docker containers" track (GOAD proved only the AD/Windows surface). Ran a real
+`aranum run` against **10 live service containers** on the docker bridge — redis, memcached, mongo, mariadb,
+postgres, elasticsearch, rabbitmq, nginx, couchdb, etcd — plus the Linux access path (ssh battery) against an
+Ubuntu container (the v0.35.2 fix). **Correct detections confirmed live:** redis UNAUTH (crit), rabbitmq guest
+mgmt API (crit), postgres TRUST AUTH, memcached UNAUTH, elastic/etcd unauth.
+
+Three defect **classes** found + fixed over 3 independent (Daybreak Blue) review rounds, shipped as **v0.35.3**:
+1. **Systemic `_hints.txt` false positives.** ~66 dispatchers append operator follow-up GUIDANCE (CORS/JWT/CVE
+   keyword text) to a top-level `_hints.txt`; `report.py` line-scanned it and graded the keywords — 17 of 21
+   findings in the sweep were false, incl. a false CRITICAL CORS on a default nginx. Fix: exclude `_hints.txt`
+   from grading (guidance-only; real findings go to `_dispatcher.log` via `crit()/hit()/err()`).
+2. **HEAD-vs-GET false negatives (6 REST dispatchers).** elastic/etcd/docker/kubernetes/nats/couchdb gated
+   findings on a `curl -I` (HEAD) status, but the JSON APIs return 405 for HEAD / 200 for GET (confirmed live:
+   ES + etcd) — so unauth Elasticsearch, unauth etcd, and the **unauth-Docker-daemon host-RCE** were silently
+   missed. Fix: one GET capturing status+body, dropping the artifact on non-200.
+3. **Operator-controlled-name body-scan FP.** The GET fix wrote response bodies as `.txt`, which the walker
+   line-scans; an index/core/db literally named `critical-logs` graded as a false CRITICAL. Fix: save
+   elastic/solr/mongo/nats-INFO bodies as `.json` (walker suffix-excludes `.json/.xml/.pem`). Plus etcd
+   `/v2/keys` now requires HTTP 200 + the v2 JSON envelope (etcd 3.5's v2-disabled 404 page was a false crit).
+
+Regression: **821 passed, 1 skipped, 126 subtests.** All test containers removed; images cached.
