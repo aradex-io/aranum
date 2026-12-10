@@ -376,12 +376,25 @@ class TestStatusClassification(unittest.TestCase):
         status, _reason = W._classify_winrm(1, "")
         self.assertEqual(status, "REMOTE_ERR")
 
+    def test_winrm_stage_required_refuse_is_unreachable_not_owned(self):
+        # V-FINDING-8 false-ownership guard: the over-budget --winrm-stage refuse
+        # (rc=126) is returned BEFORE any WinRM session is opened — no connection,
+        # no auth, no code execution. It must be UNREACHABLE, never REMOTE_ERR,
+        # because sweep counts REMOTE_ERR as an OWNED outcome; a non-staged
+        # propagation wave would otherwise falsely own the host.
+        status, reason = W._classify_winrm(126, W.WINRM_STAGE_REQUIRED_MESSAGE)
+        self.assertEqual(status, "UNREACHABLE")
+        self.assertIn("winrm-stage", reason)
+
     def test_smb_ok(self):
         self.assertEqual(W._classify_smb(0, ""), ("OK", ""))
 
-    def test_smb_oversized_script_is_remote_err(self):
+    def test_smb_oversized_script_is_unreachable_not_owned(self):
+        # Same V-FINDING-8 guard for the exec path: a command too large for the
+        # SMB/WMI command line is a pre-connection local refuse, not code
+        # execution, so it must be UNREACHABLE (non-owned), not REMOTE_ERR.
         status, _reason = W._classify_smb(126, "too large")
-        self.assertEqual(status, "REMOTE_ERR")
+        self.assertEqual(status, "UNREACHABLE")
 
     def test_smb_missing_binary_is_unreachable(self):
         status, _reason = W._classify_smb(127, "impacket-wmiexec not on PATH")

@@ -407,6 +407,14 @@ def _classify_winrm(rc: int, stderr: str) -> tuple[str, str]:
         return "UNREACHABLE", "WinRM endpoint unreachable"
     if rc == 127:
         return "UNREACHABLE", stderr or "pywinrm not installed"
+    if rc == 126:
+        # Pre-connection local refuse: the over-budget payload needs --winrm-stage,
+        # so `_winrm_run` returns before opening the WinRM session — no connection,
+        # no authentication, no code execution. This must NOT be REMOTE_ERR, which
+        # sweep counts as an OWNED outcome (OWNED_OUTCOMES); report it UNREACHABLE,
+        # matching the rc=127 pre-connection case, so a non-staged propagation wave
+        # never falsely owns the host. The fail_reason still names --winrm-stage.
+        return "UNREACHABLE", stderr or WINRM_STAGE_REQUIRED_MESSAGE
     return "REMOTE_ERR", stderr or f"remote script exited rc={rc}"
 
 
@@ -419,7 +427,11 @@ def _classify_smb(rc: int, stderr: str) -> tuple[str, str]:
         # keep this honest if _smb_admin_run is ever called directly.
         return "UNREACHABLE", stderr or "impacket-wmiexec not on PATH"
     if rc == 126:
-        return "REMOTE_ERR", stderr or "script too large for SMB/WMI command line"
+        # Pre-connection local refuse: the command is too large for the SMB/WMI
+        # command line, caught before any session/auth. Not code execution, so it
+        # must be non-owned (REMOTE_ERR is an owned outcome in sweep). UNREACHABLE
+        # matches the rc=127 pre-connection case above.
+        return "UNREACHABLE", stderr or "script too large for SMB/WMI command line"
     low = stderr.lower()
     if re.search(r"logon_failure|access_denied|authentication|login failure|"
                  r"invalid credentials", low):
