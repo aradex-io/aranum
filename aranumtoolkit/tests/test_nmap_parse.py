@@ -122,6 +122,19 @@ class TestCategorize(unittest.TestCase):
         self.assertNotIn("x11", M.categorize(6000, "unknown"))
         self.assertIn("x11", M.categorize(6000, "x11"))
 
+    def test_giop_routes_by_port_and_name(self):
+        # Port-set hits: IANA corbaloc + canonical IIOP variants.
+        self.assertIn("giop", M.categorize(2809, "unknown"))
+        self.assertIn("giop", M.categorize(683,  "corba-iiop"))
+        self.assertIn("giop", M.categorize(684,  "corba-iiop-ssl"))
+        self.assertIn("giop", M.categorize(11111, "unknown"))     # OmniORB
+        # Service-label hits on non-registered ports (ORBs bound high).
+        self.assertIn("giop", M.categorize(28800, "iiop"))
+        self.assertIn("giop", M.categorize(28800, "giop"))
+        # Anchored regex: iiop-prefixed vendor noise doesn't false-positive.
+        self.assertNotIn("giop", M.categorize(28800, "iiop-tunnel"))
+        self.assertNotIn("giop", M.categorize(28800, "corba-iiop-http"))
+
     def test_irc_routes_by_port_and_name(self):
         # Classic IRC range + IANA ircs TLS port + 6697 defacto + ircs-labeled service.
         self.assertIn("irc", M.categorize(6667, "irc"))

@@ -161,6 +161,18 @@ SERVICE_MAP = {
     "mqtt":       ({1883, 8883},                r"^mqtt"),
     "activemq":   ({61616, 8161, 5672, 61613}, r"^(activemq|stomp|amqp)"),
     "jmx":        ({1099, 9999, 9010, 11099},   r"^(java-rmi|jmx|jmxrmi)"),
+    # CORBA / GIOP / IIOP family. 2809 is the IANA corbaloc port; 683/684
+    # are the original IIOP + IIOP/SSL assignments; 535 (iiop), 1049/1050
+    # (Sun ORB + CORBA MgmtAgent); 3528/3529 (JBoss CORBA); 10500
+    # (JacORB default); 11111 (OmniORB). Note: port 11211 is memcached-
+    # owned above — intentionally NOT included here even though some
+    # OmniORB deployments collide. Regex matches the real nmap-services
+    # labels for iiop/corba-iiop variants only (anchored to avoid
+    # absorbing java-or-OTGfileshare etc.). The dispatcher confirms
+    # protocol via a GIOP magic-byte probe regardless of label.
+    "giop":       ({535, 683, 684, 1049, 1050, 2809, 2810,
+                    3528, 3529, 10500, 11111},
+                   r"^(iiop|corba-iiop|corba-iiop-ssl|nsiiops|giop)$"),
     # P1 services added in iteration C. Memcached (11211) is unauth by default
     # and frequently world-reachable. RabbitMQ mgmt (15672) ships with the
     # famous guest/guest default. CouchDB (5984/6984) has CVE-2017-12635 +
