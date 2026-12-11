@@ -122,6 +122,20 @@ class TestCategorize(unittest.TestCase):
         self.assertNotIn("x11", M.categorize(6000, "unknown"))
         self.assertIn("x11", M.categorize(6000, "x11"))
 
+    def test_voisus_routes_by_port_only(self):
+        # Voisus has no nmap-services label, so route is port-only.
+        self.assertIn("voisus", M.categorize(4000, "unknown"))
+        self.assertIn("voisus", M.categorize(4040, "unknown"))
+        self.assertIn("voisus", M.categorize(4443, "unknown"))
+        # Note: port 4443 is also in the https port set — categorize()
+        # returns ALL matching categories, so a 4443 listener routes
+        # to both `voisus` AND `https`. That's by design: the https
+        # dispatcher does base web enumeration and the voisus
+        # dispatcher looks for the Voisus admin page specifically.
+        self.assertIn("https", M.categorize(4443, "unknown"))
+        # Service label never routes to voisus (never-match regex).
+        self.assertNotIn("voisus", M.categorize(31337, "voisus"))
+
     def test_backup_family_covers_veeam_bacula_be_netbackup(self):
         # Veeam B&R + extended ports.
         self.assertIn("backup", M.categorize(9392,  "unknown"))   # Veeam REST

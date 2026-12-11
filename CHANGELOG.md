@@ -10,6 +10,7 @@ See `CLAUDE.md` §6 for the entry style guide.
 ## [Unreleased]
 
 ### Added
+- `network/enum-voisus.sh`: new dispatcher for ASTi Voisus communications platform fingerprinting (PLAN-004 A.6). STATUS: **LAB-UNTESTED**. Port set and probe shape derive from publicly available ASTi deployment docs, not from a reference deployment, so every live finding this dispatcher produces logs with a `[LAB-UNTESTED]` suffix and SHOULD be graded `confidence=low` by the operator until a Voisus instance is on hand. Covers three TCP ports: 4000 (ACE Studio control channel — opaque 64-byte banner grab, no structured handshake because the proprietary protocol could register as a radio-net subscriber), 4040 (admin web UI HTTP, title + Server-header + `/api/v1/status` unauth-leak check), and 4443 (admin web UI HTTPS). UDP audio-mux 10001 and DIS-sim 17500 are intentionally NOT probed from this dispatcher (UDP needs a separate dispatcher path). SERVICE_MAP uses a never-match regex `a^` with port-only routing because Voisus has no nmap-services label. One positive route test + one negative (service label alone must NOT route). Refs: PLAN-004-11DEC2026 A.6.
 - `network/enum-jsonrpc.sh`: new dispatcher for JSON-RPC over HTTP and over chain-specific TCP ports (PLAN-004 A.5).
 
 ### Enhanced

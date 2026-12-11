@@ -191,6 +191,17 @@ SERVICE_MAP = {
     # a 8545-exposed geth so we route both here.
     "jsonrpc":    ({8332, 8333, 8545, 8546, 8899, 9933, 30303},
                    r"^(jsonrpc|json-rpc|geth|erigon|bitcoin|solana)$"),
+    # ASTi Voisus comms platform (PLAN-004 A.6). LAB-UNTESTED — port
+    # set is derived from public documentation, not a live deployment.
+    # Routes port-only on 4000 (ACE Studio), 4040 (admin HTTP), and
+    # 4443 (admin HTTPS when deployed). The never-match regex `a^` is
+    # intentional: Voisus is proprietary and does not appear in
+    # nmap-services, so a service-name match is impossible and would
+    # only cause false-positives if we tried to anchor on sim-adjacent
+    # labels. Operator tags with `--service voisus` or `--port 4040` to
+    # force the dispatcher.
+    "voisus":     ({4000, 4040, 4443},
+                   r"a^"),
     # P1 services added in iteration C. Memcached (11211) is unauth by default
     # and frequently world-reachable. RabbitMQ mgmt (15672) ships with the
     # famous guest/guest default. CouchDB (5984/6984) has CVE-2017-12635 +
