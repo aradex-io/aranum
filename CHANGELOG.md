@@ -9,6 +9,9 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+### Fixed
+- `network/nmap-parse.py`: `SERVICE_MAP["dns"]` regex `^domain` was unanchored and matched any nmap-services label starting with `domain` — most importantly `domaintime`, which is nmap's label for TCP/UDP port 9909. Port 9909 was therefore routed to `enum-dns.sh`, which sent a DNS probe to a non-DNS port and reported the host as dispatcher noise. The regex is now anchored to `^domain(-s)?$`, matching only the real DNS service names (`domain` on port 53, `domain-s` on port 853 — DNS-over-TLS). Regression test in `test_nmap_parse.py` asserts port 9909/`domaintime` returns no categories while 53/`domain` and 853/`domain-s` still route to `dns`. Refs: user-reported live-campaign observation 11DEC2026.
+
 ## [v0.35.6] — 2026-12-11
 
 ### Fixed

@@ -136,7 +136,7 @@ SERVICE_MAP = {
     "ftp":        ({21, 990},                   r"^(ftp|ftps)"),
     "smtp":       ({25, 465, 587, 2525},        r"^(smtp|smtps|submission)"),
     "snmp":       ({161, 162},                  r"^snmp"),
-    "dns":        ({53},                        r"^domain"),
+    "dns":        ({53},                        r"^domain(-s)?$"),
     "nfs":        ({2049, 111},                 r"^(nfs|rpcbind|portmap)"),
     "redis":      ({6379},                      r"^redis"),
     "mongo":      ({27017, 27018, 27019},       r"^mongo"),

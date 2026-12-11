@@ -122,6 +122,17 @@ class TestCategorize(unittest.TestCase):
         self.assertNotIn("x11", M.categorize(6000, "unknown"))
         self.assertIn("x11", M.categorize(6000, "x11"))
 
+    def test_dns_regex_anchored_rejects_domaintime_9909(self):
+        # nmap-services labels port 9909 as "domaintime"; an unanchored
+        # ^domain regex matched it and routed 9909 to enum-dns.sh,
+        # which returned a DNS probe on a non-DNS port (user-reported
+        # 11DEC2026). Regression: domaintime must NOT route to dns.
+        self.assertNotIn("dns", M.categorize(9909, "domaintime"))
+        self.assertEqual([], M.categorize(9909, "domaintime"))
+        # Positive: real DNS labels still route.
+        self.assertIn("dns", M.categorize(53,  "domain"))
+        self.assertIn("dns", M.categorize(853, "domain-s"))
+
 
 class TestBoundedBambuCorrelation(unittest.TestCase):
     @staticmethod
