@@ -1,0 +1,70 @@
+---
+service: jsonrpc
+title: JSON-RPC (web + tcp)
+ports: 8332, 8333, 8545, 8546, 8899, 9933, 30303
+aliases: json-rpc, geth, erigon, bitcoin, solana
+---
+
+# JSON-RPC — quick wins
+
+**When you see it:** a plain-TCP JSON stream or an HTTP endpoint replying to
+`{"jsonrpc":"2.0","method":"rpc.discover","id":1}` with an OpenRPC document, or to a
+chain-identity probe (`web3_clientVersion`, `getnetworkinfo`, `getVersion`). Any of
+these is a full programmatic API — frequently exposing wallet operations, mempool
+inspection, or node admin without authentication.
+
+> Authorized testing only. Triage is read-only method discovery — no `personal_*`,
+> no `miner_*`, no `admin_*` invocation.
+
+## Triage (read-only)
+```sh
+# HTTP branch — rpc.discover then fallback to system.listMethods
+curl -sk -X POST -H 'Content-Type: application/json' \
+  --data '{"jsonrpc":"2.0","method":"rpc.discover","id":1}' "http://H:8545/"
+curl -sk -X POST -H 'Content-Type: application/json' \
+  --data '{"jsonrpc":"2.0","method":"system.listMethods","id":1}' "http://H:8545/"
+
+# Chain-identity probes
+curl -sk -X POST -H 'Content-Type: application/json' \
+  --data '{"jsonrpc":"2.0","method":"web3_clientVersion","params":[],"id":1}' "http://H:8545/"
+curl -sk -X POST -H 'Content-Type: application/json' \
+  --data '{"jsonrpc":"2.0","method":"getnetworkinfo","params":[],"id":1}' "http://H:8332/"
+curl -sk -X POST -H 'Content-Type: application/json' \
+  --data '{"jsonrpc":"2.0","method":"getVersion","id":1}' "http://H:8899/"
+
+# TCP branch — identity then rpc.discover
+(printf '{"jsonrpc":"2.0","method":"web3_clientVersion","id":1}\n'; sleep 1) | nc -w 3 H 8545
+```
+
+## Quick wins
+
+### Ethereum geth/erigon — admin / personal namespace exposure
+`web3_clientVersion` returns `Geth/v1.x` or `erigon/v2.x`. If `admin_nodeInfo`,
+`personal_listAccounts`, or `miner_start` appear in `rpc_modules`, the node is running
+with those namespaces exposed over JSON-RPC — that is wallet-draining surface.
+```sh
+curl -sk -X POST -H 'Content-Type: application/json' \
+  --data '{"jsonrpc":"2.0","method":"rpc_modules","id":1}' "http://H:8545/"
+```
+*Why:* `rpc_modules` enumerates the enabled method namespaces. A non-empty `personal`
+or `miner` namespace on a mainnet node is a critical finding; on a devnet the
+engagement decides scope.
+
+### Bitcoin / forks — getnetworkinfo discloses version + wallet state
+```sh
+# The reply discloses: "version", "subversion", "localaddresses"
+# Combined with wallet RPC (getwalletinfo) when enabled → key-material oracle.
+```
+*Why:* unauthenticated `getnetworkinfo` is intended; `getwalletinfo` returning data
+without basic-auth is a configuration bug and is usually in-scope to report.
+
+### Solana / Erigon chain-identity
+`getVersion` on a Solana RPC returns the solana-core build. `eth_chainId` returns the
+network id for any EVM chain — useful fingerprinting and often sufficient to confirm
+that the endpoint is a non-test chain the engagement cares about.
+
+## Avoid (don't do during triage)
+- No `personal_sendTransaction`, `personal_unlockAccount`, `eth_sendTransaction`.
+- No `miner_start` / `miner_stop`.
+- No `admin_addPeer` or `admin_startRPC` — these alter node state.
+- No bulk-method invocation; `rpc.discover` is enough to inventory the surface.
