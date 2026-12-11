@@ -883,7 +883,10 @@ def render_navbar(active: str, parent_href: str | None = None) -> str:
   </div>
   <nav class="navlinks">{''.join(items)}</nav>
   <div class="navtools">
-    <input class="search" id="globalsearch" placeholder="search…" type="search" />
+    <input class="search" id="globalsearch"
+           placeholder="search · &gt;host &lt;ip&gt; · &gt;svc &lt;name&gt;"
+           type="search" />
+    <span class="search-matches muted" id="searchmatches"></span>
     <button class="iconbtn" id="themetoggle" aria-label="Toggle theme">◐</button>
   </div>
 </header>
@@ -1633,6 +1636,95 @@ def render_severity_landing(model: dict) -> str:
     return render_page("Severity", body, "Severity")
 
 
+def _severity_group_key(f: dict) -> tuple:
+    """Group key for severity-page roll-up (H-6).
+
+    Prefer KB rule id + the KB class title when the finding was graded by a
+    rule with its own KB class — that collapses "SeBackupPrivilege (ENABLED)"
+    across 20 hosts into one row. Fall back to a normalized-line hash for
+    custom rules and raw scanner echoes so the page still groups nameless
+    duplicates (same line, different host) without inventing a title.
+    """
+    cls = _kb_class(f)
+    if cls and f.get("kb_id"):
+        return ("kb", str(f["kb_id"]))
+    # Normalized-line fallback: strip host IPs and long numeric tails so
+    # ``192.168.56.10 — Admin$`` and ``192.168.56.22 — Admin$`` collapse.
+    line = str(f.get("line", "")).strip().lower()
+    line = re.sub(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", "<ip>", line)
+    line = re.sub(r"\b\d{3,}\b", "<n>", line)
+    line = re.sub(r"\s+", " ", line)
+    return ("line", line[:200])
+
+
+def _host_sort_key(host: str) -> tuple:
+    """Natural-ish sort: IPv4 by octets, otherwise alpha."""
+    m = re.match(r"^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$", host)
+    if m:
+        return (0, tuple(int(x) for x in m.groups()))
+    return (1, host.lower())
+
+
+def _render_host_list(members: "list[dict]", max_shown: int = 4) -> str:
+    """Scope-aware host list for a severity roll-up row.
+
+    Routes each unique host through `target_page` so domain-scope findings
+    land on the AD page (not a non-existent host_<domain>.html) and run-scope
+    members render as a "run-scope" chip linking to the severity page. One
+    representative-finding per unique host is kept so the chip/link survives
+    into the grouped view.
+    """
+    reps: "dict[str, dict]" = {}
+    for m in members:
+        h = m.get("host", "")
+        key = (m.get("scope") or "", str(h))
+        if key in reps:
+            continue
+        reps[key] = m
+    if not reps:
+        return '<span class="muted">—</span>'
+    # Sort: real hosts by IPv4 octets, then domain-scope, then run-scope last.
+    def _order(item):
+        _, rep = item
+        scope = rep.get("scope") or ""
+        host = str(rep.get("host") or "")
+        if scope == "domain":
+            return (2, host.lower())
+        if not _real_host(host):
+            return (3, host.lower())
+        return (0,) + _host_sort_key(host)
+    ordered = [v for _, v in sorted(reps.items(), key=_order)]
+    def _one(rep: dict) -> str:
+        page = target_page(rep)
+        if rep.get("scope") == "domain":
+            host = str(rep.get("host") or "")
+            return (f'<a href="{e(page)}" class="mono small">{e(host)}</a>'
+                    f' <span class="chip chip-scope">domain</span>')
+        if not _real_host(rep.get("host")):
+            return f'<a href="{e(page)}"><span class="chip chip-scope">run-scope</span></a>'
+        host = str(rep["host"])
+        return f'<a href="{e(page)}" class="mono small">{e(host)}</a>'
+    if len(ordered) <= max_shown:
+        return ", ".join(_one(r) for r in ordered)
+    head = ", ".join(_one(r) for r in ordered[:max_shown])
+    return f'{head} <span class="muted">(+{len(ordered) - max_shown})</span>'
+
+
+def _render_service_list(services: list) -> str:
+    uniq = sorted(set(services))
+    if not uniq:
+        return '<span class="muted">—</span>'
+    if len(uniq) == 1:
+        s = uniq[0]
+        return f'<a href="service_{e(safe_name(s))}.html">{e(s)}</a>'
+    head = ", ".join(
+        f'<a href="service_{e(safe_name(s))}.html">{e(s)}</a>' for s in uniq[:3]
+    )
+    if len(uniq) <= 3:
+        return head
+    return f'{head} <span class="muted">(+{len(uniq) - 3})</span>'
+
+
 def render_severity_detail(model: dict, sev: str) -> str:
     fs = model["by_severity"].get(sev, [])
     # Split attributed vs run-scope/unattributed. The earlier page mixed
@@ -1645,17 +1737,86 @@ def render_severity_detail(model: dict, sev: str) -> str:
     attributed = [f for f in fs if not _is_run_scope(f)]
     unattributed = [f for f in fs if _is_run_scope(f)]
 
-    def _row(f: dict) -> str:
+    # H-6 roll-up: group attributed findings by KB class (fallback:
+    # normalized-line hash). Each row shows one finding class with the
+    # affected hosts; expand to see per-host members.
+    groups: "dict[tuple, list]" = defaultdict(list)
+    for f in attributed:
+        groups[_severity_group_key(f)].append(f)
+
+    def _group_title(key: tuple, members: list) -> tuple:
+        """(title_html, raw_line_html_or_empty)"""
+        if key[0] == "kb":
+            # Use the KB class title + chip with the kb id
+            cls = _FINDING_KB.get("classes", {}).get(key[1]) or {}
+            title = str(cls.get("title") or key[1])
+            kb_chip = (
+                f'<span class="chip chip-info" title="KB class">'
+                f'{e(key[1])}</span>'
+            )
+            raw = e(truncate(members[0].get("line", ""), 200))
+            raw_html = f'<div class="mono small muted">{raw}</div>' if raw else ""
+            return (f'<strong>{e(title)}</strong> {kb_chip}', raw_html)
+        # fallback: no KB class, use the (truncated) line as title
+        rep = truncate(members[0].get("line", ""), 220)
+        return (f'<code class="mono">{e(rep)}</code>', "")
+
+    def _detail_row(f: dict) -> str:
         return f"""
         <tr data-host="{e(f['host'])}" data-service="{e(f['service'])}">
-          <td><code class="mono">{e(truncate(f['line'], 280))}</code></td>
+          <td class="mono small">{e(truncate(f['line'], 360))}</td>
           <td>{target_link(f)}</td>
           <td><a href="service_{e(safe_name(f['service']))}.html">{e(f['service'])}</a></td>
           <td><code class="mono small">{e(f['evidence_path'])}</code></td>
         </tr>"""
 
-    att_rows = "".join(_row(f) for f in attributed)
-    unatt_rows = "".join(_row(f) for f in unattributed)
+    # Sort groups: largest first, then by title
+    sorted_groups = sorted(
+        groups.items(),
+        key=lambda kv: (-len(kv[1]), _group_title(kv[0], kv[1])[0].lower()),
+    )
+
+    group_rows: list = []
+    for key, members in sorted_groups:
+        title_html, raw_html = _group_title(key, members)
+        hosts = [m.get("host", "") for m in members if m.get("host")]
+        svcs = [m.get("service", "") for m in members if m.get("service")]
+        host_list = _render_host_list(members)
+        svc_list = _render_service_list(svcs)
+        n_hosts = len({(m.get("scope") or "", str(m.get("host") or ""))
+                       for m in members
+                       if m.get("host") or m.get("scope")})
+        n_findings = len(members)
+        occurs = (
+            f'{n_findings} findings on {n_hosts} hosts'
+            if n_findings != n_hosts
+            else f'{n_hosts} host{"s" if n_hosts != 1 else ""}'
+        )
+        detail_tbody = "".join(_detail_row(m) for m in members)
+        group_rows.append(f"""
+        <tr data-host="{e(' '.join(sorted(set(hosts))))}"
+            data-service="{e(' '.join(sorted(set(svcs))))}">
+          <td>
+            {title_html}
+            {raw_html}
+          </td>
+          <td>{host_list}</td>
+          <td>{svc_list}</td>
+          <td class="num">{n_findings}</td>
+          <td>
+            <details class="sev-group">
+              <summary class="muted">expand · {occurs}</summary>
+              <table class="data data-inner" style="margin-top:8px">
+                <thead><tr>
+                  <th>Line</th><th>Host</th><th>Service</th><th>Evidence</th>
+                </tr></thead>
+                <tbody>{detail_tbody}</tbody>
+              </table>
+            </details>
+          </td>
+        </tr>""")
+
+    unatt_rows = "".join(_detail_row(f) for f in unattributed)
 
     unattributed_block = ""
     if unattributed:
@@ -1678,20 +1839,22 @@ def render_severity_detail(model: dict, sev: str) -> str:
 </section>
 """
 
+    n_groups = len(groups)
     body = f"""
 <section class="hero">
-  <p class="hero-sub">{severity_chip(sev)} · {len(attributed)} attributed finding{'s' if len(attributed) != 1 else ''}{f' · {len(unattributed)} unattributed' if unattributed else ''}</p>
+  <p class="hero-sub">{severity_chip(sev)} · {len(attributed)} attributed finding{'s' if len(attributed) != 1 else ''} across {n_groups} class{'es' if n_groups != 1 else ''}{f' · {len(unattributed)} unattributed' if unattributed else ''}</p>
 </section>
 
 <section class="card">
   <table class="data sortable filterable">
     <thead><tr>
-      <th>Finding</th>
-      <th data-sort="text">Host</th>
-      <th data-sort="text">Service</th>
-      <th>Evidence</th>
+      <th>Finding class</th>
+      <th data-sort="text">Hosts</th>
+      <th data-sort="text">Services</th>
+      <th data-sort="number">#</th>
+      <th>Details</th>
     </tr></thead>
-    <tbody>{att_rows if att_rows else '<tr><td colspan="4" class="muted">no attributed findings at this severity</td></tr>'}</tbody>
+    <tbody>{''.join(group_rows) if group_rows else '<tr><td colspan="5" class="muted">no attributed findings at this severity</td></tr>'}</tbody>
   </table>
 </section>
 {unattributed_block}
@@ -1980,6 +2143,12 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
   outline: none; transition: border-color .15s;
 }
 .search:focus { border-color: var(--link); }
+.search-matches {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  min-width: 3ch;
+  text-align: center;
+}
 .iconbtn {
   background: var(--bg-elev); border: 1px solid var(--border);
   color: var(--text); width: 32px; height: 32px; border-radius: 6px;
@@ -2208,6 +2377,9 @@ details > summary:hover { color: var(--link-hover); }
   border: 1px solid var(--border-soft);
   border-radius: var(--radius);
   background: var(--bg);
+  max-width: 100%;
+  overflow-x: auto;         /* L-24: narrow-pane friendly */
+  display: block;
 }
 .data .data-inner th {
   background: transparent;
@@ -2216,6 +2388,14 @@ details > summary:hover { color: var(--link-hover); }
   padding: 6px 8px;
 }
 .data .data-inner td { padding: 6px 8px; border-bottom-color: var(--border-soft); }
+
+/* H-6: severity-page roll-up expand control */
+details.sev-group > summary {
+  cursor: pointer;
+  list-style: revert;
+  padding: 2px 0;
+}
+details.sev-group[open] > summary { margin-bottom: 6px; }
 
 /* evidence file list */
 details.evidence-list { margin-top: 10px; }
@@ -2302,14 +2482,26 @@ JS_TEMPLATE = r"""
 
   // ---- global search: filters any .filterable table by row text ----
   const search = document.getElementById("globalsearch");
+  const matchEl = document.getElementById("searchmatches");
   if (search) {
     const applyFilter = () => {
       const q = search.value.trim().toLowerCase();
+      let total = 0, matched = 0;
       document.querySelectorAll("table.filterable tbody tr").forEach(tr => {
-        if (!q) { tr.style.display = ""; return; }
+        // Skip nested data-inner rows — they live inside expanded details
+        // and are filtered transitively by their parent row visibility.
+        if (tr.closest("table.data-inner")) return;
+        total += 1;
+        if (!q) { tr.style.display = ""; matched += 1; return; }
         const text = tr.textContent.toLowerCase();
-        tr.style.display = text.indexOf(q) === -1 ? "none" : "";
+        if (text.indexOf(q) !== -1) { tr.style.display = ""; matched += 1; }
+        else { tr.style.display = "none"; }
       });
+      if (matchEl) {
+        if (!q) matchEl.textContent = "";
+        else if (total === 0) matchEl.textContent = "";
+        else matchEl.textContent = `${matched} / ${total}`;
+      }
     };
     search.addEventListener("input", applyFilter);
 
@@ -2924,8 +3116,16 @@ def render_host_posture_card(model: dict, host: str) -> str:
       <tr class="posture-group"><th colspan="3">{e(_group_title(group))}</th></tr>{''.join(rows)}""")
     summary = " ".join(f'{posture_chip(s)} {counts[s]}' for s in _POSTURE_STATUS_ORDER if counts.get(s))
     member = model.get("domain_membership", {}).get(host)
-    member_html = (f' · {"domain controller" if member["role"] == "dc" else "member"} of '
-                   f'<code class="mono">{e(member["domain"])}</code>' if member else "")
+    if member:
+        if member["role"] == "dc":
+            role_chip = '<span class="chip chip-info" title="domain controller">DC</span>'
+            member_html = (f' · {role_chip} of '
+                           f'<code class="mono">{e(member["domain"])}</code>')
+        else:
+            member_html = (f' · member of '
+                           f'<code class="mono">{e(member["domain"])}</code>')
+    else:
+        member_html = ""
     return f"""
 <section class="card" id="posture">
   <h2 class="card-title">Posture <span class="chip chip-info">{e(str(rec.get('os', '')))}</span></h2>

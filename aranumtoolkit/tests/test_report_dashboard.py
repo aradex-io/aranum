@@ -642,5 +642,78 @@ class TestParentDashboardH1(unittest.TestCase):
                              "default child mode must not inject a back-link")
 
 
+class TestSeverityPageKBRollup(unittest.TestCase):
+    """H-6 (DASHBOARD-UX-AUDIT-11DEC2026): severity-detail pages must group
+    findings by KB class / normalized-line, show one row per class with a
+    host list, and keep an expand control for per-host rows."""
+
+    def _run_dashboard(self, scan: Path, out: Path) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [PY, str(NET / "report-dashboard.py"), str(scan), "--output", str(out)],
+            capture_output=True, text=True, timeout=90)
+
+    def test_severity_page_groups_identical_findings_across_hosts(self):
+        """Three hosts each emit a HIGH finding on the same line; the severity
+        page must render ONE class row (not three per-host rows), with all
+        three hosts listed."""
+        with tempfile.TemporaryDirectory() as d:
+            scan = Path(d) / "scan"
+            for ip in ("10.0.0.10", "10.0.0.11", "10.0.0.22"):
+                svc = scan / "redis" / f"{ip}_6379"
+                svc.mkdir(parents=True)
+                (svc / "info.txt").write_text(
+                    f"[!!] UNAUTH Redis {ip}:6379 — redis_version:7.0.15 role:master\n")
+            out = Path(d) / "dash"
+            r = self._run_dashboard(scan, out)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            html = (out / "severity_critical.html").read_text()
+            # Main attributed table has ONE group row; expanding reveals three
+            # per-host rows.
+            n_group_details = html.count('details class="sev-group"')
+            self.assertEqual(n_group_details, 1,
+                             f"expected 1 grouped class row, got {n_group_details}")
+            # Each of the 3 hosts appears as a link in the Hosts column.
+            for ip in ("10.0.0.10", "10.0.0.11", "10.0.0.22"):
+                self.assertIn(f"host_{ip}.html", html,
+                              f"host {ip} missing from the rollup row")
+            # Header ordering: "Finding class", "Hosts", "Services", "#", "Details"
+            self.assertIn("Finding class", html)
+            self.assertIn(">Hosts<", html)
+
+    def test_severity_page_counts_classes_in_hero(self):
+        """Hero line of the severity page states both findings count AND
+        class count (groups), so operators see triage shape at a glance."""
+        with tempfile.TemporaryDirectory() as d:
+            scan = Path(d) / "scan"
+            for ip in ("10.0.0.1", "10.0.0.2"):
+                svc = scan / "redis" / f"{ip}_6379"
+                svc.mkdir(parents=True)
+                (svc / "info.txt").write_text(
+                    f"[!!] UNAUTH Redis {ip}:6379 — redis_version:7.0.15\n")
+            out = Path(d) / "dash"
+            r = self._run_dashboard(scan, out)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            html = (out / "severity_critical.html").read_text()
+            # Must mention "2 attributed findings" AND "1 class"
+            self.assertIn("2 attributed findings", html)
+            self.assertIn("across 1 class", html)
+
+    def test_severity_page_search_match_counter_in_navtools(self):
+        """M-10: topnav must carry the #searchmatches span fed by applyFilter."""
+        with tempfile.TemporaryDirectory() as d:
+            scan = Path(d) / "scan"
+            (scan / "redis" / "10.0.0.1_6379").mkdir(parents=True)
+            (scan / "redis" / "10.0.0.1_6379" / "info.txt").write_text(
+                "[!!] UNAUTH Redis 10.0.0.1:6379\n")
+            out = Path(d) / "dash"
+            r = self._run_dashboard(scan, out)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            html = (out / "index.html").read_text()
+            self.assertIn('id="searchmatches"', html)
+            # Placeholder must document the >host / >svc quick-jump syntax.
+            self.assertIn("&gt;host", html)
+            self.assertIn("&gt;svc", html)
+
+
 if __name__ == "__main__":
     unittest.main()
