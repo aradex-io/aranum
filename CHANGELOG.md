@@ -9,6 +9,19 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.35.5] — 2026-12-10
+
+### Fixed
+- `network/report-dashboard.py`: the sort handler on hosts/services/inventory/inbox/etc. now reads body cells by the clicked header's **DOM position** (`indexOf.call(th.parentNode.children, th)`), not by the header's index among `data-sort` headers. When any `<th>` without `data-sort` preceded a sortable one, the two indices diverged and clicking a column silently sorted a DIFFERENT column than the header's label. Proven by a per-column DOM check under headless Chromium: every labelled column now sorts its own column. Refs: DASHBOARD-VALIDATION-10DEC2026.
+- `network/report-dashboard.py`: the sort handler now reorders the **direct child `<tr>`s** of the clicked table's `<tbody>` (`Array.from(tbody.children).filter(r => r.tagName === "TR")`). The former `tbody.querySelectorAll("tr")` also pulled every `<tr>` inside each host's **nested** port table (rendered in the `hostdetail` row) and reparented those nested rows as stray top-level host rows — corrupting the hosts table on every sort click. A DOM-integrity check (direct-row count unchanged across every sort click) confirms the fix across the 209 pages. Refs: DASHBOARD-VALIDATION-10DEC2026.
+- `network/report-dashboard.py`: a unified `_real_host(h)` predicate — mirroring `safe_name`'s sanitiser — now gates every host-keyed structure that feeds a `host_{safe_name(h)}.html` link or page (`by_host`, `services_per_host`/`hosts_per_service`, the inventory loop, `target_page`/`target_link`, `_is_run_scope`, `_normalize_posture`). Multiple distinct non-blank host inputs (`""`, `" "`, `"[]"`, `"[ ]"`, `"()"`, punctuation-only, `None`, `0`, `False`) all collapse to `safe_name()=="unknown"` or to truthy junk filenames, and would otherwise manufacture `host_unknown.html` / `host_None.html` / `host_0.html` links to pages that are never generated. `target_page`/`target_link` call `_real_host` on the RAW `f.get("host")` before any stringification, so `None`/`0`/`False` cannot slip past as `"None"`/`"0"`/`"False"`. The `_targets_*` parser also rejects host-less and out-of-range `:port` lines. A run-scope / unattributed finding now renders as a labelled "run-scope" chip linking to its severity page. Refs: DASHBOARD-VALIDATION-10DEC2026.
+- `network/report-dashboard.py`: host-detail page generation now unions **inventory-only hosts** into the page-write set, so a host known only from a `_targets_*` line (no finding, no service directory) still gets a generated `host_<ip>.html` — closing a dangling-link class that would 404 on click. Refs: DASHBOARD-VALIDATION-10DEC2026.
+- `network/report-dashboard.py`: copy-button failures now surface a visible `⚠` state with an explicit `copy blocked — select the command and copy manually` hint (plus a `.copybtn.copyfail` style), instead of silently resetting to `copy`.
+
+### Added
+- `docs/review/DASHBOARD-VALIDATION-10DEC2026-aranum.md`: the headless-browser dashboard validation (209-page run across two fixture trees, per-column sort check, DOM-integrity check, dangling-link scan), the four defect classes found, and their closure.
+- `aranumtoolkit/tests/test_report_dashboard.py` — `TestDashboardValidationFixes`: nine regression tests covering `target_page`/`target_link` run-scope routing, non-string host boundary (`None`/`0`/`False`), `_real_host` acceptance/rejection against `safe_name`, `_normalize_posture` blank-host drop, sort column-index DOM-position and direct-child row guards, and an end-to-end `report-dashboard.py` invocation that asserts no `host_unknown.html` page/link, no dangling `host_*.html` link of any name (including an inventory-only host), no blank inventory/host records, and that a valid `10.0.0.2:80` row still survives.
+
 ## [v0.35.4] — 2026-12-10
 
 ### Fixed

@@ -18,6 +18,7 @@ from unittest import mock
 REPO = Path(__file__).resolve().parents[2]
 NET = REPO / "aranumtoolkit" / "network"
 PY = sys.executable
+REPORT_DASH_SRC = (NET / "report-dashboard.py").read_text(encoding="utf-8")
 
 
 def _load_dashboard():
@@ -281,6 +282,178 @@ class TestReportRobustness(unittest.TestCase):
             findings = json.loads((scan / "findings.json").read_text())["findings"]
             self.assertEqual(findings, [],
                              "symlink target outside the scan tree was ingested")
+
+
+class TestDashboardValidationFixes(unittest.TestCase):
+    """Regression guards for the headless-browser dashboard validation findings:
+    DEFECT 1 (sortable column-index misalignment) and DEFECT 2 (phantom empty-host
+    "unknown" host from run-scope findings). See docs/review/."""
+
+    def test_target_page_run_scope_points_at_severity_not_host_unknown(self):
+        dash = _load_dashboard()
+        self.assertEqual(dash.target_page({"host": "", "severity": "high"}),
+                         "severity_high.html")
+        self.assertEqual(dash.target_page({"host": "", "severity": None}),
+                         "severity_info.html")
+        self.assertTrue(dash.target_page({"host": "corp.local", "scope": "domain"})
+                        .startswith("ad.html#domain-"))
+        self.assertEqual(dash.target_page({"host": "10.0.0.1"}), "host_10.0.0.1.html")
+
+    def test_target_link_run_scope_is_labelled_chip_not_blank_anchor(self):
+        dash = _load_dashboard()
+        link = dash.target_link({"host": "", "severity": "info"})
+        self.assertIn("run-scope", link)
+        self.assertNotIn("host_unknown.html", link)
+        self.assertNotIn('"></a>', link)  # never a blank-text anchor (href then immediate close)
+        normal = dash.target_link({"host": "10.0.0.1", "severity": "high"})
+        self.assertIn('href="host_10.0.0.1.html"', normal)
+
+    def test_target_routes_non_string_host_through_run_scope_not_host_page(self):
+        # DEFECT 2 — raw-value boundary. `_real_host` is called on the raw host
+        # (not str(host)), because `str(None)/str(0)/str(False)` → "None"/"0"/
+        # "False" are TRUTHY filename strings that safe_name would accept — but
+        # the raw-value gated structures (by_host, services_per_host, inventory,
+        # posture) all reject them, so the host_None.html / host_0.html page
+        # would never be generated. target_page and target_link must agree.
+        dash = _load_dashboard()
+        for junk in (None, 0, False):
+            tp = dash.target_page({"host": junk, "severity": "high", "service": "http"})
+            self.assertTrue(tp.startswith("severity_"),
+                            f"target_page({junk!r}) should link to severity, got {tp!r}")
+            self.assertNotIn("host_", tp.split(".")[0],
+                             f"target_page({junk!r}) must not produce a host_* page")
+            tl = dash.target_link({"host": junk, "severity": "high"})
+            self.assertIn("run-scope", tl,
+                          f"target_link({junk!r}) must render as run-scope chip")
+            self.assertNotIn(f"host_{junk}.html", tl,
+                             f"target_link({junk!r}) must not link to host_{junk}.html")
+
+    def test_is_run_scope_treats_empty_host_as_unattributed(self):
+        dash = _load_dashboard()
+        self.assertTrue(dash._is_run_scope({"host": ""}))
+        self.assertTrue(dash._is_run_scope({"host": None}))
+        self.assertTrue(dash._is_run_scope({"scope": "run", "host": "x"}))
+        self.assertTrue(dash._is_run_scope({"host": "(dispatcher)"}))
+        self.assertFalse(dash._is_run_scope({"host": "10.0.0.1"}))
+        # a domain-scope finding is NOT run-scope even with no host key.
+        self.assertFalse(dash._is_run_scope({"host": "", "scope": "domain"}))
+
+    def test_sort_handler_indexes_body_cells_by_dom_column(self):
+        # DEFECT 1 guard: the click handler must read body cells by the header's
+        # REAL DOM position, not its index among data-sort headers (which silently
+        # reordered a DIFFERENT column than the header's label whenever a
+        # non-sortable <th> preceded a sortable one). The behavioural proof is the
+        # headless-browser per-column sort check recorded in docs/review.
+        self.assertIn("indexOf.call(th.parentNode.children, th)", REPORT_DASH_SRC)
+        self.assertNotIn("ths.forEach((th, colIdx)", REPORT_DASH_SRC)
+
+    def test_sort_handler_uses_direct_child_rows_not_descendants(self):
+        # DEFECT 3 guard: sort units must be the tbody's DIRECT child rows, never
+        # `tbody.querySelectorAll("tr")` — which also descends into each host's
+        # nested port table and reparents those nested rows as stray top-level host
+        # rows, corrupting the table. The behavioural proof is the headless DOM-
+        # integrity check (direct-row count unchanged after sort) in docs/review.
+        self.assertIn("Array.from(tbody.children)", REPORT_DASH_SRC)
+        # the exact old sort-unit form (descendant select wrapped for sorting) is gone
+        self.assertNotIn('Array.from(tbody.querySelectorAll("tr"))', REPORT_DASH_SRC)
+
+    def test_real_host_rejects_names_that_sanitise_to_unknown(self):
+        # DEFECT 2 core: the single predicate behind every host guard. It must
+        # reject exactly the inputs safe_name() collapses to its "unknown"
+        # fallback — "", whitespace, and punctuation-only names like "[]"/"[ ]"
+        # that are non-blank strings yet sanitise to empty — while accepting every
+        # real IPv4/IPv6/hostname.
+        dash = _load_dashboard()
+        for bad in ("", " ", "   ", "[]", "[ ]", "()", "---", ":", "::", None):
+            self.assertFalse(dash._real_host(bad), f"{bad!r} should be rejected")
+            self.assertEqual(dash.safe_name(str(bad or "")), "unknown",
+                             f"sanity: safe_name({bad!r}) is the unknown fallback")
+        for good in ("10.0.0.1", "fe80::1", "corp.local", "host_1", "2001:db8::2"):
+            self.assertTrue(dash._real_host(good), f"{good!r} should be accepted")
+            self.assertNotEqual(dash.safe_name(good), "unknown")
+
+    def test_normalize_posture_drops_blank_host_key(self):
+        # DEFECT 2 — posture is a separate host population. A blank/whitespace host
+        # key must be dropped at the model boundary so posture.html can't link a
+        # non-existent host_unknown.html.
+        dash = _load_dashboard()
+        nh, nd = dash._normalize_posture(
+            {"": {"checks": {}}, "  ": {"checks": {}}, "10.0.0.5": {"checks": {}}}, {})
+        self.assertEqual(set(nh), {"10.0.0.5"})
+
+    def test_no_phantom_host_unknown_page_or_link(self):
+        # DEFECT 2 end-to-end: run-scope findings (host == "") must not create a
+        # host_unknown.html page, a blank-labelled host row/anchor, or a dangling
+        # link anywhere — while still surfacing as a "run-scope" target.
+        import re as _re
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            scan = root / "scan"
+            # a normal attributed CRITICAL ...
+            (scan / "redis" / "10.0.0.1_6379").mkdir(parents=True)
+            (scan / "redis" / "10.0.0.1_6379" / "info.txt").write_text(
+                "[!!] UNAUTH Redis 10.0.0.1:6379 — redis_version:7.0.15\n")
+            # ... plus run-scope promoters that report.py cannot attribute to a
+            # host (coerce-denied + shadow-creds viability -> unattributed INFO).
+            (scan / "smb").mkdir(parents=True)
+            (scan / "smb" / "_petitpotam_signal.txt").write_text(
+                "NT_STATUS_ACCESS_DENIED (lsarpc anonymous)\n")
+            (scan / "smb" / "_shadow_creds_hint.txt").write_text(
+                "# shadow-credentials viability hint collected\n")
+            # DEFECT 2 — empty/blank host from EVERY inventory source must not seed
+            # a ("", svc) row linking to host_unknown.html. The valid lines still
+            # produce their rows.
+            #  Source 1 — _targets_<svc>.txt, globbed at the SCAN ROOT (not under a
+            #  service dir): host-less ":80", bracketed-blank "[ ]:443"/"[]:443",
+            #  plus a valid "10.0.0.2:80".
+            (scan / "_targets_http.txt").write_text(
+                ":80\n[]:443\n[ ]:443\n10.0.0.2:80\n")
+            #  Source 2 — service-dir children whose names normalise to a host
+            #  that sanitises to safe_name()=="unknown": "_80" -> "", and the
+            #  bracketed "[]_80"/"[ ]_80" -> "[]"/"[ ]" (non-blank strings that
+            #  still collapse to "unknown").
+            for bad in ("_80", "[]_80", "[ ]_80"):
+                (scan / "http" / bad).mkdir(parents=True)
+                (scan / "http" / bad / "probe.txt").write_text("probed\n")
+            out = root / "dash"
+            r = subprocess.run([PY, str(NET / "report-dashboard.py"), str(scan),
+                                "--output", str(out)],
+                               capture_output=True, text=True, timeout=90)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertFalse((out / "host_unknown.html").exists(),
+                             "run-scope finding must not generate host_unknown.html")
+            blob = ""
+            for p in out.glob("*.html"):
+                txt = p.read_text(encoding="utf-8", errors="replace")
+                blob += txt
+                self.assertNotIn("host_unknown.html", txt,
+                                 f"dangling host_unknown.html link in {p.name}")
+                self.assertIsNone(
+                    _re.search(r'<a href="host_[^"]*\.html"></a>', txt),
+                    f"blank-labelled host anchor in {p.name}")
+            # DEFECT 4: EVERY host_<x>.html link across the whole dashboard must
+            # resolve to a generated page — including a host known only from a
+            # _targets_* line (10.0.0.2 here: no finding, no service dir).
+            linked_host_pages = set(_re.findall(r'href="(host_[^"#]+\.html)', blob))
+            missing = sorted(p for p in linked_host_pages if not (out / p).is_file())
+            self.assertEqual(missing, [], f"dangling host page link(s): {missing}")
+            self.assertTrue((out / "host_10.0.0.2.html").is_file(),
+                            "a _targets-only host must still get a generated detail page")
+            data = json.loads((out / "data.json").read_text(encoding="utf-8"))
+            self.assertNotIn("host_unknown.html", json.dumps(data),
+                             "host_unknown.html leaked into the data.json search payload")
+            # no inventory/host record carries a blank host from any source ...
+            self.assertEqual([r for r in data.get("inventory", []) if not str(r["host"]).strip()], [],
+                             "a blank-host inventory record survived")
+            self.assertEqual([h for h in data.get("hosts", []) if not str(h["ip"]).strip()], [],
+                             "a blank-host record survived in data.json hosts")
+            # ... but the VALID target still produced its inventory row (no over-reject).
+            self.assertTrue(any(r["host"] == "10.0.0.2" and r["port"] == 80
+                                for r in data.get("inventory", [])),
+                            "the valid 10.0.0.2:80 target must still produce an inventory row")
+            # the unattributed finding is not dropped — it renders as run-scope.
+            self.assertIn("run-scope", blob,
+                          "run-scope finding must still surface (as a run-scope target)")
 
 
 if __name__ == "__main__":

@@ -214,19 +214,50 @@ def safe_name(s: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "-", str(s)).strip("-") or "unknown"
 
 
+def _real_host(host) -> bool:
+    """True iff `host` is a usable endpoint key — i.e. it survives safe_name()'s
+    sanitiser as a non-empty filename component rather than collapsing to the
+    "unknown" fallback. This is the SINGLE predicate behind every host-keyed
+    guard: it rejects "", whitespace, AND punctuation-only names like "[]" /
+    "[ ]" / "()" that are non-blank as strings yet map to safe_name()=="unknown"
+    and would otherwise manufacture a host_unknown.html link with no matching
+    page. Mirrors safe_name's sanitiser so the two cannot drift. (dashboard
+    DEFECT 2.)"""
+    return bool(re.sub(r"[^A-Za-z0-9._-]+", "-", str(host or "")).strip("-"))
+
+
 def target_page(f: dict) -> str:
     """The page a finding's target links to. A domain-scope (AD posture) finding
-    is keyed by a domain, not a host, and has no host page: it links to that
-    domain's posture section on the AD page."""
-    host = str(f.get("host", ""))
+    is keyed by a domain, not a host, and links to that domain's posture section
+    on the AD page. A run-scope / unattributed finding (no usable host) has no
+    host page — it links to its severity page (always generated, and where it is
+    listed) instead of a non-existent host_unknown.html. (dashboard DEFECT 2.)
+
+    The `_real_host` check runs on the RAW value from `f.get("host")`, not on
+    `str(...)` of it, so non-string junk like `None` / `0` / `False` (which
+    `str()` turns into truthy filenames `"None"` / `"0"` / `"False"`) is routed
+    to the severity-page chip — matching the raw-value gating that `by_host`,
+    the services/hosts maps, inventory and posture normalisation apply."""
+    raw = f.get("host", "")
     if f.get("scope") == "domain":
-        return f"ad.html#domain-{safe_name(host)}"
-    return f"host_{safe_name(host)}.html"
+        return f"ad.html#domain-{safe_name(str(raw))}"
+    if not _real_host(raw):
+        return f"severity_{safe_name(f.get('severity') or 'info')}.html"
+    return f"host_{safe_name(str(raw))}.html"
 
 
 def target_link(f: dict, mono: bool = False) -> str:
-    """Scope-aware target cell: host link, or domain link + a "domain" label."""
-    host = str(f.get("host", ""))
+    """Scope-aware target cell: host link, a domain link + a "domain" label, or —
+    for a run-scope / unattributed finding (no usable host) — a labelled
+    "run-scope" chip linking to its severity page (never a blank anchor to
+    host_unknown.html). Mirrors `target_page`'s raw-value gating so `None` / `0`
+    / `False` host values cannot slip past as `"None"` / `"0"` / `"False"`.
+    (dashboard DEFECT 2.)"""
+    raw = f.get("host", "")
+    if f.get("scope") != "domain" and not _real_host(raw):
+        return (f'<a href="{e(target_page(f))}">'
+                f'<span class="chip chip-scope">run-scope</span></a>')
+    host = str(raw)
     text = f'<code class="mono">{e(host)}</code>' if mono else e(host)
     link = f'<a href="{e(target_page(f))}">{text}</a>'
     if f.get("scope") == "domain":
@@ -470,10 +501,17 @@ def _dc_hosts(inventory: list[dict]) -> list[str]:
 def _is_run_scope(f: dict) -> bool:
     """A finding the collector could not attribute to a known endpoint. Prefer
     the additive `scope` field (D1.3); fall back to the legacy `(dispatcher)`
-    host sentinel for a findings.json written before scope existed."""
+    host sentinel for a findings.json written before scope existed. A finding
+    with NO host at all is likewise unattributed — it must not seed a `("", svc)`
+    inventory row that then links to a non-existent host_unknown.html.
+    (dashboard DEFECT 2.)"""
     scope = f.get("scope")
-    if scope:
-        return scope == "run"
+    if scope == "domain":
+        return False
+    if scope == "run":
+        return True
+    if not _real_host(f.get("host")):
+        return True
     return f.get("host") == "(dispatcher)"
 
 
@@ -526,9 +564,13 @@ def build_index(out_dir: Path, bulk: bool, rules_path: Path | None) -> dict:
     by_service: dict[str, list[dict]] = defaultdict(list)
     by_severity: dict[str, list[dict]] = defaultdict(list)
     for f in findings:
-        # A domain-scope (AD posture) finding is keyed by domain, not a host:
-        # it must not create a host row or a host page.
-        if f.get("scope") != "domain":
+        # A domain-scope (AD posture) finding is keyed by domain, not a host, so
+        # it must not create a host row or a host page. A run-scope / unattributed
+        # finding carries no host (host == "") — it likewise must not create a
+        # blank-labelled host row, an empty anchor, or a malformed
+        # host_unknown.html page. Both still count in the service / severity /
+        # inbox / categories views built below. (dashboard DEFECT 2.)
+        if f.get("scope") != "domain" and _real_host(f.get("host")):
             by_host[f["host"]].append(f)
         by_service[f["service"]].append(f)
         by_severity[f["severity"]].append(f)
@@ -565,6 +607,16 @@ def build_index(out_dir: Path, bulk: bool, rules_path: Path | None) -> dict:
                     services_per_host[host].add(svc)
                     hosts_per_service[svc].add(host)
 
+    # CENTRAL GUARD: drop any blank/whitespace host key from the host-keyed
+    # structures (a service-dir name like "_80" normalises to ""). A blank host
+    # here would seed the all-hosts union that generates host pages and the hosts
+    # table, producing a host_unknown.html page + a blank-labelled row. Mirrors
+    # the inventory choke point, so no populate site can reintroduce it. (DEFECT 2.)
+    services_per_host = defaultdict(
+        set, {h: svcs for h, svcs in services_per_host.items() if _real_host(h)})
+    hosts_per_service = defaultdict(
+        set, {svc: {h for h in hosts if _real_host(h)} for svc, hosts in hosts_per_service.items()})
+
     events = read_run_log(out_dir)
     per_host_verdicts = collection.per_host or {}
     posture_hosts, domains = _normalize_posture(
@@ -593,7 +645,12 @@ def build_index(out_dir: Path, bulk: bool, rules_path: Path | None) -> dict:
                         ip = ip.lstrip("[")
                     else:
                         ip, _, port = line.rpartition(":")
-                    if port.isdigit():
+                    # Reject a target line with no host or an out-of-range port
+                    # (e.g. a bare ":80"): an empty host would seed a ("", svc)
+                    # inventory row that links to a non-existent host_unknown.html
+                    # while no host page is generated. (dashboard DEFECT 2 —
+                    # _targets_* inventory path.)
+                    if ip and port.isdigit() and 1 <= int(port) <= 65535:
                         ports_per_host_svc[(ip, svc)].add(int(port))
             except Exception:
                 pass
@@ -648,6 +705,14 @@ def build_index(out_dir: Path, bulk: bool, rules_path: Path | None) -> dict:
     # Each record bundles findings, evidence files, and severity rollup.
     inventory: list[dict] = []
     for (host, svc), ports in ports_per_host_svc.items():
+        # SINGLE CHOKE POINT: a blank/whitespace/empty host is not a real endpoint.
+        # Skip it rather than emit a ("", svc) inventory row that links to a
+        # non-existent host_unknown.html. This catches EVERY port source at once —
+        # target files (":80"), a service-dir name like "_80" (-> host ""), a
+        # bracketed blank "[ ]:443" (-> host " "), finding text, and default-port
+        # seeding — so no per-source guard can be forgotten. (dashboard DEFECT 2.)
+        if not _real_host(host):
+            continue
         host_svc_findings = [f for f in by_host.get(host, []) if f["service"] == svc]
         evidence_files: list[str] = []
         svc_dir = out_dir / svc
@@ -1934,6 +1999,7 @@ details.kb-guide > summary { cursor: pointer; color: var(--accent, #6af); font-s
 .kb-refs { font-size: 0.82em; opacity: 0.8; margin-top: 6px; }
 .copybtn { cursor: pointer; border: 1px solid var(--border); background: var(--bg-elev-2); color: var(--text); border-radius: 4px; padding: 1px 6px; font-size: 0.9em; line-height: 1.2; }
 .copybtn.copied { color: var(--sev-low); border-color: var(--sev-low); }
+.copybtn.copyfail { color: var(--sev-high); border-color: var(--sev-high); }
 .chip-scope { background: var(--bg-elev-2); color: var(--text-dim); border: 1px solid var(--border); font-size: 0.75em; }
 .chip-svc, .chip-host {
   background: var(--bg-elev-2); color: var(--text); border: 1px solid var(--border);
@@ -2153,7 +2219,13 @@ JS_TEMPLATE = r"""
   const SEVERITY_RANK = { critical: 0, high: 1, medium: 2, low: 3, info: 4, none: 5 };
   document.querySelectorAll("table.sortable").forEach(table => {
     const ths = table.querySelectorAll("thead th[data-sort]");
-    ths.forEach((th, colIdx) => {
+    ths.forEach(th => {
+      // Use the header's ACTUAL column position (its index among ALL header
+      // cells), not its index among the data-sort headers: a non-sortable <th>
+      // sitting before a sortable one would otherwise shift every body-cell
+      // lookup, so the header reordered a DIFFERENT column than its label while
+      // still toggling asc/desc (a silent wrong-result). (dashboard DEFECT 1.)
+      const colIdx = Array.prototype.indexOf.call(th.parentNode.children, th);
       th.addEventListener("click", () => {
         const mode = th.getAttribute("data-sort");
         const asc = !th.classList.contains("asc");
@@ -2162,7 +2234,11 @@ JS_TEMPLATE = r"""
         const tbody = table.querySelector("tbody");
         // Build sort units: if a row has class "hostrow", pair it with its
         // immediately-following "hostdetail" sibling.
-        const allRows = Array.from(tbody.querySelectorAll("tr"));
+        // Direct child rows ONLY — NOT tbody.querySelectorAll("tr"), which also
+        // descends into each host's nested port table (rendered inside the
+        // hostdetail row) and would reparent those nested rows as stray top-level
+        // host rows, corrupting the table. (dashboard DEFECT 3.)
+        const allRows = Array.from(tbody.children).filter(r => r.tagName === "TR");
         const units = [];
         for (let i = 0; i < allRows.length; i++) {
           const r = allRows[i];
@@ -2270,7 +2346,20 @@ JS_TEMPLATE = r"""
       const old = btn.textContent;
       btn.textContent = "✓"; btn.classList.add("copied");
       setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1200);
-    } catch (err) { /* clipboard blocked — no-op */ }
+    } catch (err) {
+      // Clipboard blocked (e.g. a non-secure http:// context where neither the
+      // async Clipboard API nor execCommand is permitted). Never leave the
+      // button a silent no-op: flash a visible failure state + a hint so the
+      // operator knows to select the command manually. (dashboard polish.)
+      const old = btn.textContent;
+      const prevTitle = btn.getAttribute("title") || "";
+      btn.textContent = "⚠"; btn.classList.add("copyfail");
+      btn.setAttribute("title", "copy blocked — select the command and copy manually");
+      setTimeout(() => {
+        btn.textContent = old; btn.classList.remove("copyfail");
+        if (prevTitle) { btn.setAttribute("title", prevTitle); } else { btn.removeAttribute("title"); }
+      }, 1600);
+    }
   });
 })();
 """
@@ -2489,7 +2578,7 @@ def render_ad(model: dict) -> str:
             rows.append(f"""
             <tr>
               <td>{severity_chip(str(f.get('severity', '')))}</td>
-              <td><a href="host_{e(safe_name(host))}.html"><code class="mono">{e(host)}</code></a></td>
+              <td>{target_link(f, mono=True)}</td>
               <td>{dom_html}</td>
               <td><code class="mono">{e(truncate(clean_line(str(f.get('line', ''))), 200))}</code>{guide}</td>
             </tr>""")
@@ -2614,6 +2703,12 @@ def _normalize_posture(hosts, domains) -> "tuple[dict, dict]":
     nh = {}
     for h, rec in (hosts.items() if isinstance(hosts, dict) else []):
         if not isinstance(rec, dict):
+            continue
+        # Drop a blank/whitespace host key at the posture model boundary — the
+        # posture page links host_{safe_name(host)}.html, and safe_name("") maps
+        # to "unknown", i.e. a non-existent host_unknown.html page. (DEFECT 2 —
+        # posture is a separate host population from by_host/inventory.)
+        if not _real_host(h):
             continue
         nh[str(h)] = {
             "os": str(rec.get("os", "")), "source": str(rec.get("source", "")),
@@ -2909,8 +3004,16 @@ def main() -> int:
     pages.append(("timeline.html", render_timeline(model)))
     pages.append(("coverage.html", render_coverage(model)))
 
+    # Generate a detail page for EVERY host any page can link. Besides by_host /
+    # services_per_host / posture, the INVENTORY is an authoritative link source:
+    # inventory.html, data.json and the index link host_<ip>.html for every open
+    # port — including a host known ONLY from a _targets_* line (no finding, no
+    # service dir). Union inventory hosts in so those links resolve instead of
+    # 404ing (the host-side of V-FINDING-5; inventory is _real_host-guarded, so no
+    # blank host is reintroduced). (dashboard DEFECT 4.)
     all_hosts = sorted(set(list(model["by_host"].keys()) + list(model["services_per_host"].keys())
-                           + list(model["posture"].keys())))
+                           + list(model["posture"].keys())
+                           + [r["host"] for r in model["inventory"]]))
     for host in all_hosts:
         pages.append((f"host_{safe_name(host)}.html", render_host_detail(model, host)))
 
