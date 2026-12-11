@@ -1,7 +1,8 @@
 # PLAN-004 — Dispatcher coverage expansion + runtime status UX
 
 **Date:** 2026-12-11
-**Status:** approved — execution underway
+**Status:** **A.1–A.6 complete, B.1–B.2 complete, B.3–B.4 deferred (see §Status addendum).**
+Target v0.36.0 release ships what landed: six dispatchers (A.1 irc + A.2 giop + A.3 backup-extended + A.4 xmlrpc + A.5 jsonrpc + A.6 voisus [LAB-UNTESTED]) + interactive UX workstream B (`--interactive`: Enter/s/q/h, atomic `.aranum-status.json`). B.3 (skip-sentinel-driven SIGTERM to a running dispatcher — i.e. abandoning a task mid-flight, not just before the next task begins) and B.4 (flip `--interactive` to default-on when stdin is a TTY) deferred to a later revision.
 **Driver:** user-reported live-campaign observation (11DEC2026):
 *"Additional failures: port 9909 probed as DNS. Add the following services
 and their ports as options: Backup engine, Voisus ASTi, IRC/IRCd, GIOP,
@@ -195,3 +196,30 @@ and A.6 (Voisus)** will be peer-reviewed via `/codexrev` before merge.
 - A dated validation matrix (`docs/review/DISPATCHER-VALIDATION-MATRIX-<DD>DEC2026.md`)
   records LIVE-CONTAINER or LAB-UNTESTED status per dispatcher before
   the v0.36.0 tag.
+
+## Status addendum — 11DEC2026 close-out
+
+Code-complete per CHANGELOG `[Unreleased]`:
+
+| Workstream | Status | Commit (most recent) | Notes |
+|---|---|---|---|
+| A.1 — `enum-irc.sh` | **merged** | prior session | Live-validated end-to-end against `lscr.io/linuxserver/ngircd:latest` → `ngircd-27` |
+| A.2 — `enum-giop.sh` | **merged** | prior session | Live-validated against two `giop-final-lab-*` containers (28800, 28809) — both detected `GIOP v0100 msgtype=06` |
+| A.3 — `enum-backup.sh` (extended) | **merged** | `acc5367` | 10 new positive + 2 negative route tests; Bacula/BE/NDMP/NetBackup-dataplane/Veeam-ext covered |
+| A.4 — `enum-xmlrpc.sh` | **merged** | prior session | Live-validated against Python `SimpleXMLRPCServer` — `/RPC2` hit, 4 methods parsed |
+| A.5 — `enum-jsonrpc.sh` | **merged** | `3a3fbcf` | Live-validated against stdlib `http.server` OpenRPC — `/rpc` hit, method list parsed |
+| A.6 — `enum-voisus.sh` | **merged, LAB-UNTESTED** | `0e94e95` | Every finding tagged `[LAB-UNTESTED]`; needs real ASTi lab for validation |
+| B.1 — status writer | **merged** | `760b608` | `.aranum-status.json` atomic rewrite at every state transition; `STATUS_WRITE_ALWAYS=1` gate |
+| B.2 — TTY reader (Enter/s/q/h) | **merged** | `760b608` | `--interactive` flag; skip-sentinel consumed BEFORE next task begins |
+| B.3 — SIGTERM to running dispatcher | **deferred** | — | Current `s` only skips the NEXT task; aborting the currently-running dispatcher (SIGTERM its pgroup, record interrupt) is a separate design decision pending |
+| B.4 — flip `--interactive` default-on | **deferred** | — | Needs B.3 + a non-regressing cron/CI path before default-on is safe |
+
+Fixes landed this sprint under `[Unreleased]`:
+
+- `nmap-parse.py` DNS regex anchoring (`^domain(-s)?$`) — `83a63aa`, closes the user-reported 9909→DNS misroute.
+- `enum-http.sh` `HTTPX_PAR` hoist (`cee2ad4`) — closes the live-sweep-surfaced `set -u` crash when projectdiscovery httpx is on PATH.
+
+Follow-up items the sprint uncovered but did NOT close:
+
+- Matrix doc rev2 adding the 5 new dispatchers as rows and resolving the 4 11DEC `PARTIAL` rows (cassandra/mongo/mysql/kubernetes — all host-tooling gaps, not regressions). Live-sweep agent dispatched for this.
+- A.6 Voisus validation against a real ASTi lab (vendor gear, no public image).

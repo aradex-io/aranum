@@ -173,6 +173,11 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 | `aranumtoolkit/network/enum-artifact.sh` | Artifact/package/container registries — Docker Registry v2, Nexus, Artifactory, Harbor; read-side status/catalog probes only; no pulls/downloads/writes |
 | `aranumtoolkit/network/enum-platform.sh` | Platform control planes — Nomad, Portainer, Rancher, Argo CD; read-side version/inventory probes only; no job submission or cluster mutation |
 | `aranumtoolkit/network/enum-storage.sh` | Storage fabric/object-store exposure — iSCSI, Ceph/RADOSGW, Gluster, MinIO; read-side discovery only; no mounts, object downloads, or attaches |
+| `aranumtoolkit/network/enum-irc.sh` | IRC / IRCd (194/529/994/6660-6669/6697/7000/7001) — full IRCv3 handshake (`CAP LS 302` → `NICK`/`USER` → `CAP END` → `QUIT`) with a settle-sleep; captures MYINFO + ISUPPORT + CAP LS; parses UnrealIRCd/InspIRCd/ngIRCd/ircd-hybrid/ircu/Charybdis product+version; TLS wrap for 994/6697. No OPER brute — enumeration-only |
+| `aranumtoolkit/network/enum-giop.sh` | CORBA / GIOP / IIOP (535/683/684/1049/1050/2809/2810/3528/3529/10500/11111) — GIOP 1.0 magic probe; classifies by MessageError reply (msgtype 0x06); ORB product recognition (TAO/omniORB/JacORB/Sun ORB); TLS wrap for the SSL variant. No NameService dump — enumeration-only |
+| `aranumtoolkit/network/enum-xmlrpc.sh` | XML-RPC over HTTP (602/8834 + web ports) — POSTs `system.listMethods` to `/xmlrpc.php`, `/xmlrpc`, `/RPC2`, `/api/xmlrpc`, `/openserver/xml-rpc.cgi`, `/`; flags `pingback.ping` (WP SSRF), `wp.getUsersBlogs`, `supervisor.readProcessStderrLog` by name. TLS-aware. Enumeration-only |
+| `aranumtoolkit/network/enum-jsonrpc.sh` | JSON-RPC web + chain-TCP (8332/8333/8545/8546/8899/9933/30303) — HTTP branch does `rpc.discover` (OpenRPC) → `system.listMethods`; TCP branch does chain-identity probe (`web3_clientVersion`/`getnetworkinfo`/`getVersion`) → `rpc.discover`. Flags `admin_nodeInfo`, `personal_*`, `miner_start` by name. Enumeration-only — no stateful chain-write methods |
+| `aranumtoolkit/network/enum-voisus.sh` | **LAB-UNTESTED** — ASTi Voisus (4000/4040/4443) — admin HTTP/HTTPS probe + `/api/v1/status` unauth-leak check; opaque 64-byte banner grab on 4000 (no ACE handshake — proprietary framing could affect live sim comms). UDP audio-mux 10001 / DIS-sim 17500 intentionally not probed. Every finding tagged `[LAB-UNTESTED]` until validated against a real ASTi deployment |
 
 ### Tier 4 — OT/ICS read-side identification (`standalones/ot/`)
 
@@ -307,6 +312,26 @@ Planner outputs:
 | `plan.json` | Full deterministic plan with profile, phase, priority, and service metadata |
 | `queue.jsonl` | One pending work item per line, sorted by operator priority |
 | `guidance.json` | Manual handoffs, gated surfaces, and next-step recommendations for dashboard rendering |
+
+### Interactive run UX
+
+Pass `--interactive` to `auto-enum.sh` for live keyboard control. On a TTY, a
+background reader on `/dev/tty` responds to single-key input without blocking
+the dispatch loop:
+
+| Key | Action |
+|---|---|
+| `<Enter>` | Print the current task to stderr (service / task-id / target / phase / started-ts / status-ts) |
+| `s` | Touch `$output/.aranum-skip-current`. The dispatch loop consumes the sentinel before the next task and records that task as `skipped (operator skip-current)`. |
+| `q` | Stop the reader (dispatch keeps running) |
+| `h` / `?` | Print the keybinding reminder |
+
+A machine-readable snapshot is also written atomically to
+`$output/.aranum-status.json` at every state transition (`run-begin`,
+`service-begin`, `task-begin`, `task-end`, `service-end`, `run-end`) — pair
+with your own watcher by exporting `STATUS_WRITE_ALWAYS=1` instead of
+`--interactive`. All helpers are no-ops when neither flag is set, so the
+default run path is unchanged.
 
 Profiles live in `aranumtoolkit/network/engagement-profiles.json`; service priorities and safety metadata live in `aranumtoolkit/network/service-metadata.json`.
 That metadata is also the execution-capability contract: `task_execution:

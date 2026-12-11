@@ -10,6 +10,12 @@ python3 ./aranum.py sweep 10.10.0.0/24 --creds creds.txt --with-battery --output
 python3 ./aranum.py sweep hosts.txt --input-kind list --creds creds.txt --propagate --lockout-threshold 5 --max-waves 4 --output ./sweep-out
 ```
 
+For a live run with keyboard control, pass `--interactive` through to
+`auto-enum.sh` (see **README → Interactive run UX**): `<Enter>` prints the
+current task, `s` skips to the next task, `q` stops the reader, `h`/`?`
+prints the keybinding reminder. A machine-readable snapshot lives at
+`$output/.aranum-status.json` at every state transition.
+
 The first sweep performs discovery, OS-aware credentialed access, the read-only
 Linux battery, and the shared report chain. The second opts into lockout-aware,
 wave-based propagation of operator-supplied credentials; harvested credentials
