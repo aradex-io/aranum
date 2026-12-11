@@ -9,6 +9,9 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+### Fixed
+- `network/enum-artifact.sh`: Nexus 3.99+ was not scoring against a live Nexus service. The dispatcher's existing Nexus probe fetched `/service/rest/v1/status` and gated on `"version"` + `"edition"` keys in the JSON body — but Nexus 3.99.2 returns HTTP 200 with `Content-Length: 0` on that endpoint when the anonymous role has been pared back, so the JSON check never fired. Server-header fingerprint (`Server: Nexus/3.99.2-01 (COMMUNITY)`) is present on every response regardless of auth/endpoint; added as a fallback `hit`. The JSON check still wins when it can because it carries the edition in addition to the version. Live-validated against `sonatype/nexus3:latest` on 127.0.0.1:18081 — dispatcher emits `[+] Artifact Sonatype Nexus detected: http://127.0.0.1:18081 — server-banner="Nexus/3.99.2-01 (COMMUNITY)"`. Refs: live-sweep rev3 report 11DEC2026, next-sprint seed §1.
+
 ## [v0.36.0] — 2026-12-11
 
 ### Changed
