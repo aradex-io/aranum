@@ -456,7 +456,21 @@ for a different script expression. Unknown-port nmap follow-ups are bounded by
 `ENUM_NMAP_WALL_TIMEOUT` so a slow NSE script cannot stall the whole run.
 For large HTTP surfaces, tune curl-based probes with
 `ENUM_HTTP_CONNECT_TIMEOUT`, `ENUM_HTTP_MAX_TIME`, and
-`ENUM_HTTP_PRODUCT_MAX_URLS`.
+`ENUM_HTTP_PRODUCT_MAX_URLS`. The curl-fallback alive-detect and the
+normal-mode `curl -I` header pass are both parallelized via
+`ENUM_HTTP_FALLBACK_PARALLEL` and `ENUM_HTTP_HEADERS_PARALLEL`
+(each clamped 1..128; default 32), bounded by
+`ENUM_HTTP_FALLBACK_WALL` / `ENUM_HTTP_HEADERS_WALL` (default 600 s);
+a 2.5 k-URL sweep that previously ran serially for hours now
+completes in under a minute. DNS probes are similarly parallelized
+and bounded: `ENUM_DNS_PARALLEL` fans out per-host `dig` workers
+(default 32, 1..128), and every dig runs with
+`+time=${ENUM_DNS_DIG_TIMEOUT:-2} +retry=${ENUM_DNS_DIG_RETRY:-1}`
+so a /24 sweep where most hosts don't answer :53 costs seconds, not
+hours. `dnsrecon` brute-force runs are wrapped in
+`ENUM_DNS_RECON_TIMEOUT` (default 300 s, truncation marker written
+into the output file) and fanned out via `ENUM_DNS_RECON_PARALLEL`
+(default 8, 1..32).
 
 To preview without running a live engagement, generate against the committed example fixture:
 
