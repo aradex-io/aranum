@@ -215,3 +215,34 @@ Fix: `@media print { .chip-* { background: solid; color: #000; } .topnav,
 - **AD, coverage, timeline pages**: not sampled (brief named five pages plus
   index/inbox/categories; AD/coverage/timeline may have their own issues).
 - **Light theme**: not sampled; dark is the default for the live artifact.
+
+---
+
+## 5. Status after v0.35.6 — 2026-12-11
+
+### Landed in v0.35.6 (quickwins)
+
+| ID | Landed as | Note |
+|---|---|---|
+| H-7 | commit `fc06232` | `<meta name="generator">`, `<meta name="exported-at">`, footer `aranum vX.Y.Z+<sha> · report-dashboard · generated <iso>` |
+| H-8 (partial) | commit `fc06232` | Source path shown as basename with full path in a `title=` tooltip |
+| H-9 | commit `fc06232` | `.topnav` flex-wrap + `@media (max-width: 1100px) / (max-width: 760px)` |
+| M-11 | commit `fc06232` | `--sev-low` moved from `#2f81f7` to desaturated teal `#56a5a0` |
+| M-12 | commit `fc06232` | Noisiest-ports card suppressed when `noisy_rows` is empty |
+| L-19 | commit `fc06232` | Hero copy for "0 ports probed" reworded on credentialed runs |
+| L-21 | commit `fc06232` | Zero-count severity tiles skipped on landing |
+| Severity split | commit `fc06232` | Attributed vs. run-scope split on severity pages (biggest-impact burying-fix in this sprint) |
+
+### Open — tracked for the next sprint
+
+The six "Needs plan" items (H-1 generate parent, H-2 cross-page search,
+H-3 Export menu, H-5 AUTH chip, H-6 KB roll-up, M-13 KB panels →
+assets/kb.js) remain open and are tracked in the next dashboard sprint.
+A re-audit against the v0.35.6+ children is the right next step for
+anything still visible after those land.
+
+### Still "Later"
+
+M-10 (search match count — small win, not yet landed), M-15 (inbox
+pagination), M-16 (real ATT&CK page), M-18 (print stylesheet), full
+H-8 (paths tooltip-only on every page, not just Source).
