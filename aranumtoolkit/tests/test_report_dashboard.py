@@ -455,6 +455,51 @@ class TestDashboardValidationFixes(unittest.TestCase):
             self.assertIn("run-scope", blob,
                           "run-scope finding must still surface (as a run-scope target)")
 
+    def test_severity_page_splits_attributed_vs_unattributed(self):
+        """A dispatcher-authored run-scope finding does not clutter the main
+        severity table. The earlier page mixed every finding into one table
+        and a /24 sweep buried the real per-host hits under dispatcher echoes.
+        The fix: attributed rows in the main table, unattributed rows in a
+        collapsed <details> section below."""
+        dash = _load_dashboard()
+
+        def _f(host, line, scope, service="http"):
+            return {"host": host, "port": "", "service": service,
+                    "severity": "high", "line": line,
+                    "evidence_path": "e", "scope": scope}
+
+        model = {
+            "by_severity": {"high": [
+                _f("10.0.0.1", "attributed-A", "endpoint"),
+                _f("10.0.0.2", "attributed-B", "host"),
+                _f("(dispatcher)", "run-scope-echo", "run"),
+                _f("", "empty-host-run-scope", "run"),
+            ]},
+            "title": "t", "label": "t", "generated_at": "", "out_dir_pretty": "",
+            "inbox": [], "kb_counts": {}, "sources": [], "pages": [],
+            "sections": [], "report_kind": "t", "label_prefix": "",
+            "render_banner": "",
+        }
+        html = dash.render_severity_detail(model, "high")
+        self.assertIn("<details>", html,
+                      "unattributed section must be a collapsible <details>")
+        main_table = html.split("<details>")[0]
+        self.assertIn("attributed-A", main_table)
+        self.assertIn("attributed-B", main_table)
+        self.assertNotIn("run-scope-echo", main_table,
+                         "run-scope finding leaked into attributed table")
+        self.assertNotIn("empty-host-run-scope", main_table,
+                         "empty-host run-scope finding leaked into attributed table")
+        self.assertIn("run-scope-echo", html,
+                      "run-scope finding must still render inside <details>")
+        self.assertIn("empty-host-run-scope", html,
+                      "empty-host run-scope finding must still render inside <details>")
+        import re as _re
+        m = _re.search(r"(\d+) attributed finding", html)
+        self.assertEqual(int(m.group(1)), 2, "hero attributed count")
+        m = _re.search(r"(\d+) unattributed", html)
+        self.assertEqual(int(m.group(1)), 2, "hero unattributed count")
+
 
 if __name__ == "__main__":
     unittest.main()
