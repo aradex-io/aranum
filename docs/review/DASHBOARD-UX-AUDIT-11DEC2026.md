@@ -246,3 +246,44 @@ anything still visible after those land.
 M-10 (search match count — small win, not yet landed), M-15 (inbox
 pagination), M-16 (real ATT&CK page), M-18 (print stylesheet), full
 H-8 (paths tooltip-only on every page, not just Source).
+
+---
+
+## 6. Status after v0.36.1 — 2026-12-11 (second pass)
+
+### Landed in v0.36.1
+
+| ID | Landed as | Note |
+|---|---|---|
+| H-1 | commit (prior, rolled in v0.36.0) | `--parent` / `--parent-of` modes; shared CSS + `← campaign index` back-link on children; 3 regression tests. |
+| H-6 | commit `5b77270` | Severity-detail pages render a KB-class roll-up with host-list column + expand control. Hero line now states both findings count and class count. |
+| M-10 | commit `5b77270` | `#searchmatches` span in `.navtools`; `applyFilter` updates it on input; placeholder now documents `>host <ip>` / `>svc <name>` quick-jump syntax. |
+| L-23 | commit `5b77270` | `role=dc` renders as a `chip chip-info` labelled "DC" instead of parenthesized plain text. |
+| L-24 | commit `5b77270` | `.data-inner` gets `max-width:100%; overflow-x:auto` so nested tables stop bleeding on narrow panes. |
+
+### Open — tracked for the next sprint
+
+Four "Needs plan" items remain open after v0.36.1 and are the next
+dashboard sprint:
+
+| ID | Still pending |
+|---|---|
+| H-2 | cross-page search with `findings[]` in `data.json` + results dropdown |
+| H-3 | Export dropdown (JSON / SARIF / Findings CSV / Inbox CSV); SARIF emitter in `report_sarif.py` |
+| H-5 | `AUTH` state chip + synth inventory rows from `DEFAULT_PORTS` for credentialed runs |
+| M-13 | move the per-row KB `<details>` HTML into `assets/kb.js`; rows carry `data-kb-id` only |
+
+### Still "Later"
+
+| ID | Status |
+|---|---|
+| M-15 | paginated/virtualized inbox — defer until a real 1,000-finding campaign |
+| M-16 | real MITRE ATT&CK page from `finding-kb.json` `mitre` fields |
+| M-18 | print stylesheet (chips solid on paper; `.topnav` / `.expand-btn` / `.copybtn` hidden) |
+| H-8 (full) | paths tooltip-only on every page (not just Source) |
+
+### Summary — 11DEC2026 → 11DEC2026 (same-day re-audit after H-6)
+
+Of the original 24 findings, **13 are now LANDED** (H-7, H-8 partial, H-9, M-11, M-12, L-19, L-21, severity split, H-1, H-6, M-10, L-23, L-24), **8 remain open** across two tiers, and **3 are explicit scope deferrals** (M-16, M-18, H-8 full).
+
+The highest-ROI UX work (parent/children chrome unification and severity-page roll-up) is done. What remains is export plumbing (H-2 / H-3), credentialed-run state (H-5), and performance work (M-13 / M-15 / M-18).

@@ -68,3 +68,30 @@ that the endpoint is a non-test chain the engagement cares about.
 - No `miner_start` / `miner_stop`.
 - No `admin_addPeer` or `admin_startRPC` — these alter node state.
 - No bulk-method invocation; `rpc.discover` is enough to inventory the surface.
+
+## Smart-fuzz introspection (v0.36.1+)
+
+Starting in v0.36.1, `enum-jsonrpc.sh` classifies every method returned by
+`rpc.discover` / `system.listMethods` via a shared regex
+(`aranumtoolkit/network/_rpc_classify.sh`) into `SAFE / UNSAFE / CRITICAL / UNKNOWN`.
+When the server speaks OpenRPC, per-method parameter metadata (names, required flags,
+example payloads) is kept and used when the SAFE-invocation opt-in is set.
+
+- CRITICAL banners emit by name for Ethereum (admin/personal/miner/eth_send/
+  debug/trace/txpool), Bitcoin (dumpprivkey, walletpassphrase, …), and Solana
+  (requestAirdrop, setValidatorIdentity).
+- Classification is boundary-aware — `eth_getBlockByNumber`, `getnetworkinfo`,
+  `web3_clientVersion` stay SAFE, no substring collisions.
+
+### Opt-in invocation of SAFE methods
+
+```sh
+ARANUM_RPC_INVOKE_SAFE=1 ./enum-jsonrpc.sh --targets ./targets --output ./out
+# Uses OpenRPC example params when the schema carries one, else [].
+# CRITICAL / UNSAFE / UNKNOWN are never invoked — flag or no flag — per OPSEC §9.
+```
+
+Output per endpoint:
+- `<ip>_<port>/methods.txt` — plain method list
+- `<ip>_<port>/methods-classified.tsv` — name / verdict / param_count / summary
+- `<ip>_<port>/_fuzz/<method>.json` — the request+response capture (opt-in only)

@@ -63,3 +63,35 @@ and move on — bruteforce only under engagement scope.
 - No actual `pingback.ping` call with a controlled host — that leaves an SSRF probe entry.
 - No `system.multicall` wrapping a credential list — treat as a write operation.
 - No invocation of `supervisor.startProcessGroup` or any method whose name is a verb.
+
+## Smart-fuzz introspection (v0.36.1+)
+
+Starting in v0.36.1, `enum-xmlrpc.sh` goes one step further than `system.listMethods`:
+for every method it discovers, it also calls `system.methodSignature` (returns the typed
+argument shapes) and `system.methodHelp` (returns the docstring). Every method is then
+classified via the shared regex (`aranumtoolkit/network/_rpc_classify.sh`) into
+`SAFE / UNSAFE / CRITICAL / UNKNOWN`. The output lives in:
+
+- `<ip>/<path>_methods.txt` — plain method list
+- `<ip>/<path>_methods-classified.tsv` — one row per method: verdict + sig + help
+- `<ip>/<path>_fuzz/<method>.xml` — a ready-to-POST `<methodCall>` body per method
+
+CRITICAL methods flagged by name (regardless of invocation):
+`pingback.ping`, `wp.getUsersBlogs`, `supervisor.*`, `system.multicall`,
+anything matching `admin/personal/miner/debug/trace/wallet/private/secret/shell/exec/
+loadclass`.
+
+### Opt-in invocation of SAFE methods
+
+```sh
+# Default is enumeration-only. Opt in with:
+ARANUM_RPC_INVOKE_SAFE=1 ./enum-xmlrpc.sh --targets ./targets --output ./out
+
+# Tunables:
+#   ARANUM_RPC_FUZZ_LIMIT=25    # max invocations per endpoint
+#   ARANUM_RPC_FUZZ_TIMEOUT=6   # per-invoke seconds
+```
+
+When `ARANUM_RPC_INVOKE_SAFE=1` is set, zero-argument SAFE methods are invoked and the
+responses captured in `_fuzz/`. **`UNSAFE`, `CRITICAL`, and `UNKNOWN` are never invoked,
+flag or no flag** — per aranum OPSEC §9 invariant #1 (no writes without explicit opt-in).
