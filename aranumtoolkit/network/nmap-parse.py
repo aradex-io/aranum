@@ -183,6 +183,14 @@ SERVICE_MAP = {
     # operators tag with --service xmlrpc when they want this path).
     "xmlrpc":     ({602, 8834},
                    r"^(xmlrpc|xmlrpc-beep|nessus-xmlrpc)$"),
+    # JSON-RPC: web endpoints (any HTTP/S port, dispatcher runs if nmap
+    # labeled jsonrpc OR if the port is a known chain RPC) + TCP
+    # chain-specific ports (Bitcoin, Ethereum geth/erigon, Solana,
+    # Polkadot/Substrate, Ethereum devp2p). devp2p (30303) isn't
+    # JSON-RPC itself but a devp2p node is a strong fingerprint for
+    # a 8545-exposed geth so we route both here.
+    "jsonrpc":    ({8332, 8333, 8545, 8546, 8899, 9933, 30303},
+                   r"^(jsonrpc|json-rpc|geth|erigon|bitcoin|solana)$"),
     # P1 services added in iteration C. Memcached (11211) is unauth by default
     # and frequently world-reachable. RabbitMQ mgmt (15672) ships with the
     # famous guest/guest default. CouchDB (5984/6984) has CVE-2017-12635 +

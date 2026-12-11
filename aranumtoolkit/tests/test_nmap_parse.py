@@ -122,6 +122,19 @@ class TestCategorize(unittest.TestCase):
         self.assertNotIn("x11", M.categorize(6000, "unknown"))
         self.assertIn("x11", M.categorize(6000, "x11"))
 
+    def test_jsonrpc_routes_by_port_and_name(self):
+        # Chain TCP ports.
+        self.assertIn("jsonrpc", M.categorize(8332,  "unknown"))   # Bitcoin
+        self.assertIn("jsonrpc", M.categorize(8545,  "unknown"))   # Ethereum
+        self.assertIn("jsonrpc", M.categorize(8899,  "unknown"))   # Solana
+        self.assertIn("jsonrpc", M.categorize(9933,  "unknown"))   # Polkadot
+        # Service label on any port routes.
+        self.assertIn("jsonrpc", M.categorize(31337, "jsonrpc"))
+        self.assertIn("jsonrpc", M.categorize(31337, "geth"))
+        # Anchored regex: look-alike labels don't false-positive.
+        self.assertNotIn("jsonrpc", M.categorize(31337, "geth-metrics"))
+        self.assertNotIn("jsonrpc", M.categorize(31337, "jsonrpc-tunnel"))
+
     def test_xmlrpc_routes_by_port_and_name(self):
         # Dedicated ports.
         self.assertIn("xmlrpc", M.categorize(602,  "xmlrpc-beep"))
