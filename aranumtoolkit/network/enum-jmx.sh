@@ -48,6 +48,37 @@ if have nc; then
     done < "$TARGETS"
 fi
 
+# Prometheus JMX Exporter HTTP cross-check. The exporter is a JMX-MBean
+# bridge, not JMX itself, but when it is reachable the host is running a
+# JVM whose MBean server is at least externally observable — useful
+# signal next to the RMI check, and it is the common modern replacement
+# for a plain `jmxremote.port` deployment (K8s pod-annotation pattern,
+# bitnami helm charts, etc.). The exporter exposes `/metrics` with text
+# prefixed by `# TYPE jmx_*` or `# HELP jvm_*`; both are Prometheus-stable
+# fingerprints. No RMI port required — probes the same TCP port the
+# operator pointed enum-jmx.sh at, which is almost always the ingress
+# port anyway (K8s Service, Docker publish, …).
+if have curl; then
+    CURL_ARGS=()
+    curl_common_args CURL_ARGS
+    while read -r target; do
+        [ -z "$target" ] && continue
+        read -r ip port <<< "$(split_ipport "$target")"
+        mkdir -p "$OUT/$ip"
+        for scheme in http https; do
+            safe="${scheme}_${port}"
+            curl -ks "${CURL_ARGS[@]}" --connect-timeout 3 --max-time 6 \
+                "${scheme}://${ip}:${port}/metrics" \
+                > "$OUT/$ip/jmx_exporter_${safe}.txt" 2>/dev/null || true
+            if grep -qE '^# (TYPE|HELP) (jmx_|jvm_)' "$OUT/$ip/jmx_exporter_${safe}.txt" 2>/dev/null; then
+                version=$(grep -oE '^jmx_exporter_build_info\{[^}]*version="[^"]+"' "$OUT/$ip/jmx_exporter_${safe}.txt" 2>/dev/null | head -1 | grep -oE 'version="[^"]+"' | cut -d'"' -f2)
+                hit "Prometheus JMX Exporter reachable: ${scheme}://${ip}:${port}/metrics${version:+ — version=${version}}"
+                break
+            fi
+        done
+    done < "$TARGETS"
+fi
+
 cat > "$OUT/_hints.txt" <<'EOF'
 JMX / Java RMI follow-ups (operator-driven):
 

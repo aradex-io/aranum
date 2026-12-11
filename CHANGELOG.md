@@ -9,6 +9,9 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+### Enhanced
+- `network/enum-jmx.sh`: added a Prometheus JMX Exporter HTTP cross-check on the same TCP port the dispatcher is pointed at. The exporter is a JMX-MBean bridge, not JMX itself, but when reachable it tells the operator a JVM's MBean server is externally observable — the common modern replacement for a plain `jmxremote.port` deployment (K8s pod annotations, bitnami helm charts, `OpenTelemetry`-bridged apps). Probes `{http,https}://<ip>:<port>/metrics` and emits `[+] Prometheus JMX Exporter reachable: …` when the response starts with the canonical `# TYPE jmx_*` / `# HELP jvm_*` lines. If `jmx_exporter_build_info` is present, extracts the version and includes it in the hit line. Live-validated against a stub emitting the canonical metrics format — hit emits with `version=0.20.0`. RMI handshake check unchanged. Refs: live-sweep rev3 report 11DEC2026, next-sprint seed §3.
+
 ### Fixed
 - `network/enum-artifact.sh`: Nexus 3.99+ was not scoring against a live Nexus service. The dispatcher's existing Nexus probe fetched `/service/rest/v1/status` and gated on `"version"` + `"edition"` keys in the JSON body — but Nexus 3.99.2 returns HTTP 200 with `Content-Length: 0` on that endpoint when the anonymous role has been pared back, so the JSON check never fired. Server-header fingerprint (`Server: Nexus/3.99.2-01 (COMMUNITY)`) is present on every response regardless of auth/endpoint; added as a fallback `hit`. The JSON check still wins when it can because it carries the edition in addition to the version. Live-validated against `sonatype/nexus3:latest` on 127.0.0.1:18081 — dispatcher emits `[+] Artifact Sonatype Nexus detected: http://127.0.0.1:18081 — server-banner="Nexus/3.99.2-01 (COMMUNITY)"`. Refs: live-sweep rev3 report 11DEC2026, next-sprint seed §1.
 
