@@ -122,6 +122,25 @@ class TestCategorize(unittest.TestCase):
         self.assertNotIn("x11", M.categorize(6000, "unknown"))
         self.assertIn("x11", M.categorize(6000, "x11"))
 
+    def test_backup_family_covers_veeam_bacula_be_netbackup(self):
+        # Veeam B&R + extended ports.
+        self.assertIn("backup", M.categorize(9392,  "unknown"))   # Veeam REST
+        self.assertIn("backup", M.categorize(2500,  "unknown"))   # Veeam B&R
+        self.assertIn("backup", M.categorize(6165,  "unknown"))   # Veeam ONE
+        # NetBackup data-plane (new in A.3).
+        self.assertIn("backup", M.categorize(13782, "bpcd"))      # bpcd
+        self.assertIn("backup", M.categorize(13724, "vnetd"))     # vnetd
+        # Bacula (new in A.3).
+        self.assertIn("backup", M.categorize(9101,  "bacula-dir"))
+        self.assertIn("backup", M.categorize(9102,  "bacula-fd"))
+        self.assertIn("backup", M.categorize(9103,  "bacula-sd"))
+        # BackupExec + NDMP (new in A.3).
+        self.assertIn("backup", M.categorize(6101,  "unknown"))
+        self.assertIn("backup", M.categorize(10000, "ndmp"))
+        # Anchored regex: look-alike labels don't false-positive.
+        self.assertNotIn("backup", M.categorize(31337, "bacula-foo"))
+        self.assertNotIn("backup", M.categorize(31337, "veeam-metrics"))
+
     def test_jsonrpc_routes_by_port_and_name(self):
         # Chain TCP ports.
         self.assertIn("jsonrpc", M.categorize(8332,  "unknown"))   # Bitcoin

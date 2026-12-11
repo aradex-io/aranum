@@ -260,8 +260,25 @@ SERVICE_MAP = {
     "monitoring": ({10050, 10051, 5666, 8089},
                    r"^(zabbix|nrpe|nagios|splunk|splunkd)"),
     # I-H — backup infrastructure detection (Veeam REST, CommVault, NetBackup)
-    "backup":     ({9392, 8400, 81, 1556, 7778, 7779, 8543},
-                   r"^(veeam|commvault|netbackup|vnetd|pbx_exchange|bpcd|avamar|cohesity|rubrik)"),
+    "backup":     ({# Veeam B&R family
+                    2500, 6160, 6165, 9392, 9393, 9395, 9401,
+                    10001, 10002, 10003, 10004, 10005, 10006,
+                    # CommVault
+                    8400, 81,
+                    # Veritas NetBackup data-plane + control-plane
+                    1556, 13701, 13702, 13705, 13706, 13708, 13709,
+                    13710, 13713, 13720, 13721, 13722, 13724, 13782, 13783,
+                    # Bacula (director / file daemon / storage daemon)
+                    9101, 9102, 9103,
+                    # BackupExec Agent / NDMP (NDMP 10000 shared with
+                    # legacy Avamar-ish services — context from the
+                    # dispatcher probe disambiguates)
+                    6101, 6103, 6106, 10000,
+                    # Dell Avamar / PowerProtect legacy TCP
+                    7778, 7779,
+                    # Appliance REST APIs (Rubrik, Cohesity, PPDM, …)
+                    8543},
+                   r"^(veeam|commvault|netbackup|vnetd|pbx_exchange|bpcd|avamar|cohesity|rubrik|bacula-dir|bacula-fd|bacula-sd|backupexec|ndmp)$"),
     # Operator-centric expansion — artifact/container registries, platform
     # control planes, and storage fabrics. HTTP product detection catches
     # these on random ports; these categories prioritize common fixed ports.
