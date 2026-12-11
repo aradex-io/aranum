@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "tool": "aranum",
-  "tool_version": "0.35.3",
+  "tool_version": "0.35.4",
   "dispatchers": [
     {
       "name": "activemq",
