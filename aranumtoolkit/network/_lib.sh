@@ -199,17 +199,31 @@ miss() { printf "%s[-]%s %s\n" "$_ARANUM_YELLOW" "$_ARANUM_RESET" "$*"; }
 err()  { printf "%s[!]%s %s\n" "$_ARANUM_RED" "$_ARANUM_RESET" "$*"; }
 crit() { printf "%s[!!]%s %s\n" "$_ARANUM_RED" "$_ARANUM_RESET" "$*"; }
 
-# split  ip:port  or  [v6]:port  -> echoes "<ip> <port>"
+# split  ip:port  or  [v6]:port  -> echoes "<ip> <port>".  A bare ip with
+# no ":port" suffix emits "<ip> " (empty port), NOT "<ip> <ip>" — the
+# earlier form fed the IP back as a port to tools like rsync --port=<IP>
+# and made every wide-open daemon look like a syntax error.
 split_ipport() {
     local t="$1"
     if [[ "$t" == \[*\]:* ]]; then
         # [2001:db8::1]:22 -> 2001:db8::1 22
         local ip="${t#[}"
         ip="${ip%%]:*}"
-        echo "$ip" "${t##*]:}"
-    else
+        local tail_="${t##*]:}"
+        if [[ "$tail_" =~ ^[0-9]+$ ]]; then
+            echo "$ip" "$tail_"
+        else
+            # [v6]:<non-numeric> — reject the suffix so the dispatcher's
+            # default port kicks in, matching the bare-IP branch.
+            echo "$ip" ""
+        fi
+    elif [[ "$t" == *:* && "${t##*:}" =~ ^[0-9]+$ ]]; then
         # 10.0.0.1:22 -> 10.0.0.1 22
         echo "${t%:*}" "${t##*:}"
+    else
+        # bare IP or non-numeric suffix — emit empty port so the caller
+        # can supply the dispatcher's default.
+        echo "$t" ""
     fi
 }
 
