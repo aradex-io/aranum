@@ -122,6 +122,19 @@ class TestCategorize(unittest.TestCase):
         self.assertNotIn("x11", M.categorize(6000, "unknown"))
         self.assertIn("x11", M.categorize(6000, "x11"))
 
+    def test_irc_routes_by_port_and_name(self):
+        # Classic IRC range + IANA ircs TLS port + 6697 defacto + ircs-labeled service.
+        self.assertIn("irc", M.categorize(6667, "irc"))
+        self.assertIn("irc", M.categorize(6697, "unknown"))      # port-only
+        self.assertIn("irc", M.categorize(194,  "irc"))
+        self.assertIn("irc", M.categorize(994,  "ircs"))
+        # Service label alone (e.g. nmap identifies IRC on a high port)
+        self.assertIn("irc", M.categorize(30000, "ngircd"))
+        self.assertIn("irc", M.categorize(30000, "unrealircd"))
+        # Not every "irc"-prefixed string should route (anchored regex).
+        self.assertNotIn("irc", M.categorize(30000, "ircbot-client"))
+        self.assertNotIn("irc", M.categorize(30000, "ircxpro-dir"))
+
     def test_dns_regex_anchored_rejects_domaintime_9909(self):
         # nmap-services labels port 9909 as "domaintime"; an unanchored
         # ^domain regex matched it and routed 9909 to enum-dns.sh,

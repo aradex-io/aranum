@@ -142,6 +142,14 @@ SERVICE_MAP = {
     "mongo":      ({27017, 27018, 27019},       r"^mongo"),
     "elastic":    ({9200, 9300},                r"^elastic"),
     "telnet":     ({23, 992},                   r"^telnet"),
+    # IRC / IRCd family. 194 (IANA irc), 529 (irc-serv), 994 (ircs TLS),
+    # 6660-6669 (classic IRC range — nmap labels them plain `irc`), 6697
+    # (ircs-tls defacto), 7000/7001 (freenode/libera historical). Regex
+    # anchored to known labels to avoid absorbing IRC-prefixed vendor
+    # names (e.g. `ircd-ratbox` is explicit in the alternation).
+    "irc":        ({194, 529, 994, 6660, 6661, 6662, 6663, 6664, 6665,
+                    6666, 6667, 6668, 6669, 6697, 7000, 7001},
+                   r"^(irc|ircs|ircd|ircu|ircd-ratbox|ircd-hybrid|ngirc|ngircd|unrealircd|inspircd|charybdis)$"),
     "vnc":        ({5800, 5900, 5901, 5902},    r"^vnc"),
     "rsync":      ({873},                       r"^rsync"),
     "oracle":     ({1521, 1522, 1526},          r"^oracle"),
