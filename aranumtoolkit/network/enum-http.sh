@@ -198,12 +198,48 @@ if [ -n "$PD_HTTPX" ]; then
         -o "$OUT/httpx.txt" >/dev/null 2>&1 || true
 else
     # Fallback: curl-based alive probe so the dispatcher still produces an alive-list.
-    miss "projectdiscovery httpx not found — using curl fallback for alive-check"
+    # Parallelized via xargs so a /24 × 10 common web ports (2.5k URLs) does
+    # not run serially at ENUM_HTTP_MAX_TIME per URL — the earlier form took
+    # ~4h worst-case on a big network.  Default 32-way concurrency + a
+    # per-worker connect/max timeout keeps the whole fallback under a few
+    # minutes.  Env knobs follow the ENUM_HTTP_* repo convention.
+    miss "projectdiscovery httpx not found — using curl fallback for alive-check (parallel)"
+    # Clamp to a sane positive value — xargs -P0 is unbounded (one process
+    # per URL), which can OOM a small box and swamp an authorized target.
+    HTTPX_PAR="${ENUM_HTTP_FALLBACK_PARALLEL:-32}"
+    if ! [[ "$HTTPX_PAR" =~ ^[1-9][0-9]*$ ]]; then HTTPX_PAR=32; fi
+    if [ "$HTTPX_PAR" -gt 128 ]; then HTTPX_PAR=128; fi
+    HTTPX_WALL="${ENUM_HTTP_FALLBACK_WALL:-600}"
     : > "$OUT/httpx.txt"
-    while read -r url; do
-        code=$(curl -ksL -o /dev/null -w '%{http_code}' --connect-timeout "$HTTP_CONNECT_TIMEOUT" --max-time "$HTTP_MAX_TIME" "$url" 2>/dev/null || echo "000")
-        [ "$code" != "000" ] && printf "%s [%s]\n" "$url" "$code" >> "$OUT/httpx.txt"
-    done < "$URLS"
+    probe_one() {
+        local url="$1"
+        local code
+        # curl -w '%{http_code}' always writes the code (or "000" on a
+        # failed connection) with no newline, then exits non-zero if the
+        # request did not complete.  The former `|| echo "000"` here
+        # CONCATENATED a second "000" to curl's own "000", so a dead
+        # host's code read "000000" — the `!= "000"` guard missed and
+        # dead URLs flowed into the alive-list.  Capture what -w writes,
+        # then normalise empty to "000".
+        code=$(curl -ksL -o /dev/null -w '%{http_code}' \
+            --connect-timeout "${ENUM_HTTP_CONNECT_TIMEOUT:-3}" \
+            --max-time "${ENUM_HTTP_MAX_TIME:-6}" \
+            "$url" 2>/dev/null) || :
+        code="${code:-000}"
+        [ "$code" != "000" ] && printf "%s [%s]\n" "$url" "$code"
+    }
+    export -f probe_one
+    export ENUM_HTTP_CONNECT_TIMEOUT ENUM_HTTP_MAX_TIME
+    timeout --kill-after=10 "$HTTPX_WALL" \
+        xargs -a "$URLS" -I{} -P "$HTTPX_PAR" \
+        bash -c 'probe_one "$@"' _ {} \
+        >> "$OUT/httpx.txt" 2>/dev/null
+    rc=$?
+    # Surface timeout 124 (SIGTERM) and 137 (SIGKILL after --kill-after)
+    # as a diagnostic miss so the operator knows the alive-list is partial.
+    if [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ]; then
+        miss "curl fallback hit the ${HTTPX_WALL}s wall clock — alive-list is partial (raise ENUM_HTTP_FALLBACK_WALL)"
+    fi
 fi
 
 if [ "${WEB_PROBE_ONLY:-0}" = "1" ]; then
@@ -221,13 +257,36 @@ if [ "${NO_WHATWEB:-0}" != "1" ] && have whatweb; then
 fi
 
 # ---------- 3. curl headers ----------
+# Parallelized: the old serial loop stalled at ENUM_HTTP_MAX_TIME per URL,
+# so a 2.5k-URL /24 sweep took ~4h even when most hosts were dead.  Same
+# xargs -P pattern as the fallback probe; the header file name and the
+# connect/max timeouts are unchanged per URL.
 log "curl -I (headers only, UA=$(curl_ua | head -c 40)...)"
 UA=$(curl_ua)
-while read -r url; do
+HDR_PAR="${ENUM_HTTP_HEADERS_PARALLEL:-$HTTPX_PAR}"
+if ! [[ "$HDR_PAR" =~ ^[1-9][0-9]*$ ]]; then HDR_PAR=32; fi
+if [ "$HDR_PAR" -gt 128 ]; then HDR_PAR=128; fi
+HDR_WALL="${ENUM_HTTP_HEADERS_WALL:-600}"
+_fetch_headers_one() {
+    local url="$1"
+    local safe
     safe=$(echo "$url" | sed 's|[:/]|_|g')
-    curl -ksLI -A "$UA" --connect-timeout "$HTTP_CONNECT_TIMEOUT" --max-time "$HTTP_MAX_TIME" "$url" \
-        > "$OUT/headers_${safe}.txt" 2>&1 || true
-done < "$URLS"
+    curl -ksLI -A "$ENUM_HTTP_UA" \
+        --connect-timeout "${ENUM_HTTP_CONNECT_TIMEOUT:-3}" \
+        --max-time "${ENUM_HTTP_MAX_TIME:-6}" \
+        "$url" > "$OUT/headers_${safe}.txt" 2>&1 || true
+}
+export -f _fetch_headers_one
+export ENUM_HTTP_CONNECT_TIMEOUT ENUM_HTTP_MAX_TIME OUT
+export ENUM_HTTP_UA="$UA"
+timeout --kill-after=10 "$HDR_WALL" \
+    xargs -a "$URLS" -I{} -P "$HDR_PAR" \
+    bash -c '_fetch_headers_one "$@"' _ {} \
+    >/dev/null 2>&1
+rc=$?
+if [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ]; then
+    miss "curl -I pass hit the ${HDR_WALL}s wall clock — some header files are missing (raise ENUM_HTTP_HEADERS_WALL)"
+fi
 
 # ---------- canonical alive-URL list ----------
 # A URL is a live HTTP endpoint ONLY if curl -I captured a real HTTP status
