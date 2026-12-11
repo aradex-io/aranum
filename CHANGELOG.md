@@ -9,6 +9,9 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+### Added
+- `network/report-dashboard.py`: parent/campaign dashboard generator (H-1). A new `--parent-of <dir>` mode scans `<dir>` for sibling subdirectories that are generated child dashboards (each with an `index.html` + `data.json`), aggregates per-severity counts and host/service totals across them, and emits `<dir>/index.html` (or any `--output` path) that cross-links the children. It reuses the shared `CSS_TEMPLATE`, `render_navbar`, version/footer and generator meta — so the parent inherits every child's chrome (`data-theme`, `.topnav`, `.chip-*`) instead of the hand-authored `--bg:#111` inline CSS that the DASHBOARD-UX-AUDIT-11DEC2026 called out. Children generated with `--parent <href>` prepend a `← campaign index` link to the topnav on every page, so an operator can walk from any child view back up to the campaign roll-up. Default child-mode behaviour (no `--parent`) is unchanged. Regenerated the 10DEC2026 live campaign to prove end-to-end: 6 sources, 621 findings, same CSS/topnav/footer as the children. Covered by three new tests in `test_report_dashboard.py::TestParentDashboardH1`.
+
 ### Fixed
 - `network/nmap-parse.py`: `SERVICE_MAP["dns"]` regex `^domain` was unanchored and matched any nmap-services label starting with `domain` — most importantly `domaintime`, which is nmap's label for TCP/UDP port 9909. Port 9909 was therefore routed to `enum-dns.sh`, which sent a DNS probe to a non-DNS port and reported the host as dispatcher noise. The regex is now anchored to `^domain(-s)?$`, matching only the real DNS service names (`domain` on port 53, `domain-s` on port 853 — DNS-over-TLS). Regression test in `test_nmap_parse.py` asserts port 9909/`domaintime` returns no categories while 53/`domain` and 853/`domain-s` still route to `dns`. Refs: user-reported live-campaign observation 11DEC2026.
 

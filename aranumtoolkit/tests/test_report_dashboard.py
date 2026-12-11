@@ -501,5 +501,146 @@ class TestDashboardValidationFixes(unittest.TestCase):
         self.assertEqual(int(m.group(1)), 2, "hero unattributed count")
 
 
+class TestParentDashboardH1(unittest.TestCase):
+    """H-1 (DASHBOARD-UX-AUDIT-11DEC2026): the parent/campaign index must share
+    chrome with the child dashboards (same CSS/topnav/data-theme) and children
+    must carry a `← campaign index` back-link when generated with --parent."""
+
+    @staticmethod
+    def _make_child(parent: Path, name: str, counts: dict, n_hosts: int = 1,
+                    n_services: int = 1) -> Path:
+        """Fake a generated child dashboard: index.html + data.json in the
+        shape produced by the real generator. Enough for the parent to pick it
+        up via discover_parent_sources()."""
+        child = parent / name
+        child.mkdir(parents=True)
+        (child / "index.html").write_text("<!doctype html><html></html>")
+        (child / "data.json").write_text(json.dumps({
+            "summary": {"counts": counts, "n_hosts": n_hosts, "n_services": n_services},
+            "generated_at": "2026-12-11T00:00:00Z",
+        }))
+        return child
+
+    def test_parent_mode_emits_index_with_shared_topnav_css(self):
+        """Parent index must use the shared chrome: topnav class, data-theme
+        attr, link to assets/dashboard.css, and the same generator meta tag the
+        children carry. H-1 acceptance criterion (a)."""
+        dash = _load_dashboard()
+        with tempfile.TemporaryDirectory() as d:
+            parent = Path(d) / "dashboards"
+            parent.mkdir()
+            self._make_child(parent, "src-a",
+                             {"critical": 1, "high": 2, "medium": 3, "low": 4, "info": 0})
+            self._make_child(parent, "src-b",
+                             {"critical": 0, "high": 1, "medium": 0, "low": 0, "info": 5})
+
+            argv = ["report-dashboard.py", "--parent-of", str(parent)]
+            with mock.patch.object(sys, "argv", argv):
+                self.assertEqual(dash.main(), 0)
+
+            html = (parent / "index.html").read_text(encoding="utf-8")
+            # Shared chrome.
+            self.assertIn('class="topnav"', html,
+                          "parent must use the shared .topnav chrome, not hand-rolled CSS")
+            self.assertIn('data-theme="dark"', html,
+                          "parent must set data-theme so the theme toggle works")
+            self.assertIn('href="assets/dashboard.css"', html,
+                          "parent must link the shared stylesheet")
+            self.assertIn('<meta name="generator" content="aranum report-dashboard', html,
+                          "parent must carry the same generator meta the children do")
+            # Shared assets are written under the parent dir so the CSS link resolves.
+            self.assertTrue((parent / "assets" / "dashboard.css").is_file(),
+                            "parent-mode must write assets/dashboard.css next to index.html")
+            # Reuses the same version footer as children (vX.Y.Z[+sha]).
+            self.assertRegex(html, r"aranum <code>v[^<]+</code>")
+            # Must parse as HTML.
+            _assert_wellformed(self, parent)
+
+    def test_parent_mode_aggregates_finding_totals(self):
+        """Parent must sum per-severity counts across every child and surface
+        the grand total in the title and the totals strip. H-1 acceptance (b)."""
+        dash = _load_dashboard()
+        with tempfile.TemporaryDirectory() as d:
+            parent = Path(d) / "dashboards"
+            parent.mkdir()
+            self._make_child(parent, "alpha",
+                             {"critical": 2, "high": 10, "medium": 5, "low": 1, "info": 0},
+                             n_hosts=3, n_services=4)
+            self._make_child(parent, "bravo",
+                             {"critical": 1, "high": 0, "medium": 7, "low": 2, "info": 3},
+                             n_hosts=1, n_services=2)
+            # A sibling dir that is NOT a dashboard (no index.html) must be ignored.
+            (parent / "notes").mkdir()
+            (parent / "notes" / "scratch.txt").write_text("not a dashboard")
+
+            argv = ["report-dashboard.py", "--parent-of", str(parent)]
+            with mock.patch.object(sys, "argv", argv):
+                self.assertEqual(dash.main(), 0)
+
+            html = (parent / "index.html").read_text(encoding="utf-8")
+            # Grand total = 2+10+5+1+0 + 1+0+7+2+3 = 31
+            self.assertIn("31 total findings", html)
+            self.assertIn("31 findings", html)  # also in the <title>
+            # Per-severity aggregates.
+            self.assertIn("3 critical", html)   # 2 + 1
+            self.assertIn("10 high", html)      # 10 + 0
+            self.assertIn("12 medium", html)    # 5 + 7
+            self.assertIn("3 low", html)        # 1 + 2
+            self.assertIn("3 info", html)       # 0 + 3
+            # Per-source links and host/service totals.
+            self.assertIn('href="alpha/index.html"', html)
+            self.assertIn('href="bravo/index.html"', html)
+            self.assertIn('href="alpha/severity_critical.html"', html,
+                          "parent rows must deep-link each child's severity pages")
+            # The non-dashboard sibling is excluded.
+            self.assertNotIn("notes/index.html", html)
+            # discover_parent_sources returns descriptors in total-desc order.
+            srcs = dash.discover_parent_sources(parent)
+            self.assertEqual([s["name"] for s in srcs], ["alpha", "bravo"])
+            self.assertEqual(srcs[0]["total"], 18)
+            self.assertEqual(srcs[0]["counts"]["critical"], 2)
+            self.assertEqual(srcs[1]["total"], 13)
+
+    def test_child_mode_with_parent_flag_adds_backlink(self):
+        """When a child dashboard is generated with --parent <path>, every
+        generated page must prepend a `← campaign index` link pointing at that
+        path. H-1 acceptance (c)."""
+        dash = _load_dashboard()
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            scan = root / "scan"
+            (scan / "redis" / "10.0.0.1_6379").mkdir(parents=True)
+            (scan / "redis" / "10.0.0.1_6379" / "info.txt").write_text(
+                "[!!] UNAUTH Redis 10.0.0.1:6379 — redis_version:7.0.15 role:master\n")
+            out = root / "dash"
+            r = subprocess.run(
+                [PY, str(NET / "report-dashboard.py"), str(scan),
+                 "--output", str(out),
+                 "--parent", "../index.html"],
+                capture_output=True, text=True, timeout=90)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            # Every HTML page must carry the back-link.
+            pages = list(out.glob("*.html"))
+            self.assertTrue(pages)
+            missing = []
+            for p in pages:
+                text = p.read_text(encoding="utf-8")
+                if "campaign index" not in text or 'href="../index.html"' not in text:
+                    missing.append(p.name)
+            self.assertEqual(missing, [],
+                             f"pages missing the H-1 back-link: {missing}")
+            # The default (no --parent) must NOT inject a back-link. Isolate the
+            # module-level state to prove default behaviour is unchanged.
+            out2 = root / "dash2"
+            r2 = subprocess.run(
+                [PY, str(NET / "report-dashboard.py"), str(scan),
+                 "--output", str(out2)],
+                capture_output=True, text=True, timeout=90)
+            self.assertEqual(r2.returncode, 0, r2.stderr)
+            idx = (out2 / "index.html").read_text()
+            self.assertNotIn("campaign index", idx,
+                             "default child mode must not inject a back-link")
+
+
 if __name__ == "__main__":
     unittest.main()
