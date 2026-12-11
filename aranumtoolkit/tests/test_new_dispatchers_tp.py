@@ -8,6 +8,8 @@ stubs on an ephemeral port — no external deps, skips cleanly if curl is absent
 from __future__ import annotations
 
 import http.server
+import importlib.util
+import os
 import shutil
 import subprocess
 import sys
@@ -18,6 +20,84 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 NET = REPO / "aranumtoolkit" / "network"
+_REPORT_PATH = NET / "report.py"
+
+
+def _load_report():
+    spec = importlib.util.spec_from_file_location("report_mod_tp", _REPORT_PATH)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_R = _load_report()
+
+
+def _scannable_files(out: Path) -> list[Path]:
+    """Every file under `out` the report walker would line-scan, decided by
+    report.py's OWN predicates (_SKIP_SCAN_SUFFIXES / _SKIP_SCAN_NAMES) so the
+    test tracks the real walker, not a copy of its rules."""
+    files = []
+    for fp in out.rglob("*"):
+        if not fp.is_file():
+            continue
+        if fp.suffix.lower() in _R._SKIP_SCAN_SUFFIXES:
+            continue
+        if fp.name in _R._SKIP_SCAN_NAMES:
+            continue
+        files.append(fp)
+    return files
+
+
+class _ExactRoutes(http.server.BaseHTTPRequestHandler):
+    """Exact-path routing (unlike the prefix-matching _Stub): only the listed
+    paths return a body; every other path 404s with no body, so a unique body
+    sentinel can be confined to exactly the path(s) under test."""
+
+    routes: dict = {}
+
+    def log_message(self, *a):  # quiet
+        pass
+
+    def do_GET(self):
+        path = self.path.split("?", 1)[0]
+        if path in self.routes:
+            code, body = self.routes[path]
+            self.send_response(code)
+            self.send_header("Content-Type", "text/html")
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        self.send_response(404)
+        self.end_headers()
+
+
+def _serve_exact(routes):
+    handler = type("HE", (_ExactRoutes,), {"routes": routes})
+    srv = http.server.HTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, srv.server_address[1]
+
+
+def _run_http_dispatcher(routes, timeout=120):
+    """Run enum-http against an exact-route stub; return (stdout+stderr, out_dir).
+    The caller owns `td` via the returned out_dir.parent; use within a
+    TemporaryDirectory context."""
+    srv, port = _serve_exact(routes)
+    td = tempfile.mkdtemp()
+    tgt = Path(td) / "t.txt"
+    tgt.write_text(f"127.0.0.1:{port}\n")
+    out = Path(td) / "out"
+    try:
+        r = subprocess.run(
+            ["bash", str(NET / "enum-http.sh"), "--targets", str(tgt),
+             "--output", str(out)],
+            capture_output=True, text=True, timeout=timeout,
+            env={**os.environ, "NO_COLOR": "1", "NO_NUCLEI": "1"})
+    finally:
+        srv.shutdown()
+        srv.server_close()
+    return r.stdout + r.stderr, out
 
 
 class _Stub(http.server.BaseHTTPRequestHandler):
@@ -183,6 +263,59 @@ class TestNewDispatcherTruePositives(unittest.TestCase):
         finally:
             srv.shutdown()
         self.assertNotIn("iDRAC", combined, combined)
+
+    def test_http_idrac_restgui_body_not_scanned_into_a_finding(self):
+        # Positive side + non-persistence proof (re-review bzazbvkqd F2/F3,
+        # superseding the earlier filename-only check). /restgui/start.html returns
+        # 200 + a real iDRAC marker and a unique sentinel that ALSO contains the word
+        # "CRITICAL". Detection must fire, and because the body is held in memory
+        # (never written), the sentinel must appear in NO report-scannable artifact
+        # — verified against report.py's own skip predicates, so a regression that
+        # wrote the body to a scanned artifact (e.g. capture.txt / idrac_body.txt)
+        # would be caught. (A skip-scanned .html is proven separately by the
+        # root-body test below.)
+        sentinel = "ZZIDRACSENTINELZZ"
+        routes = {
+            "/restgui/start.html":
+                (200, f"<title>iDRAC</title> {sentinel} <span>CRITICAL alarms</span>".encode()),
+            "/": (200, b"<html><body>benign login portal</body></html>"),
+        }
+        combined, out = _run_http_dispatcher(routes)
+        try:
+            self.assertIn("BMC Dell iDRAC detected", combined)
+            leaked = [str(fp) for fp in _scannable_files(out)
+                      if sentinel in fp.read_text(errors="replace")]
+            self.assertEqual(leaked, [],
+                             f"iDRAC restgui body sentinel leaked into scannable artifact(s): {leaked}")
+        finally:
+            shutil.rmtree(out.parent, ignore_errors=True)
+
+    def test_http_idrac_root_body_html_is_skip_scanned(self):
+        # The surviving root-body FP path (re-review bzazbvkqd F1). GET / returns the
+        # iDRAC root marker + a unique sentinel + "CRITICAL"; section-7a saves that
+        # raw / body to source_*.html. Detection fires off the root marker, the raw
+        # body IS persisted as source_*.html (sanity), yet .html is now skip-scanned
+        # so the sentinel appears in NO report-scannable artifact. A regression that
+        # re-enabled .html scanning — or any other scannable capture of the root
+        # body — fails here.
+        sentinel = "ZZROOTSENTINELZZ"
+        body = (f"<html><head><title>iDRAC</title></head><body>"
+                f"Integrated Dell Remote Access Controller {sentinel} "
+                f"<span>CRITICAL alarms</span></body></html>").encode()
+        routes = {"/": (200, body)}
+        combined, out = _run_http_dispatcher(routes)
+        try:
+            self.assertIn("BMC Dell iDRAC detected", combined)
+            html_hits = [fp for fp in out.rglob("source_*.html")
+                         if sentinel in fp.read_text(errors="replace")]
+            self.assertTrue(html_hits,
+                            "expected the raw / body to be persisted as source_*.html")
+            leaked = [str(fp) for fp in _scannable_files(out)
+                      if sentinel in fp.read_text(errors="replace")]
+            self.assertEqual(leaked, [],
+                             f"root body sentinel leaked into scannable artifact(s): {leaked}")
+        finally:
+            shutil.rmtree(out.parent, ignore_errors=True)
 
     def test_couchdb_admin_party_detected_via_get_not_head(self):
         routes = {

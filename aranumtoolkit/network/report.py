@@ -905,10 +905,25 @@ _DEFAULT_RULES_RAW: list = [
 # shells/log collectors drop the ESC byte and leave literal "[1;32m" fragments.
 _ANSI_RE = re.compile(r"(?:\x1b)?\[[0-9;]*m")
 
-# Structured evidence the finding walkers skip — machine-readable artifacts, not
-# finding text. Line-scanning them double-counts against sibling .txt and lets the
-# broad LOW banner rule match JSON keys.
-_SKIP_SCAN_SUFFIXES = {".json", ".xml", ".pem"}
+# Structured/raw evidence the finding walkers skip — machine-readable or raw
+# target-response artifacts, not finding text. Line-scanning them double-counts
+# against sibling .txt, lets the broad LOW banner rule match JSON keys, and — for
+# raw HTTP response artifacts — mines target-controlled bytes for severity
+# keywords and surfaces them as findings.
+#   .json/.xml/.pem — machine-readable structured bodies (e.g. the v0.35.3 service
+#     bodies saved as `.json` so an operator-named resource can't match a rule).
+#   .html/.headers/.body — RAW HTTP response artifacts dumped only as in-script
+#     corroboration for a grep: `source_*.html` (enum-http/https root HTML, used by
+#     the product-fingerprint regex), the `*_*.headers` response-header dumps, and
+#     the `*_*.body` response-body dumps written by enum-{http,https,storage,
+#     platform,artifact,backup}.sh. Every such file is consumed by an in-script
+#     `grep … && hit/crit`, so the real detection is re-emitted as a dispatcher
+#     STDOUT marker → `_dispatcher.log`; the raw file carries no finding of its own.
+#     Line-scanning them let a target-controlled body (e.g. a genuine iDRAC page
+#     whose text contains the word "CRITICAL", or a root page named with a severity
+#     keyword) surface as an unrelated finding regardless of what was detected.
+#     See REVIEW-020 follow-up (iDRAC body-scan blocker, re-review bzazbvkqd F1).
+_SKIP_SCAN_SUFFIXES = {".json", ".xml", ".pem", ".html", ".headers", ".body"}
 # Top-level `_*` files a walker must NOT line-scan for findings — runner metadata
 # and operator guidance, not detections, whose descriptive text can incidentally
 # match a severity rule and surface as a false finding:
@@ -1108,11 +1123,12 @@ def _classify_line(line: str, rules: "list[Rule]") -> "Rule | None":
 
 
 # NR-1: lines the walker line-scans must skip before classification — they are
-# structure, not findings. Exactly three shapes: a `#` comment line (ldapsearch
-# echoes `# filter: ...` / `# requesting: ...`), a blank line, and a BARE
-# dispatcher severity marker with nothing after it. The marker anchor ends at
-# `\s*$` so `[!] CRITICAL: real content` (which carries content after the
-# colon) is NOT noise. Applied at the walker call sites, never inside
+# structure, not findings. Four shapes: a `#` comment line (ldapsearch echoes
+# `# filter: ...` / `# requesting: ...`), a blank line, a BARE dispatcher severity
+# marker with nothing after it, and a `=== <label> ===` section divider echoed
+# into probe-output evidence. The marker anchor ends at `\s*$` so `[!] CRITICAL:
+# real content` (which carries content after the colon) is NOT noise. Applied at
+# the walker call sites, never inside
 # `_structured_finding`, so a structured promoter can still build a finding
 # whose evidence is a `#`-comment hint file.
 _NOISE_COMMENT_RE = re.compile(r"^\s*#")

@@ -821,20 +821,28 @@ elif [ -s "$LIVE_URLS" ]; then
             hit "BMC Dell iDRAC detected: ${url}"
         else
             # Fetch /restgui/start.html and require BOTH a 200 AND a real iDRAC
-            # marker in the body. The path keyword "restgui" must NOT be in the
-            # match set: a generic 404 page (e.g. Jetty's) echoes the requested URI
-            # back in its error body, so matching "restgui" there falsely flags any
-            # server that 404s that path as an iDRAC (seen live on ZooKeeper's
-            # embedded Jetty AdminServer). (REVIEW-020 follow-up.)
-            idrac_rest_code=$(curl -ks "${CURL_ARGS[@]}" --connect-timeout "$HTTP_CONNECT_TIMEOUT" --max-time "$HTTP_MAX_TIME" \
-                -o "$OUT/prod_idrac_restgui_${safe}.txt" -w '%{http_code}' \
-                "${url}/restgui/start.html" 2>/dev/null)
-            if [ "$idrac_rest_code" = "200" ] \
-               && grep -qiE '(iDRAC|Integrated Dell Remote Access Controller|Dell Remote Access Controller)' \
-                    "$OUT/prod_idrac_restgui_${safe}.txt" 2>/dev/null; then
+            # marker in the body. Two guards:
+            #  - the path keyword "restgui" must NOT be a marker: a generic 404 page
+            #    (e.g. Jetty's) echoes the requested URI into its error body, so
+            #    matching "restgui" there falsely flags any server that 404s that
+            #    path as an iDRAC (seen live on ZooKeeper's Jetty AdminServer);
+            #  - the response body is held in a variable, never written to a scanned
+            #    .txt — the body is operator/target-controlled HTML, and a real iDRAC
+            #    page containing words like "CRITICAL" would otherwise be line-scanned
+            #    by the report walker into an unrelated finding. (REVIEW-020 follow-up.)
+            idrac_resp=$(curl -ks "${CURL_ARGS[@]}" --connect-timeout "$HTTP_CONNECT_TIMEOUT" --max-time "$HTTP_MAX_TIME" \
+                -w '\n%{http_code}' "${url}/restgui/start.html" 2>/dev/null)
+            # Split status/body with parameter expansion — NOT `printf | tail/sed`
+            # and NOT `printf | grep`: under `set -o pipefail`, `grep -q` short-
+            # circuits a large body, the upstream printf dies on EPIPE, and the
+            # pipeline then fails despite a match (a false negative on a real iDRAC
+            # page >64 KiB). Match the body via a here-string for the same reason.
+            # (re-review bzazbvkqd F2.)
+            idrac_code=${idrac_resp##*$'\n'}
+            idrac_body=${idrac_resp%$'\n'*}
+            if [ "$idrac_code" = "200" ] \
+               && grep -qiE '(iDRAC|Integrated Dell Remote Access Controller|Dell Remote Access Controller)' <<<"$idrac_body"; then
                 hit "BMC Dell iDRAC detected: ${url}"
-            else
-                rm -f "$OUT/prod_idrac_restgui_${safe}.txt"
             fi
         fi
 

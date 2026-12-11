@@ -182,6 +182,46 @@ class TestGuardSuppressesMissLogFalsePositives(unittest.TestCase):
                 any(f["severity"] == "critical" for f in findings),
                 "an operator-controlled index name must not grade as a finding")
 
+    def test_raw_http_response_artifacts_are_not_graded(self):
+        # re-review bzazbvkqd F1: raw HTTP response artifacts are target-controlled
+        # bytes dumped ONLY as in-script corroboration for a grep (the finding is
+        # re-emitted as a dispatcher marker). Line-scanning them let a target body
+        # surface severity keywords as findings — e.g. a genuine iDRAC page whose
+        # text says "CRITICAL", written to source_*.html (enum-http §7a), or a
+        # response-header/body dump (.headers/.body) across enum-{http,https,storage,
+        # platform,artifact,backup}. They carry the raw-HTTP suffixes now in
+        # _SKIP_SCAN_SUFFIXES so the walker never reads their content.
+        for suffix in (".html", ".headers", ".body"):
+            self.assertIn(suffix, R._SKIP_SCAN_SUFFIXES)
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            svc = out / "http"
+            host = svc / "10.0.0.1_80"
+            host.mkdir(parents=True)
+            # raw root HTML body (iDRAC page whose own text contains "CRITICAL") ...
+            (host / "source_http_10.0.0.1_80.html").write_text(
+                "<title>iDRAC</title> Integrated Dell Remote Access Controller "
+                "<span>CRITICAL system alarms present</span>\n")
+            # ... a raw header dump that happens to echo a severity keyword ...
+            (host / "source_http_10.0.0.1_80.headers").write_text(
+                "HTTP/1.1 200 OK\nX-Note: unauth access to critical console\n")
+            # ... a raw response-body dump ...
+            (host / "registry_10.0.0.1_80.body").write_text(
+                '{"repositories":["critical-prod-secrets"]}\n')
+            # ... and the real detection, a dispatcher marker.
+            (svc / "_dispatcher.log").write_text(
+                "[+] UNAUTH http://10.0.0.1:80 -> BMC Dell iDRAC detected\n")
+            findings = list(R.walk_findings(out, _RULES))
+            self.assertTrue(any("iDRAC detected" in f["line"] for f in findings),
+                            "the real _dispatcher.log detection must survive")
+            self.assertFalse(
+                any(f["severity"] == "critical" for f in findings),
+                "a target-controlled HTTP body/header must not grade as a finding")
+            self.assertFalse(
+                any("system alarms" in f["line"] or "critical console" in f["line"]
+                    or "critical-prod-secrets" in f["line"] for f in findings),
+                "raw HTTP response artifact content must never become a finding")
+
     def test_v3_real_finding_with_iso_timestamp_is_not_suppressed(self):
         # The ISO-8601 marker was dropped in favour of the file exclusion, so a
         # genuine finding carrying an ISO timestamp is classified normally — whether
