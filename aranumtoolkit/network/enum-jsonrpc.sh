@@ -1,41 +1,41 @@
 #!/usr/bin/env bash
-# enum-jsonrpc.sh — JSON-RPC-over-HTTP and over-TCP method enumeration.
-# READ-ONLY: POSTs the OpenRPC introspection call `rpc.discover` (and,
-# as a fallback, the XML-RPC-style `system.listMethods`) to a known
-# set of HTTP endpoints, and for the well-known blockchain TCP ports
-# issues a raw JSON-RPC payload matching the chain's convention.
+# enum-jsonrpc.sh — JSON-RPC-over-HTTP / over-TCP enumeration + smart fuzzing.
 #
-# Dedicated TCP ports covered:
-#   - 8332, 8333 — Bitcoin Core RPC / P2P
-#   - 8545, 8546 — Ethereum geth/erigon JSON-RPC over HTTP + WS
-#   - 8899       — Solana JSON-RPC
-#   - 9933       — Polkadot (Substrate) JSON-RPC
-#   - 30303      — Ethereum devp2p peer (included for fingerprinting
-#                  only — raw devp2p isn't JSON-RPC but a node on
-#                  30303 is a strong signal the operator will want to
-#                  check 8545 too)
+# READ-ONLY by default:
+#   1. For known chain TCP ports (Bitcoin, Ethereum, Solana, Polkadot),
+#      POST a chain-specific identity probe to fingerprint the client.
+#   2. For every HTTP endpoint path, POST the OpenRPC canonical
+#      `rpc.discover`; parse the returned OpenRPC document (methods,
+#      params, examples). Fall back to `system.listMethods` for servers
+#      that do not implement OpenRPC.
+#   3. Classify every method via the shared `rpc_classify` helper into
+#      SAFE / UNSAFE / CRITICAL / UNKNOWN; surface CRITICAL methods
+#      as findings, including specific Ethereum red flags.
 #
-# HTTP endpoints tried: /rpc, /jsonrpc, /json-rpc, /api/jsonrpc,
-# /api/v1/rpc, /, and WebSocket `/ws` is NOT probed here (would need a
-# distinct handshake; a future dispatcher can add it).
+# OPT-IN INVOCATION (project §9 invariant #1 — never writes by default):
+#   When `ARANUM_RPC_INVOKE_SAFE=1`, every SAFE method is invoked with:
+#     - the first example's params if the OpenRPC schema carries one;
+#     - an empty params array if the method declares none;
+#     - otherwise skipped (we never synthesize parameter values).
+#   CRITICAL / UNSAFE / UNKNOWN are NEVER invoked, flag or no flag.
 #
-# Findings surfaced:
-#   - JSON-RPC endpoint responded + method count (via rpc.discover OR
-#     system.listMethods fallback)
-#   - Chain client identity (`web3_clientVersion`, `getnetworkinfo`,
-#     `getVersion`, `system_version`) when the node is a chain client
-#   - Unauth admin methods when present (`admin_nodeInfo`,
-#     `personal_listAccounts`, `miner_start` — Ethereum nodes
-#     with unlocked JSON-RPC in production are a known-bad config)
+# Env knobs:
+#   ARANUM_RPC_INVOKE_SAFE=1   — enable SAFE-method invocation (default: off)
+#   ARANUM_RPC_FUZZ_LIMIT=N    — max SAFE invocations per endpoint (default: 25)
+#   ARANUM_RPC_FUZZ_TIMEOUT=S  — per-invocation seconds (default: 6)
 #
-# Enumeration-only per §9 — no stateful chain-write methods are called
-# (no `eth_sendRawTransaction`, no `personal_unlockAccount`, no
-# `miner_start` even though their detection would prove the vuln);
-# listing the method is enough.
+# Dedicated TCP ports: 8332/8333 (Bitcoin), 8545/8546 (Ethereum),
+# 8899 (Solana), 9933 (Polkadot). HTTP paths: /rpc, /jsonrpc, /json-rpc,
+# /api/jsonrpc, /api/v1/rpc, /.
 set -uo pipefail
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; . "$SCRIPT_DIR/_lib.sh"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+. "$SCRIPT_DIR/_lib.sh"
+. "$SCRIPT_DIR/_rpc_classify.sh"
 parse_common_args "$@" || exit 1
 log "jsonrpc: $(wc -l < "$TARGETS") targets -> $OUT"
+
+_JSONRPC_FUZZ_LIMIT="${ARANUM_RPC_FUZZ_LIMIT:-25}"
+_JSONRPC_FUZZ_TIMEOUT="${ARANUM_RPC_FUZZ_TIMEOUT:-6}"
 
 _JSONRPC_HTTP_PATHS=(
     "/rpc"
@@ -46,11 +46,8 @@ _JSONRPC_HTTP_PATHS=(
     "/"
 )
 
-# OpenRPC canonical discovery call.
 _jsonrpc_discover='{"jsonrpc":"2.0","method":"rpc.discover","id":1}'
-# Fallback: XML-RPC-ism some JSON-RPC servers still answer.
 _jsonrpc_listmethods='{"jsonrpc":"2.0","method":"system.listMethods","id":1,"params":[]}'
-# Chain-specific identity probes.
 _jsonrpc_eth_version='{"jsonrpc":"2.0","method":"web3_clientVersion","id":1}'
 _jsonrpc_btc_netinfo='{"jsonrpc":"1.0","method":"getnetworkinfo","id":1}'
 _jsonrpc_sol_version='{"jsonrpc":"2.0","method":"getVersion","id":1}'
@@ -62,45 +59,121 @@ _jsonrpc_scheme_for_port() {
     esac
 }
 
-# Returns 0 if this is a known chain TCP port.
 _jsonrpc_is_chain_tcp_port() {
     case "$1" in 8332|8333|8545|8546|8899|9933|30303) return 0 ;; *) return 1 ;; esac
 }
 
-# Pick the identity probe for a given port. Echo the payload.
 _jsonrpc_identity_for_port() {
     case "$1" in
         8332|8333) printf '%s' "$_jsonrpc_btc_netinfo" ;;
         8545|8546) printf '%s' "$_jsonrpc_eth_version" ;;
         8899)      printf '%s' "$_jsonrpc_sol_version" ;;
-        *)         printf '%s' "$_jsonrpc_eth_version" ;;   # best-effort
+        *)         printf '%s' "$_jsonrpc_eth_version" ;;
     esac
 }
 
 _jsonrpc_post_http() {
     # $1=url  $2=payload
-    timeout 10 curl -sSk -m 8 \
+    local url="$1" payload="$2"
+    timeout "$((_JSONRPC_FUZZ_TIMEOUT + 2))" curl -sSk -m "$_JSONRPC_FUZZ_TIMEOUT" \
         -X POST \
         -H 'Content-Type: application/json' \
         -H 'User-Agent: aranum-jsonrpc-probe/1.0' \
-        --data-binary "$2" \
-        "$1" 2>/dev/null
+        --data-binary "$payload" \
+        "$url" 2>/dev/null
 }
 
-_jsonrpc_count_methods() {
-    # Count method entries from either rpc.discover (OpenRPC methods array)
-    # or system.listMethods (JSON array of strings). Both JSON-structured,
-    # so grep for distinct method-name keys.
-    #   rpc.discover result shape: { "methods": [ { "name": "x", ... }, ... ] }
-    #   system.listMethods result: [ "a", "b", ... ]
-    local body="$1"
-    # Count "name": occurrences first (OpenRPC); fall back to list length.
-    local n
-    n="$(printf '%s' "$body" | grep -oE '"name" *: *"[^"]+"' | wc -l)"
-    if [ "$n" -eq 0 ]; then
-        n="$(printf '%s' "$body" | grep -oE '"[A-Za-z_][A-Za-z0-9_.]*"' | wc -l)"
-    fi
-    echo "$n"
+# Build an OpenRPC-style invocation payload with ($1=method, $2=params-json).
+# `params` must be a JSON array or object literal (already-serialized).
+_jsonrpc_call_body() {
+    local name="$1" params="${2:-[]}"
+    printf '{"jsonrpc":"2.0","id":99,"method":%s,"params":%s}' \
+        "$(printf '%s' "$name" | python3 -I -c 'import json,sys; print(json.dumps(sys.stdin.read()))')" \
+        "$params"
+}
+
+# ---------------------------------------------------------------------
+# Parser helpers — python stdlib. Scripts are passed via `-c` so stdin
+# stays free to carry the JSON body (the `python3 -I - <<PY` idiom
+# collides with stdin piping).
+# ---------------------------------------------------------------------
+
+# From an rpc.discover (OpenRPC) OR system.listMethods response body,
+# emit one record per method, TAB-separated:
+#   name\tparam_count\thas_example\texample_params_json\tsummary
+# If the body is a system.listMethods array, param_count is empty.
+# If OpenRPC and the method has no params, param_count=0.
+_JSONRPC_PY_METHODS='
+import sys, json
+def one_line(s): return " ".join((s or "").split())[:200]
+raw = sys.stdin.read()
+try:
+    doc = json.loads(raw)
+except Exception:
+    sys.exit(0)
+# JSON-RPC envelope: {"jsonrpc": ..., "id": ..., "result": ...} or {"error": ...}.
+if not isinstance(doc, dict):
+    sys.exit(0)
+if "result" not in doc:
+    sys.exit(0)
+res = doc["result"]
+# OpenRPC: result is a dict with "methods": [...]
+if isinstance(res, dict) and isinstance(res.get("methods"), list):
+    for m in res["methods"]:
+        if not isinstance(m, dict): continue
+        name = m.get("name","")
+        if not name: continue
+        params = m.get("params", []) or []
+        pc = len(params) if isinstance(params, list) else 0
+        examples = m.get("examples", []) or []
+        has_ex = 0
+        ex_params = []
+        if isinstance(examples, list):
+            for ex in examples:
+                if not isinstance(ex, dict): continue
+                ex_pars = ex.get("params", [])
+                if isinstance(ex_pars, list):
+                    # Each entry is {"name":.., "value":..}; collect values.
+                    vals = []
+                    for p in ex_pars:
+                        if isinstance(p, dict) and "value" in p:
+                            vals.append(p["value"])
+                    has_ex = 1
+                    ex_params = vals
+                    break
+        ex_json = json.dumps(ex_params)
+        summary = one_line(m.get("summary") or m.get("description") or "")
+        print("\t".join([name, str(pc), str(has_ex), ex_json, summary]))
+# system.listMethods: result is a flat array of strings.
+elif isinstance(res, list):
+    for n in res:
+        if isinstance(n, str) and n:
+            print("\t".join([n, "", "0", "[]", ""]))
+'
+
+# Check whether a JSON-RPC response represents a successful result
+# (i.e. no "error" key and "result" present). STDIN: JSON. Exit 0 = ok.
+_JSONRPC_PY_RESULT_OK='
+import sys, json
+try:
+    doc = json.loads(sys.stdin.read())
+except Exception:
+    sys.exit(1)
+if not isinstance(doc, dict):
+    sys.exit(1)
+if "error" in doc:
+    sys.exit(1)
+if "result" not in doc:
+    sys.exit(1)
+sys.exit(0)
+'
+
+_jsonrpc_parse_methods() {
+    python3 -I -c "$_JSONRPC_PY_METHODS"
+}
+
+_jsonrpc_result_ok() {
+    python3 -I -c "$_JSONRPC_PY_RESULT_OK"
 }
 
 while read -r target; do
@@ -124,13 +197,11 @@ while read -r target; do
         identity_payload="$(_jsonrpc_identity_for_port "$port")"
         id_body="$(_jsonrpc_post_http "$url" "$identity_payload")"
 
-        # A JSON-RPC answer contains "jsonrpc" OR a top-level "result"/"error".
         if printf '%s' "$id_body" | grep -qE '"jsonrpc"|"result"|"error"'; then
             out="$OUT/$ip/jsonrpc_${port}_identity.json"
             printf '%s' "$id_body" > "$out"
             found_any=1
 
-            # Pull a client-version string (Geth, bitcoin-core, Solana, etc.)
             client="$(printf '%s' "$id_body" \
                 | grep -oE '"(result|subversion|user_agent|solana-core|version)" *: *"[^"]+"' \
                 | head -1 | sed 's/.*: *//; s/^"//; s/"$//' )"
@@ -139,54 +210,119 @@ while read -r target; do
             else
                 hit "jsonrpc at $ip:$port answered chain-identity probe — JSON-RPC alive"
             fi
-
-            # Follow with rpc.discover to list exposed methods.
-            dc_body="$(_jsonrpc_post_http "$url" "$_jsonrpc_discover")"
-            if printf '%s' "$dc_body" | grep -qE '"jsonrpc"|"result"|"methods"'; then
-                dcout="$OUT/$ip/jsonrpc_${port}_discover.json"
-                printf '%s' "$dc_body" > "$dcout"
-                n="$(_jsonrpc_count_methods "$dc_body")"
-                hit "jsonrpc at $ip:$port rpc.discover returned $n method entries"
-
-                # Call out the Ethereum unauth-admin red flags by name.
-                case "$dc_body" in
-                    *admin_nodeInfo*) hit "jsonrpc at $ip:$port exposes admin_nodeInfo — Ethereum admin surface" ;;
-                esac
-                case "$dc_body" in
-                    *personal_listAccounts*) hit "jsonrpc at $ip:$port exposes personal_* — Ethereum unlocked-account surface" ;;
-                esac
-                case "$dc_body" in
-                    *miner_start*) hit "jsonrpc at $ip:$port exposes miner_start — control-plane RPC on a live node" ;;
-                esac
-            fi
         fi
     fi
 
     # ------------------------------------------------------------------
-    # Branch 2: HTTP path enumeration — tried for EVERY target port
-    # that routes here, including the chain ports (an Ethereum JSON-RPC
-    # at /rpc is legitimate; an admin node at port 80 /api/jsonrpc is
-    # also legitimate).
+    # Branch 2: HTTP path enumeration — rpc.discover + system.listMethods
+    # fallback, classified + opt-in SAFE invocation.
     # ------------------------------------------------------------------
     scheme="$(_jsonrpc_scheme_for_port "$port")"
     for path in "${_JSONRPC_HTTP_PATHS[@]}"; do
         slug="$(printf '%s' "$path" | tr '/.' '__' | sed 's/^_//')"
         [ -z "${slug:-}" ] && slug="root"
+        base_prefix="$OUT/$ip/jsonrpc_${port}_${slug}"
         url="${scheme}://${host}:${port}${path}"
-        out="$OUT/$ip/jsonrpc_${port}_${slug}.json"
 
+        # Prefer OpenRPC; fall back to system.listMethods.
         body="$(_jsonrpc_post_http "$url" "$_jsonrpc_discover")"
-        if ! printf '%s' "$body" | grep -qE '"methods"|"jsonrpc"'; then
-            # try system.listMethods fallback
-            body="$(_jsonrpc_post_http "$url" "$_jsonrpc_listmethods")"
+        source_kind="openrpc"
+        if ! printf '%s' "$body" | grep -q '"methods"'; then
+            body2="$(_jsonrpc_post_http "$url" "$_jsonrpc_listmethods")"
+            if printf '%s' "$body2" | grep -qE '"result" *: *\['; then
+                body="$body2"
+                source_kind="listmethods"
+            fi
         fi
-        if printf '%s' "$body" | grep -qE '"jsonrpc"|"methods"|"result"'; then
-            printf '%s' "$body" > "$out"
-            found_any=1
-            n="$(_jsonrpc_count_methods "$body")"
-            hit "jsonrpc at $ip:$port$path answered introspection: $n method entries"
-            break
+
+        # Must be a JSON-RPC envelope with a result to be worth parsing.
+        if ! printf '%s' "$body" | grep -qE '"result"|"methods"'; then
+            continue
         fi
+
+        printf '%s' "$body" > "${base_prefix}.json"
+        found_any=1
+
+        methods_tsv="${base_prefix}_methods.tsv"
+        printf '%s' "$body" | _jsonrpc_parse_methods > "$methods_tsv"
+        n_methods="$(wc -l < "$methods_tsv" | tr -d ' ')"
+        if [ "$n_methods" = "0" ]; then
+            continue
+        fi
+
+        hit "jsonrpc at $ip:$port$path answered introspection (${source_kind}): $n_methods method(s) returned"
+
+        classified="${base_prefix}_methods-classified.tsv"
+        printf 'method\tclass\tparams\tsummary\n' > "$classified"
+
+        safe_count=0; unsafe_count=0; critical_count=0; unknown_count=0
+        invoked_count=0; invoked_ok=0
+        fuzz_dir=""
+        if rpc_invoke_safe_enabled; then
+            fuzz_dir="${base_prefix}_fuzz"
+            mkdir -p "$fuzz_dir"
+        fi
+
+        while IFS=$'\t' read -r m pcount has_ex ex_json summary; do
+            [ -z "$m" ] && continue
+            klass="$(rpc_classify "$m")"
+            case "$klass" in
+                SAFE)     safe_count=$((safe_count+1)) ;;
+                UNSAFE)   unsafe_count=$((unsafe_count+1)) ;;
+                CRITICAL) critical_count=$((critical_count+1)) ;;
+                UNKNOWN)  unknown_count=$((unknown_count+1)) ;;
+            esac
+            printf '%s\t%s\t%s\t%s\n' "$m" "$klass" "${pcount:-?}" "${summary:-}" >> "$classified"
+
+            case "$klass" in
+                CRITICAL)
+                    case "$m" in
+                        admin_nodeInfo|admin_peers)
+                            crit "jsonrpc at $ip:$port$path exposes $m — Ethereum admin surface (misconfigured RPC)" ;;
+                        personal_*)
+                            crit "jsonrpc at $ip:$port$path exposes $m — Ethereum unlocked-account surface" ;;
+                        miner_*)
+                            crit "jsonrpc at $ip:$port$path exposes $m — Ethereum control-plane RPC on a live node" ;;
+                        eth_sendTransaction|eth_sendRawTransaction|eth_sign*)
+                            crit "jsonrpc at $ip:$port$path exposes $m — chain state-change surface" ;;
+                        debug_*|trace_*|txpool_*)
+                            crit "jsonrpc at $ip:$port$path exposes $m — chain introspection/admin surface" ;;
+                        *)
+                            crit "jsonrpc at $ip:$port$path exposes $m — CRITICAL per rpc_classify (admin/exec/credential surface)" ;;
+                    esac
+                    ;;
+            esac
+
+            # Opt-in SAFE invocation.
+            if [ -n "$fuzz_dir" ] && [ "$klass" = "SAFE" ] && \
+               [ "$invoked_count" -lt "$_JSONRPC_FUZZ_LIMIT" ]; then
+                _invoke_params=""
+                if [ "$has_ex" = "1" ] && [ -n "$ex_json" ]; then
+                    _invoke_params="$ex_json"
+                elif [ "${pcount:-}" = "0" ] || [ -z "${pcount:-}" ]; then
+                    # OpenRPC says zero params, OR source is listMethods
+                    # (no schema at all) — zero-arg is the safest attempt.
+                    _invoke_params="[]"
+                fi
+                if [ -n "$_invoke_params" ]; then
+                    invoked_count=$((invoked_count+1))
+                    safe_fname="$(printf '%s' "$m" | tr -c 'A-Za-z0-9._-' '_')"
+                    call_body="$(_jsonrpc_call_body "$m" "$_invoke_params")"
+                    resp="$(_jsonrpc_post_http "$url" "$call_body")"
+                    printf '%s' "$resp" > "$fuzz_dir/${safe_fname}.json"
+                    if printf '%s' "$resp" | _jsonrpc_result_ok; then
+                        invoked_ok=$((invoked_ok+1))
+                    fi
+                fi
+            fi
+        done < "$methods_tsv"
+
+        hit "jsonrpc at $ip:$port$path classified: SAFE=$safe_count UNSAFE=$unsafe_count CRITICAL=$critical_count UNKNOWN=$unknown_count"
+        if [ -n "$fuzz_dir" ]; then
+            hit "jsonrpc at $ip:$port$path smart-fuzz invoked $invoked_count SAFE method(s), $invoked_ok returned a result — see ${fuzz_dir#"$OUT/"}/"
+        fi
+
+        break   # first hit per target
     done
 
     if [ "$found_any" = "0" ]; then
@@ -203,16 +339,23 @@ jsonrpc follow-ups:
     list, the node is misconfigured — these should NEVER be exposed on
     a public-reachable RPC. `admin_nodeInfo` reveals enode URL,
     `personal_listAccounts` lists managed wallet addresses,
-    `miner_start` lets anyone kick a local miner. CVE-sleeping set
-    for pre-Shanghai geth.
+    `miner_start` lets anyone kick a local miner.
   * Bitcoin Core (8332): `getnetworkinfo` returns subversion + protocol
-    version; unauthenticated RPC on a mainnet node is rare — most
-    deployments wall it behind rpcauth or Tor. If it answers, the
-    rpcauth line was forgotten.
+    version; unauthenticated RPC on a mainnet node is rare — if it
+    answers, the rpcauth line was forgotten.
   * Solana (8899): `getVersion` + `getIdentity` are the identity
-    probes; a validator leaking cluster/version info is low-risk
-    but still fingerprintable.
-  * Non-chain JSON-RPC (e.g. Django-RPC, python-jsonrpcserver, Rust
+    probes; a validator leaking cluster/version info is low-risk but
+    fingerprintable.
+  * The classified table (*methods-classified.tsv) lists every method's
+    SAFE/UNSAFE/CRITICAL class, its param count, and its summary.
+    UNKNOWN methods did not match the classifier's read/write pattern
+    set — inspect the summary before invoking.
+  * ARANUM_RPC_INVOKE_SAFE=1 re-runs this dispatcher with SAFE methods
+    invoked (using an OpenRPC example when one exists, else zero-arg)
+    and responses captured in jsonrpc_<port>_<path>_fuzz/. CRITICAL
+    and UNSAFE are never invoked, flag or no flag — invocation of
+    those stays operator-driven per §9 invariant #1.
+  * Non-chain JSON-RPC (Django-RPC, python-jsonrpcserver, Rust
     `jsonrpsee`): system.methodHelp / rpc.describe are the follow-up
     introspection calls — the OpenRPC spec at the `rpc.discover` URL
     documents every exposed method including its parameter schema.
