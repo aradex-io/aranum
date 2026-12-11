@@ -122,6 +122,15 @@ class TestCategorize(unittest.TestCase):
         self.assertNotIn("x11", M.categorize(6000, "unknown"))
         self.assertIn("x11", M.categorize(6000, "x11"))
 
+    def test_xmlrpc_routes_by_port_and_name(self):
+        # Dedicated ports.
+        self.assertIn("xmlrpc", M.categorize(602,  "xmlrpc-beep"))
+        self.assertIn("xmlrpc", M.categorize(8834, "nessus-xmlrpc"))
+        # Service label on any port ought to route.
+        self.assertIn("xmlrpc", M.categorize(31337, "xmlrpc"))
+        # Anchored regex: look-alike labels don't false-positive.
+        self.assertNotIn("xmlrpc", M.categorize(31337, "xmlrpc-over-https-tunnel"))
+
     def test_giop_routes_by_port_and_name(self):
         # Port-set hits: IANA corbaloc + canonical IIOP variants.
         self.assertIn("giop", M.categorize(2809, "unknown"))

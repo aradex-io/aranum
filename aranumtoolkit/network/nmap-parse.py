@@ -173,6 +173,16 @@ SERVICE_MAP = {
     "giop":       ({535, 683, 684, 1049, 1050, 2809, 2810,
                     3528, 3529, 10500, 11111},
                    r"^(iiop|corba-iiop|corba-iiop-ssl|nsiiops|giop)$"),
+    # XML-RPC over HTTP. Dedicated ports: 602 (xmlrpc-beep, nmap label),
+    # 8834 (nessus-xmlrpc). The HTTP/HTTPS ports owned by http/https
+    # don't need to be listed here — auto-enum routes a port to EVERY
+    # matching category, so the xmlrpc dispatcher can only fire on a
+    # host that nmap labeled xmlrpc OR on one of these two dedicated
+    # ports. The never-match regex `a^` is intentional for the ports-only
+    # case (xmlrpc never appears as a plain nmap service on 80/443;
+    # operators tag with --service xmlrpc when they want this path).
+    "xmlrpc":     ({602, 8834},
+                   r"^(xmlrpc|xmlrpc-beep|nessus-xmlrpc)$"),
     # P1 services added in iteration C. Memcached (11211) is unauth by default
     # and frequently world-reachable. RabbitMQ mgmt (15672) ships with the
     # famous guest/guest default. CouchDB (5984/6984) has CVE-2017-12635 +
