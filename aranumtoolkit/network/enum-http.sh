@@ -191,6 +191,13 @@ if [ -n "${ENUM_PROXY:-}" ]; then
     WHATWEB_PROXY_ARGS=(--proxy "${ENUM_PROXY#*://}")   # whatweb wants host:port
 fi
 
+# HTTPX_PAR is also the default concurrency for the §3 curl-header pass below,
+# so it must be defined on BOTH branches — under `set -u` the header-stage read
+# `${ENUM_HTTP_HEADERS_PARALLEL:-$HTTPX_PAR}` crashes otherwise when httpx is on PATH.
+HTTPX_PAR="${ENUM_HTTP_FALLBACK_PARALLEL:-32}"
+if ! [[ "$HTTPX_PAR" =~ ^[1-9][0-9]*$ ]]; then HTTPX_PAR=32; fi
+if [ "$HTTPX_PAR" -gt 128 ]; then HTTPX_PAR=128; fi
+
 if [ -n "$PD_HTTPX" ]; then
     log "httpx ($PD_HTTPX — alive / status / title / tech, TLS verify off)${ENUM_PROXY:+ [proxy]}"
     "$PD_HTTPX" -silent -l "$URLS" -status-code -title -tech-detect -follow-redirects \
@@ -206,9 +213,6 @@ else
     miss "projectdiscovery httpx not found — using curl fallback for alive-check (parallel)"
     # Clamp to a sane positive value — xargs -P0 is unbounded (one process
     # per URL), which can OOM a small box and swamp an authorized target.
-    HTTPX_PAR="${ENUM_HTTP_FALLBACK_PARALLEL:-32}"
-    if ! [[ "$HTTPX_PAR" =~ ^[1-9][0-9]*$ ]]; then HTTPX_PAR=32; fi
-    if [ "$HTTPX_PAR" -gt 128 ]; then HTTPX_PAR=128; fi
     HTTPX_WALL="${ENUM_HTTP_FALLBACK_WALL:-600}"
     : > "$OUT/httpx.txt"
     probe_one() {
