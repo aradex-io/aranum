@@ -9,6 +9,8 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.0] — 2026-12-11
+
 ### Changed
 - `README.md`: Network Enumeration table extended with `enum-irc.sh`, `enum-giop.sh`, `enum-xmlrpc.sh`, `enum-jsonrpc.sh`, `enum-voisus.sh` entries, and a new "Interactive run UX" section documenting the `--interactive` flag and keybindings (Enter/s/q/h). `USAGE.md` cross-links to the new section.
 - `docs/plans/PLAN-004-11DEC2026-dispatcher-coverage-expansion.md`: added a dated "Status addendum — 11DEC2026 close-out" table tracking A.1–A.6 and B.1–B.2 as merged (with the commit SHA for each) and B.3/B.4 as deferred, and listing the two fixes (`nmap-parse.py` DNS anchoring + `enum-http.sh` HTTPX_PAR hoist) that landed this sprint. Top-line status changed from "approved — execution underway" to the actual merge state.
