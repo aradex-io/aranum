@@ -389,3 +389,24 @@ if [ "${ENUM_THROTTLE:-0}" = 1 ]; then
     # shellcheck disable=SC2034  # sourced dispatchers consume this shared array.
     THROTTLE_NMAP_ARGS=(-T2)
 fi
+
+# nmap_target_file <out_dir> <newline-separated-ips>
+# Write the IP list to a stable file under <out_dir> and print the file's
+# absolute path on stdout so the caller can pass it to `nmap -iL`.
+# Replacement for the `-iL <(echo "$IPS")` process-substitution idiom —
+# that leaked bash's `/dev/fd/<N>` FD path into every `.nmap`/`.gnmap`
+# header (`# Nmap ... as: nmap ... -iL /dev/fd/63 -oA ...`), which told
+# the operator nothing about which hosts were actually scanned. The new
+# path lands in the output tree, so re-reading an evidence bundle later
+# shows the real target list every dispatcher ran against. Kept basename
+# fixed so a dispatcher that invokes nmap more than once reuses the
+# same file (the last writer wins, same semantics as the prior
+# single-use process substitution).
+nmap_target_file() {
+    local out="${1:-}" ips="${2:-}"
+    [ -n "$out" ] || { printf '%s\n' "/dev/null" ; return 1; }
+    mkdir -p "$out" 2>/dev/null || true
+    local f="$out/_nmap-targets.txt"
+    printf '%s\n' "$ips" > "$f"
+    printf '%s' "$f"
+}

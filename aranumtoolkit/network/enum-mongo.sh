@@ -31,7 +31,7 @@ done
 if have nmap; then
     log "nmap mongodb-info + mongodb-databases"
     nmap -Pn -p27017 --script 'mongodb-info,mongodb-databases' \
-         -iL <(echo "$IPS") -oA "$OUT/nmap-mongo" >/dev/null 2>&1 || true
+         -iL "$(nmap_target_file "$OUT" "$IPS")" -oA "$OUT/nmap-mongo" >/dev/null 2>&1 || true
 fi
 
 # ---------- 2+3. unauth probe + dump ----------

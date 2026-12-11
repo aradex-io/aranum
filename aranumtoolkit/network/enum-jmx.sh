@@ -20,7 +20,7 @@ if have nmap; then
     # Use --script on per-port so we don't probe ports that don't actually answer
     nmap -Pn $(nmap_bound_args) -p1099,9999,9010,11099,7199 \
          --script 'rmi-dumpregistry,rmi-vuln-classloader' \
-         -iL <(echo "$IPS") -oA "$OUT/nmap-jmx" >/dev/null 2>&1 || true
+         -iL "$(nmap_target_file "$OUT" "$IPS")" -oA "$OUT/nmap-jmx" >/dev/null 2>&1 || true
 
     # rmi-vuln-classloader = CVE-2011-3556 + family — surface as CRITICAL
     if [ -f "$OUT/nmap-jmx.nmap" ] && grep -q 'VULNERABLE' "$OUT/nmap-jmx.nmap"; then
