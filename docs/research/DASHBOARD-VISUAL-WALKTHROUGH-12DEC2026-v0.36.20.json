@@ -1,0 +1,391 @@
+{
+  "utc_start": "2026-12-12T21:04:18+00:00",
+  "utc_end": "2026-12-12T21:06:05+00:00",
+  "head_sha": "bd0ac7745de38efd7e4e9e680256db7d4310cef5",
+  "dom": {
+    "v0.36.18": {
+      "index.html": {
+        "desktop": {
+          "tables": 5,
+          "sections": 5,
+          "nav_items": 14,
+          "main_height": 1828.625,
+          "overflow_x": 0,
+          "details_count": 0,
+          "nav_more_details": 0,
+          "overflow_toggles": 1,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "tablet": {
+          "tables": 5,
+          "sections": 5,
+          "nav_items": 14,
+          "main_height": 2381.75,
+          "overflow_x": 0,
+          "details_count": 0,
+          "nav_more_details": 0,
+          "overflow_toggles": 1,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "mobile": {
+          "tables": 5,
+          "sections": 5,
+          "nav_items": 14,
+          "main_height": 3538.765625,
+          "overflow_x": 101,
+          "details_count": 0,
+          "nav_more_details": 0,
+          "overflow_toggles": 1,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        }
+      },
+      "severity.html": {
+        "desktop": {
+          "tables": 0,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 328.75,
+          "overflow_x": 0,
+          "details_count": 0,
+          "nav_more_details": 0,
+          "overflow_toggles": 1,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "tablet": {
+          "tables": 0,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 516.5,
+          "overflow_x": 0,
+          "details_count": 0,
+          "nav_more_details": 0,
+          "overflow_toggles": 1,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "mobile": {
+          "tables": 0,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 1059.75,
+          "overflow_x": 93,
+          "details_count": 0,
+          "nav_more_details": 0,
+          "overflow_toggles": 1,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        }
+      },
+      "inventory.html": {
+        "desktop": {
+          "tables": 1,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 1398.75,
+          "overflow_x": 0,
+          "details_count": 0,
+          "nav_more_details": 0,
+          "overflow_toggles": 1,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "tablet": {
+          "tables": 1,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 1958,
+          "overflow_x": 0,
+          "details_count": 0,
+          "nav_more_details": 0,
+          "overflow_toggles": 1,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "mobile": {
+          "tables": 1,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 4900.375,
+          "overflow_x": 181,
+          "details_count": 0,
+          "nav_more_details": 0,
+          "overflow_toggles": 1,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        }
+      },
+      "coverage.html": {
+        "desktop": {
+          "tables": 1,
+          "sections": 2,
+          "nav_items": 14,
+          "main_height": 853,
+          "overflow_x": 0,
+          "details_count": 0,
+          "nav_more_details": 0,
+          "overflow_toggles": 1,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "tablet": {
+          "tables": 1,
+          "sections": 2,
+          "nav_items": 14,
+          "main_height": 874.75,
+          "overflow_x": 0,
+          "details_count": 0,
+          "nav_more_details": 0,
+          "overflow_toggles": 1,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "mobile": {
+          "tables": 1,
+          "sections": 2,
+          "nav_items": 14,
+          "main_height": 967.25,
+          "overflow_x": 93,
+          "details_count": 0,
+          "nav_more_details": 0,
+          "overflow_toggles": 1,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        }
+      },
+      "posture.html": {
+        "desktop": {
+          "tables": 0,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 256,
+          "overflow_x": 0,
+          "details_count": 0,
+          "nav_more_details": 0,
+          "overflow_toggles": 1,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "tablet": {
+          "tables": 0,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 277,
+          "overflow_x": 0,
+          "details_count": 0,
+          "nav_more_details": 0,
+          "overflow_toggles": 1,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "mobile": {
+          "tables": 0,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 319,
+          "overflow_x": 93,
+          "details_count": 0,
+          "nav_more_details": 0,
+          "overflow_toggles": 1,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        }
+      }
+    },
+    "HEAD": {
+      "index.html": {
+        "desktop": {
+          "tables": 5,
+          "sections": 5,
+          "nav_items": 14,
+          "main_height": 1828.625,
+          "overflow_x": 0,
+          "details_count": 1,
+          "nav_more_details": 1,
+          "overflow_toggles": 2,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "tablet": {
+          "tables": 5,
+          "sections": 5,
+          "nav_items": 14,
+          "main_height": 2391.890625,
+          "overflow_x": 0,
+          "details_count": 1,
+          "nav_more_details": 1,
+          "overflow_toggles": 2,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "mobile": {
+          "tables": 5,
+          "sections": 5,
+          "nav_items": 14,
+          "main_height": 3540.265625,
+          "overflow_x": 101,
+          "details_count": 1,
+          "nav_more_details": 1,
+          "overflow_toggles": 2,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        }
+      },
+      "severity.html": {
+        "desktop": {
+          "tables": 0,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 328.75,
+          "overflow_x": 0,
+          "details_count": 1,
+          "nav_more_details": 1,
+          "overflow_toggles": 2,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "tablet": {
+          "tables": 0,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 516.5,
+          "overflow_x": 0,
+          "details_count": 1,
+          "nav_more_details": 1,
+          "overflow_toggles": 2,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "mobile": {
+          "tables": 0,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 1059.75,
+          "overflow_x": 93,
+          "details_count": 1,
+          "nav_more_details": 1,
+          "overflow_toggles": 2,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        }
+      },
+      "inventory.html": {
+        "desktop": {
+          "tables": 1,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 1398.75,
+          "overflow_x": 0,
+          "details_count": 1,
+          "nav_more_details": 1,
+          "overflow_toggles": 2,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "tablet": {
+          "tables": 1,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 1958,
+          "overflow_x": 0,
+          "details_count": 1,
+          "nav_more_details": 1,
+          "overflow_toggles": 2,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "mobile": {
+          "tables": 1,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 4900.375,
+          "overflow_x": 181,
+          "details_count": 1,
+          "nav_more_details": 1,
+          "overflow_toggles": 2,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        }
+      },
+      "coverage.html": {
+        "desktop": {
+          "tables": 1,
+          "sections": 2,
+          "nav_items": 14,
+          "main_height": 853,
+          "overflow_x": 0,
+          "details_count": 1,
+          "nav_more_details": 1,
+          "overflow_toggles": 2,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "tablet": {
+          "tables": 1,
+          "sections": 2,
+          "nav_items": 14,
+          "main_height": 874.75,
+          "overflow_x": 0,
+          "details_count": 1,
+          "nav_more_details": 1,
+          "overflow_toggles": 2,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "mobile": {
+          "tables": 1,
+          "sections": 2,
+          "nav_items": 14,
+          "main_height": 967.25,
+          "overflow_x": 93,
+          "details_count": 1,
+          "nav_more_details": 1,
+          "overflow_toggles": 2,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        }
+      },
+      "posture.html": {
+        "desktop": {
+          "tables": 0,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 256,
+          "overflow_x": 0,
+          "details_count": 1,
+          "nav_more_details": 1,
+          "overflow_toggles": 2,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "tablet": {
+          "tables": 0,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 277,
+          "overflow_x": 0,
+          "details_count": 1,
+          "nav_more_details": 1,
+          "overflow_toggles": 2,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        },
+        "mobile": {
+          "tables": 0,
+          "sections": 1,
+          "nav_items": 14,
+          "main_height": 319,
+          "overflow_x": 93,
+          "details_count": 1,
+          "nav_more_details": 1,
+          "overflow_toggles": 2,
+          "hidden_overflow_buttons": 1,
+          "tabs": 0
+        }
+      }
+    }
+  }
+}
