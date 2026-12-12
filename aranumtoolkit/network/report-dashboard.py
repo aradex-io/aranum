@@ -929,6 +929,7 @@ def render_navbar(active: str, parent_href: str | None = None) -> str:
            placeholder="search · &gt;host &lt;ip&gt; · &gt;svc &lt;name&gt;"
            type="search" />
     <span class="search-matches muted" id="searchmatches"></span>
+    <button class="iconbtn" id="exportbtn" aria-label="Export findings" aria-haspopup="menu" aria-expanded="false">⬇ Export</button>
     <button class="iconbtn" id="themetoggle" aria-label="Toggle theme">◐</button>
   </div>
 </header>
@@ -2384,6 +2385,32 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
 .search-dropdown .sr-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 auto; }
 .search-dropdown .sr-meta { margin-left: auto; font-size: 0.8em; }
 .search-dropdown .sr-empty { padding: 10px 12px; color: var(--text-muted); }
+/* H-3 Export dropdown — same visual family as .search-dropdown, but
+   anchored under the Export button and populated from a static action
+   list rather than a fetch. Rows for sibling files that don't exist
+   (findings.sarif, posture.json) are hidden on open after a HEAD probe. */
+.export-dropdown {
+  position: absolute; z-index: 60;
+  min-width: 260px; max-width: 360px;
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 4px 0; font-size: 0.9em;
+}
+.export-dropdown .exp-sec { padding: 4px 0; }
+.export-dropdown .exp-sec + .exp-sec { border-top: 1px solid var(--border-soft); }
+.export-dropdown .exp-h { padding: 4px 12px; font-size: 0.72em; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+.export-dropdown .exp-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 12px; text-decoration: none;
+  color: var(--text); background: none; border: 0; width: 100%;
+  cursor: pointer; text-align: left; font: inherit;
+}
+.export-dropdown .exp-row:hover,
+.export-dropdown .exp-row:focus { background: var(--bg-elev-2); color: var(--text-strong); outline: none; }
+.export-dropdown .exp-kind { display: inline-block; min-width: 56px; font-size: 0.72em; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.export-dropdown .exp-title { flex: 1 1 auto; }
+.export-dropdown .exp-meta { font-size: 0.78em; color: var(--text-muted); }
+.export-dropdown .exp-empty { padding: 10px 12px; color: var(--text-muted); font-style: italic; }
 /* S3 — posture status chips + host x group matrix */
 .chip-st-fail { background: color-mix(in srgb, var(--sev-high) 22%, transparent); color: var(--sev-high); border: 1px solid color-mix(in srgb, var(--sev-high) 40%, transparent); }
 .chip-st-warn { background: color-mix(in srgb, var(--sev-medium) 22%, transparent); color: var(--sev-medium); border: 1px solid color-mix(in srgb, var(--sev-medium) 40%, transparent); }
@@ -2755,6 +2782,170 @@ JS_TEMPLATE = r"""
         if (candidates[0]) window.location = candidates[0].page;
       }
     });
+  }
+
+  // ---- H-3 Export menu ----
+  // Dropdown under the Export button offering sibling-file downloads
+  // (findings.json / findings.sarif / posture.json / data.json) and two
+  // client-side CSV emitters (all findings + inbox = critical + high).
+  // File-link rows for sibling files that return !ok from a HEAD probe
+  // are hidden on first open, so a run that didn't write a SARIF doesn't
+  // offer a broken download link.
+  const exportBtn = document.getElementById("exportbtn");
+  if (exportBtn) {
+    let expDropdown = null;
+    let expProbed = false;
+    const ESC_CSV = v => {
+      const s = v == null ? "" : String(v);
+      return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    const buildCsvAllFindings = d => {
+      const rows = [["sev", "host", "service", "page", "title", "line"]];
+      (d.findings || []).forEach(f => rows.push([
+        f.sev || "", f.host || "", f.svc || "", f.page || "",
+        f.title || "", f.line || ""
+      ]));
+      return rows.map(r => r.map(ESC_CSV).join(",")).join("\n") + "\n";
+    };
+    const buildCsvInbox = d => {
+      const rows = [["sev", "host", "service", "page", "title", "line"]];
+      (d.findings || [])
+        .filter(f => f.sev === "critical" || f.sev === "high")
+        .forEach(f => rows.push([
+          f.sev || "", f.host || "", f.svc || "", f.page || "",
+          f.title || "", f.line || ""
+        ]));
+      return rows.map(r => r.map(ESC_CSV).join(",")).join("\n") + "\n";
+    };
+    const downloadBlob = (text, mime, filename) => {
+      const blob = new Blob([text], {type: mime});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 100);
+    };
+    const ensureExpDropdown = () => {
+      if (expDropdown) return expDropdown;
+      expDropdown = document.createElement("div");
+      expDropdown.id = "export-dropdown";
+      expDropdown.className = "export-dropdown";
+      expDropdown.hidden = true;
+      expDropdown.setAttribute("role", "menu");
+      expDropdown.setAttribute("aria-label", "Export findings");
+      expDropdown.innerHTML = [
+        '<div class="exp-sec">',
+        '  <div class="exp-h">Structured</div>',
+        '  <a class="exp-row" data-export="file" data-href="findings.json" role="menuitem" href="findings.json" download>',
+        '    <span class="exp-kind">JSON</span><span class="exp-title">findings.json</span><span class="exp-meta">schema v2</span>',
+        '  </a>',
+        '  <a class="exp-row" data-export="file" data-href="findings.sarif" role="menuitem" href="findings.sarif" download>',
+        '    <span class="exp-kind">SARIF</span><span class="exp-title">findings.sarif</span><span class="exp-meta">2.1.0</span>',
+        '  </a>',
+        '  <a class="exp-row" data-export="file" data-href="posture.json" role="menuitem" href="posture.json" download>',
+        '    <span class="exp-kind">JSON</span><span class="exp-title">posture.json</span><span class="exp-meta">checks</span>',
+        '  </a>',
+        '  <a class="exp-row" data-export="file" data-href="data.json" role="menuitem" href="data.json" download>',
+        '    <span class="exp-kind">JSON</span><span class="exp-title">data.json</span><span class="exp-meta">dashboard</span>',
+        '  </a>',
+        '</div>',
+        '<div class="exp-sec">',
+        '  <div class="exp-h">Spreadsheet</div>',
+        '  <button class="exp-row" type="button" data-export="csv-all" role="menuitem">',
+        '    <span class="exp-kind">CSV</span><span class="exp-title">All findings</span><span class="exp-meta" id="exp-csv-all-count">·</span>',
+        '  </button>',
+        '  <button class="exp-row" type="button" data-export="csv-inbox" role="menuitem">',
+        '    <span class="exp-kind">CSV</span><span class="exp-title">Inbox (crit + high)</span><span class="exp-meta" id="exp-csv-inbox-count">·</span>',
+        '  </button>',
+        '</div>'
+      ].join("");
+      document.body.appendChild(expDropdown);
+      expDropdown.addEventListener("click", async ev => {
+        const row = ev.target.closest(".exp-row");
+        if (!row) return;
+        const kind = row.dataset.export;
+        if (kind === "csv-all" || kind === "csv-inbox") {
+          ev.preventDefault();
+          try {
+            const r = await fetch("data.json");
+            const d = await r.json();
+            if (kind === "csv-all") {
+              downloadBlob(buildCsvAllFindings(d), "text/csv", "aranum-findings.csv");
+            } else {
+              downloadBlob(buildCsvInbox(d), "text/csv", "aranum-inbox.csv");
+            }
+            hideExpDropdown();
+          } catch (e) { /* data.json unreachable — leave dropdown open */ }
+        }
+      });
+      return expDropdown;
+    };
+    const positionExpDropdown = () => {
+      if (!expDropdown) return;
+      const r = exportBtn.getBoundingClientRect();
+      // Right-align under the button so the dropdown doesn't spill off the viewport
+      const width = Math.min(360, Math.max(260, r.width + 180));
+      expDropdown.style.left = (Math.max(8, r.right - width) + window.scrollX) + "px";
+      expDropdown.style.top = (r.bottom + window.scrollY + 4) + "px";
+      expDropdown.style.width = width + "px";
+    };
+    const hideExpDropdown = () => {
+      if (expDropdown) { expDropdown.hidden = true; }
+      exportBtn.setAttribute("aria-expanded", "false");
+    };
+    const probeSiblings = async () => {
+      if (expProbed) return;
+      expProbed = true;
+      const rows = expDropdown.querySelectorAll('.exp-row[data-export="file"]');
+      // Also prefill the two CSV row counts from data.json.
+      try {
+        const r = await fetch("data.json");
+        if (r.ok) {
+          const d = await r.json();
+          const total = (d.findings || []).length;
+          const inbox = (d.findings || []).filter(f => f.sev === "critical" || f.sev === "high").length;
+          const a = document.getElementById("exp-csv-all-count");
+          const b = document.getElementById("exp-csv-inbox-count");
+          if (a) a.textContent = total + " rows";
+          if (b) b.textContent = inbox + " rows";
+        }
+      } catch (e) { /* ignore — csv rows still work, count just stays as '·' */ }
+      await Promise.all(Array.from(rows).map(async row => {
+        const href = row.dataset.href;
+        try {
+          const r = await fetch(href, {method: "HEAD"});
+          if (!r.ok) row.hidden = true;
+        } catch (e) { row.hidden = true; }
+      }));
+      // Hide empty sections.
+      expDropdown.querySelectorAll(".exp-sec").forEach(sec => {
+        const vis = sec.querySelectorAll(".exp-row:not([hidden])").length;
+        sec.hidden = vis === 0;
+      });
+    };
+    exportBtn.addEventListener("click", async ev => {
+      ev.preventDefault();
+      const dd = ensureExpDropdown();
+      if (dd.hidden) {
+        positionExpDropdown();
+        dd.hidden = false;
+        exportBtn.setAttribute("aria-expanded", "true");
+        probeSiblings();
+      } else {
+        hideExpDropdown();
+      }
+    });
+    document.addEventListener("click", ev => {
+      if (!expDropdown || expDropdown.hidden) return;
+      if (ev.target === exportBtn) return;
+      if (expDropdown.contains(ev.target)) return;
+      hideExpDropdown();
+    });
+    document.addEventListener("keydown", ev => {
+      if (ev.key === "Escape") hideExpDropdown();
+    });
+    window.addEventListener("resize", () => expDropdown && !expDropdown.hidden && positionExpDropdown());
+    window.addEventListener("scroll", () => expDropdown && !expDropdown.hidden && positionExpDropdown(), {passive: true});
   }
 
   // ---- sortable tables ----

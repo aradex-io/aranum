@@ -819,6 +819,62 @@ class TestCrossPageSearchH2(unittest.TestCase):
             self.assertIn(".sr-row", css)
 
 
+class TestExportMenuH3(unittest.TestCase):
+    """H-3 (DASHBOARD-UX-AUDIT-11DEC2026): the navbar must own an Export
+    dropdown offering sibling-file downloads (JSON / SARIF / posture) plus
+    client-side CSV emitters (all findings + inbox = crit + high)."""
+
+    def _run_dashboard(self, scan: Path, out: Path) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [PY, str(NET / "report-dashboard.py"), str(scan), "--output", str(out)],
+            capture_output=True, text=True, timeout=90)
+
+    def test_export_button_and_dropdown_wiring(self):
+        with tempfile.TemporaryDirectory() as d:
+            scan = Path(d) / "scan"
+            host_dir = scan / "smb" / "10.0.0.5_port445"
+            host_dir.mkdir(parents=True)
+            (host_dir / "findings.txt").write_text(
+                "HIGH: SMBv1 ENABLED on 10.0.0.5:445\n"
+                "CRITICAL: anonymous pipe listing on 10.0.0.5\n")
+            out = Path(d) / "dash"
+            r = self._run_dashboard(scan, out)
+            self.assertEqual(r.returncode, 0, r.stderr)
+
+            # Every page carries the Export button in .navtools.
+            index_html = (out / "index.html").read_text()
+            self.assertIn('id="exportbtn"', index_html)
+            self.assertIn('aria-label="Export findings"', index_html)
+            self.assertIn('aria-haspopup="menu"', index_html)
+
+            # dashboard.js owns the dropdown handler + CSV emitters.
+            dash_js = (out / "assets" / "dashboard.js").read_text()
+            self.assertIn("exportbtn", dash_js)
+            self.assertIn("export-dropdown", dash_js)
+            self.assertIn("buildCsvAllFindings", dash_js)
+            self.assertIn("buildCsvInbox", dash_js)
+            # Static action-row shape: five file links (findings.json,
+            # findings.sarif, posture.json, data.json) + two CSV buttons.
+            self.assertIn('data-href="findings.json"', dash_js)
+            self.assertIn('data-href="findings.sarif"', dash_js)
+            self.assertIn('data-href="posture.json"', dash_js)
+            self.assertIn('data-href="data.json"', dash_js)
+            self.assertIn('data-export="csv-all"', dash_js)
+            self.assertIn('data-export="csv-inbox"', dash_js)
+            # HEAD probe so broken sibling-file rows hide themselves.
+            self.assertIn("probeSiblings", dash_js)
+            self.assertIn('method: "HEAD"', dash_js)
+            # Client-side download blob flow — no server round-trip.
+            self.assertIn("URL.createObjectURL", dash_js)
+            # Inbox filter must stay restricted to critical + high.
+            self.assertIn('f.sev === "critical" || f.sev === "high"', dash_js)
+
+            # CSS for the dropdown ships.
+            css = (out / "assets" / "dashboard.css").read_text()
+            self.assertIn(".export-dropdown", css)
+            self.assertIn(".exp-row", css)
+
+
 class TestKbCatalogLazyLoad(unittest.TestCase):
     """M-13 (DASHBOARD-UX-AUDIT-11DEC2026): per-row KB guidance panels are
     emitted as `<details data-kb-id="X">` stubs — bodies live in a single
