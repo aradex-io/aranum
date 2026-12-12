@@ -40,19 +40,22 @@ if have onesixtyone; then
     onesixtyone -c "$COMMUNITY_LIST" -i "$OUT/_hosts.txt" \
         -w 100 > "$OUT/onesixtyone.txt" 2>&1 || true
 
-    # Surface every onesixtyone response. Each `[community] ip sysDescr` line
-    # is an accepted community string, which is a Low-severity info disclosure
-    # finding on its own (default/common community strings should not accept).
-    # The dispatcher previously parked these in onesixtyone.txt and said
-    # nothing — a reached-but-no-snmpwalk host registered as probed-no-hit.
-    # (rev5 open gap §2: silent-by-design.)
-    if [ -s "$OUT/onesixtyone.txt" ] && grep -qE '^\[' "$OUT/onesixtyone.txt" 2>/dev/null; then
-        n_accepted=$(grep -cE '^\[' "$OUT/onesixtyone.txt" 2>/dev/null || echo 0)
+    # Surface every onesixtyone response. onesixtyone emits one accepted-community
+    # response per line as `<ip> [<community>] <sysDescr>` (IP first, bracketed
+    # community second — not `[community] ip ...` as an earlier comment claimed).
+    # Each such line is a Low-severity info disclosure finding (default/common
+    # community strings should not accept). The dispatcher previously parked
+    # these in onesixtyone.txt and said nothing — a reached-but-no-snmpwalk
+    # host registered as probed-no-hit. (rev5 open gap §2: silent-by-design.)
+    # Live-validated against polinux/snmpd on 127.0.0.1:161 in v0.36.4.
+    one6one_re='^([0-9]{1,3}\.){3}[0-9]{1,3} \[[^]]+\]'
+    if [ -s "$OUT/onesixtyone.txt" ] && grep -qE "$one6one_re" "$OUT/onesixtyone.txt" 2>/dev/null; then
+        n_accepted=$(grep -cE "$one6one_re" "$OUT/onesixtyone.txt" 2>/dev/null || echo 0)
         printf "[i] onesixtyone: %s community-string response(s) seen in %s\n" \
             "$n_accepted" "$OUT/onesixtyone.txt"
-        grep -E '^\[' "$OUT/onesixtyone.txt" 2>/dev/null | while read -r accept_line; do
+        grep -E "$one6one_re" "$OUT/onesixtyone.txt" 2>/dev/null | while read -r accept_line; do
+            accept_ip=$(echo "$accept_line" | awk '{print $1}')
             accept_community=$(echo "$accept_line" | grep -oE '\[[^]]+\]' | head -1 | tr -d '[]')
-            accept_ip=$(echo "$accept_line" | awk '{print $2}')
             [ -z "$accept_community" ] || [ -z "$accept_ip" ] && continue
             hit "SNMP accepted community '$accept_community' on $accept_ip:161 — default/common string, info-disclosure"
         done
@@ -64,9 +67,10 @@ fi
 # 3. snmpwalk for hits
 if have snmpwalk && [ -f "$OUT/onesixtyone.txt" ]; then
     log "snmpwalk on accepted communities"
-    grep -E '^\[' "$OUT/onesixtyone.txt" 2>/dev/null | while read -r line; do
+    one6one_re='^([0-9]{1,3}\.){3}[0-9]{1,3} \[[^]]+\]'
+    grep -E "$one6one_re" "$OUT/onesixtyone.txt" 2>/dev/null | while read -r line; do
+        ip=$(echo "$line" | awk '{print $1}')
         community=$(echo "$line" | grep -oE '\[[^]]+\]' | head -1 | tr -d '[]')
-        ip=$(echo "$line" | awk '{print $2}')
         [ -z "$community" ] || [ -z "$ip" ] && continue
         mkdir -p "$OUT/$ip"
         snmpwalk -v2c -c "$community" -t 2 -r 1 "$ip" \
