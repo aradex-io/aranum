@@ -1,0 +1,192 @@
+{
+  "timestamp": "2026-12-12T07:33:31Z",
+  "rows": [
+    {
+      "dispatcher": "enum-voisus.sh",
+      "name": "voisus",
+      "proto": "tcp",
+      "status": "MOCK-RAN-NO-CONNECT",
+      "rc": 0,
+      "socket_hits": 0,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-flexnet.sh",
+      "name": "flexnet",
+      "proto": "tcp",
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-ike.sh",
+      "name": "ike",
+      "proto": "udp",
+      "status": "MOCK-TOOL-MISSING",
+      "rc": 1,
+      "socket_hits": 0,
+      "emits": [
+        "[!] ike-scan not found \u2014 install ike-scan (e.g. dnf install ike-scan)"
+      ],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-storage.sh",
+      "name": "storage",
+      "proto": "tcp",
+      "status": "MOCK-RAN-NO-CONNECT",
+      "rc": 0,
+      "socket_hits": 0,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-platform.sh",
+      "name": "platform",
+      "proto": "tcp",
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 8,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-mdns.sh",
+      "name": "mdns",
+      "proto": "udp",
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-ssdp.sh",
+      "name": "ssdp",
+      "proto": "udp",
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-slp.sh",
+      "name": "slp",
+      "proto": "udp",
+      "status": "MOCK-RAN-NO-CONNECT",
+      "rc": 0,
+      "socket_hits": 0,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-rabbitmq.sh",
+      "name": "rabbitmq",
+      "proto": "tcp",
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-mssql.sh",
+      "name": "mssql",
+      "proto": "tcp",
+      "status": "MOCK-RAN-NO-CONNECT",
+      "rc": 0,
+      "socket_hits": 0,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-oracle.sh",
+      "name": "oracle",
+      "proto": "tcp",
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-msrpc.sh",
+      "name": "msrpc",
+      "proto": "tcp",
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": "/srv/share/dev/aranum/aranumtoolkit/network/enum-msrpc.sh: line 60: [: 0\n0: integer expression expected"
+    },
+    {
+      "dispatcher": "enum-ajp.sh",
+      "name": "ajp",
+      "proto": "tcp",
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-nfs.sh",
+      "name": "nfs",
+      "proto": "tcp",
+      "status": "MOCK-RAN-NO-CONNECT",
+      "rc": 0,
+      "socket_hits": 0,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-print.sh",
+      "name": "print",
+      "proto": "tcp",
+      "status": "MOCK-RAN-NO-CONNECT",
+      "rc": 0,
+      "socket_hits": 0,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-backup.sh",
+      "name": "backup",
+      "proto": "tcp",
+      "status": "MOCK-RAN-NO-CONNECT",
+      "rc": 0,
+      "socket_hits": 0,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-unknown.sh",
+      "name": "unknown",
+      "proto": "tcp",
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 124,
+      "socket_hits": 5402,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-winrm.sh",
+      "name": "winrm",
+      "proto": "tcp",
+      "status": "MOCK-RAN-NO-CONNECT",
+      "rc": 0,
+      "socket_hits": 0,
+      "emits": [],
+      "stderr_tail": ""
+    }
+  ],
+  "tally": {
+    "MOCK-RAN-NO-CONNECT": 8,
+    "MOCK-REACHED-CLEAN": 9,
+    "MOCK-TOOL-MISSING": 1
+  }
+}

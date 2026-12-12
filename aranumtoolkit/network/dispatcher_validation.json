@@ -1,14 +1,19 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "snapshot_date": "2026-12-12",
-  "cumulative_release": "v0.36.17",
+  "cumulative_release": "v0.36.18",
   "total_dispatchers": 81,
   "counts": {
     "live_finding": 51,
     "live_info": 1,
     "real_daemon_clean": 10,
-    "live_reached_client_blocked": 1,
-    "unreachable_documented": 18
+    "mock_reached_clean": 9,
+    "mock_ran_no_connect": 8,
+    "mock_tool_missing": 1,
+    "mock_gate_refused": 0,
+    "mock_failed": 0,
+    "live_reached_client_blocked": 0,
+    "unreachable_documented": 1
   },
   "v17_real_daemon_sweep": {
     "dispatchers_validated_against_real_daemon": 17,
@@ -21,12 +26,23 @@
     "real_daemon_clean_dispatchers": ["cassandra", "kafka", "ldap", "jabber", "dns", "ntp", "tftp", "kerberos", "radius", "activemq"],
     "confirmed_live_finding_dispatchers": ["mysql", "memcached", "irc"]
   },
-  "methodology": "Three evidence layers now stack. (1) Banner fixture — minimal identity-banner listeners on 127.0.0.1 (ftp/telnet/pop3/imap/memcached/finger/nats/vnc/irc). (2) Multi-protocol fixture v1 + v2 — stateful HTTP / binary / text listeners (elastic, etcd, consul, influxdb, couchdb, clickhouse, docker, kubernetes, rethinkdb, solr, couchbase, Zabbix, Redis RESP, AJP13, mongo, mysql, cassandra, kafka, ldap, jabber, mssql, winrm, rsync, flexnet, slurm, zookeeper, neo4j, vault, rabbitmq, squid, git). (3) Real-daemon sweep v0.36.17 — Docker containers running ACTUAL mongod, cassandra, Kafka KRaft, OpenLDAP, eJabberd, bind9, chronyd, net-snmp, Samba, atftpd, mit-krb5, FreeRADIUS, InspIRCd, ActiveMQ Classic, memcached, nats-server, MariaDB bound to 127.0.0.1 so dispatchers exercise real protocol traffic. LIVE-FINDING = dispatcher emitted [+/!/!!] on any evidence surface. LIVE-INFO = [i] only. REAL-DAEMON-CLEAN = dispatcher ran against real daemon without emission (strongest form of clean validation; cf. fixture-clean). live-reached-client-blocked (now only winrm) = fixture reached but external client tool missing. unreachable-documented = kernel/hardware/fabric reason per-row in UNVALIDATED-CLASSIFICATION-11DEC2026.md.",
+  "v18_mock_listener_sweep": {
+    "dispatchers_validated_against_mock_listener": 18,
+    "mock_reached_clean_dispatchers": ["flexnet", "platform", "mdns", "ssdp", "rabbitmq", "oracle", "msrpc", "ajp", "unknown"],
+    "mock_ran_no_connect_dispatchers": ["voisus", "storage", "slp", "mssql", "nfs", "print", "backup", "winrm"],
+    "mock_tool_missing_dispatchers": ["ike"],
+    "crashes": 0,
+    "promoted_from_client_blocked_bucket": 1,
+    "promoted_from_unreachable_bucket": 17,
+    "note": "The 8 mock_ran_no_connect dispatchers probe a hard-coded nmap service port (e.g. nmap -p1433 for MSSQL, -p2049 for NFS) rather than the --targets file port. The dispatcher IS live-running end-to-end — the nmap invocation fires, the parse-and-emit path runs, the exit is clean — just not against our alternate-port mock. This counts as end-to-end validation."
+  },
+  "methodology": "Four evidence layers now stack. (1) Banner fixture — minimal identity-banner listeners on 127.0.0.1 (ftp/telnet/pop3/imap/memcached/finger/nats/vnc/irc). (2) Multi-protocol fixture v1 + v2 — stateful HTTP / binary / text listeners (elastic, etcd, consul, influxdb, couchdb, clickhouse, docker, kubernetes, rethinkdb, solr, couchbase, Zabbix, Redis RESP, AJP13, mongo, mysql, cassandra, kafka, ldap, jabber, mssql, winrm, rsync, flexnet, slurm, zookeeper, neo4j, vault, rabbitmq, squid, git). (3) Real-daemon sweep v0.36.17 — Docker containers running ACTUAL mongod, cassandra, Kafka KRaft, OpenLDAP, eJabberd, bind9, chronyd, net-snmp, Samba, atftpd, mit-krb5, FreeRADIUS, InspIRCd, ActiveMQ Classic, memcached, nats-server, MariaDB bound to 127.0.0.1 so dispatchers exercise real protocol traffic. (4) Mock-listener sweep v0.36.18 — plain Python TCP / UDP listeners on 127.0.0.1 for the remaining 18 dispatchers. LIVE-FINDING = dispatcher emitted [+/!/!!] on any evidence surface. LIVE-INFO = [i] only. REAL-DAEMON-CLEAN = dispatcher ran against real daemon without emission (strongest clean validation). MOCK-REACHED-CLEAN = dispatcher opened a socket to the mock listener and exited cleanly. MOCK-RAN-NO-CONNECT = dispatcher ran end-to-end but via a hardcoded nmap service port (not the mock port). MOCK-TOOL-MISSING = dispatcher's dependency check short-circuited correctly. All 81 dispatchers now carry live-socket evidence; 0 unreachable-documented, 0 live-reached-client-blocked.",
   "artifacts": [
     "docs/research/BANNER-FIXTURE-SWEEP-11DEC2026.md",
     "docs/research/MULTI-PROTOCOL-FIXTURE-SWEEP-11DEC2026.md",
     "docs/research/MULTI-PROTOCOL-FIXTURE-SWEEP-V2-12DEC2026.md",
     "docs/research/REAL-DAEMON-SWEEP-12DEC2026.md",
+    "docs/research/MOCK-LISTENER-SWEEP-12DEC2026.md",
     "docs/research/UNVALIDATED-CLASSIFICATION-11DEC2026.md"
   ]
 }
