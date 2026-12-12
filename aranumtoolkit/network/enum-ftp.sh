@@ -17,7 +17,7 @@ ftp_evidence_path() {
 }
 
 ftp_discovery_phase() {
-    local target ip port url_host evidence
+    local target ip port url_host evidence banner_line
     while read -r target; do
         [ -z "$target" ] && continue
         read -r ip port <<< "$(split_ipport "$target")"
@@ -39,6 +39,18 @@ ftp_discovery_phase() {
                 echo "--- banner ---"
                 timeout 5 bash -c "exec 3<>/dev/tcp/$ip/$port; head -1 <&3" 2>/dev/null
             } > "$evidence" 2>&1 || true
+        fi
+        # Surface the banner reach. An FTP server that answered the TCP
+        # connect with a 220 greeting is a reached service even when the
+        # anonymous listing + nmap scripts come up empty (rev5 open gap §2:
+        # silent-by-design). Trim to the greeting line + strip the leading
+        # "---" separator we just wrote.
+        banner_line=$(grep -E '^220' "$evidence" 2>/dev/null | head -1 | tr -d '\r')
+        if [ -n "$banner_line" ]; then
+            # Keep the banner short — a few servers echo paragraphs of ASCII
+            # art. Operators want the first line, nothing else.
+            banner_line="${banner_line:0:200}"
+            printf "[i] FTP greeting reached on %s:%s — %s\n" "$ip" "$port" "$banner_line"
         fi
     done < "$TARGETS"
 }
@@ -71,6 +83,15 @@ ftp_enumeration_phase() {
                     echo "curl unavailable — anonymous listing skipped"
                 fi
             } >> "$evidence" 2>&1 || true
+        fi
+        # Decide whether the anonymous login succeeded. curl prints a
+        # directory listing on success; `drwx` / `-rw-` prefixes are the
+        # "PASV + LIST" response; an empty-but-readable FTP root prints
+        # nothing, so also accept a 530-free + 226-containing transcript.
+        if grep -qE '^(d[rwx-]{9}|[-l][rwx-]{9})' "$evidence" 2>/dev/null \
+           || { grep -qE '^226' "$evidence" 2>/dev/null \
+                && ! grep -qE '^530' "$evidence" 2>/dev/null; }; then
+            hit "FTP anonymous login accepted on $ip:$port — listable root"
         fi
     done < "$TARGETS"
 

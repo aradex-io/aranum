@@ -39,6 +39,24 @@ if have onesixtyone; then
     log "onesixtyone (community sweep)"
     onesixtyone -c "$COMMUNITY_LIST" -i "$OUT/_hosts.txt" \
         -w 100 > "$OUT/onesixtyone.txt" 2>&1 || true
+
+    # Surface every onesixtyone response. Each `[community] ip sysDescr` line
+    # is an accepted community string, which is a Low-severity info disclosure
+    # finding on its own (default/common community strings should not accept).
+    # The dispatcher previously parked these in onesixtyone.txt and said
+    # nothing — a reached-but-no-snmpwalk host registered as probed-no-hit.
+    # (rev5 open gap §2: silent-by-design.)
+    if [ -s "$OUT/onesixtyone.txt" ] && grep -qE '^\[' "$OUT/onesixtyone.txt" 2>/dev/null; then
+        n_accepted=$(grep -cE '^\[' "$OUT/onesixtyone.txt" 2>/dev/null || echo 0)
+        printf "[i] onesixtyone: %s community-string response(s) seen in %s\n" \
+            "$n_accepted" "$OUT/onesixtyone.txt"
+        grep -E '^\[' "$OUT/onesixtyone.txt" 2>/dev/null | while read -r accept_line; do
+            accept_community=$(echo "$accept_line" | grep -oE '\[[^]]+\]' | head -1 | tr -d '[]')
+            accept_ip=$(echo "$accept_line" | awk '{print $2}')
+            [ -z "$accept_community" ] || [ -z "$accept_ip" ] && continue
+            hit "SNMP accepted community '$accept_community' on $accept_ip:161 — default/common string, info-disclosure"
+        done
+    fi
 else
     miss "onesixtyone not installed"
 fi
