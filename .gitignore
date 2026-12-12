@@ -67,3 +67,8 @@ error.log
 
 # graphify knowledge-graph output (generated)
 graphify-out/
+
+# stray npm manifest from the Lighthouse workflow (not an npm project)
+/package.json
+/package-lock.json
+/node_modules/
