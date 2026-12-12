@@ -29,11 +29,20 @@ log "giop: $(wc -l < "$TARGETS") targets -> $OUT"
 # TLS fast-path: 684 (corba-iiop-ssl) and 2810 (corbaloc TLS) run over SSL.
 _giop_is_tls_port() { case "$1" in 684|2810) return 0 ;; *) return 1 ;; esac; }
 
-# GIOP 1.0 header, message type Request (0x00), length 0. An invalid
-# request elicits a MessageError reply from any compliant ORB.
+# GIOP 1.0 header, message type Request (0x00), length 0. Fallback probe
+# used only when python3 is unavailable. Legacy behavior: elicits a
+# MessageError from some ORBs, but newer TAO / Payara / OmniORB versions
+# just close the socket on this zero-length Request.
 _giop_magic_probe() {
     printf 'GIOP\x01\x00\x00\x00\x00\x00\x00\x00'
 }
+
+# _giop_probe.py builds a CDR-aligned GIOP 1.0 Request calling
+# `_non_existent` against the standard `INIT` object key — a well-formed
+# message every compliant ORB has to decode and reply to (with Reply /
+# LocateReply / MessageError, depending on how it handles unknown keys).
+# This is the probe shape the rev5 report identified as missing.
+_giop_probe_py="$SCRIPT_DIR/_giop_probe.py"
 
 while read -r target; do
     [ -z "$target" ] && continue
@@ -43,14 +52,47 @@ while read -r target; do
     mkdir -p "$OUT/$ip"
     out="$OUT/$ip/giop_${port}.bin"
     txt="$OUT/$ip/giop_${port}.txt"
+    probe_log="$OUT/$ip/giop_${port}.probelog"
 
-    # Send the magic and capture up to 256 bytes of reply.
-    if _giop_is_tls_port "$port"; then
-        _giop_magic_probe | timeout 8 openssl s_client \
-            -connect "${ip}:${port}" -quiet -verify_quiet \
-            -servername "$ip" 2>/dev/null | head -c 256 > "$out" || true
+    # Prefer the CDR-aligned Request probe when python3 is available; it
+    # elicits a reply from ORBs the legacy zero-length probe can't wake.
+    if have python3 && [ -x "$_giop_probe_py" ]; then
+        tls_flag=""
+        _giop_is_tls_port "$port" && tls_flag="--tls"
+        # The helper writes the raw reply to --out and a one-line verdict
+        # (ok / no-reply / not-giop / tcp-error) to stderr → probe_log.
+        python3 -I "$_giop_probe_py" "$ip" "$port" \
+            --timeout 6 --out "$out" $tls_flag \
+            2> "$probe_log" || true
     else
-        _giop_magic_probe | timeout 6 nc -w5 "$ip" "$port" | head -c 256 > "$out" 2>&1 || true
+        # Legacy fallback — kept so dispatcher still runs on a host without
+        # python3 (vanishingly rare at this point, but the toolkit's
+        # minimum bar is POSIX shell + nmap).
+        if _giop_is_tls_port "$port"; then
+            _giop_magic_probe | timeout 8 openssl s_client \
+                -connect "${ip}:${port}" -quiet -verify_quiet \
+                -servername "$ip" 2>/dev/null | head -c 256 > "$out" || true
+        else
+            _giop_magic_probe | timeout 6 nc -w5 "$ip" "$port" | head -c 256 > "$out" 2>&1 || true
+        fi
+    fi
+
+    # Surface "we reached the port" independently of whether we got a GIOP
+    # reply. A reached-but-non-GIOP responder is probed-reached-info in
+    # the sweep driver's language.
+    if [ -s "$probe_log" ]; then
+        verdict_line=$(head -1 "$probe_log" 2>/dev/null)
+        case "$verdict_line" in
+            no-reply*)
+                printf "[i] giop: no reply from %s:%s (TCP open, no bytes within timeout)\n" "$ip" "$port"
+                ;;
+            not-giop*)
+                printf "[i] giop: %s:%s answered but first bytes are not GIOP (%s)\n" "$ip" "$port" "$verdict_line"
+                ;;
+            tcp-error*)
+                printf "[i] giop: %s:%s tcp-error (%s)\n" "$ip" "$port" "$verdict_line"
+                ;;
+        esac
     fi
 
     # Peek at the first 4 bytes — a GIOP reply begins with the ASCII
