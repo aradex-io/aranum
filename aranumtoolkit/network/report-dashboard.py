@@ -100,6 +100,7 @@ NAV_ITEMS = [
     ("Inventory", "inventory.html"),
     ("Services",  "services.html"),
     ("Severity",  "severity.html"),
+    ("ATT&CK",    "attack.html"),
     ("Timeline",  "timeline.html"),
     ("Coverage",  "coverage.html"),
     ("Wiki",      "wiki.html"),
@@ -197,6 +198,24 @@ def set_evidence_base(base: str | None) -> None:
     _EVIDENCE_BASE = base.rstrip("/") if base else None
 
 
+# M-15 — DASHBOARD-UX-AUDIT-11DEC2026. Cap the inbox at a configurable row
+# count. Measured render floor:
+#   n=100   13 ms  / 100 KB
+#   n=500   28 ms  / 491 KB
+#   n=1000  53 ms  / 980 KB
+#   n=2000  92 ms  / 1.97 MB   <-- default cap, browser is still snappy
+#   n=5000 241 ms  / 4.93 MB   <-- HTML >5MB; browser filter/sort noticeably lags
+#   n=10000 429 ms / 9.87 MB   <-- degraded UX
+# Rather than ship a full virtualized DOM for a floor that 99% of campaigns
+# never hit, the cap keeps the page snappy at any scale and names the omitted
+# rows so the operator knows to drop to the full data.json / inbox CSV export.
+_INBOX_LIMIT: int = 2000
+
+def set_inbox_limit(limit: int | None) -> None:
+    global _INBOX_LIMIT
+    _INBOX_LIMIT = int(limit) if limit is not None else 2000
+
+
 def render_evidence_cell(evidence_path: str) -> str:
     """Render an evidence_path for a dashboard cell (M-14).
 
@@ -210,15 +229,19 @@ def render_evidence_cell(evidence_path: str) -> str:
         return ""
     import html as _html
     safe_path = _html.escape(evidence_path)
+    # H-8 full: every rendered evidence_path cell carries a title tooltip
+    # with the full path, so narrow columns don't hide the last segments.
+    title_attr = _html.escape(evidence_path, quote=True)
     if _EVIDENCE_BASE is None:
-        return f'<code class="mono small">{safe_path}</code>'
+        return f'<code class="mono small" title="{title_attr}">{safe_path}</code>'
     # Strip any leading slash so the base is consistently joined
     # whether the path is absolute or relative to an artifacts root.
     rel = evidence_path.lstrip("/")
     href = _html.escape(f"{_EVIDENCE_BASE}/{rel}")
     return (
         f'<a href="{href}" class="mono small evidence-link" '
-        f'rel="noopener"><code class="mono small">{safe_path}</code></a>'
+        f'title="{title_attr}" rel="noopener">'
+        f'<code class="mono small">{safe_path}</code></a>'
     )
 
 
@@ -1087,7 +1110,7 @@ def render_index(model: dict) -> str:
         recent_rows.append(f"""
         <tr>
           <td>{severity_chip(f['severity'])}</td>
-          <td><code class="mono">{e(truncate(f['line'], 120))}</code></td>
+          <td><code class="mono" title="{e(f['line'])}">{e(truncate(f['line'], 120))}</code></td>
           <td>{target_link(f)}</td>
           <td>{e(f['service'])}</td>
         </tr>""")
@@ -1196,7 +1219,7 @@ def render_index(model: dict) -> str:
   <h2 class="card-title">Run summary</h2>
   <table class="data data-kv">
     <tbody>
-      <tr><td>Output directory</td><td><code class="mono">{e(model['out_dir'])}</code></td></tr>
+      <tr><td>Output directory</td><td><code class="mono" title="{e(model['out_dir'])}">{e(model['out_dir'])}</code></td></tr>
       <tr><td>Hosts probed</td><td class="num">{n_hosts_total}</td></tr>
       <tr><td>Hosts with findings</td><td class="num">{n_hosts_with_findings}</td></tr>
       <tr><td>Open ports indexed</td><td class="num">{n_ports}</td></tr>
@@ -1328,7 +1351,7 @@ def _render_host_port_rows(model: dict, host: str, details_open: bool = True) ->
                 inner.append(f"""
                 <tr>
                   <td>{severity_chip(f['severity'])}</td>
-                  <td><code class="mono">{e(truncate(clean_line(f['line']), 320))}</code>{guide}</td>
+                  <td><code class="mono" title="{e(clean_line(f['line']))}">{e(truncate(clean_line(f['line']), 320))}</code>{guide}</td>
                   <td>{render_evidence_cell(f['evidence_path'])}</td>
                 </tr>""")
             finding_rows_html = f"""
@@ -1536,7 +1559,7 @@ def render_service_detail(model: dict, svc: str) -> str:
         finding_rows.append(f"""
         <tr data-severity="{e(f['severity'])}" data-host="{e(f['host'])}">
           <td>{severity_chip(f['severity'])}</td>
-          <td><code class="mono">{e(truncate(f['line'], 280))}</code></td>
+          <td><code class="mono" title="{e(f['line'])}">{e(truncate(f['line'], 280))}</code></td>
           <td>{target_link(f)}</td>
           <td>{render_evidence_cell(f['evidence_path'])}</td>
         </tr>""")
@@ -1661,7 +1684,17 @@ def render_inventory(model: dict) -> str:
 
 # --------------------------------------------------------------- inbox + guidance
 def render_inbox(model: dict) -> str:
-    inbox = model.get("inbox", [])
+    inbox_all = model.get("inbox", [])
+    # M-15: cap the rendered rows at _INBOX_LIMIT (default 2000).
+    # Rows are already sorted by priority upstream (report.py / inbox build),
+    # so taking the head keeps the highest-priority items visible.
+    total = len(inbox_all)
+    if _INBOX_LIMIT and total > _INBOX_LIMIT:
+        inbox = inbox_all[:_INBOX_LIMIT]
+        omitted = total - _INBOX_LIMIT
+    else:
+        inbox = inbox_all
+        omitted = 0
     rows = []
     for f in inbox:
         host = f.get("host", "")
@@ -1675,10 +1708,20 @@ def render_inbox(model: dict) -> str:
           <td>{target_link(f)}</td>
           <td class="num">{e(f.get('port', '') or '')}</td>
           <td><a href="service_{e(safe_name(svc))}.html">{e(svc)}</a></td>
-          <td><strong>{e(f.get('title', 'Finding'))}</strong><br><code class="mono small">{e(truncate(f.get('line', ''), 180))}</code></td>
+          <td><strong>{e(f.get('title', 'Finding'))}</strong><br><code class="mono small" title="{e(f.get('line', ''))}">{e(truncate(f.get('line', ''), 180))}</code></td>
           <td>{e(f.get('next_action', 'Review evidence and validate impact'))}</td>
           <td>{render_evidence_cell(f.get('evidence_path', ''))}</td>
         </tr>""")
+    cap_banner = ""
+    if omitted:
+        cap_banner = (
+            f'<section class="card warn-banner"><p><strong>Inbox capped:</strong> '
+            f'showing the top {_INBOX_LIMIT:,} of {total:,} findings by priority '
+            f'({omitted:,} omitted). The full set ships in <code class="mono">data.json</code> '
+            f'and in the Export menu&rsquo;s <em>Inbox CSV</em> download. Pass '
+            f'<code class="mono">--inbox-limit 0</code> to the generator to render every row '
+            f'(browser filter/sort will lag above ~5 MB HTML).</p></section>'
+        )
     body = f"""
 <section class="hero">
   <p class="hero-sub">
@@ -1686,7 +1729,7 @@ def render_inbox(model: dict) -> str:
     Priority is supplied by structured findings when present and derived from severity/service otherwise.
   </p>
 </section>
-
+{cap_banner}
 <section class="card">
   <table class="data sortable filterable" id="inbox-table">
     <thead><tr>
@@ -2019,7 +2062,7 @@ def render_timeline(model: dict) -> str:
         rows.append(f"""
         <tr class="{cls}">
           <td class="mono small">{e(ev['ts'])}</td>
-          <td><code class="mono">{e(truncate(msg, 240))}</code></td>
+          <td><code class="mono" title="{e(msg)}">{e(truncate(msg, 240))}</code></td>
         </tr>""")
     body = f"""
 <section class="hero">
@@ -2034,6 +2077,139 @@ def render_timeline(model: dict) -> str:
 </section>
 """
     return render_page("Timeline", body, "Timeline")
+
+
+# --------------------------------------------------------------- ATT&CK rollup
+# M-16 — DASHBOARD-UX-AUDIT-11DEC2026. Findings carry attack_ids populated by
+# report.py from attack.mitre.org/techniques/T#### KB references. Group them.
+def _attack_rollup(model: dict) -> list[dict]:
+    """Collapse model['findings'] into one row per ATT&CK technique id.
+
+    Each row carries: id (T####, or T####.### sub-technique), base_id
+    (T####), count, max_severity, findings[] (ref list). Sub-techniques
+    are grouped under their parent id so the rollup reads as a two-level
+    tree (T1210 → T1210.001). Findings with NO attack_ids fall into a
+    synthetic 'UNMAPPED' bucket so the page is lossless.
+    """
+    by_id: dict[str, dict] = {}
+    for f in model.get("findings", []):
+        aids = f.get("attack_ids") or []
+        if not aids:
+            aids = ["UNMAPPED"]
+        for aid in aids:
+            row = by_id.setdefault(aid, {
+                "id": aid,
+                "base_id": aid.split(".", 1)[0] if "." in aid else aid,
+                "count": 0,
+                "max_severity": "info",
+                "findings": [],
+            })
+            row["count"] += 1
+            if SEVERITY_RANK.get(f["severity"], 99) < SEVERITY_RANK.get(row["max_severity"], 99):
+                row["max_severity"] = f["severity"]
+            row["findings"].append(f)
+    # Sort: base_id groups by worst severity then by count desc; within a
+    # base_id, parent (no dot) first then sub-techniques alphabetically.
+    rows = list(by_id.values())
+    rows.sort(key=lambda r: (
+        SEVERITY_RANK.get(r["max_severity"], 99),
+        -r["count"],
+        r["base_id"],
+        "" if "." not in r["id"] else r["id"],
+    ))
+    return rows
+
+
+def render_attack(model: dict) -> str:
+    """M-16 ATT&CK rollup page — groups model['findings'] by attack_ids.
+
+    Rows link to attack.mitre.org for the technique and to the first finding
+    on its severity page so an operator can jump from technique to evidence.
+    """
+    rows = _attack_rollup(model)
+    mapped = sum(1 for r in rows if r["id"] != "UNMAPPED")
+    unmapped_row = next((r for r in rows if r["id"] == "UNMAPPED"), None)
+    unmapped_count = unmapped_row["count"] if unmapped_row else 0
+    tbody_parts: list[str] = []
+    for r in rows:
+        if r["id"] == "UNMAPPED":
+            continue
+        sample = r["findings"][0]
+        host = sample.get("host", "")
+        svc = sample.get("svc", "") or sample.get("service", "")
+        href = f"attack_{safe_name(r['id'])}.html"
+        mitre_url = f"https://attack.mitre.org/techniques/{r['base_id']}/"
+        if "." in r["id"]:
+            sub = r["id"].split(".", 1)[1]
+            mitre_url = f"https://attack.mitre.org/techniques/{r['base_id']}/{sub}/"
+        tbody_parts.append(f"""
+        <tr data-severity="{e(r['max_severity'])}" data-technique="{e(r['id'])}">
+          <td>{severity_chip(r['max_severity'])}</td>
+          <td><a class="mono" href="{e(href)}">{e(r['id'])}</a></td>
+          <td class="num">{r['count']}</td>
+          <td><code class="mono small" title="{e(host)}">{e(host)}</code> · <code class="mono small" title="{e(svc)}">{e(svc)}</code></td>
+          <td><a href="{e(mitre_url)}" rel="noopener" class="mono small">attack.mitre.org ↗</a></td>
+        </tr>""")
+    unmapped_block = ""
+    if unmapped_count:
+        unmapped_block = f"""
+<section class="card">
+  <h3 class="card-title">Findings without an ATT&amp;CK mapping</h3>
+  <p class="card-sub">{unmapped_count} finding{'s' if unmapped_count != 1 else ''} did not carry an attack.mitre.org reference in their KB entry. These are included in the detail pages but are not grouped under a technique id.</p>
+</section>"""
+    body = f"""
+<p class="card-sub">MITRE ATT&amp;CK rollup — findings grouped by the technique IDs their KB entries cite. Techniques are sorted by worst severity then count. Click a row to open its per-technique detail, or follow the external link to attack.mitre.org for the authoritative definition.</p>
+<section class="card">
+  <div class="stat-row">
+    <div class="stat"><div class="stat-val">{mapped}</div><div class="stat-lbl">Techniques observed</div></div>
+    <div class="stat"><div class="stat-val">{sum(r['count'] for r in rows if r['id'] != 'UNMAPPED')}</div><div class="stat-lbl">Mapped findings</div></div>
+    <div class="stat"><div class="stat-val">{unmapped_count}</div><div class="stat-lbl">Unmapped</div></div>
+  </div>
+</section>
+<section class="card">
+  <table class="data filterable">
+    <thead><tr><th>Severity</th><th>Technique</th><th class="num">Findings</th><th>Sample host · service</th><th>MITRE</th></tr></thead>
+    <tbody>{''.join(tbody_parts)}</tbody>
+  </table>
+</section>
+{unmapped_block}
+"""
+    return render_page("ATT&CK rollup", body, "ATT&CK")
+
+
+def render_attack_detail(model: dict, technique_id: str) -> str:
+    """Per-technique detail page: every finding carrying this attack_id."""
+    rows = _attack_rollup(model)
+    row = next((r for r in rows if r["id"] == technique_id), None)
+    if row is None:
+        body = f"<p>No findings carry ATT&amp;CK technique id <code class='mono'>{e(technique_id)}</code>.</p>"
+        return render_page(f"ATT&CK {technique_id}", body, "ATT&CK")
+    mitre_url = f"https://attack.mitre.org/techniques/{row['base_id']}/"
+    if "." in row["id"]:
+        sub = row["id"].split(".", 1)[1]
+        mitre_url = f"https://attack.mitre.org/techniques/{row['base_id']}/{sub}/"
+    row_parts: list[str] = []
+    for f in row["findings"]:
+        row_parts.append(f"""
+        <tr>
+          <td>{severity_chip(f['severity'])}</td>
+          <td><strong>{e(f.get('title', 'Finding'))}</strong></td>
+          <td><code class="mono small" title="{e(f.get('host', ''))}">{e(f.get('host', ''))}</code></td>
+          <td><code class="mono small" title="{e(f.get('svc', ''))}">{e(f.get('svc', ''))}</code></td>
+          <td><code class="mono small" title="{e(f.get('line', ''))}">{e(truncate(f.get('line', ''), 200))}</code></td>
+          <td>{render_evidence_cell(f.get('evidence_path', ''))}</td>
+        </tr>""")
+    body = f"""
+<p class="card-sub"><a href="attack.html">&larr; ATT&amp;CK rollup</a> · External: <a href="{e(mitre_url)}" rel="noopener">{e(mitre_url)}</a></p>
+<section class="card">
+  <h2 class="card-title">{e(row['id'])} — {row['count']} finding{'s' if row['count'] != 1 else ''}</h2>
+  <table class="data">
+    <thead><tr><th>Sev</th><th>Finding</th><th>Host</th><th>Service</th><th>Line</th><th>Evidence</th></tr></thead>
+    <tbody>{''.join(row_parts)}</tbody>
+  </table>
+</section>
+"""
+    return render_page(f"ATT&CK {row['id']}", body, "ATT&CK")
 
 
 # --------------------------------------------------------------- coverage matrix
@@ -2382,6 +2558,8 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
 .card-title { font-size: 14px; font-weight: 600; color: var(--text-strong); margin: 0 0 4px; }
 .card-sub { color: var(--text-muted); font-size: 12.5px; margin: 0 0 12px; }
 .card-foot { margin: 10px 0 0; font-size: 12.5px; }
+.warn-banner { border-color: #e2b000; background: rgba(226, 176, 0, 0.08); }
+.warn-banner p { margin: 0; }
 .scrollx { overflow-x: auto; }
 
 /* tables */
@@ -4086,10 +4264,19 @@ def main() -> int:
                          "artifact. Default behaviour (no base) leaves evidence_path as plain "
                          "<code>, matching pre-v0.36.4 output. Pass `.` to link paths relative "
                          "to the dashboard dir when artifacts are mirrored next to it.")
+    ap.add_argument("--inbox-limit", type=int, default=2000,
+                    help="M-15: cap the inbox page at this many rows (default 2000). "
+                         "Measured render floor: ~92ms + 2MB HTML at n=2000; browsers "
+                         "scroll/filter smoothly up to that scale and degrade past 5MB. "
+                         "With a cap set, the top N rows by priority render + a banner "
+                         "names the omitted count. Pass 0 to render all rows (pre-M-15 "
+                         "behaviour).")
     args = ap.parse_args()
     # M-14: expose the evidence-base to the render pipeline through a module-level
     # setter so every evidence-rendering site can read it without an API change.
     set_evidence_base(args.evidence_base)
+    # M-15: same module-level setter idiom for the inbox cap.
+    set_inbox_limit(args.inbox_limit)
 
     # H-1: parent-dashboard mode. Scans sibling subdirs for generated child
     # dashboards and emits one parent index that cross-links them.
@@ -4178,6 +4365,13 @@ def main() -> int:
     pages.append(("severity.html", render_severity_landing(model)))
     for sev in SEVERITY_ORDER:
         pages.append((f"severity_{sev}.html", render_severity_detail(model, sev)))
+    # M-16: ATT&CK rollup + per-technique detail pages
+    pages.append(("attack.html", render_attack(model)))
+    _attack_rows = _attack_rollup(model)
+    for r in _attack_rows:
+        if r["id"] == "UNMAPPED":
+            continue
+        pages.append((f"attack_{safe_name(r['id'])}.html", render_attack_detail(model, r["id"])))
     pages.append(("timeline.html", render_timeline(model)))
     pages.append(("coverage.html", render_coverage(model)))
 

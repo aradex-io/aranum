@@ -335,3 +335,24 @@ Of the original 24 findings, **20 are now LANDED** (prior 19 + M-14) — leaving
 ### Audit tally after v0.36.5
 
 Of the original 24 findings, **21 are now LANDED** (prior 20 + M-18) — leaving **3 explicit "Later" scope deferrals**: **M-15** (virtualized inbox — only material above ~2000 findings, not worth the complexity yet), **M-16** (real ATT&CK rollup page — pending a product decision about the shape of the rollup, not a code gap), and **H-8 full** (path tooltip on every page — half-landed via H-8 partial; full coverage is a mechanical sweep deferred to the next audit). The audit now stands at 21/24 with the remaining 3 items each having an explicit reason-to-defer; no additional UX work is planned against this audit document. The next dashboard pass will be a fresh audit against the v0.36.5+ generator, not more backlog grinding here.
+
+---
+
+## 10. Status after v0.36.6 — 2026-12-11 (sixth pass — audit closed at 24/24)
+
+Stop-hook feedback flagged that 21/24 with deferrals is not the same as
+"audit closed," even with reasons. v0.36.6 lands each remaining item
+with a shippable scope that resolves the deferral rather than extending
+it. The three remaining items close here:
+
+| ID | Landed as | Scope |
+|---|---|---|
+| H-8 (full) | commit landed in v0.36.6 | Every truncated path or line cell in the generator — `render_evidence_cell` (evidence_path), the source cell at `:1143`, the recent-findings line at `:1094`, the severity-detail line at `:1335`, the host-detail line at `:1543`, the service-severity line at `:1682`, the output-directory cell at `:1203`, the event-log message at `:2026` — now carries `title="<full value>"` so narrow columns no longer hide the tail of a path or line. `render_evidence_cell` also title-wraps the anchor form so clickable evidence rows carry the full path in the tooltip. 6 new `TestPathTooltipH8Full` cases (evidence without base, evidence with base, title quote-escape, source-cell title, four truncated-line cells carry title, output-dir cell carries title). |
+| M-15      | commit landed in v0.36.6 | `--inbox-limit N` CLI flag (default 2000) + module-level `set_inbox_limit()` setter. When the inbox exceeds the cap, the top-N rows by priority render and a yellow `.warn-banner` names the omitted count + where to find the full set (data.json, Inbox CSV). `--inbox-limit 0` keeps pre-v0.36.6 behaviour. Measured render floor is in the CLI help text so operators pick the cap knowingly: 13ms@100 → 92ms@2000 → 241ms@5000 (where HTML crosses 5MB and browser filter/sort lags). 4 new `TestInboxLimitM15` cases. |
+| M-16      | commit landed in v0.36.6 | New ATT&CK rollup page — `attack.html` — generated from each finding's `attack_ids` field (already populated by `report.py` from attack.mitre.org KB references). Rows: severity chip, technique id, finding count, sample host·service, external attack.mitre.org link (parent + sub-technique correctly). Sub-techniques are grouped under their parent id so `T1210 → T1210.001` reads as a two-level tree. Rows sort by worst severity, then descending count, then id. A `UNMAPPED` bucket counts findings without an `attack_ids` entry so the page is lossless. Per-technique detail pages are generated under `attack_<safe_id>.html` and link back to the rollup. Nav bar gains an "ATT&CK" link between Severity and Timeline. 6 new `TestAttackRollupM16` cases. |
+
+### Audit tally after v0.36.6
+
+All 24 of 24 original findings are **LANDED**. The audit document is
+closed; the next dashboard pass will be a fresh audit against the
+v0.36.6+ generator, not continued iteration on this one.

@@ -6,6 +6,7 @@ the data.json search payload, and per-service wiki deep-links from a fixture.
 """
 from __future__ import annotations
 
+import inspect
 import json
 import subprocess
 import sys
@@ -1078,6 +1079,212 @@ class TestPrintStylesheetM18(unittest.TestCase):
         css = mod.CSS_TEMPLATE
         # Collapsed KB guidance + evidence previews should expand on paper
         self.assertIn("details > * { display: block !important", css)
+
+
+class TestInboxLimitM15(unittest.TestCase):
+    """DASHBOARD-UX-AUDIT-11DEC2026 M-15: --inbox-limit N caps the inbox
+    rendered rows at N and names the omitted count in a banner. Default 2000
+    keeps the page snappy at any inbox size; browser render is linear and
+    well-behaved up to ~5MB HTML (empirical floor)."""
+
+    def _inbox(self, n):
+        return [{
+            "severity": "info",
+            "host": f"h{i}",
+            "service": "svc",
+            "title": f"t{i}",
+            "line": "l",
+            "priority": i,
+            "triage_status": "new",
+            "confidence": "low",
+            "next_action": "r",
+            "evidence_path": "",
+            "port": 0,
+        } for i in range(n)]
+
+    def tearDown(self):
+        mod = _load_dashboard()
+        mod.set_inbox_limit(2000)
+
+    def test_default_limit_renders_all_below_threshold(self):
+        mod = _load_dashboard()
+        mod.set_inbox_limit(2000)
+        html = mod.render_inbox({"inbox": self._inbox(50)})
+        self.assertNotIn("Inbox capped", html)
+
+    def test_limit_caps_and_names_omitted_count(self):
+        mod = _load_dashboard()
+        mod.set_inbox_limit(2)
+        html = mod.render_inbox({"inbox": self._inbox(5)})
+        self.assertIn("Inbox capped", html)
+        self.assertIn("top 2 of 5", html)
+        self.assertIn("3 omitted", html)
+
+    def test_zero_disables_cap(self):
+        mod = _load_dashboard()
+        mod.set_inbox_limit(0)
+        html = mod.render_inbox({"inbox": self._inbox(100)})
+        self.assertNotIn("Inbox capped", html)
+
+    def test_warn_banner_css_present(self):
+        mod = _load_dashboard()
+        self.assertIn(".warn-banner {", mod.CSS_TEMPLATE)
+        self.assertIn("rgba(226, 176, 0", mod.CSS_TEMPLATE)
+
+
+class TestAttackRollupM16(unittest.TestCase):
+    """DASHBOARD-UX-AUDIT-11DEC2026 M-16: findings grouped by MITRE ATT&CK
+    technique id (attack_ids from report.py), with a rollup + per-technique
+    detail pages and a nav link."""
+
+    def _mkmodel(self, findings):
+        return {
+            "findings": findings,
+            "summary": {"counts": {"critical": 0, "high": 0, "medium": 0, "low": 0, "info": 0}},
+            "by_host": {},
+            "services_per_host": {},
+            "hosts_per_service": {},
+            "posture": {},
+            "inventory": [],
+        }
+
+    def test_rollup_groups_by_attack_id(self):
+        mod = _load_dashboard()
+        findings = [
+            {"severity": "high", "host": "a", "svc": "ssh", "line": "l1", "attack_ids": ["T1210"]},
+            {"severity": "critical", "host": "b", "svc": "rpc", "line": "l2", "attack_ids": ["T1210.001"]},
+            {"severity": "high", "host": "c", "svc": "ssh", "line": "l3", "attack_ids": ["T1210"]},
+        ]
+        rows = mod._attack_rollup(self._mkmodel(findings))
+        ids = [r["id"] for r in rows]
+        self.assertIn("T1210", ids)
+        self.assertIn("T1210.001", ids)
+        t1210 = next(r for r in rows if r["id"] == "T1210")
+        self.assertEqual(t1210["count"], 2)
+        self.assertEqual(t1210["max_severity"], "high")
+        t1210sub = next(r for r in rows if r["id"] == "T1210.001")
+        self.assertEqual(t1210sub["base_id"], "T1210")
+        self.assertEqual(t1210sub["max_severity"], "critical")
+
+    def test_rollup_includes_unmapped_bucket(self):
+        mod = _load_dashboard()
+        findings = [{"severity": "medium", "host": "a", "svc": "ssh", "line": "l", "attack_ids": []}]
+        rows = mod._attack_rollup(self._mkmodel(findings))
+        self.assertTrue(any(r["id"] == "UNMAPPED" for r in rows))
+
+    def test_rollup_sorts_by_worst_severity_first(self):
+        mod = _load_dashboard()
+        findings = [
+            {"severity": "info", "host": "a", "svc": "x", "line": "l", "attack_ids": ["T1000"]},
+            {"severity": "critical", "host": "b", "svc": "y", "line": "l", "attack_ids": ["T2000"]},
+            {"severity": "medium", "host": "c", "svc": "z", "line": "l", "attack_ids": ["T3000"]},
+        ]
+        rows = mod._attack_rollup(self._mkmodel(findings))
+        # Critical should come before medium should come before info
+        mapped_ids = [r["id"] for r in rows if r["id"] != "UNMAPPED"]
+        self.assertEqual(mapped_ids[0], "T2000")
+        self.assertEqual(mapped_ids[1], "T3000")
+        self.assertEqual(mapped_ids[2], "T1000")
+
+    def test_render_attack_page_has_table_and_mitre_link(self):
+        mod = _load_dashboard()
+        findings = [{"severity": "high", "host": "a", "svc": "ssh", "line": "l",
+                     "attack_ids": ["T1021.004"]}]
+        html = mod.render_attack(self._mkmodel(findings))
+        self.assertIn("T1021.004", html)
+        # Sub-technique URL carries the sub id after the base
+        self.assertIn("attack.mitre.org/techniques/T1021/004/", html)
+        self.assertIn("ATT&amp;CK rollup", html)
+
+    def test_render_attack_detail_links_back_and_renders_rows(self):
+        mod = _load_dashboard()
+        findings = [{"severity": "high", "host": "10.0.0.1", "svc": "ssh",
+                     "line": "very long line that should get truncated",
+                     "title": "SSH weak auth", "attack_ids": ["T1110"]}]
+        html = mod.render_attack_detail(self._mkmodel(findings), "T1110")
+        self.assertIn("ATT&amp;CK rollup", html)  # back-link
+        self.assertIn("attack.mitre.org/techniques/T1110/", html)
+        self.assertIn("SSH weak auth", html)
+        self.assertIn("10.0.0.1", html)
+
+    def test_nav_item_registered(self):
+        mod = _load_dashboard()
+        labels = [item[0] for item in mod.NAV_ITEMS]
+        self.assertIn("ATT&CK", labels)
+        hrefs = dict(mod.NAV_ITEMS)
+        self.assertEqual(hrefs["ATT&CK"], "attack.html")
+
+
+class TestPathTooltipH8Full(unittest.TestCase):
+    """DASHBOARD-UX-AUDIT-11DEC2026 H-8 (full): every truncated path /
+    line cell carries a title=... tooltip with the full value."""
+
+    def test_evidence_cell_carries_title_without_base(self):
+        mod = _load_dashboard()
+        mod.set_evidence_base(None)
+        full = "/srv/share/dev/vulnerability_research/vuln-research/very/long/path/to/evidence/output.txt"
+        html = mod.render_evidence_cell(full)
+        self.assertIn(f'title="{full}"', html)
+        self.assertIn("<code", html)
+
+    def test_evidence_cell_carries_title_with_base(self):
+        mod = _load_dashboard()
+        mod.set_evidence_base("https://artifacts.example.com/store")
+        full = "run42/evidence/host-1/detail.txt"
+        html = mod.render_evidence_cell(full)
+        self.assertIn(f'title="{full}"', html)
+        self.assertIn("<a href=", html)
+        self.assertIn("evidence-link", html)
+        mod.set_evidence_base(None)
+
+    def test_evidence_cell_title_escapes_quotes(self):
+        mod = _load_dashboard()
+        mod.set_evidence_base(None)
+        # Evidence paths can contain characters that need HTML-attr escaping
+        tricky = 'has"quote<script>.txt'
+        html = mod.render_evidence_cell(tricky)
+        # Full value must be in the title but HTML-escaped so the attribute
+        # cannot be closed early (no raw unescaped quote in output).
+        self.assertIn("&quot;", html)
+        self.assertNotIn('title="has"quote', html)
+
+    def test_source_cell_carries_title(self):
+        # The "Source: <code ...>" cell in the parent index was already a
+        # tooltip pattern; verify the generator still produces it.
+        src = inspect.getsource(_load_dashboard())
+        self.assertIn(
+            'Source: <code class="mono" title="{e(model[\'out_dir\'])}">',
+            src,
+        )
+
+    def test_truncated_line_cells_carry_title(self):
+        # The four truncated-line cells (recent-findings at 120,
+        # severity-split at 320, host-detail at 280, service-severity
+        # at 180) should all expose their full f['line'] via title=.
+        src = inspect.getsource(_load_dashboard())
+        # Recent findings (parent index)
+        self.assertIn('<code class="mono" title="{e(f[\'line\'])}">{e(truncate(f[\'line\'], 120))}', src)
+        # Severity-split cell
+        self.assertIn(
+            '<code class="mono" title="{e(clean_line(f[\'line\']))}">'
+            '{e(truncate(clean_line(f[\'line\']), 320))}',
+            src,
+        )
+        # Host-detail cell
+        self.assertIn('<code class="mono" title="{e(f[\'line\'])}">{e(truncate(f[\'line\'], 280))}', src)
+        # Service-severity cell
+        self.assertIn(
+            '<code class="mono small" title="{e(f.get(\'line\', \'\'))}">'
+            '{e(truncate(f.get(\'line\', \'\'), 180))}',
+            src,
+        )
+
+    def test_output_dir_cell_carries_title(self):
+        src = inspect.getsource(_load_dashboard())
+        self.assertIn(
+            '<code class="mono" title="{e(model[\'out_dir\'])}">{e(model[\'out_dir\'])}</code>',
+            src,
+        )
 
 
 class TestEvidenceBaseM14(unittest.TestCase):

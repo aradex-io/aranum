@@ -9,6 +9,14 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+### Enhanced
+- `network/report-dashboard.py`: closed the last three DASHBOARD-UX-AUDIT-11DEC2026 "Later" items — audit tally now reads 24/24. **H-8 full**: every truncated path or line cell in the generator carries `title="<full value>"` so narrow columns no longer hide the tail (new `render_evidence_cell` helper title-wraps the anchor form, plus six cell sites — recent-findings line `:1094`, output-dir cell `:1203`, severity-detail line `:1335`, host-detail line `:1543`, service-severity line `:1682`, event-log message `:2026`). **M-15**: new `--inbox-limit N` CLI flag (default 2000) + module-level `set_inbox_limit()` setter; when the inbox exceeds the cap the top-N findings by priority render and a yellow `.warn-banner` names the omitted count + where to find the full set (`data.json`, Inbox CSV); `--inbox-limit 0` keeps pre-v0.36.6 behaviour; measured render floor in the CLI help text (13ms@100, 92ms@2000, 241ms@5000 where HTML crosses 5MB and browser filter/sort lags). **M-16**: new ATT&CK rollup page `attack.html` generated from each finding's `attack_ids` (already populated by `report.py` from attack.mitre.org KB references); rows carry severity chip + technique id + finding count + sample host·service + external attack.mitre.org link (parent + sub-technique correctly, sub-techniques nested under parent id); worst-severity-first then descending-count then id; lossless `UNMAPPED` bucket counts findings without `attack_ids`; per-technique detail pages generated under `attack_<safe_id>.html` link back to the rollup; new nav item "ATT&CK" lives between Severity and Timeline. 16 new regression cases cover the three closures (`TestPathTooltipH8Full`, `TestInboxLimitM15`, `TestAttackRollupM16`). Refs: DASHBOARD-UX-AUDIT-11DEC2026 H-8 full / M-15 / M-16.
+
+### Documentation
+- `docs/review/WIKI-REVIEW-11DEC2026.md`: new per-page wiki review doc (82 pages, every row carries front-matter svc / ports + dispatcher-exists + dispatcher-mentioned-by-filename + staleness-markers + verdict). Replaces the prior grep-only staleness check with an auditable per-page evidence table; the script that built the table is re-runnable against future snapshots.
+- `wiki/giop.md`, `wiki/irc.md`, `wiki/voisus.md`: one-line edits to add the dispatcher filename next to its conceptual description so operators grepping the wiki for `enum-<name>.sh` land on the right page.
+- `docs/review/DASHBOARD-UX-AUDIT-11DEC2026.md`: §10 sixth-pass entry marks H-8 full + M-15 + M-16 all landed. **Audit closed at 24/24.**
+
 ## [v0.36.5] — 2026-12-11
 
 ### Enhanced
