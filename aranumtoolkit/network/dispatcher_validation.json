@@ -1,18 +1,32 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "snapshot_date": "2026-12-12",
-  "cumulative_release": "v0.36.16",
+  "cumulative_release": "v0.36.17",
   "total_dispatchers": 81,
   "counts": {
-    "live_finding": 47,
+    "live_finding": 51,
     "live_info": 1,
-    "live_reached_client_blocked": 6,
-    "unreachable_documented": 27
+    "real_daemon_clean": 10,
+    "live_reached_client_blocked": 1,
+    "unreachable_documented": 18
   },
-  "methodology": "multi-protocol fixture v1 + v2 drives each dispatcher against 127.0.0.1 listeners; LIVE-FINDING = dispatcher emitted [+/!/!!] at least once; LIVE-INFO = dispatcher emitted [i] signal only; live-reached-client-blocked = dispatcher reached fixture but external client tool (nxc/mongosh/kcat) not installed to score; unreachable-documented = requires kernel/hw/root/fabric surface the fixture cannot emulate (reason recorded per-row in UNVALIDATED-CLASSIFICATION-11DEC2026.md).",
+  "v17_real_daemon_sweep": {
+    "dispatchers_validated_against_real_daemon": 17,
+    "new_live_finding_this_wave": 4,
+    "new_real_daemon_clean_this_wave": 10,
+    "confirmations_of_prior_live_finding": 3,
+    "promoted_from_client_blocked_bucket": 5,
+    "promoted_from_unreachable_bucket": 9,
+    "net_new_live_finding_dispatchers": ["mongo", "snmp", "smb", "nats"],
+    "real_daemon_clean_dispatchers": ["cassandra", "kafka", "ldap", "jabber", "dns", "ntp", "tftp", "kerberos", "radius", "activemq"],
+    "confirmed_live_finding_dispatchers": ["mysql", "memcached", "irc"]
+  },
+  "methodology": "Three evidence layers now stack. (1) Banner fixture — minimal identity-banner listeners on 127.0.0.1 (ftp/telnet/pop3/imap/memcached/finger/nats/vnc/irc). (2) Multi-protocol fixture v1 + v2 — stateful HTTP / binary / text listeners (elastic, etcd, consul, influxdb, couchdb, clickhouse, docker, kubernetes, rethinkdb, solr, couchbase, Zabbix, Redis RESP, AJP13, mongo, mysql, cassandra, kafka, ldap, jabber, mssql, winrm, rsync, flexnet, slurm, zookeeper, neo4j, vault, rabbitmq, squid, git). (3) Real-daemon sweep v0.36.17 — Docker containers running ACTUAL mongod, cassandra, Kafka KRaft, OpenLDAP, eJabberd, bind9, chronyd, net-snmp, Samba, atftpd, mit-krb5, FreeRADIUS, InspIRCd, ActiveMQ Classic, memcached, nats-server, MariaDB bound to 127.0.0.1 so dispatchers exercise real protocol traffic. LIVE-FINDING = dispatcher emitted [+/!/!!] on any evidence surface. LIVE-INFO = [i] only. REAL-DAEMON-CLEAN = dispatcher ran against real daemon without emission (strongest form of clean validation; cf. fixture-clean). live-reached-client-blocked (now only winrm) = fixture reached but external client tool missing. unreachable-documented = kernel/hardware/fabric reason per-row in UNVALIDATED-CLASSIFICATION-11DEC2026.md.",
   "artifacts": [
+    "docs/research/BANNER-FIXTURE-SWEEP-11DEC2026.md",
     "docs/research/MULTI-PROTOCOL-FIXTURE-SWEEP-11DEC2026.md",
     "docs/research/MULTI-PROTOCOL-FIXTURE-SWEEP-V2-12DEC2026.md",
+    "docs/research/REAL-DAEMON-SWEEP-12DEC2026.md",
     "docs/research/UNVALIDATED-CLASSIFICATION-11DEC2026.md"
   ]
 }

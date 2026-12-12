@@ -1279,17 +1279,28 @@ def render_index(model: dict) -> str:
         _cc = _cov["counts"]
         _total = _cov.get("total_dispatchers", 0) or sum(
             int(v) for v in _cc.values())
-        _live = int(_cc.get("live_finding", 0)) + int(
-            _cc.get("live_info", 0))
+        _live = (int(_cc.get("live_finding", 0))
+                 + int(_cc.get("live_info", 0))
+                 + int(_cc.get("real_daemon_clean", 0)))
+        _real = int(_cc.get("real_daemon_clean", 0))
         _blocked = int(_cc.get("live_reached_client_blocked", 0))
         _unr = int(_cc.get("unreachable_documented", 0))
         _pct = int(round(100.0 * _live / _total)) if _total else 0
+        _real_chip = (
+            '  <span class="cov-chip cov-chip--ok" '
+            'title="Dispatcher ran against a real service daemon (Docker) '
+            'on 127.0.0.1 and chose not to emit — strongest form of '
+            'clean validation.">'
+            f'    <strong>{_real}</strong> real-daemon · clean'
+            '  </span>'
+        ) if _real else ""
         coverage_strip_html = (
             '<aside class="cov-strip" aria-label="Dispatcher coverage">'
             '  <span class="cov-chip cov-chip--ok">'
             f'    <strong>{_live}</strong>/{_total} live-validated'
             f'    <span class="cov-pct">· {_pct}%</span>'
             '  </span>'
+            f'{_real_chip}'
             '  <span class="cov-chip cov-chip--warn">'
             f'    <strong>{_blocked}</strong> reached · client-blocked'
             '  </span>'
