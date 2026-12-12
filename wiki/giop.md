@@ -12,8 +12,8 @@ GIOP frame (`Reply` / `LocateReply` / `MessageError` / `UserException`). That ha
 confirms an ORB — TAO, omniORB, JacORB, and the legacy Sun ORB all have known pre-auth
 surface, including the anonymous naming service. The former zero-body-length magic probe
 is silently dropped by modern ORBs (Payara, newer TAO, recent OmniORB); since v0.36.3
-the dispatcher uses the decodable `_non_existent` probe (via `_giop_probe.py`) which
-every compliant ORB has to answer.
+the dispatcher (`aranumtoolkit/network/enum-giop.sh`) uses the decodable
+`_non_existent` probe (via `_giop_probe.py`) which every compliant ORB has to answer.
 
 > Authorized testing only. Triage is the `_non_existent` probe only — no further method
 > invocation, no object-reference enumeration without engagement sign-off.

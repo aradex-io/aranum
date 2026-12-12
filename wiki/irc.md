@@ -13,7 +13,8 @@ product and version — UnrealIRCd 3.2.8.1, InspIRCd 3.x, ngIRCd, ircd-hybrid, i
 Charybdis all have known pre-auth bugs on specific builds.
 
 > Authorized testing only. Triage is read-only — no channel join, no privmsg, no oper
-> login. aranum's dispatcher completes the handshake, captures MYINFO, then `QUIT`s.
+> login. The aranum dispatcher (`aranumtoolkit/network/enum-irc.sh`) completes the
+> handshake, captures MYINFO, then `QUIT`s.
 
 ## Triage (read-only)
 ```sh

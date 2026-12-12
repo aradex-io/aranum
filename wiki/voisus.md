@@ -12,7 +12,8 @@ on an air-gapped simulation range, flight-training lab, or military comms rig. A
 Voisus is a proprietary voice-communications platform — detection is primarily by
 port + web-UI fingerprint. Expect proprietary ACE framing on 4000.
 
-> **Status:** every finding this dispatcher produces is tagged `[LAB-UNTESTED]`.
+> **Status:** every finding this dispatcher
+> (`aranumtoolkit/network/enum-voisus.sh`) produces is tagged `[LAB-UNTESTED]`.
 > The port signatures are documented but the aranum operator has not yet validated
 > against a live ASTi target. Treat findings as *presumptive* until a real lab run
 > confirms behavior.
