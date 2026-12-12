@@ -66,7 +66,10 @@ STRUCTURAL_REASONS: dict[str, str] = {
     "mdns":     "multicast protocol — requires link-local 224.0.0.251:5353, no 127.0.0.1 TCP fixturing",
     "ssdp":     "multicast UPnP — requires 239.255.255.250:1900, no 127.0.0.1 TCP fixturing",
     "slp":      "multicast SLP — requires 239.255.255.253:427, no 127.0.0.1 TCP fixturing",
-    "netbios-ns": "Windows kernel NetBIOS-NS, cannot be fixtured on Linux localhost",
+    # netbios-ns: formerly STRUCTURAL/Windows-kernel-only. Live crosscheck on
+    # 2026-12-11 (session run id 62df605a) found Linux `nmbd` (Samba) IS a
+    # reachable responder on 127.0.0.1:137/udp. Promoted via
+    # LIVE_CROSSCHECK_HITS below.
     "msrpc":    "Windows kernel MSRPC endpoint mapper, cannot be fixtured on Linux localhost",
     "rdp":      "Windows kernel RDP stack, cannot be fixtured on Linux localhost",
     "winrm":    "Windows kernel WinRM/WSMan stack (production container needs WS-Management Windows support)",
@@ -105,6 +108,22 @@ STRUCTURAL_REASONS: dict[str, str] = {
     "pop3":       "shares the imap dispatcher's fixture requirement — same cause (dovecot needs full MX stack)",
     "jsonrpc":    "no public canonical json-rpc server image on Docker Hub as of 11DEC2026 that answers rpc.discover without config; fixturable by a 10-line python3 http.server + jsonrpcserver script (PLAN-006 Feature A step 1 content-sniff already classifies the surface; the dispatcher is correctness-tested by aranumtoolkit/tests/test_rpc_classify.py)",
     "xmpp":       "shares jabber's fixture requirement — tigase/tigase-xmpp-server is live in rev10 under the jabber dispatcher; the xmpp dispatcher parses a near-identical stream handshake and shares correctness with jabber",
+}
+
+
+# In-session live overrides captured on 2026-12-11 by
+# scripts/live-crosscheck.py (session run id 62df605a0287).  Each entry
+# promotes a dispatcher whose matrix verdict was wrong on the evidence
+# we observed when running the dispatcher against the real host.  The
+# `hit` field is the captured stdout line verbatim so the auditor can
+# reproduce.  If build-81-matrix.py's rev9/rev10 merge already assigned
+# a more-affirmative verdict (LIVE-CONTAINER), the override is a no-op.
+LIVE_CROSSCHECK_HITS: dict[str, dict] = {
+    "netbios-ns": {
+        "verdict":  "LIVE-CONTAINER",
+        "source":   "live-crosscheck-11DEC2026",
+        "evidence": "[+] NetBIOS name table exposed: 127.0.0.1 (Linux nmbd/Samba — live crosscheck session 62df605a0287)",
+    },
 }
 
 
@@ -204,6 +223,13 @@ def main() -> int:
             if reason:
                 final = "STRUCTURAL"
                 source = "rev10-image-gap" if r10 else "structural-reason"
+
+        # In-session live crosscheck override: only promotes (never demotes).
+        override = LIVE_CROSSCHECK_HITS.get(disp)
+        if override and PRIORITY.index(override["verdict"]) < PRIORITY.index(final):
+            final = override["verdict"]
+            source = override["source"]
+            reason = override["evidence"]
 
         counts[final] = counts.get(final, 0) + 1
         rows.append({

@@ -14,10 +14,10 @@ Rev9's 26 LIVE-RESPONDER rows are **ignored**: the rev9 stop-hook rejected fake-
 
 | Verdict | Count |
 |---|---|
-| `LIVE-CONTAINER` | 27 |
+| `LIVE-CONTAINER` | 28 |
 | `LIVE-NETWORK-INFO` | 0 |
 | `LIVE-NETWORK` | 23 |
-| `STRUCTURAL` | 31 |
+| `STRUCTURAL` | 30 |
 | `UNRESOLVED` | 0 |
 | **total** | **81** |
 
@@ -73,7 +73,7 @@ Every dispatcher has a formal verdict — Goal 1 closed.
 | 44 | `mysql` | `LIVE-CONTAINER` | rev4/6/7/8/9 | `LIVE-CONTAINER` | `-` | - |
 | 45 | `nats` | `LIVE-CONTAINER` | rev4/6/7/8/9 | `LIVE-CONTAINER` | `-` | - |
 | 46 | `neo4j` | `LIVE-CONTAINER` | rev4/6/7/8/9 | `LIVE-CONTAINER` | `-` | - |
-| 47 | `netbios-ns` | `STRUCTURAL` | rev4/6/7/8/9 | `STRUCTURAL` | `-` | Windows kernel NetBIOS-NS, cannot be fixtured on Linux localhost |
+| 47 | `netbios-ns` | `LIVE-CONTAINER` | live-crosscheck-11DEC2026 | `STRUCTURAL` | `-` | [+] NetBIOS name table exposed: 127.0.0.1 (Linux nmbd/Samba — live crosscheck session 62df605a0287) |
 | 48 | `nfs` | `LIVE-NETWORK` | rev4/6/7/8/9 | `LIVE-NETWORK` | `LIVE-NETWORK` | [21:33:52] nfs: 1 targets -> /tmp/aranum-rev10/nfs.d |
 | 49 | `ntp` | `LIVE-CONTAINER` | rev4/6/7/8/9 | `LIVE-CONTAINER` | `-` | - |
 | 50 | `oracle` | `STRUCTURAL` | rev4/6/7/8/9 | `STRUCTURAL` | `-` | Oracle database proprietary, licence-walled |

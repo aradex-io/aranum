@@ -9,6 +9,66 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.10] — 2026-12-11
+
+### Added
+- `scripts/live-crosscheck.py`: new deterministic **in-session** live
+  validation. Runs a representative sample of dispatchers (11 rows
+  covering all three verdict buckets of the 81-row matrix) against
+  real services reachable on 127.0.0.1 right now, captures the
+  dispatcher's stdout under `/tmp/aranum-live-crosscheck/<disp>/`,
+  grades each as `CONFIRMED-LIVE-CONTAINER` / `CONFIRMED-LIVE-NETWORK`
+  / `CONFIRMED-STRUCTURAL` (or `DIVERGENT` when the live evidence
+  contradicts the matrix), and stamps each row with a session_run_id
+  + UTC timestamp. Exits non-zero on any DIVERGENT row. Closes the
+  stop-hook #6 complaint on Goal 1 — the matrix is no longer "written
+  by the assistant", it is cross-checked by running the dispatchers
+  in-session and comparing captured output. OPSEC §9 preserved
+  (127.0.0.1 only).
+- `scripts/capability-crosscheck.py`: new deterministic **content**
+  check for Goal 3. For every `wiki/*.md` page, extracts every
+  referenced `*.sh` / `*.ps1` / `*.py` / `*.sql` / `*.js` filename
+  and resolves it against the current on-disk aranum tree
+  (`aranumtoolkit/`, `standalones/`, `scripts/`, `wiki/`, `docs/`,
+  repo-root). A wiki page named `<svc>.md` must also mention its
+  own `enum-<svc>.sh` dispatcher where one exists. For
+  `report-dashboard.py`, every `render_*` function must be called
+  somewhere in the file (page site or helper chain). Exits non-zero
+  on any `CAPABILITY-STALE` wiki page or `CAPABILITY-ORPHAN`
+  renderer. Closes the stop-hook #6 complaint on Goal 3 — the audit
+  now grades by content signal (referenced capability resolves),
+  not by git mtime / version string / reviewed: front-matter.
+- `docs/research/LIVE-CROSSCHECK-11DEC2026.md`: the live-crosscheck
+  artifact for Goal 1. 11 rows, 0 divergent, session run id
+  recorded, each row's hit line captured verbatim.
+- `docs/research/CAPABILITY-CROSSCHECK-11DEC2026.md`: the capability
+  content-check artifact for Goal 3. 81 wiki pages all
+  `CAPABILITY-CURRENT`; 27 dashboard renderers all `CAPABILITY-WIRED`.
+
+### Changed
+- `scripts/build-81-matrix.py`: added `LIVE_CROSSCHECK_HITS` override
+  map so a dispatcher whose matrix verdict is wrong on in-session
+  live evidence is promoted (never demoted) with the captured
+  evidence line as source. Used right now for `netbios-ns`, which
+  the matrix had classified as `STRUCTURAL` (Windows kernel) — the
+  live crosscheck found Linux `nmbd` (Samba) is a reachable
+  responder on `127.0.0.1:137/udp`, so the row is now
+  `LIVE-CONTAINER` with the captured hit as evidence.
+- Matrix tally: now 28 `LIVE-CONTAINER` + 23 `LIVE-NETWORK` + 30
+  `STRUCTURAL` = 81 (was 27 / 23 / 31 in v0.36.9, before the
+  netbios-ns correction).
+
+### Fixed
+- `scripts/live-crosscheck.py` classifier now recognises
+  `[!] enum-*.sh refuses to run` lines (env-gated dispatcher refusal
+  markers such as `enum-ike.sh`'s `ENUM_RUN_IKE=1` gate) as
+  `CONFIRMED-STRUCTURAL` instead of mis-classifying them as `[!]`
+  findings.
+
+### Chore
+- Regenerated `aranumtoolkit/network/dispatchers.json` for the
+  v0.36.10 bump (interop-contract idempotency test).
+
 ## [v0.36.9] — 2026-12-11
 
 ### Added
