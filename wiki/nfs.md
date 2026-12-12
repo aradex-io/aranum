@@ -72,8 +72,11 @@ sudo mount -t nfs -o vers=3 H:/export /mnt/nfs -o nolock
 model more directly.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-nfs.sh` — dispatcher that produced this finding (showmount,
-  version probe, export listing, basic permission check).
+- `aranumtoolkit/network/enum-nfs.sh` — dispatcher that produced this finding. It runs
+  `rpcinfo -p <ip>` to confirm the mountd/nfsd portmap registration, falls back to
+  `nfs-ls <ip>` (nmap's `nfs-ls.nse` wrapper) when a NFSv4-only server declines MOUNT,
+  then version-probes, lists exports (`showmount -e`) and does the basic
+  `no_all_squash` / `insecure` / `all_squash` permission heuristic.
 
 ## Gotchas
 - `Permission denied` on mount even with a listed export → your source IP may be outside
@@ -120,3 +123,18 @@ future semantic check sees the coverage.
 - `uid-preserving` — emitted via `NFS no_all_squash export on $ip (uid-preserving writes)`
 
 <!-- capability-vocab:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-nfs.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-nfs.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- NFS no_all_squash export on … (uid-preserving writes)
+- NFS insecure export on … (allows >1024 source ports)
+- NFS: showmount failed on … — likely NFSv4-only (no MOUNT/rpcbind). Try: mount -t nfs4 -o ro …:/ /mnt
+
+<!-- aranum:dispatcher-findings:end -->

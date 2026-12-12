@@ -187,3 +187,23 @@ the host mount namespace — equivalent to root on the underlying node.
 - [CVE-2018-1002105](https://nvd.nist.gov/vuln/detail/CVE-2018-1002105)
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-kubernetes.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-kubernetes.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- UNAUTH on TLS apiserver …/… — anonymous RBAC grants access
+- kubelet …/… returned 200 — pod listing / exec endpoint exposed
+- deprecated read-only kubelet …/… returned 200
+- Kubernetes apiserver detected: … — auth required (HTTP 401 Status body)
+
+### Documented non-findings (`miss` calls)
+
+- curl not installed — kubernetes dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->

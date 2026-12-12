@@ -147,3 +147,18 @@ key-based access. **Clean up during debrief**: remove the added line.
 - [CVE-2024-6387](https://nvd.nist.gov/vuln/detail/CVE-2024-6387)
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-ssh.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-ssh.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- CVE-2018-15473 candidate: OpenSSH …
+- CVE-2024-6387 regreSSHion candidate: OpenSSH …
+- CVE-2023-48795 Terrapin (ssh-audit)
+
+<!-- aranum:dispatcher-findings:end -->

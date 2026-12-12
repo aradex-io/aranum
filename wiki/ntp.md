@@ -72,3 +72,16 @@ amplification source. Do **not** drive amplification against arbitrary/internet-
 - [CVE-2013-5211](https://nvd.nist.gov/vuln/detail/CVE-2013-5211)
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-ntp.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-ntp.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- NTP responds to mode-6 readvar: (version/config leak)
+
+<!-- aranum:dispatcher-findings:end -->

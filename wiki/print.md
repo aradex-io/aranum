@@ -80,3 +80,21 @@ server's job handling — recon on what's being printed and by whom.
 `nc`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-print.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-print.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- JetDirect / PJL UNAUTH: — model=…
+- LPD reachable: — banner: …
+
+### Documented non-findings (`miss` calls)
+
+- nc not installed — print dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->

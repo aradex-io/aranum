@@ -72,3 +72,16 @@ at third parties.
 - [CVE-2020-12695](https://nvd.nist.gov/vuln/detail/CVE-2020-12695)
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-ssdp.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-ssdp.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- SSDP/UPnP responder: — device/service inventory exposed
+
+<!-- aranum:dispatcher-findings:end -->

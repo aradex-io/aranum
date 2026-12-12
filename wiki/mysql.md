@@ -140,3 +140,21 @@ mysql -h H -u U -pP -e \
 - [CVE-2019-12086](https://nvd.nist.gov/vuln/detail/CVE-2019-12086)
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-mysql.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-mysql.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- MySQL service detected: — … … (handshake packet)
+- ANON AUTH: user=… (no password required)
+
+### Documented non-findings (`miss` calls)
+
+- mysql client not installed — skipping anon probes
+
+<!-- aranum:dispatcher-findings:end -->

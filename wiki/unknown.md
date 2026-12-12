@@ -53,7 +53,12 @@ CN/SAN or an HTTP `Server:` header names the product instantly → pivot to `wik
 the matching specialist page.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-unknown.sh` — catch-all dispatcher: banner + HTTP/HTTPS probe, `nmap -sV --version-all -sC` baseline, then targeted NSE follow-ups (`http-*`, `ssl-*`, SSH/FTP/SMTP/Redis/VNC/RDP scripts) when the first pass suggests a protocol. Tune with `ENUM_UNKNOWN_HTTP_NSE`, `ENUM_UNKNOWN_TLS_NSE`, `ENUM_NMAP_*_TIMEOUT`.
+- `aranumtoolkit/network/enum-unknown.sh` — catch-all dispatcher: banner + HTTP/HTTPS probe
+  (via `httpx` when the ProjectDiscovery binary is on PATH, with graceful fallback to
+  curl + nmap when it is not), `nmap -sV --version-all -sC` baseline, then targeted NSE
+  follow-ups (`http-*`, `ssl-*`, SSH/FTP/SMTP/Redis/VNC/RDP scripts) when the first pass
+  suggests a protocol. Tune with `ENUM_UNKNOWN_HTTP_NSE`, `ENUM_UNKNOWN_TLS_NSE`,
+  `ENUM_NMAP_*_TIMEOUT`.
 - Once identified, pivot to the relevant page — `wiki/http.md`, `wiki/redis.md`, `wiki/ssh.md`, etc.
 
 ## Gotchas
@@ -97,3 +102,18 @@ future semantic check sees the coverage.
 - `wall-clock` — emitted via `nuclei wall-clock timeout (${NUC_TO}s) — partial results in $OUT/nuclei.txt`
 
 <!-- capability-vocab:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-unknown.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-unknown.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Documented non-findings (`miss` calls)
+
+- nmap … exited …: …
+- nuclei templates not found (…) — skipping. Run 'nuclei -update-templates' once, or pass NO_NUCLEI=1 to silence
+- nuclei exited … (non-fatal)
+
+<!-- aranum:dispatcher-findings:end -->

@@ -104,3 +104,28 @@ future semantic check sees the coverage.
 - `OpenWRT` — emitted via `Telnet device: DD-WRT/OpenWRT at $ip:$port`
 
 <!-- capability-vocab:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-telnet.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-telnet.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- Telnet open
+- Telnet device: Cisco at
+- Telnet device: HP iLO at
+- Telnet device: Brother at
+- Telnet device: Dell iDRAC at
+- Telnet device: Juniper at
+- Telnet device: Ubiquiti at
+- Telnet device: DD-WRT/OpenWRT at
+
+### Documented non-findings (`miss` calls)
+
+- nc not installed — telnet dispatcher cannot probe banners
+- Telnet not confirmed at (no nmap telnet fingerprint, no IAC bytes in banner)
+
+<!-- aranum:dispatcher-findings:end -->

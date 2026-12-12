@@ -83,3 +83,25 @@ name — both are frequent first-blood creds that grant fleet-wide control.
 `curl`, `host`, `nomad`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-platform.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-platform.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- Platform HashiCorp Nomad detected: …
+- Platform Nomad UNAUTH job inventory: …
+- Platform Portainer detected: … — version=…
+- Platform Rancher detected: … — version=…
+- Platform Argo CD detected: … — version=…
+- Platform Argo CD detected: …
+
+### Documented non-findings (`miss` calls)
+
+- curl not installed — platform dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->

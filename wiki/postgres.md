@@ -156,3 +156,20 @@ hosts the operator cannot.
 `nmap`, `psql`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-postgres.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-postgres.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- TRUST AUTH: user=… (no password required)
+
+### Documented non-findings (`miss` calls)
+
+- psql not installed — skipping trust-auth probe
+
+<!-- aranum:dispatcher-findings:end -->

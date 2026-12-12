@@ -118,3 +118,20 @@ and capability metadata on successful authentication.
 `curl`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-rabbitmq.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-rabbitmq.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- RabbitMQ AUTH OK: … with …
+
+### Documented non-findings (`miss` calls)
+
+- curl not installed — rabbitmq dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->

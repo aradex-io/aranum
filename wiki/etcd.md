@@ -77,3 +77,16 @@ version even when the KV store itself is locked down — maps the rest of the cl
 `curl`, `etcdctl`, `host`, `node`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-etcd.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-etcd.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Documented non-findings (`miss` calls)
+
+- curl not installed — etcd dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->

@@ -95,3 +95,22 @@ natively.
 `host`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-rsync.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-rsync.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- UNAUTH: rsync unauthenticated modules: — …
+- rsync HIGH-VALUE module exposed anonymously: ::…
+
+### Documented non-findings (`miss` calls)
+
+- rsync not installed — rsync dispatcher cannot probe
+- rsync probe failed at (rc=…): …
+
+<!-- aranum:dispatcher-findings:end -->

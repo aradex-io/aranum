@@ -65,3 +65,16 @@ says "no such user" — a clean oracle. Feed confirmed names into SSH/SMTP/RDP s
 `host`, `nc`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-finger.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-finger.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- finger responds with user info: — username/host enumeration
+
+<!-- aranum:dispatcher-findings:end -->

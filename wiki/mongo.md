@@ -115,3 +115,21 @@ enabled` (restore backup before leaving).
 `host`, `mongo`, `mongosh`, `nmap`, `python3`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-mongo.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-mongo.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- MongoDB service detected: — … (nmap -sV)
+- UNAUTH: allows listDatabases without credentials
+
+### Documented non-findings (`miss` calls)
+
+- neither mongosh nor mongo client installed — skipping unauth probe
+
+<!-- aranum:dispatcher-findings:end -->

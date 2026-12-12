@@ -50,3 +50,16 @@ future semantic check sees the coverage.
 - `multi-signal` — emitted via `Bambu Lab likely: $ip (ports=$ports; multi-signal correlation, no live probe)`
 
 <!-- capability-vocab:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-bambu.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-bambu.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- Bambu Lab likely: … (ports=…; multi-signal correlation, no live probe)
+
+<!-- aranum:dispatcher-findings:end -->

@@ -86,3 +86,17 @@ operator nicks. Combine with password spraying only under written engagement sco
 - [CVE-2016-9013](https://nvd.nist.gov/vuln/detail/CVE-2016-9013)
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-irc.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-irc.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- ircd responds with banner: (…) — IRC daemon fingerprint
+- ircd responds to IRC handshake: — unversioned IRC daemon
+
+<!-- aranum:dispatcher-findings:end -->

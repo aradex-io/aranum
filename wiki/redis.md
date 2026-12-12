@@ -124,3 +124,23 @@ alone gives RCE, no `CONFIG` needed. Try this first on Debian-family targets.
 - [CVE-2022-0543](https://nvd.nist.gov/vuln/detail/CVE-2022-0543)
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-redis.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-redis.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- Redis at requires AUTH (NOAUTH) — spray or move on
+- Redis at is ACL-restricted for this identity
+- Redis is TLS (rediss)
+- Redis Sentinel — master topology in …
+
+### Documented non-findings (`miss` calls)
+
+- redis-cli not installed — using /dev/tcp
+
+<!-- aranum:dispatcher-findings:end -->

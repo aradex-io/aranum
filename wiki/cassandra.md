@@ -122,3 +122,22 @@ future semantic check sees the coverage.
 - `native-transport` — emitted via `Cassandra CQL native-transport responds: $ip:$port — proto=${protov:-?} cql=${cqlv:-?}`
 
 <!-- capability-vocab:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-cassandra.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-cassandra.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- Cassandra cluster info exposed: — …
+- Cassandra CQL native-transport responds: — proto=… cql=…
+- Cassandra UNAUTH CQL
+
+### Documented non-findings (`miss` calls)
+
+- nmap not installed — cassandra dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->

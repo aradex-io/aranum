@@ -72,3 +72,16 @@ curl -s -u Administrator:password http://H:8091/pools/default/buckets
 `curl`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-couchbase.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-couchbase.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Documented non-findings (`miss` calls)
+
+- curl not installed — couchbase dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->

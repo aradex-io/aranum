@@ -133,3 +133,22 @@ indices and exfiltrate the data as files from the repo path.
 - [CVE-2014-3120](https://nvd.nist.gov/vuln/detail/CVE-2014-3120)
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-elastic.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-elastic.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- UNAUTH … -> …
+- POTENTIAL CRED LEAK at …/_search?q=…* -> … hits
+- KIBANA API responds at …/api/status
+
+### Documented non-findings (`miss` calls)
+
+- curl not installed — elastic dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->

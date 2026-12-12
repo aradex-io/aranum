@@ -141,3 +141,18 @@ setting ticket lifetime to ≤10h). This is a persistence/post-DA technique.
 `hashcat`, `host`, `nmap`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-kerberos.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-kerberos.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Documented non-findings (`miss` calls)
+
+- kerberos enum needs --domain
+- no userlist (place at …/../_users.lst or install seclists)
+- kerbrute not installed (https://github.com/ropnop/kerbrute)
+
+<!-- aranum:dispatcher-findings:end -->

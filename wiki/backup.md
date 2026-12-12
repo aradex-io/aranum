@@ -115,3 +115,37 @@ future semantic check sees the coverage.
 - `veeam-ext` — emitted via `curl missing — skipping veeam-ext probe`
 
 <!-- capability-vocab:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-backup.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-backup.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- Veeam B&R REST detected: — version=…
+- CommVault detected: (CVWebService reachable)
+- Veritas NetBackup detected: — service=…
+- Dell Avamar / PowerProtect legacy service reachable
+- Rubrik backup API detected
+- Cohesity backup API detected
+- Dell PowerProtect Data Manager API detected
+- Bacula … detected: …
+- Veritas BackupExec Agent detected
+- NDMP service detected: …
+- Veritas NetBackup data-plane detected: — service=…
+- Veeam B&R service detected: (…) — supplementary port
+
+### Documented non-findings (`miss` calls)
+
+- neither curl nor nc available — backup dispatcher cannot probe
+- curl missing — skipping veeam probe
+- curl missing — skipping commvault probe
+- nc missing — skipping avamar/powerprotect legacy probe
+- curl missing — skipping backup API probe
+- nc missing — skipping bacula probe
+- curl missing — skipping veeam-ext probe
+
+<!-- aranum:dispatcher-findings:end -->

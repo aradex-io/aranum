@@ -127,3 +127,20 @@ shell command runs as the `couchdb` OS user.
 - [CVE-2022-24706](https://nvd.nist.gov/vuln/detail/CVE-2022-24706)
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-couchdb.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-couchdb.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- UNAUTH …/… returned 200 (admin party mode = pre-1.x or CVE-2017-12635 admin-create succeeded)
+
+### Documented non-findings (`miss` calls)
+
+- curl not installed — couchdb dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->

@@ -152,3 +152,20 @@ future semantic check sees the coverage.
 - `host-equivalent` — emitted via `CRITICAL: UNAUTH Docker daemon at $base — host-equivalent RCE via `
 
 <!-- capability-vocab:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-docker.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-docker.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- Docker daemon reachable at … (TLS port — may require client cert)
+
+### Documented non-findings (`miss` calls)
+
+- curl not installed — docker dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->

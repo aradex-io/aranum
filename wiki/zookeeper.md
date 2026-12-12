@@ -79,3 +79,22 @@ service credentials — grep the recursive listing, then `get` the promising pat
 `nc`, `node`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-zookeeper.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-zookeeper.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- Zookeeper reachable: (ruok=imok)
+- Zookeeper 4LW exposed: — 4lw.commands.whitelist=*
+- Zookeeper config exposed (HIGH-VALUE)
+
+### Documented non-findings (`miss` calls)
+
+- nc not installed — zookeeper dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->

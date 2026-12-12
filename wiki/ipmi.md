@@ -112,3 +112,16 @@ mount, and power control — effectively physical-level access over the network.
 - [CVE-2013-4786](https://nvd.nist.gov/vuln/detail/CVE-2013-4786)
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-ipmi.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-ipmi.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Documented non-findings (`miss` calls)
+
+- nmap not installed — ipmi dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->

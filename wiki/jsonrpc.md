@@ -114,3 +114,20 @@ Output per endpoint:
 `curl`, `host`, `node`, `python3`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-jsonrpc.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-jsonrpc.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- jsonrpc at answered chain-identity probe — client=…
+- jsonrpc at answered chain-identity probe — JSON-RPC alive
+- jsonrpc at … answered introspection (…): … method(s) returned
+- jsonrpc at … classified: SAFE=… UNSAFE=… CRITICAL=… UNKNOWN=…
+- jsonrpc at … smart-fuzz invoked … SAFE method(s), … returned a result — see ${fuzz_dir#
+
+<!-- aranum:dispatcher-findings:end -->

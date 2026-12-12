@@ -86,3 +86,16 @@ logic/integrity abuse primitive. Sign-off required.
 `curl`, `python3`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-nats.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-nats.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- NATS INFO banner on …:…
+
+<!-- aranum:dispatcher-findings:end -->

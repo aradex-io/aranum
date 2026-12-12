@@ -78,3 +78,22 @@ harvested usernames frequently lands.
 `nc`, `nmap`, `openssl`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-pop3.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-pop3.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- POP3 reachable
+- POP3 plaintext-auth allowed (no STLS)
+- POP3 AUTH SUCCESS
+
+### Documented non-findings (`miss` calls)
+
+- openssl not installed — skipping TLS banner for
+
+<!-- aranum:dispatcher-findings:end -->

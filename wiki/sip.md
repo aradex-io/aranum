@@ -78,3 +78,21 @@ extensions with the number as the secret are common.
 `nmap`, `openssl`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-sip.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-sip.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- SIP service: — …
+- SIP service: — unknown vendor
+
+### Documented non-findings (`miss` calls)
+
+- nmap not installed — sip dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->

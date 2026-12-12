@@ -85,3 +85,22 @@ server-side files and issues outbound HTTP → arbitrary file read + SSRF to clo
 - [CVE-2021-34371](https://nvd.nist.gov/vuln/detail/CVE-2021-34371)
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-neo4j.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-neo4j.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- Neo4j HTTP API: — …
+- Neo4j UNAUTH HTTP API
+- Neo4j DEFAULT CRED (neo4j/neo4j) WORKED
+
+### Documented non-findings (`miss` calls)
+
+- curl not installed — neo4j dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->

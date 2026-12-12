@@ -64,3 +64,21 @@ contents. Treat mounted data as sensitive — scope which volumes you touch.
 `nmap`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-afp.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-afp.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- AFP server: — model/shares in …
+- AFP shares enumerated
+
+### Documented non-findings (`miss` calls)
+
+- nmap not installed — afp dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->

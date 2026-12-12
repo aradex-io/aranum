@@ -109,3 +109,23 @@ server-side JSP include of any file in the webroot. If an attacker can upload a 
 - [CVE-2020-1938](https://nvd.nist.gov/vuln/detail/CVE-2020-1938)
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-ajp.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-ajp.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- AJP/Tomcat detected
+- UNAUTH: AJP responding without auth
+
+### Documented non-findings (`miss` calls)
+
+- nmap not installed — ajp dispatcher cannot probe
+- AJP not confirmed at (nmap did not fingerprint as ajp13 and no ajp-* script returned data)
+- AJP auth required
+
+<!-- aranum:dispatcher-findings:end -->

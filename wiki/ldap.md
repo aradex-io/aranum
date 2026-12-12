@@ -98,7 +98,8 @@ coerce a DC to authenticate (PetitPotam, DFSCoerce) and harvest the DC's TGT for
 
 ## aranum helpers
 - `aranumtoolkit/network/enum-ldap.sh` — runs ldapsearch, nxc ldap, bloodhound-python,
-  certipy, and delegation queries automatically.
+  certipy, delegation queries, and an impacket `GetNPUsers.py` AS-REP-roast sweep when
+  credentials look likely.
 - `standalones/windows/Get-ADCSMisconfig.ps1` — host-local ADCS template auditor.
 
 ## Gotchas
@@ -132,3 +133,20 @@ coerce a DC to authenticate (PetitPotam, DFSCoerce) and harvest the DC's TGT for
 `hashcat`, `host`, `impacket`, `ldapsearch`, `python3`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-ldap.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-ldap.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- BloodHound collection: …
+
+### Documented non-findings (`miss` calls)
+
+- nxc/netexec not installed
+
+<!-- aranum:dispatcher-findings:end -->

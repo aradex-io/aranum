@@ -91,3 +91,17 @@ the payload during triage — record the version and escalate.
 - [CVE-2020-11888](https://nvd.nist.gov/vuln/detail/CVE-2020-11888)
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-giop.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-giop.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- giop responds at : GIOP v… msgtype=… (…) — CORBA ORB fingerprint
+- giop responds at : GIOP v… msgtype=… — CORBA ORB (unidentified)
+
+<!-- aranum:dispatcher-findings:end -->

@@ -73,3 +73,20 @@ maps the internal topology behind the proxy.
 `curl`, `host`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-squid.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-squid.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- Squid present but ACL-restricted at
+
+### Documented non-findings (`miss` calls)
+
+- curl not installed — squid dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->

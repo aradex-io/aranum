@@ -137,3 +137,17 @@ future semantic check sees the coverage.
 - `Prometheus` — emitted via `Prometheus JMX Exporter reachable: ${scheme}://${ip}:${port}/metrics${version:+ — version=${version}}`
 
 <!-- capability-vocab:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-jmx.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-jmx.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- RMI registry: speaks JRMI
+- Prometheus JMX Exporter reachable: …://…:…/metrics…}
+
+<!-- aranum:dispatcher-findings:end -->

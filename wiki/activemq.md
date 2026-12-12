@@ -91,3 +91,23 @@ second read/write path into the same queues.
 - [CVE-2023-46604](https://nvd.nist.gov/vuln/detail/CVE-2023-46604)
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-activemq.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-activemq.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- admin:admin WORKS (auth …->…)… -> standalones/activemq/activemq-jolokia-rce.sh
+- web console OPEN — no auth required (unauth …)…
+- OpenWire confirmed — CVE-2023-46604 candidate -> standalones/activemq/activemq-cve-2023-46604.py
+
+### Documented non-findings (`miss` calls)
+
+- web console up but default creds rejected (admin:admin -> …) — try cred spray
+- web console probe inconclusive (unauth=… auth=…)
+
+<!-- aranum:dispatcher-findings:end -->

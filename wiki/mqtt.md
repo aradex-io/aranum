@@ -127,3 +127,21 @@ set is small; a short spray often hits before needing a full wordlist attack.
 `host`, `mosquitto_pub`, `mosquitto_sub`, `openssl`, `python3`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-mqtt.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-mqtt.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- MQTT UNAUTH broker
+- MQTT broker version: — …
+
+### Documented non-findings (`miss` calls)
+
+- neither python3 nor mosquitto_sub available — mqtt dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->

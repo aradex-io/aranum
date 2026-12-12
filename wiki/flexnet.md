@@ -76,3 +76,21 @@ product (e.g. `MLM` = MATLAB, `snpslmd` = Synopsys).
 `nc`
 
 <!-- rev10:capabilities:end -->
+
+<!-- aranum:dispatcher-findings:start -->
+## Dispatcher findings (emitted by `enum-flexnet.sh`)
+
+This list is auto-generated from the dispatcher source
+(`aranumtoolkit/network/enum-flexnet.sh`) — every `hit`
+and `miss` category the dispatcher can write to `_findings.txt`.
+
+### Finding categories (`hit` calls)
+
+- FlexNet/FLEXlm license server reachable: — banner=\
+- FlexNet UNAUTH lmstat disclosure: — features=… active_users=…
+
+### Documented non-findings (`miss` calls)
+
+- nc not installed — flexnet dispatcher cannot probe
+
+<!-- aranum:dispatcher-findings:end -->
