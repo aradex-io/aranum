@@ -81,6 +81,25 @@ _WIKI_PAGES = wiki.load_pages()
 _WIKI_ALIAS = wiki.alias_map(_WIKI_PAGES)
 
 
+def _load_dispatcher_validation() -> dict | None:
+    """Return the dispatcher validation snapshot, or None if the file is
+    absent / malformed.  Rendered as the coverage-strip on the index hero
+    so the operator can see fleet-coverage at a glance (v0.36.16 G2)."""
+    p = _THIS_DIR / "dispatcher_validation.json"
+    try:
+        with p.open("r", encoding="utf-8") as fh:
+            d = json.load(fh)
+        c = d.get("counts") or {}
+        d.setdefault("total_dispatchers",
+                     sum(int(v) for v in c.values()) if c else 0)
+        return d
+    except (OSError, ValueError):
+        return None
+
+
+_DISPATCHER_VALIDATION = _load_dispatcher_validation()
+
+
 def _wiki_key_for(service: str) -> str | None:
     """Return the wiki page key for a finding/service, or None if no page exists."""
     return _WIKI_ALIAS.get((service or "").strip().lower())
@@ -1251,6 +1270,41 @@ def render_index(model: dict) -> str:
         # "zero" banner on a non-zero run.
         tiles_html = ""
 
+    # Coverage strip — fleet-level dispatcher validation state surfaced
+    # on the hero so operators see how much of the 81-dispatcher fleet
+    # is live-grounded for this release line.  G2 substantive change
+    # introduced in v0.36.16.
+    _cov = _DISPATCHER_VALIDATION
+    if _cov and _cov.get("counts"):
+        _cc = _cov["counts"]
+        _total = _cov.get("total_dispatchers", 0) or sum(
+            int(v) for v in _cc.values())
+        _live = int(_cc.get("live_finding", 0)) + int(
+            _cc.get("live_info", 0))
+        _blocked = int(_cc.get("live_reached_client_blocked", 0))
+        _unr = int(_cc.get("unreachable_documented", 0))
+        _pct = int(round(100.0 * _live / _total)) if _total else 0
+        coverage_strip_html = (
+            '<aside class="cov-strip" aria-label="Dispatcher coverage">'
+            '  <span class="cov-chip cov-chip--ok">'
+            f'    <strong>{_live}</strong>/{_total} live-validated'
+            f'    <span class="cov-pct">· {_pct}%</span>'
+            '  </span>'
+            '  <span class="cov-chip cov-chip--warn">'
+            f'    <strong>{_blocked}</strong> reached · client-blocked'
+            '  </span>'
+            '  <span class="cov-chip cov-chip--muted">'
+            f'    <strong>{_unr}</strong> unreachable · documented'
+            '  </span>'
+            '  <span class="cov-release">'
+            f'    cumulative at <strong>{e(_cov.get("cumulative_release", ""))}</strong>'
+            f'    · snapshot {e(_cov.get("snapshot_date", ""))}'
+            '  </span>'
+            '</aside>'
+        )
+    else:
+        coverage_strip_html = ""
+
     body = f"""
 <section class="hero">
   <p class="hero-sub">
@@ -1261,6 +1315,7 @@ def render_index(model: dict) -> str:
     Source: <code class="mono" title="{e(model['out_dir'])}">{e(Path(model['out_dir']).name or model['out_dir'])}</code>.
     Generated {e(model['generated_at'])}.
   </p>
+  {coverage_strip_html}
   {'<p class="hero-cta"><a href="inventory.html">→ open the inventory (master port table)</a></p>' if not _credentialed_run else ''}
 </section>
 
@@ -2666,6 +2721,21 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
 .card-title { font-size: 14px; font-weight: 600; color: var(--text-strong); margin: 0 0 4px; }
 .card-sub { color: var(--text-muted); font-size: 12.5px; margin: 0 0 12px; }
 .card-foot { margin: 10px 0 0; font-size: 12.5px; }
+/* WCAG 2.5.5 target-size AA: card-foot + hero-cta anchors need >=24px
+ * hit region. Padding adds vertical hit area without resizing text. */
+.card-foot a,
+.hero-cta a {
+  display: inline-block;
+  min-height: 24px;
+  padding: 4px 6px;
+  margin: -4px -6px;
+  line-height: 16px;
+  border-radius: 4px;
+}
+.card-foot a:hover,
+.hero-cta a:hover { background: var(--bg-elev-2, rgba(0,0,0,0.04)); }
+.card-foot a:focus-visible,
+.hero-cta a:focus-visible { outline: 2px solid var(--accent, #4a7cff); outline-offset: 2px; }
 .warn-banner { border-color: #e2b000; background: rgba(226, 176, 0, 0.08); }
 .warn-banner p { margin: 0; }
 .scrollx { overflow-x: auto; }
@@ -2845,6 +2915,43 @@ details.kb-guide > summary { cursor: pointer; color: var(--accent, #6af); font-s
 /* expandable rows (per-host port table + evidence) */
 .hero-cta { margin-top: 6px; font-size: 13px; }
 .hero-cta a { font-weight: 600; }
+
+/* v0.36.16 G2: dispatcher fleet-coverage strip on the hero.  Compact
+ * three-chip readout — live-validated / client-blocked / unreachable
+ * — plus the cumulative-release stamp.  Reads from
+ * aranumtoolkit/network/dispatcher_validation.json at render time. */
+.cov-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg-elev);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.cov-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  min-height: 24px;
+  line-height: 20px;
+  background: var(--bg-elev-2, rgba(255,255,255,0.03));
+  color: var(--text-strong);
+  border: 1px solid var(--border);
+}
+.cov-chip strong { font-weight: 700; }
+.cov-chip .cov-pct { color: var(--text-muted); font-weight: 500; }
+.cov-chip--ok    { border-color: rgba(70, 180,  80, 0.55); }
+.cov-chip--warn  { border-color: rgba(226, 176,  0, 0.55); }
+.cov-chip--muted { border-color: var(--border); color: var(--text-muted); }
+.cov-release { color: var(--text-muted); margin-left: auto; font-size: 12px; }
+.cov-release strong { color: var(--text-strong); font-weight: 600; }
 details > summary {
   cursor: pointer; color: var(--link);
   list-style: none;

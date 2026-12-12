@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-12-12",
+  "cumulative_release": "v0.36.16",
+  "total_dispatchers": 81,
+  "counts": {
+    "live_finding": 47,
+    "live_info": 1,
+    "live_reached_client_blocked": 6,
+    "unreachable_documented": 27
+  },
+  "methodology": "multi-protocol fixture v1 + v2 drives each dispatcher against 127.0.0.1 listeners; LIVE-FINDING = dispatcher emitted [+/!/!!] at least once; LIVE-INFO = dispatcher emitted [i] signal only; live-reached-client-blocked = dispatcher reached fixture but external client tool (nxc/mongosh/kcat) not installed to score; unreachable-documented = requires kernel/hw/root/fabric surface the fixture cannot emulate (reason recorded per-row in UNVALIDATED-CLASSIFICATION-11DEC2026.md).",
+  "artifacts": [
+    "docs/research/MULTI-PROTOCOL-FIXTURE-SWEEP-11DEC2026.md",
+    "docs/research/MULTI-PROTOCOL-FIXTURE-SWEEP-V2-12DEC2026.md",
+    "docs/research/UNVALIDATED-CLASSIFICATION-11DEC2026.md"
+  ]
+}
