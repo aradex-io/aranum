@@ -108,22 +108,34 @@ def _wiki_key_for(service: str) -> str | None:
 SEVERITY_ORDER = ["critical", "high", "medium", "low", "info"]
 SEVERITY_RANK = {s: i for i, s in enumerate(SEVERITY_ORDER)}
 
-NAV_ITEMS = [
+#   Primary links (always visible, left side of nav):
+#   Dashboard · Inbox · Hosts · Services · Severity · Inventory
+#   Secondary links (folded into a "More ▾" overflow menu below ~960px, and
+#   still rendered inline above that width): Guidance · Active Directory ·
+#   Posture · Categories · ATT&CK · Timeline · Coverage · Wiki
+# U-5 (DASHBOARD-UX-AUDIT-12DEC2026): the nav grew to 13 links + 4 tool
+# buttons + brand + search; on narrow viewports it wrapped to two lines and
+# pushed the navtools row below. The split keeps the 6 most-used links
+# always visible and buries the rest under a disclosure menu.
+NAV_ITEMS_PRIMARY = [
     ("Dashboard", "index.html"),
     ("Inbox",     "inbox.html"),
-    ("Guidance",  "guidance.html"),
     ("Hosts",     "hosts.html"),
+    ("Services",  "services.html"),
+    ("Severity",  "severity.html"),
+    ("Inventory", "inventory.html"),
+]
+NAV_ITEMS_OVERFLOW = [
+    ("Guidance",  "guidance.html"),
     ("Active Directory", "ad.html"),
     ("Posture",   "posture.html"),
     ("Categories", "categories.html"),
-    ("Inventory", "inventory.html"),
-    ("Services",  "services.html"),
-    ("Severity",  "severity.html"),
     ("ATT&CK",    "attack.html"),
     ("Timeline",  "timeline.html"),
     ("Coverage",  "coverage.html"),
     ("Wiki",      "wiki.html"),
 ]
+NAV_ITEMS = NAV_ITEMS_PRIMARY + NAV_ITEMS_OVERFLOW
 
 # Set by main() when `--parent <path>` is passed on a child generation, so a
 # `← campaign index` link is prepended to the topnav on EVERY generated page.
@@ -1024,12 +1036,31 @@ def render_navbar(active: str, parent_href: str | None = None) -> str:
     # navlinks so every child page carries a visible link back to the parent.
     # Precedence: explicit arg > module-level _PARENT_INDEX_HREF > none.
     href = parent_href if parent_href is not None else _PARENT_INDEX_HREF
-    items = []
+    primary_items = []
+    overflow_items = []
     if href:
-        items.append(f'<a class="nav-link nav-parent" href="{e(href)}">&larr; campaign index</a>')
-    for label, href_ in NAV_ITEMS:
+        primary_items.append(
+            f'<a class="nav-link nav-parent" href="{e(href)}">&larr; campaign index</a>'
+        )
+    for label, href_ in NAV_ITEMS_PRIMARY:
         cls = "nav-link active" if label.lower() == active.lower() else "nav-link"
-        items.append(f'<a class="{cls}" href="{href_}">{e(label)}</a>')
+        primary_items.append(f'<a class="{cls}" href="{href_}">{e(label)}</a>')
+    overflow_has_active = False
+    for label, href_ in NAV_ITEMS_OVERFLOW:
+        is_active = label.lower() == active.lower()
+        overflow_has_active = overflow_has_active or is_active
+        cls = "nav-link active" if is_active else "nav-link"
+        overflow_items.append(
+            f'<a class="{cls}" href="{href_}" role="menuitem">{e(label)}</a>'
+        )
+    more_cls = "nav-more" + (" nav-more-active" if overflow_has_active else "")
+    overflow_html = (
+        f'<details class="{more_cls}">'
+        f'<summary class="nav-link nav-more-toggle" '
+        f'aria-haspopup="menu" aria-expanded="false">More ▾</summary>'
+        f'<div class="nav-more-panel" role="menu">{"".join(overflow_items)}</div>'
+        f'</details>'
+    )
     return f"""
 <a href="#maincontent" class="skiplink">Skip to main content</a>
 <header class="topnav">
@@ -1038,7 +1069,7 @@ def render_navbar(active: str, parent_href: str | None = None) -> str:
     <span class="brand-text">aranum</span>
     <span class="brand-sub">engagement dashboard</span>
   </div>
-  <nav class="navlinks" aria-label="Primary">{''.join(items)}</nav>
+  <nav class="navlinks" aria-label="Primary">{''.join(primary_items)}{overflow_html}</nav>
   <div class="navtools">
     <input class="search" id="globalsearch"
            placeholder="search · &gt;host &lt;ip&gt; · &gt;svc &lt;name&gt;"
@@ -1224,18 +1255,46 @@ def render_index(model: dict) -> str:
     n_ports = len(model["inventory"])
     n_ports_with_findings = sum(1 for r in model["inventory"] if r["state"] == "findings")
 
-    # Noisiest ports widget — top N (host, port, service) by finding count
-    noisy_rows = []
-    for r in sorted(model["inventory"], key=lambda x: -x["n_findings"])[:8]:
+    # Noisiest ports widget — top N (host, service) groups by finding count.
+    # U-6 (DASHBOARD-UX-AUDIT-12DEC2026): on a small run the widget used to
+    # show one row per (host, port, service) tuple, which filled every row
+    # with the same host when that host exposed one service on several
+    # ports (e.g. LDAP on 389, 636, 3268, 3269 — four rows, same finding
+    # count, same linked page). Collapse rows that share (host, service,
+    # severity, finding-count) into one and list the ports inline.
+    _collapsed: dict[tuple, dict] = {}
+    for r in model["inventory"]:
         if r["n_findings"] == 0:
             continue
+        key = (r["host"], r["service"], r["max_severity"], r["n_findings"])
+        slot = _collapsed.get(key)
+        if slot is None:
+            _collapsed[key] = {"host": r["host"], "service": r["service"],
+                               "max_severity": r["max_severity"],
+                               "n_findings": r["n_findings"],
+                               "ports": [r["port"]]}
+        else:
+            slot["ports"].append(r["port"])
+    _collapsed_rows = sorted(_collapsed.values(),
+                             key=lambda s: (-s["n_findings"], s["host"], s["service"]))[:8]
+    noisy_rows = []
+    for s in _collapsed_rows:
+        ports_sorted = sorted({p for p in s["ports"]})
+        if len(ports_sorted) == 1:
+            port_cell = f'<span class="num">{ports_sorted[0]}</span>'
+        else:
+            port_cell = (
+                f'<span class="num" '
+                f'title="{e(", ".join(str(p) for p in ports_sorted))}">'
+                f'{len(ports_sorted)} ports</span>'
+            )
         noisy_rows.append(f"""
         <tr>
-          <td><a href="host_{e(safe_name(r['host']))}.html">{e(r['host'])}</a></td>
-          <td class="num">{r['port']}</td>
-          <td><a href="service_{e(safe_name(r['service']))}.html">{e(r['service'])}</a></td>
-          <td>{severity_chip(r['max_severity'])}</td>
-          <td class="num">{r['n_findings']}</td>
+          <td><a href="host_{e(safe_name(s['host']))}.html">{e(s['host'])}</a></td>
+          <td class="num">{port_cell}</td>
+          <td><a href="service_{e(safe_name(s['service']))}.html">{e(s['service'])}</a></td>
+          <td>{severity_chip(s['max_severity'])}</td>
+          <td class="num">{s['n_findings']}</td>
         </tr>""")
     # Credentialed runs (winrm/ssh-key) populate no port inventory — the
     # "0 ports probed" chip reads as a scan failure to the operator. Detect
@@ -1421,7 +1480,7 @@ def render_index(model: dict) -> str:
 <section class="grid2">
   {'''<div class="card">
     <h2 class="card-title">Noisiest ports</h2>
-    <p class="card-sub">Top (host, port, service) by finding count. <a href="inventory.html">→ full inventory</a>.</p>
+    <p class="card-sub">Top (host, service) groups by finding count — ports with the same host·service·severity·count collapse into one row. <a href="inventory.html">→ full inventory</a>.</p>
     <table class="data">
       <thead><tr><th>Host</th><th class="num">Port</th><th>Service</th><th>Max sev</th><th class="num">Findings</th></tr></thead>
       <tbody>''' + ''.join(noisy_rows) + '''</tbody>
@@ -2690,6 +2749,26 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
   border: 1px solid var(--border); margin-right: 6px;
 }
 .nav-link.nav-parent:hover { color: var(--text-strong); background: var(--bg-elev-2); }
+/* U-5 (DASHBOARD-UX-AUDIT-12DEC2026): disclosure menu that holds the
+   secondary nav links. `<details>` is keyboard-accessible out of the
+   box; the summary acts as the toggle and the panel below it holds the
+   overflow items. Panel positions below the summary on all viewports;
+   secondary links also render inline on the strip so operators can
+   still jump by hover on a wide screen. Marker is suppressed because
+   we supply our own `▾` glyph. */
+.nav-more { position: relative; display: inline-block; }
+.nav-more > summary { list-style: none; cursor: pointer; user-select: none; }
+.nav-more > summary::-webkit-details-marker { display: none; }
+.nav-more[open] > summary { color: var(--text-strong); background: var(--bg-elev-2); }
+.nav-more.nav-more-active > summary { color: var(--text-strong); background: var(--bg-elev-2); }
+.nav-more-panel {
+  position: absolute; top: 100%; right: 0; margin-top: 4px;
+  display: flex; flex-direction: column; min-width: 180px; z-index: 10;
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px; gap: 2px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+.nav-more-panel .nav-link { padding: 6px 10px; }
 /* H-1: parent-dashboard totals strip. */
 .totals {
   display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
