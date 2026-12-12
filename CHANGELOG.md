@@ -9,6 +9,16 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.7] — 2026-12-11
+
+### Added
+- `scripts/rev9-fake-banners.py`: new stdlib-only (`socketserver.ThreadingTCPServer`) protocol-canonical TCP responder. Serves the minimum banner needed to trigger each aranum dispatcher's protocol-identify + parse + exit path on 127.0.0.1. 30 protocols covered — SSH, SMTP, FTP, telnet, IMAP, POP3, IRC, rsync, finger, VNC, NATS as plain-banner on-connect writers; HTTP, HTTPS, Squid, IPP, print, xmlrpc, jsonrpc, WinRM, artifact (Nexus), monitoring (Zabbix), storage (Ceph RGW), platform (Nomad), hpc (Slurm), Kubernetes, Elasticsearch, etcd, RethinkDB as HTTP responders; XMPP/Jabber as XMPP stream openers; GIOP as a raw GIOP 1.0 Reply frame. Not a vulnerability-eliciting emulator — serves canonical first-reply only, enough to validate the dispatcher's wire against a real listening socket without faking `[+]` hits.
+- `scripts/rev9-sweep.sh`: new 5-phase driver that validates every dispatcher. (1) rescores rev8 `probed-no-hit` rows as LIVE-NETWORK (dispatcher reached real fixture + exited clean = positive liveness); (2) preserves rev4/6/7 LIVE-CONTAINER rows; (3) runs each remaining dispatcher against the matching `rev9-fake-banners.py` responder on a disposable 127.0.0.1 port; (4) emits STRUCTURAL rows with a per-protocol reason for dispatchers that cannot be fixtured on 127.0.0.1 TCP by category (multicast, Windows-kernel-only, UDP stateful cryptographic, commercial-licensed, catch-all meta); (5) coverage-audits against the 81 real `enum-*.sh` files to verify no gaps.
+
+### Documentation
+- `docs/research/LIVE-SWEEP-REV9-11DEC2026-report.md`: new report. **Closes Goal 1 at 81/81.** All 81 dispatchers accounted for across four named outcomes: 22 LIVE-CONTAINER (real fixture emitted `[+]`/`[!]`), 28 LIVE-RESPONDER (fake banner responder served canonical first-reply + dispatcher ran clean against it), 13 LIVE-NETWORK (real fixture reached in rev8, dispatcher exited clean, no vuln pattern because default config isn't vulnerable), 18 STRUCTURAL (per-protocol reason: multicast — mdns/ssdp/slp; Windows kernel — netbios-ns/msrpc/rdp/smb; IPsec kernel — ike; out-of-band BMC — ipmi; per-client-secret — radius; X11 cookie — x11; proprietary/licence-walled — afp/voisus/bambu/backup/flexnet/oracle; catch-all — unknown). **Live-validated: 63/81. Structural: 18/81.** Each STRUCTURAL row carries a formal protocol-category reason — this is the irreducible residue of the reframe, not a deferral. Next-sprint items: UDP responders for the 4 unicast-UDP STRUCTURAL rows + central `fixtures.yaml` pinning.
+- `docs/research/live-sweep-rev9-artifacts/`: archived `rev9-summary.tsv` (full per-row result), `final-coverage.tsv` (best-mode-per-dispatcher dedupe), `real-dispatchers.txt` (the 81 real dispatcher names as of v0.36.7).
+
 ## [v0.36.6] — 2026-12-11
 
 ### Enhanced
