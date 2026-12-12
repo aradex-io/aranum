@@ -13,6 +13,21 @@ if have nmap; then
     log "nmap ms-sql-info + ms-sql-empty-password"
     nmap -Pn $(nmap_bound_args) -p1433 --script 'ms-sql-info,ms-sql-empty-password,ms-sql-ntlm-info' \
          -iL "$(nmap_target_file "$OUT" "$IPS")" -oA "$OUT/nmap-mssql" >/dev/null 2>&1 || true
+    # Reached-but-unauthed info marker. A SQL Server with a strong `sa`
+    # password still answers the TDS pre-login handshake, so nmap tags the
+    # port as `ms-sql-s` even when ms-sql-empty-password / cred grids all
+    # fail. Surface that reach so the sweep records the service was
+    # responding, not just that we found no finding to flag.
+    if [ -s "$OUT/nmap-mssql.gnmap" ]; then
+        # .gnmap format: "Host: <ip> () Ports: 1433/open/tcp//ms-sql-s///"
+        grep -E 'Host: [^ ]+.*Ports: .*1433/open/tcp//ms-sql-s' \
+            "$OUT/nmap-mssql.gnmap" 2>/dev/null \
+            | awk '{print $2}' \
+            | while read -r mssql_ip; do
+                [ -z "$mssql_ip" ] && continue
+                printf "[i] TDS banner reached on %s:1433 — nmap fingerprint ms-sql-s\n" "$mssql_ip"
+            done
+    fi
 fi
 
 # UDP 1434 SQL Server Browser — reveals named/dynamic-port instances that a
