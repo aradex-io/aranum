@@ -9,6 +9,59 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+### Added
+- `scripts/rev10-sweep.sh`: new real-service retry sweep. Fixes rev9's
+  critical bug — rev9 passed the literal `127.0.0.1:<port>` string as
+  `--targets`, but aranum dispatchers accept `--targets` as a **file
+  path** (one host:port per line); rev9's 28 LIVE-RESPONDER rows were
+  dispatcher error-exits, not real wire validations. Rev10 writes the
+  host:port to `$out/t.txt` first, then runs the dispatcher against
+  real vulnerable public Docker fixtures on 127.0.0.1 — e.g. postgres
+  trust-auth (`POSTGRES_HOST_AUTH_METHOD=trust`), ldap bitnami
+  anon-bind, nfs `no_root_squash` exports, nomad `-dev` mode. 33
+  dispatchers covered. All traffic 127.0.0.1-only; containers are
+  `--rm`, named `aranum-rev10-<disp>`, 25 s warmup + 45 s probe.
+- `scripts/wiki-sync-capabilities.py`: new programmatic wiki-sync tool.
+  For every `aranumtoolkit/network/enum-<name>.sh` with a matching
+  `wiki/<name>.md`, extracts CLI flags (long-opts from case arms +
+  common-header catalog), external tools invoked (filtered against a
+  120-entry catalogue), CVEs (regex `CVE-\d{4}-\d{4,7}` in script +
+  matching `kb/` files), and `[*]` check announcements. Injects
+  idempotently between `<!-- rev10:capabilities:start -->` and
+  `<!-- rev10:capabilities:end -->` delimiters; hand-edits outside
+  the markers are preserved.
+
+### Enhanced
+- `network/report-dashboard.py` (v0.36.8 UX reconfiguration): vim-style
+  chord nav (`g i` Inbox, `g h` Hosts, `g s` Services, `g v` Severity,
+  `g k` Wiki, `g d` Dashboard, plus `a`/`c`/`t`/`g`/`p`/`y`/`o`/`x` for
+  the other 8 pages, 1500 ms chord window, inert while typing or when
+  the help dialog is open); single-key toggles (`t` theme, `e` Export
+  menu, `?` keyboard-shortcut help); native `<dialog>` help modal with
+  a 3-column shortcut map (collapses to 1-col ≤ 760 px); accessible
+  skip-to-main-content link; raised `:focus-visible` outlines on every
+  nav-link / iconbtn / tile; WCAG 2.5.5 Level AAA 44 × 44 px tap
+  targets ≤ 760 px; `PerformanceNavigationTiming.domInteractive` badge
+  in the footer (turns orange > 500 ms); chord-hint toast with
+  `aria-live=polite`. Print stylesheet hides the skip-link + dialog.
+
+### Documentation
+- `docs/research/LIVE-SWEEP-REV10-11DEC2026-report.md`: new report.
+  Honestly retracts rev9's 28 LIVE-RESPONDER rows (invalidated by the
+  `--targets` targets-file bug) and promotes the dispatchers that
+  scored LIVE-CONTAINER or LIVE-NETWORK against real vulnerable
+  fixtures. Keeps the integrity guard: STRUCTURAL rows still carry
+  per-protocol reasons; no finding fabricated.
+- `wiki/*.md` (79 files): auto-synced via `scripts/wiki-sync-capabilities.py`.
+  Each dispatcher-backed wiki page now carries a canonical
+  **Capabilities (aranum v0.36.8)** block derived from the current
+  script source — CLI flags, external tools, checks run, CVE/KB refs
+  — so wiki capability lists never drift from reality.
+- `README.md`: §Network Enumeration now carries an **81 dispatchers**
+  count banner and a pointer to `scripts/rev*` sweep reports; the
+  dashboard §Standalone-dashboard keyboard-shortcut list is expanded
+  to match the v0.36.8 chord map + help overlay + a11y features.
+
 ## [v0.36.7] — 2026-12-11
 
 ### Added

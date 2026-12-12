@@ -93,6 +93,13 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 
 ## Network Enumeration
 
+> **81 service dispatchers** in `aranumtoolkit/network/enum-*.sh` as of
+> v0.36.8. Every dispatcher is audited against a live network socket on
+> 127.0.0.1 through the sweep scripts under `scripts/` — see the
+> `LIVE-SWEEP-REV*` reports in `docs/research/` for the per-dispatcher
+> outcome matrix. Keyboard-first dashboard shortcuts documented in `?`
+> overlay (since v0.36.8).
+
 | Script | Purpose |
 |---|---|
 | `aranum.py` | Unified wrapper CLI for planner, auto-enum, iterative pivots, reports, dashboard, queue view, merge, and bulk enum |
@@ -449,7 +456,14 @@ By default the report server binds to `127.0.0.1` on the first free port at or a
 | `posture.html` | **host posture** — status tiles, host × check-group matrix with a score, and every check across hosts with failing hosts + test/fix guidance (populated by `--with-posture`) |
 | `data.json` | client-side search payload — includes a cross-page `findings[]` array (consumed by the embedded search + export JS) |
 
-Keyboard shortcuts inside the dashboard: `/` focuses the search box; `Esc` clears it; type `>host 10.0.0` then Enter to jump to a host page; `>svc smb` jumps to a service page. Dark theme by default with a toggle in the top nav.
+Keyboard shortcuts inside the dashboard (full map lives behind `?` or the `?` button in the top nav — since v0.36.8):
+
+- `/` focuses the search box; `Esc` clears it or closes the help dialog.
+- Quick-jump: type `>host 10.0.0` then Enter to jump to a host page; `>svc smb` jumps to a service page.
+- Vim-style chord nav: `g i` Inbox, `g h` Hosts, `g s` Services, `g v` Severity, `g k` Wiki, `g d` Dashboard (full map in `?`).
+- Single-key toggles: `t` toggle light/dark theme, `e` open the Export menu, `?` show the shortcut overlay.
+
+Dark theme by default with a toggle in the top nav (persisted in `localStorage`). A skip-link + `:focus-visible` outlines land on every page; tap targets grow to 44 px on viewports ≤ 760 px (WCAG 2.5.5 Level AAA). A per-page render-time badge appears in the footer and turns orange if `domInteractive` exceeds 500 ms.
 
 **Global search dropdown** (since v0.36.2): typing 3+ chars into the top-nav search box opens a grouped dropdown with Hosts / Services / Findings sections so you can jump directly to any finding from any page. **Export dropdown** (since v0.36.3): the top-nav `⬇ Export` button exposes a Structured section (findings.json / findings.sarif / posture.json / data.json — only rows whose file actually exists are shown, via a HEAD probe) and a Spreadsheet section (all-findings CSV + Critical-&-High inbox CSV, built client-side as a Blob).
 
