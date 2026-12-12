@@ -50,3 +50,25 @@ at third parties.
 
 ## Sources
 - HackTricks `1900-udp-pentesting-upnp`; CVE-2020-12695 (CallStranger) advisory; nmap `upnp-info` docs; aranum `enum-ssdp.sh` header.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-ssdp.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--ssdp`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`nmap`, `python3`, `responder`
+
+### CVEs / KB references
+
+- [CVE-2020-12695](https://nvd.nist.gov/vuln/detail/CVE-2020-12695)
+
+<!-- rev10:capabilities:end -->

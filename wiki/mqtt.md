@@ -108,3 +108,22 @@ set is small; a short spray often hits before needing a full wordlist attack.
 - HackTricks `1883-pentesting-mqtt-mosquitto`; kh4sh3i/MQTT-Pentesting (GitHub);
   SecurityCafe "IoT Pentesting 101: How to Hack MQTT"; Airbus Protect "Whispers of the
   Machines"; Vaishali Nagori Medium MQTT pentesting guide.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-mqtt.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--help`
+- `--port`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`host`, `mosquitto_pub`, `mosquitto_sub`, `openssl`, `python3`
+
+<!-- rev10:capabilities:end -->

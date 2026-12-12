@@ -70,3 +70,24 @@ second read/write path into the same queues.
 ## Sources
 - CVE-2023-46604 advisories; Jolokia MBean RCE writeups; HackTricks `61616-pentesting-activemq`;
   `standalones/activemq/README.md`.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-activemq.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`curl`, `nc`
+
+### CVEs / KB references
+
+- [CVE-2023-46604](https://nvd.nist.gov/vuln/detail/CVE-2023-46604)
+
+<!-- rev10:capabilities:end -->

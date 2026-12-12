@@ -61,3 +61,22 @@ username/password spray) — hashcat mode `5300` is the IKE Aggressive-Mode PSK 
 
 ## Sources
 - `ike-scan`/`psk-crack` documentation (NTA Monitor); HackTricks `ipsec-ike-vpn-pentesting`; hashcat mode 5300 notes.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-ike.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--ike`
+- `--port`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`hashcat`
+
+<!-- rev10:capabilities:end -->

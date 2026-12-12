@@ -59,3 +59,30 @@ operator nicks. Combine with password spraying only under written engagement sco
 - No channel join. `JOIN #<anything>` leaves a trace in server logs.
 - No `OPER user pass` guessing. Most daemons log the attempt even if wrong.
 - No PRIVMSG to live users. Treat the whole handshake as a probe.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-irc.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--help`
+- `--output`
+- `--port`
+- `--quiet`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`nc`, `openssl`
+
+### CVEs / KB references
+
+- [CVE-2010-2075](https://nvd.nist.gov/vuln/detail/CVE-2010-2075)
+- [CVE-2012-1836](https://nvd.nist.gov/vuln/detail/CVE-2012-1836)
+- [CVE-2016-9013](https://nvd.nist.gov/vuln/detail/CVE-2016-9013)
+
+<!-- rev10:capabilities:end -->

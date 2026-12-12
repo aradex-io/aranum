@@ -68,3 +68,21 @@ logic/integrity abuse primitive. Sign-off required.
 
 ## Sources
 - NATS client protocol / monitoring (`/varz`, `/connz`) docs; HackTricks NATS notes; aranum `enum-nats.sh` header.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-nats.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`curl`, `python3`
+
+<!-- rev10:capabilities:end -->

@@ -95,3 +95,22 @@ Output per endpoint:
 - `<ip>_<port>/methods.txt` — plain method list
 - `<ip>_<port>/methods-classified.tsv` — name / verdict / param_count / summary
 - `<ip>_<port>/_fuzz/<method>.json` — the request+response capture (opt-in only)
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-jsonrpc.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--help`
+- `--port`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`curl`, `host`, `node`, `python3`
+
+<!-- rev10:capabilities:end -->

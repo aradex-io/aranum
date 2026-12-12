@@ -60,3 +60,20 @@ malformed frame can disrupt live sim comms, which is unacceptable on a training 
   budgets and HTTP noise can affect audio quality.
 - Confirm engagement scope explicitly before any follow-up: ASTi gear is almost
   always inside a classified or export-controlled perimeter.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-voisus.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`curl`, `host`, `nc`, `net`
+
+<!-- rev10:capabilities:end -->

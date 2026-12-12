@@ -77,3 +77,21 @@ natively.
 ## Sources
 - HackTricks `873-pentesting-rsync`; Hackviser Rsync pentesting;
   ivanversluis/pentest-hacktricks `873-pentesting-rsync.md`; VeryLazyTech Rsync port 873.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-rsync.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--output`
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`host`
+
+<!-- rev10:capabilities:end -->

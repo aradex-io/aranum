@@ -76,3 +76,20 @@ knowing the key name from the dump step above.
 ## Sources
 - HackTricks `11211-memcache` (ivanversluis/pentest-hacktricks mirror); libmemcached-tools
   man pages; Shodan dork `port:11211 "STAT pid"`.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-memcached.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`nc`
+
+<!-- rev10:capabilities:end -->

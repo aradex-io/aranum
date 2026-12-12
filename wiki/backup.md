@@ -71,3 +71,28 @@ node topology — enough to scope the appliance and check for known auth-bypass 
 ## Sources
 - CVE-2023-27532 / CVE-2024-40711 (Veeam); CVE-2025-34028 (CommVault); vendor security advisories;
   ROADMAP-001 iteration I-H notes.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-backup.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`curl`, `host`, `nc`, `nmap`, `vault`
+
+### CVEs / KB references
+
+- [CVE-2023-27532](https://nvd.nist.gov/vuln/detail/CVE-2023-27532)
+- [CVE-2023-7028](https://nvd.nist.gov/vuln/detail/CVE-2023-7028)
+- [CVE-2024-29156](https://nvd.nist.gov/vuln/detail/CVE-2024-29156)
+- [CVE-2024-29849](https://nvd.nist.gov/vuln/detail/CVE-2024-29849)
+- [CVE-2024-40711](https://nvd.nist.gov/vuln/detail/CVE-2024-40711)
+
+<!-- rev10:capabilities:end -->

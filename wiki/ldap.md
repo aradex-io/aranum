@@ -114,3 +114,21 @@ coerce a DC to authenticate (PetitPotam, DFSCoerce) and harvest the DC's TGT for
 ## Sources
 - HackTricks `pentesting-ldap`; The Hacker Recipes LDAP recon; PayloadsAllTheThings
   Active Directory — LDAP; Certipy by ly4k (ESC1–11); BloodHound CE docs.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-ldap.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--output`
+- `--port`
+- `--targets`
+- `--write`
+
+### External tools used
+
+`hashcat`, `host`, `impacket`, `ldapsearch`, `python3`
+
+<!-- rev10:capabilities:end -->

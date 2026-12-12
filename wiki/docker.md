@@ -122,3 +122,21 @@ curl -sk https://H:2376/version
 ## Sources
 - HackTricks `2375,2376-pentesting-docker`; Hackviser Docker API Pentesting; VeryLazyTech
   Docker Port 2375/2376; SecureFlag Docker Privilege Escalation.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-docker.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`curl`, `docker`, `host`, `python3`
+
+<!-- rev10:capabilities:end -->

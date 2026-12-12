@@ -166,3 +166,24 @@ the host mount namespace — equivalent to root on the underlying node.
 - HackTricks Cloud "Pentesting Kubernetes Services"; Hackviser Kubernetes API Pentesting;
   CloudSecDocs Kubelet Exploit; HackingDream Kubernetes Penetration Testing Guide 2026;
   aquasecurity/kube-hunter documentation.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-kubernetes.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`curl`
+
+### CVEs / KB references
+
+- [CVE-2018-1002105](https://nvd.nist.gov/vuln/detail/CVE-2018-1002105)
+
+<!-- rev10:capabilities:end -->

@@ -92,3 +92,21 @@ SELECT * FROM <TABLE> WHERE <COLUMN>='admin' ALLOW FILTERING LIMIT 10;
 ## Sources
 - HackTricks `9042/9160 Pentesting Cassandra` (blog.1nf1n1ty.team mirror); yezz123
   Pentesting-Exploitation gist (GitHub); Cassandra CQL reference docs.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-cassandra.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`nmap`, `python3`
+
+<!-- rev10:capabilities:end -->

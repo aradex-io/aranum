@@ -48,3 +48,20 @@ says "no such user" — a clean oracle. Feed confirmed names into SSH/SMTP/RDP s
 
 ## Sources
 - HackTricks `79-pentesting-finger`; finger(1) / fingerd docs; aranum `enum-finger.sh` header.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-finger.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`host`, `nc`
+
+<!-- rev10:capabilities:end -->

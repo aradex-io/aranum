@@ -50,3 +50,25 @@ amplification source. Do **not** drive amplification against arbitrary/internet-
 
 ## Sources
 - HackTricks `123-udp-pentesting-ntp`; CVE-2013-5211 advisories; ntpq / nmap `ntp-info`/`ntp-monlist` docs; aranum `enum-ntp.sh` header.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-ntp.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--ntp`
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`host`, `nmap`, `python3`
+
+### CVEs / KB references
+
+- [CVE-2013-5211](https://nvd.nist.gov/vuln/detail/CVE-2013-5211)
+
+<!-- rev10:capabilities:end -->

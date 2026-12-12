@@ -62,3 +62,21 @@ version, and slot layout — reconnaissance for a `condor_submit` foothold.
 
 ## Sources
 - Hadoop YARN ResourceManager REST API docs; SchedMD Slurm `scontrol`/`sinfo` reference; HTCondor manual; aranum iteration I-F.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-hpc.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`curl`, `host`, `nc`, `nmap`, `node`
+
+<!-- rev10:capabilities:end -->

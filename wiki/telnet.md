@@ -73,3 +73,20 @@ negotiation banner — useful for AD scoping without authenticating.
 ## Sources
 - HackTricks `23-pentesting-telnet`; Hackviser Telnet; Hacking Articles "Penetration
   Testing on Telnet (Port 23)"; enum-telnet.sh inline comments (device family list).
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-telnet.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`nc`, `nmap`
+
+<!-- rev10:capabilities:end -->

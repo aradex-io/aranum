@@ -123,3 +123,27 @@ key-based access. **Clean up during debrief**: remove the added line.
 ## Sources
 - HackTricks `pentesting-ssh`; Hackviser SSH; Exploit-DB 45233 / 45939 (CVE-2018-15473);
   CVE-2023-48795 (Terrapin, Pentest Partners); GTFOBins ssh (port forward abuse).
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-ssh.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--help`
+- `--port`
+- `--targets`
+- `--verbose`
+
+### External tools used
+
+`host`, `nc`
+
+### CVEs / KB references
+
+- [CVE-2018-15473](https://nvd.nist.gov/vuln/detail/CVE-2018-15473)
+- [CVE-2023-48795](https://nvd.nist.gov/vuln/detail/CVE-2023-48795)
+- [CVE-2024-6387](https://nvd.nist.gov/vuln/detail/CVE-2024-6387)
+
+<!-- rev10:capabilities:end -->

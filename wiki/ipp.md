@@ -60,3 +60,26 @@ admin) and the job queue, which exposes document titles and submitting users.
 
 ## Sources
 - CVE-2024-47176 / -47076 / -47175 / -47177 advisories (Simone Margaritelli); HackTricks `631-internet-printing-protocol-ipp`; nmap `cups-*` NSE.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-ipp.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--write`
+
+### External tools used
+
+`curl`, `nmap`
+
+### CVEs / KB references
+
+- [CVE-2024-47175](https://nvd.nist.gov/vuln/detail/CVE-2024-47175)
+- [CVE-2024-47176](https://nvd.nist.gov/vuln/detail/CVE-2024-47176)
+- [CVE-2024-47177](https://nvd.nist.gov/vuln/detail/CVE-2024-47177)
+
+<!-- rev10:capabilities:end -->

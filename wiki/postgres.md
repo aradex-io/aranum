@@ -137,3 +137,22 @@ hosts the operator cannot.
 ## Sources
 - HackTricks `5432-pentesting-postgresql`; CVE-2019-9193 advisory; PayloadsAllTheThings
   PostgreSQL section; Hackviser PostgreSQL enumeration guide.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-postgres.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--output`
+- `--port`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`nmap`, `psql`
+
+<!-- rev10:capabilities:end -->

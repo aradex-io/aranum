@@ -120,3 +120,21 @@ Version-specific: check banner and MTA before running.
 ## Sources
 - HackTricks `25,465,587-pentesting-smtp`; Hackviser SMTP; pentestmonkey `smtp-user-enum`;
   LuemmelSec "Pentest Everything SMTP"; smtpsmuggling.com; CVE-2023-51764/51765/51766.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-smtp.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--quiet`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`nc`, `nmap`, `openssl`
+
+<!-- rev10:capabilities:end -->

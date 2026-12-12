@@ -101,3 +101,20 @@ and capability metadata on successful authentication.
 - HackTricks `5671-5672-pentesting-amqp` and `15672-pentesting-rabbitmq-management`
   (hacktricks.wiki); Hackviser RabbitMQ; RabbitMQ official docs (access control,
   loopback_users).
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-rabbitmq.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`curl`
+
+<!-- rev10:capabilities:end -->

@@ -108,3 +108,21 @@ spoofing you capture USER/PASS before writing a single packet to the server.
 ## Sources
 - HackTricks `pentesting-ftp`; Hackviser FTP; Rapid7 `exploit/unix/ftp/vsftpd_234_backdoor`;
   Nmap NSE `ftp-vsftpd-backdoor`; CVE-2011-2523 (NVD).
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-ftp.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--quiet`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`curl`, `host`, `nmap`, `openssl`
+
+<!-- rev10:capabilities:end -->

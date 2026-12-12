@@ -112,3 +112,24 @@ indices and exfiltrate the data as files from the repo path.
 ## Sources
 - HackTricks `9200-pentesting-elasticsearch` (ivanversluis/pentest-hacktricks mirror);
   CVE-2015-1427 (t0kx/exploit-CVE-2015-1427 on GitHub); Elastic REST API docs.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-elastic.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`curl`, `python3`
+
+### CVEs / KB references
+
+- [CVE-2014-3120](https://nvd.nist.gov/vuln/detail/CVE-2014-3120)
+
+<!-- rev10:capabilities:end -->

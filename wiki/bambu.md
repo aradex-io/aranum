@@ -23,3 +23,18 @@ Review the parser's stored evidence offline:
 ```bash
 jq '.device_correlations[] | select(.vendor == "Bambu Lab")' parsed-scan.json
 ```
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-bambu.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+
+### External tools used
+
+`nmap`
+
+<!-- rev10:capabilities:end -->

@@ -65,3 +65,19 @@ them, then read the KV paths directly. Tokens are the whole game with Vault.
 
 ## Sources
 - Vault `sys/seal-status` / `sys/init` API docs; CVE-2020-16250/16251, CVE-2021-27668 advisories; aranum `enum-vault.sh` header notes.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-vault.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+
+### External tools used
+
+`curl`, `vault`
+
+<!-- rev10:capabilities:end -->

@@ -50,3 +50,21 @@ python3 -c 'import socket,struct; s=socket.create_connection(("H",28015),5); s.s
 
 ## Sources
 - HackTricks `28015-29015-pentesting-rethinkdb`; RethinkDB security / driver-protocol docs; aranum `enum-rethinkdb.sh` header.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-rethinkdb.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`curl`, `python3`
+
+<!-- rev10:capabilities:end -->

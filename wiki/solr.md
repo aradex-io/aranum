@@ -70,3 +70,25 @@ old 5.x/6.x and CVE-2021-27905 (replication-handler SSRF).
 
 ## Sources
 - CVE-2019-17558 / CVE-2023-50386 / CVE-2017-12629 / CVE-2021-27905 advisories; HackTricks `8983-pentesting-apache-solr`; Metasploit `solr_velocity_rce`.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-solr.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--help`
+- `--port`
+- `--targets`
+
+### External tools used
+
+`curl`
+
+### CVEs / KB references
+
+- [CVE-2019-17558](https://nvd.nist.gov/vuln/detail/CVE-2019-17558)
+- [CVE-2023-50386](https://nvd.nist.gov/vuln/detail/CVE-2023-50386)
+
+<!-- rev10:capabilities:end -->

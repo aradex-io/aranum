@@ -89,3 +89,24 @@ capture the desktop of every no-auth VNC on the segment for a quick recon summar
 - HackTricks `pentesting-vnc`; Hackviser VNC pentesting; Nmap NSE `realvnc-auth-bypass`;
   NVD CVE-2006-2369; Exploit-DB 36932 (RealVNC 4.1.0/4.1.1 auth bypass);
   HackingArticles VNC penetration testing.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-vnc.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`nc`, `nmap`
+
+### CVEs / KB references
+
+- [CVE-2006-2369](https://nvd.nist.gov/vuln/detail/CVE-2006-2369)
+
+<!-- rev10:capabilities:end -->

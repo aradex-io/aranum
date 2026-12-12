@@ -58,3 +58,21 @@ nbtscan -r 10.10.10.0/24 | awk '{print $NF, $1}' | sort
 
 ## Sources
 - `nbtscan` / `nmblookup` man pages; nmap `nbstat` NSE; HackTricks `137-138-139-pentesting-netbios`.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-netbios-ns.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--output`
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`host`, `nbtscan`
+
+<!-- rev10:capabilities:end -->

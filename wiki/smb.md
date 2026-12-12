@@ -120,3 +120,22 @@ explicit scope approval** (resetting breaks domain replication).
 - HackTricks `pentesting-smb`; NetExec wiki enumeration / null-sessions;
   0xdf SMB Enum Cheatsheet; PayloadsAllTheThings AD — NTLM Relay;
   PetitPotam — NTLM Relay to AD CS (pentestlab.blog); CVE-2020-1472 dirkjanm.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-smb.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--no-rpc`
+- `--output`
+- `--port`
+- `--targets`
+- `--write`
+
+### External tools used
+
+`enum4linux`, `enum4linux-ng`, `host`, `impacket`, `impacket-ntlmrelayx`, `nmap`, `rpcclient`, `smbclient`, `smbmap`
+
+<!-- rev10:capabilities:end -->

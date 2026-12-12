@@ -64,3 +64,27 @@ whether Message-Authenticator is enforced — all without guessing real credenti
 
 ## Sources
 - CVE-2024-3596 (BlastRADIUS) advisory + blastradius.fail; RFC 2865/2866; FreeRADIUS Message-Authenticator hardening notes; aranum §9 safety stance.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-radius.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--output`
+- `--port`
+- `--radius`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`python3`, `scapy`
+
+### CVEs / KB references
+
+- [CVE-2024-3596](https://nvd.nist.gov/vuln/detail/CVE-2024-3596)
+
+<!-- rev10:capabilities:end -->

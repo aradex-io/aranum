@@ -115,3 +115,28 @@ mysql -h H -u U -pP -e \
 ## Sources
 - HackTricks `3306-pentesting-mysql`; PayloadsAllTheThings MySQL injection /
   UDF section; GTFOBins mysql; Hackviser MySQL enumeration guide.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-mysql.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--connect-timeout`
+- `--output`
+- `--password`
+- `--port`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`host`, `mysql`, `nmap`, `python3`
+
+### CVEs / KB references
+
+- [CVE-2019-12086](https://nvd.nist.gov/vuln/detail/CVE-2019-12086)
+
+<!-- rev10:capabilities:end -->

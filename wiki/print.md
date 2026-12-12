@@ -62,3 +62,21 @@ server's job handling — recon on what's being printed and by whom.
 
 ## Sources
 - PRET (Printer Exploitation Toolkit, RUB-SysSec); HP PJL Technical Reference; HackTricks `9100-pjl` / printer hacking; aranum ROADMAP-001 I-K.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-print.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--output`
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`nc`
+
+<!-- rev10:capabilities:end -->

@@ -62,3 +62,23 @@ handing you the next set of internal targets.
 
 ## Sources
 - HackTricks `8500-pentesting-consul`; HashiCorp Consul HTTP API docs; Consul script-check RCE writeups.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-consul.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+
+### External tools used
+
+`consul`, `curl`, `python3`
+
+### CVEs / KB references
+
+- [CVE-2020-7955](https://nvd.nist.gov/vuln/detail/CVE-2020-7955)
+
+<!-- rev10:capabilities:end -->

@@ -103,3 +103,27 @@ shell command runs as the `couchdb` OS user.
 - HackTricks `5984-pentesting-couchdb` (ivanversluis/pentest-hacktricks mirror);
   CVE-2017-12635 write-up (justi.cz); CVE-2017-12636 (vulhub/vulhub + EDB-44913);
   0xdf HTB Canape write-up.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-couchdb.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`curl`, `host`
+
+### CVEs / KB references
+
+- [CVE-2017-12635](https://nvd.nist.gov/vuln/detail/CVE-2017-12635)
+- [CVE-2017-12636](https://nvd.nist.gov/vuln/detail/CVE-2017-12636)
+- [CVE-2022-24706](https://nvd.nist.gov/vuln/detail/CVE-2022-24706)
+
+<!-- rev10:capabilities:end -->

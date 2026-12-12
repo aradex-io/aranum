@@ -63,3 +63,21 @@ policy over the same RPC surface — no creds needed.
 
 ## Sources
 - impacket `rpcdump.py`/`petitpotam.py`; Coercer (p0dalirius); PetitPotam / PrinterBug / DFSCoerce advisories; HackTricks `135-pentesting-msrpc`.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-msrpc.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--output`
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`impacket`, `nmap`, `rpcclient`
+
+<!-- rev10:capabilities:end -->

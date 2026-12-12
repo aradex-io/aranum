@@ -61,3 +61,20 @@ extensions with the number as the secret are common.
 
 ## Sources
 - SIPVicious (`svmap`/`svwar`/`svcrack`) docs; nmap `sip-*` NSE; HackTricks `5060-pentesting-sip`; Asterisk/FreePBX security guides.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-sip.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`nmap`, `openssl`
+
+<!-- rev10:capabilities:end -->

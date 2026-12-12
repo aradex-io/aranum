@@ -62,3 +62,25 @@ at minimum leaks version for CVE mapping.
 
 ## Sources
 - Zabbix agent item/`system.run` docs; NRPE `dont_blame_nrpe` advisories; Splunk REST API reference; HackTricks Zabbix/Splunk notes; aranum iteration I-G.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-monitoring.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`curl`, `host`, `nc`, `nmap`, `python3`
+
+### CVEs / KB references
+
+- [CVE-2017-7714](https://nvd.nist.gov/vuln/detail/CVE-2017-7714)
+
+<!-- rev10:capabilities:end -->

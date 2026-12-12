@@ -59,3 +59,20 @@ product (e.g. `MLM` = MATLAB, `snpslmd` = Synopsys).
 
 ## Sources
 - Revenera FlexNet Publisher `lmutil`/`lmstat` reference; HackTricks license-server notes; aranum iteration I-C.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-flexnet.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`nc`
+
+<!-- rev10:capabilities:end -->

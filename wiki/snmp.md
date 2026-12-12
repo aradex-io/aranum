@@ -76,3 +76,19 @@ snmpwalk -v3 -l noAuthNoPriv -u OPERATOR H 1.3.6.1.2.1.1  # valid user = differe
 
 ## Sources
 - HackTricks `161-162-pentesting-snmp` + "SNMP RCE"; Hackviser SNMP; common MIB OID cheat sheets.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-snmp.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--targets`
+- `--write`
+
+### External tools used
+
+`host`, `nmap`, `onesixtyone`, `snmpwalk`
+
+<!-- rev10:capabilities:end -->

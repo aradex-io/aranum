@@ -161,3 +161,40 @@ credentials; internal SSRF reaches services not exposed externally.
 ## Sources
 - HackTricks `80,443-pentesting-web`; HackTricks Spring Actuators; PayloadsAllTheThings
   Network Discovery; Hackviser HTTP; OWASP WSTG `04-Authentication_Testing/02-Default-Credentials`.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-http.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--colour`
+- `--kill-after`
+- `--no-ffuf`
+- `--no-nuclei`
+- `--no-whatweb`
+- `--output`
+- `--port`
+- `--probe-only`
+- `--proxy`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`curl`, `docker`, `ffuf`, `git`, `go`, `hashcat`, `host`, `java`, `nikto`, `openssl`, `python3`, `vault`
+
+### CVEs / KB references
+
+- [CVE-2022-42475](https://nvd.nist.gov/vuln/detail/CVE-2022-42475)
+- [CVE-2023-27997](https://nvd.nist.gov/vuln/detail/CVE-2023-27997)
+- [CVE-2023-3519](https://nvd.nist.gov/vuln/detail/CVE-2023-3519)
+- [CVE-2023-46805](https://nvd.nist.gov/vuln/detail/CVE-2023-46805)
+- [CVE-2023-4966](https://nvd.nist.gov/vuln/detail/CVE-2023-4966)
+- [CVE-2024-21887](https://nvd.nist.gov/vuln/detail/CVE-2024-21887)
+- [CVE-2024-3400](https://nvd.nist.gov/vuln/detail/CVE-2024-3400)
+- [CVE-2024-40766](https://nvd.nist.gov/vuln/detail/CVE-2024-40766)
+
+<!-- rev10:capabilities:end -->

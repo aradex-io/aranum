@@ -163,3 +163,25 @@ what a given account can actually do.
 - HackTricks `1521-1522-1529-pentesting-oracle-listener`; ODAT GitHub
   (quentinhardy/odat); PayloadsAllTheThings Oracle injection section;
   Hackviser Oracle DB enumeration guide; CVE-2012-1675 advisory.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-oracle.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--output`
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`nmap`
+
+### CVEs / KB references
+
+- [CVE-2012-1675](https://nvd.nist.gov/vuln/detail/CVE-2012-1675)
+
+<!-- rev10:capabilities:end -->

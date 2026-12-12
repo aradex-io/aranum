@@ -90,3 +90,18 @@ Useful for quickly identifying who is logged in and what is running.
 - HackTricks `pentesting-rdp`; Hackviser RDP pentesting;
   rdpscan README (robertdavidgraham/rdpscan); NetExec wiki RDP;
   CVE-2019-0708 BlueKeep advisory (Microsoft).
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-rdp.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--targets`
+
+### External tools used
+
+`nmap`
+
+<!-- rev10:capabilities:end -->

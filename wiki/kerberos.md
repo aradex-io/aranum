@@ -124,3 +124,20 @@ setting ticket lifetime to ≤10h). This is a persistence/post-DA technique.
 - HackTricks `pentesting-kerberos-88`; Hackviser Kerberos pentesting;
   The Hacker Recipes Kerberoast / ASREProast; TarlogicSecurity Kerberos cheatsheet;
   impacket GetUserSPNs / GetNPUsers examples.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-kerberos.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--output`
+- `--targets`
+- `--write`
+
+### External tools used
+
+`hashcat`, `host`, `nmap`
+
+<!-- rev10:capabilities:end -->

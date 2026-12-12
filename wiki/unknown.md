@@ -64,3 +64,21 @@ the matching specialist page.
 
 ## Sources
 - nmap service/version-detection docs (`--version-all`); `amap`; HackTricks Pentesting Methodology (service identification); aranum `enum-unknown.sh` header + README "Nmap defaults vs aranum depth".
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-unknown.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--kill-after`
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`curl`, `host`, `nc`, `nmap`, `python3`
+
+<!-- rev10:capabilities:end -->

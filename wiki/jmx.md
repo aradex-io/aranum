@@ -101,3 +101,25 @@ transport without needing MLet.
 - HackTricks `1098/1099/1050-pentesting-java-rmi`; Mogwai Labs "Attacking RMI based JMX
   services"; PayloadsAllTheThings Java RMI; Rapid7 `java_jmx_server` module docs;
   Code White "JMX Exploitation Revisited" (2023).
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-jmx.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`curl`, `helm`, `host`, `java`, `nc`, `nmap`
+
+### CVEs / KB references
+
+- [CVE-2011-3556](https://nvd.nist.gov/vuln/detail/CVE-2011-3556)
+
+<!-- rev10:capabilities:end -->

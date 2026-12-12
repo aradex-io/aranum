@@ -104,3 +104,22 @@ hashing but is still brute-forceable offline with hashcat if the iteration count
 ## Sources
 - HackTricks `53-pentesting-dns`; Hackviser DNS; Pentest Partners "DNSSEC NSEC — the
   accidental treasure map"; PayloadsAllTheThings DNS; dnsrecon / dnsenum documentation.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-dns.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--kill-after`
+- `--output`
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`dig`, `host`
+
+<!-- rev10:capabilities:end -->

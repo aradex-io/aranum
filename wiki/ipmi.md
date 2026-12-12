@@ -93,3 +93,22 @@ mount, and power control — effectively physical-level access over the network.
 ## Sources
 - Rapid7 "A Penetration Tester's Guide to IPMI and BMCs"; HackTricks `623-udp-ipmi`;
   Hackviser IPMI; amandaguglieri hackinglife IPMI; Dan Farmer "Sold Down the River" (2013).
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-ipmi.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--targets`
+
+### External tools used
+
+`hashcat`, `ipmitool`, `nmap`
+
+### CVEs / KB references
+
+- [CVE-2013-4786](https://nvd.nist.gov/vuln/detail/CVE-2013-4786)
+
+<!-- rev10:capabilities:end -->

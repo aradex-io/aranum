@@ -101,3 +101,26 @@ alone gives RCE, no `CONFIG` needed. Try this first on Debian-family targets.
 ## Sources
 - HackTricks `6379-pentesting-redis`; Hackviser Redis; RouteZero Redis cheat sheet;
   Knownsec404 "RCE via master-slave replication"; CVE-2022-0543 advisories.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-redis.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--help`
+- `--port`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`nc`, `nmap`, `redis-cli`
+
+### CVEs / KB references
+
+- [CVE-2022-0543](https://nvd.nist.gov/vuln/detail/CVE-2022-0543)
+
+<!-- rev10:capabilities:end -->

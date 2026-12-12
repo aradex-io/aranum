@@ -95,3 +95,26 @@ ARANUM_RPC_INVOKE_SAFE=1 ./enum-xmlrpc.sh --targets ./targets --output ./out
 When `ARANUM_RPC_INVOKE_SAFE=1` is set, zero-argument SAFE methods are invoked and the
 responses captured in `_fuzz/`. **`UNSAFE`, `CRITICAL`, and `UNKNOWN` are never invoked,
 flag or no flag** — per aranum OPSEC §9 invariant #1 (no writes without explicit opt-in).
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-xmlrpc.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--help`
+- `--port`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`curl`, `host`, `nmap`, `python3`
+
+### CVEs / KB references
+
+- [CVE-2013-0235](https://nvd.nist.gov/vuln/detail/CVE-2013-0235)
+
+<!-- rev10:capabilities:end -->

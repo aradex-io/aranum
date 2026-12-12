@@ -66,3 +66,28 @@ the payload during triage — record the version and escalate.
 - No `_narrow` / `bind` against discovered references — that's a method call, not a probe.
 - No IOR submission with a remote `corbaloc` — ORBs will fetch the IOR and parse it.
 - No IIOP-over-SSL session negotiation unless the engagement covers it.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-giop.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--help`
+- `--port`
+- `--quiet`
+- `--targets`
+- `--timeout`
+- `--write`
+
+### External tools used
+
+`host`, `nc`, `nmap`, `openssl`, `python3`, `responder`
+
+### CVEs / KB references
+
+- [CVE-2014-1909](https://nvd.nist.gov/vuln/detail/CVE-2014-1909)
+- [CVE-2020-11888](https://nvd.nist.gov/vuln/detail/CVE-2020-11888)
+
+<!-- rev10:capabilities:end -->

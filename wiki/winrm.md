@@ -87,3 +87,15 @@ auth is rare but sometimes configured on hardened management hosts.
 ## Sources
 - HackTricks `winrm`; Hackviser WinRM pentesting;
   evil-winrm README (Hackplayers/evil-winrm); NetExec wiki WinRM.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-winrm.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+
+<!-- rev10:capabilities:end -->

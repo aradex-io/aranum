@@ -65,3 +65,20 @@ faster on wide analytics tables.
 ## Sources
 - HackTricks `pentesting-clickhouse`; ClickHouse docs (table functions `file`/`url`, `system` tables);
   aranum `enum-clickhouse.sh` header notes.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-clickhouse.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`curl`
+
+<!-- rev10:capabilities:end -->

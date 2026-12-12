@@ -59,3 +59,21 @@ version even when the KV store itself is locked down — maps the rest of the cl
 
 ## Sources
 - HackTricks `2379-pentesting-etcd`; etcd API v2/v3 docs; Kubernetes etcd hardening guidance.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-etcd.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--endpoints`
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`curl`, `etcdctl`, `host`, `node`
+
+<!-- rev10:capabilities:end -->

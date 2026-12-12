@@ -97,3 +97,21 @@ enabled` (restore backup before leaving).
 ## Sources
 - HackTricks `27017-27018-mongodb` (ivanversluis/pentest-hacktricks mirror);
   PayloadsAllTheThings NoSQL Injection; mongo-objectid-predict (andresriancho/GitHub).
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-mongo.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--quiet`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`host`, `mongo`, `mongosh`, `nmap`, `python3`
+
+<!-- rev10:capabilities:end -->

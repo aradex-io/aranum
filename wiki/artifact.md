@@ -72,3 +72,20 @@ own admin and take the registry.
 ## Sources
 - Docker Registry HTTP API v2 spec; CVE-2024-4956 / CVE-2019-7238 (Nexus); CVE-2019-16097 (Harbor);
   HackTricks `5000-pentesting-docker-registry`.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-artifact.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--timeout`
+
+### External tools used
+
+`curl`, `docker`, `host`
+
+<!-- rev10:capabilities:end -->

@@ -89,3 +89,20 @@ model more directly.
 - HackTricks `nfs-service-pentesting`; Hackviser NFS pentesting;
   PayloadsAllTheThings `linux-privilege-escalation/nfs-no_root_squash-misconfiguration-pe`;
   Tib3rius Pentest-Cheatsheets linux privesc.
+
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-nfs.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.7)
+
+### CLI flags
+
+- `--port`
+- `--targets`
+- `--write`
+
+### External tools used
+
+`nmap`
+
+<!-- rev10:capabilities:end -->
