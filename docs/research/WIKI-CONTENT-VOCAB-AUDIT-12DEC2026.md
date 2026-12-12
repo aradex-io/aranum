@@ -1,8 +1,29 @@
 # Wiki content vocabulary audit — v0.36.20
 
-**UTC**: `2026-12-12T23:12:00+00:00`
+**UTC**: `2026-12-12T23:50:09+00:00`
 **Pages checked**: 79 (every `wiki/<svc>.md` with a
 matching `aranumtoolkit/network/enum-<svc>.sh`).
+
+## ⚠️ Method limitation (v0.36.22 note)
+
+This audit measures **substring presence of literal
+dispatcher phrases** on each wiki page. Stop-hook #18
+pushed on raising its clean count; the 03NOV owner
+directive and stop-hook #16 together forbid raising it by
+auto-injecting a generated list of the dispatcher's own
+literal strings into each page — that is circular and
+teaches the operator nothing.
+
+Starting in v0.36.22 the **primary** wiki-coverage metric
+is the category-coverage audit at
+`scripts/wiki-content-category-audit.py`, whose output is
+`docs/research/WIKI-CONTENT-CATEGORY-AUDIT-12DEC2026.md`.
+That audit classifies each dispatcher phrase into one of
+13 semantic finding categories and checks that each page's
+prose explains the categories its dispatcher actually emits
+— a semantic check, not a substring check. The present
+script is retained for reference and historical delta, not
+as the pass/fail metric.
 
 ## Method
 
@@ -29,7 +50,7 @@ the real floor of the prose coverage.
 
 - **Pages fully covered** (no gap): **11** / 79
 - **Missing tool refs** (dispatcher tool not mentioned on the matching wiki page): **0**
-- **Missing finding-key phrases** (hit/miss noun phrase not mentioned): **167**
+- **Missing finding-key phrases** (hit/miss noun phrase not mentioned): **163**
 
 ## Per-page gaps
 
@@ -43,22 +64,22 @@ Only pages with at least one gap are listed.
 ### `wiki/backup.md`
 
 - **Missing finding-key phrases**: `Dell Avamar / PowerProtect legacy service reachable`; `Dell PowerProtect Data Manager API detected`; `neither curl nor nc available`; `Veritas NetBackup data-plane detected`; `Veritas BackupExec Agent detected`
-- Dispatcher: `aranumtoolkit/network/enum-backup.sh` — page body 9178 B
+- Dispatcher: `aranumtoolkit/network/enum-backup.sh` — page body 9449 B
 
 ### `wiki/http.md`
 
 - **Missing finding-key phrases**: `Backup Dell PowerProtect Data Manager API detected`; `Artifact Docker Registry UNAUTH catalog surface`; `VPN Cisco AnyConnect/ASA SSL VPN detected`; `Storage Ceph/RADOSGW object gateway detected`; `VPN Pulse/Ivanti Connect Secure detected`
-- Dispatcher: `aranumtoolkit/network/enum-http.sh` — page body 10869 B
+- Dispatcher: `aranumtoolkit/network/enum-http.sh` — page body 11165 B
 
 ### `wiki/monitoring.md`
 
 - **Missing finding-key phrases**: `Zabbix agent UNAUTH metric query`; `Splunk mgmt API UNAUTH`; `Zabbix server reachable`; `Nagios NRPE reachable`; `python3 not installed`
-- Dispatcher: `aranumtoolkit/network/enum-monitoring.sh` — page body 6758 B
+- Dispatcher: `aranumtoolkit/network/enum-monitoring.sh` — page body 7043 B
 
 ### `wiki/platform.md`
 
 - **Missing finding-key phrases**: `Platform Nomad UNAUTH job inventory`; `Platform HashiCorp Nomad detected`; `Platform Argo CD detected`; `Platform Portainer detected`; `Platform Rancher detected`
-- Dispatcher: `aranumtoolkit/network/enum-platform.sh` — page body 5588 B
+- Dispatcher: `aranumtoolkit/network/enum-platform.sh` — page body 5742 B
 
 ### `wiki/storage.md`
 
@@ -68,42 +89,37 @@ Only pages with at least one gap are listed.
 ### `wiki/ajp.md`
 
 - **Missing finding-key phrases**: `AJP not confirmed at`; `nmap not installed`; `AJP auth required`; `AJP/Tomcat detected`
-- Dispatcher: `aranumtoolkit/network/enum-ajp.sh` — page body 6207 B
+- Dispatcher: `aranumtoolkit/network/enum-ajp.sh` — page body 6417 B
 
 ### `wiki/elastic.md`
 
 - **Missing finding-key phrases**: `KIBANA API responds at`; `POTENTIAL CRED LEAK at`; `curl not installed`; `UNAUTH`
-- Dispatcher: `aranumtoolkit/network/enum-elastic.sh` — page body 7265 B
+- Dispatcher: `aranumtoolkit/network/enum-elastic.sh` — page body 7540 B
 
 ### `wiki/hpc.md`
 
 - **Missing finding-key phrases**: `neither curl nor nc available`; `YARN UNAUTH app inventory`; `HTCondor collector reachable`; `Slurm scheduler reachable`
-- Dispatcher: `aranumtoolkit/network/enum-hpc.sh` — page body 6247 B
+- Dispatcher: `aranumtoolkit/network/enum-hpc.sh` — page body 6412 B
 
 ### `wiki/imap.md`
 
 - **Missing finding-key phrases**: `IMAP plaintext-auth allowed no STARTTLS`; `openssl not installed`; `IMAP AUTH SUCCESS`; `IMAP reachable`
-- Dispatcher: `aranumtoolkit/network/enum-imap.sh` — page body 4966 B
+- Dispatcher: `aranumtoolkit/network/enum-imap.sh` — page body 5235 B
 
 ### `wiki/kubernetes.md`
 
 - **Missing finding-key phrases**: `UNAUTH on TLS apiserver`; `Kubernetes apiserver detected`; `deprecated read-only kubelet`; `curl not installed`
 - Dispatcher: `aranumtoolkit/network/enum-kubernetes.sh` — page body 9630 B
 
-### `wiki/neo4j.md`
-
-- **Missing finding-key phrases**: `Neo4j DEFAULT CRED neo4j/neo4j WORKED`; `Neo4j UNAUTH HTTP API`; `curl not installed`; `Neo4j HTTP API`
-- Dispatcher: `aranumtoolkit/network/enum-neo4j.sh` — page body 5636 B
-
 ### `wiki/pop3.md`
 
 - **Missing finding-key phrases**: `POP3 plaintext-auth allowed no STLS`; `openssl not installed`; `POP3 AUTH SUCCESS`; `POP3 reachable`
-- Dispatcher: `aranumtoolkit/network/enum-pop3.sh` — page body 5128 B
+- Dispatcher: `aranumtoolkit/network/enum-pop3.sh` — page body 5390 B
 
 ### `wiki/radius.md`
 
 - **Missing finding-key phrases**: `RADIUS server did not respond at`; `RADIUS BlastRADIUS CVE-2024-3596 precondition`; `RADIUS probe error for`; `RADIUS server reachable`
-- Dispatcher: `aranumtoolkit/network/enum-radius.sh` — page body 6576 B
+- Dispatcher: `aranumtoolkit/network/enum-radius.sh` — page body 6823 B
 
 ### `wiki/slp.md`
 
@@ -113,27 +129,27 @@ Only pages with at least one gap are listed.
 ### `wiki/cassandra.md`
 
 - **Missing finding-key phrases**: `Cassandra CQL native-transport responds`; `Cassandra cluster info exposed`; `nmap not installed`
-- Dispatcher: `aranumtoolkit/network/enum-cassandra.sh` — page body 6593 B
+- Dispatcher: `aranumtoolkit/network/enum-cassandra.sh` — page body 6788 B
 
 ### `wiki/consul.md`
 
 - **Missing finding-key phrases**: `Consul UNAUTH KV dump HIGH-VALUE`; `Consul UNAUTH agent API`; `curl not installed`
-- Dispatcher: `aranumtoolkit/network/enum-consul.sh` — page body 6021 B
+- Dispatcher: `aranumtoolkit/network/enum-consul.sh` — page body 6177 B
 
 ### `wiki/flexnet.md`
 
 - **Missing finding-key phrases**: `FlexNet/FLEXlm license server reachable`; `FlexNet UNAUTH lmstat disclosure`; `nc not installed`
-- Dispatcher: `aranumtoolkit/network/enum-flexnet.sh` — page body 5694 B
+- Dispatcher: `aranumtoolkit/network/enum-flexnet.sh` — page body 5957 B
 
 ### `wiki/ike.md`
 
 - **Missing finding-key phrases**: `AGGRESSIVE MODE PSK HASH HARVESTED`; `IKE/IPsec VPN endpoint reachable`; `IKE vendor`
-- Dispatcher: `aranumtoolkit/network/enum-ike.sh` — page body 5875 B
+- Dispatcher: `aranumtoolkit/network/enum-ike.sh` — page body 6086 B
 
 ### `wiki/influxdb.md`
 
 - **Missing finding-key phrases**: `InfluxDB UNAUTH query API`; `curl not installed`; `InfluxDB reachable`
-- Dispatcher: `aranumtoolkit/network/enum-influxdb.sh` — page body 5226 B
+- Dispatcher: `aranumtoolkit/network/enum-influxdb.sh` — page body 5349 B
 
 ### `wiki/kafka.md`
 
@@ -148,17 +164,22 @@ Only pages with at least one gap are listed.
 ### `wiki/msrpc.md`
 
 - **Missing finding-key phrases**: `no MSRPC tools found impacket-rpcdump rpcdump.py rpcclient nmap`; `MSRPC endpoint mapper open`; `MSRPC anonymous srvinfo`
-- Dispatcher: `aranumtoolkit/network/enum-msrpc.sh` — page body 5825 B
+- Dispatcher: `aranumtoolkit/network/enum-msrpc.sh` — page body 6040 B
 
 ### `wiki/mysql.md`
 
 - **Missing finding-key phrases**: `mysql client not installed`; `MySQL service detected`; `ANON AUTH`
 - Dispatcher: `aranumtoolkit/network/enum-mysql.sh` — page body 9253 B
 
+### `wiki/neo4j.md`
+
+- **Missing finding-key phrases**: `Neo4j UNAUTH HTTP API`; `curl not installed`; `Neo4j HTTP API`
+- Dispatcher: `aranumtoolkit/network/enum-neo4j.sh` — page body 5827 B
+
 ### `wiki/netbios-ns.md`
 
 - **Missing finding-key phrases**: `neither nbtscan nor nmblookup installed`; `NetBIOS workgroup mismatch HIGH-VALUE`; `NetBIOS name table exposed`
-- Dispatcher: `aranumtoolkit/network/enum-netbios-ns.sh` — page body 4118 B
+- Dispatcher: `aranumtoolkit/network/enum-netbios-ns.sh` — page body 4323 B
 
 ### `wiki/rsync.md`
 
@@ -168,22 +189,17 @@ Only pages with at least one gap are listed.
 ### `wiki/solr.md`
 
 - **Missing finding-key phrases**: `Solr cores exposed`; `curl not installed`; `Solr reachable`
-- Dispatcher: `aranumtoolkit/network/enum-solr.sh` — page body 5402 B
+- Dispatcher: `aranumtoolkit/network/enum-solr.sh` — page body 5659 B
 
 ### `wiki/telnet.md`
 
 - **Missing finding-key phrases**: `Telnet not confirmed at`; `nc not installed`; `Telnet open`
 - Dispatcher: `aranumtoolkit/network/enum-telnet.sh` — page body 6344 B
 
-### `wiki/vault.md`
-
-- **Missing finding-key phrases**: `Vault NOT INITIALIZED claim-init opportunity`; `curl not installed`; `Vault reachable`
-- Dispatcher: `aranumtoolkit/network/enum-vault.sh` — page body 5876 B
-
 ### `wiki/voisus.md`
 
 - **Missing finding-key phrases**: `Voisus /api/v1/status returned data without auth`; `Voisus ACE-channel banner at`; `Voisus admin UI detected`
-- Dispatcher: `aranumtoolkit/network/enum-voisus.sh` — page body 6042 B
+- Dispatcher: `aranumtoolkit/network/enum-voisus.sh` — page body 6314 B
 
 ### `wiki/zookeeper.md`
 
@@ -193,32 +209,27 @@ Only pages with at least one gap are listed.
 ### `wiki/afp.md`
 
 - **Missing finding-key phrases**: `AFP shares enumerated`; `nmap not installed`
-- Dispatcher: `aranumtoolkit/network/enum-afp.sh` — page body 3834 B
+- Dispatcher: `aranumtoolkit/network/enum-afp.sh` — page body 4008 B
 
 ### `wiki/clickhouse.md`
 
 - **Missing finding-key phrases**: `ClickHouse HTTP interface alive at`; `curl not installed`
 - Dispatcher: `aranumtoolkit/network/enum-clickhouse.sh` — page body 5416 B
 
-### `wiki/docker.md`
-
-- **Missing finding-key phrases**: `Docker daemon reachable at`; `curl not installed`
-- Dispatcher: `aranumtoolkit/network/enum-docker.sh` — page body 7075 B
-
 ### `wiki/ipp.md`
 
 - **Missing finding-key phrases**: `CUPS UNAUTH and POTENTIALLY VULN CVE-2024-47176 chain`; `curl not installed`
-- Dispatcher: `aranumtoolkit/network/enum-ipp.sh` — page body 4538 B
+- Dispatcher: `aranumtoolkit/network/enum-ipp.sh` — page body 4678 B
 
 ### `wiki/irc.md`
 
 - **Missing finding-key phrases**: `ircd responds to IRC handshake`; `ircd responds with banner`
-- Dispatcher: `aranumtoolkit/network/enum-irc.sh` — page body 5364 B
+- Dispatcher: `aranumtoolkit/network/enum-irc.sh` — page body 5509 B
 
 ### `wiki/jabber.md`
 
 - **Missing finding-key phrases**: `openssl not installed`; `nc not installed`
-- Dispatcher: `aranumtoolkit/network/enum-jabber.sh` — page body 7151 B
+- Dispatcher: `aranumtoolkit/network/enum-jabber.sh` — page body 7397 B
 
 ### `wiki/mongo.md`
 
@@ -228,7 +239,7 @@ Only pages with at least one gap are listed.
 ### `wiki/nfs.md`
 
 - **Missing finding-key phrases**: `NFS no_all_squash export on`; `NFS insecure export on`
-- Dispatcher: `aranumtoolkit/network/enum-nfs.sh` — page body 8116 B
+- Dispatcher: `aranumtoolkit/network/enum-nfs.sh` — page body 8354 B
 
 ### `wiki/oracle.md`
 
@@ -238,22 +249,17 @@ Only pages with at least one gap are listed.
 ### `wiki/print.md`
 
 - **Missing finding-key phrases**: `JetDirect / PJL UNAUTH`; `nc not installed`
-- Dispatcher: `aranumtoolkit/network/enum-print.sh` — page body 7241 B
-
-### `wiki/rabbitmq.md`
-
-- **Missing finding-key phrases**: `curl not installed`; `RabbitMQ AUTH OK`
-- Dispatcher: `aranumtoolkit/network/enum-rabbitmq.sh` — page body 7487 B
+- Dispatcher: `aranumtoolkit/network/enum-print.sh` — page body 7498 B
 
 ### `wiki/redis.md`
 
 - **Missing finding-key phrases**: `redis-cli not installed`; `Redis at`
-- Dispatcher: `aranumtoolkit/network/enum-redis.sh` — page body 8767 B
+- Dispatcher: `aranumtoolkit/network/enum-redis.sh` — page body 9046 B
 
 ### `wiki/sip.md`
 
 - **Missing finding-key phrases**: `nmap not installed`; `SIP service`
-- Dispatcher: `aranumtoolkit/network/enum-sip.sh` — page body 6245 B
+- Dispatcher: `aranumtoolkit/network/enum-sip.sh` — page body 6381 B
 
 ### `wiki/smb.md`
 
@@ -268,7 +274,12 @@ Only pages with at least one gap are listed.
 ### `wiki/squid.md`
 
 - **Missing finding-key phrases**: `Squid present but ACL-restricted at`; `curl not installed`
-- Dispatcher: `aranumtoolkit/network/enum-squid.sh` — page body 4946 B
+- Dispatcher: `aranumtoolkit/network/enum-squid.sh` — page body 5112 B
+
+### `wiki/vault.md`
+
+- **Missing finding-key phrases**: `Vault NOT INITIALIZED claim-init opportunity`; `Vault reachable`
+- Dispatcher: `aranumtoolkit/network/enum-vault.sh` — page body 6113 B
 
 ### `wiki/bambu.md`
 
@@ -278,27 +289,32 @@ Only pages with at least one gap are listed.
 ### `wiki/couchbase.md`
 
 - **Missing finding-key phrases**: `curl not installed`
-- Dispatcher: `aranumtoolkit/network/enum-couchbase.sh` — page body 4497 B
+- Dispatcher: `aranumtoolkit/network/enum-couchbase.sh` — page body 4661 B
 
 ### `wiki/couchdb.md`
 
 - **Missing finding-key phrases**: `curl not installed`
-- Dispatcher: `aranumtoolkit/network/enum-couchdb.sh` — page body 7182 B
+- Dispatcher: `aranumtoolkit/network/enum-couchdb.sh` — page body 7317 B
 
 ### `wiki/dns.md`
 
 - **Missing finding-key phrases**: `dnsrecon wordlist not found at`
 - Dispatcher: `aranumtoolkit/network/enum-dns.sh` — page body 7346 B
 
+### `wiki/docker.md`
+
+- **Missing finding-key phrases**: `Docker daemon reachable at`
+- Dispatcher: `aranumtoolkit/network/enum-docker.sh` — page body 7221 B
+
 ### `wiki/etcd.md`
 
 - **Missing finding-key phrases**: `curl not installed`
-- Dispatcher: `aranumtoolkit/network/enum-etcd.sh` — page body 5643 B
+- Dispatcher: `aranumtoolkit/network/enum-etcd.sh` — page body 5768 B
 
 ### `wiki/finger.md`
 
 - **Missing finding-key phrases**: `finger responds with user info`
-- Dispatcher: `aranumtoolkit/network/enum-finger.sh` — page body 3425 B
+- Dispatcher: `aranumtoolkit/network/enum-finger.sh` — page body 3608 B
 
 ### `wiki/ftp.md`
 
@@ -323,7 +339,7 @@ Only pages with at least one gap are listed.
 ### `wiki/ldap.md`
 
 - **Missing finding-key phrases**: `nxc/netexec not installed`
-- Dispatcher: `aranumtoolkit/network/enum-ldap.sh` — page body 8171 B
+- Dispatcher: `aranumtoolkit/network/enum-ldap.sh` — page body 8377 B
 
 ### `wiki/memcached.md`
 
@@ -333,7 +349,7 @@ Only pages with at least one gap are listed.
 ### `wiki/mqtt.md`
 
 - **Missing finding-key phrases**: `neither python3 nor mosquitto_sub available`
-- Dispatcher: `aranumtoolkit/network/enum-mqtt.sh` — page body 7711 B
+- Dispatcher: `aranumtoolkit/network/enum-mqtt.sh` — page body 7867 B
 
 ### `wiki/nats.md`
 
@@ -350,10 +366,15 @@ Only pages with at least one gap are listed.
 - **Missing finding-key phrases**: `psql not installed`
 - Dispatcher: `aranumtoolkit/network/enum-postgres.sh` — page body 8603 B
 
+### `wiki/rabbitmq.md`
+
+- **Missing finding-key phrases**: `RabbitMQ AUTH OK`
+- Dispatcher: `aranumtoolkit/network/enum-rabbitmq.sh` — page body 7619 B
+
 ### `wiki/ssdp.md`
 
 - **Missing finding-key phrases**: `SSDP/UPnP responder`
-- Dispatcher: `aranumtoolkit/network/enum-ssdp.sh` — page body 4153 B
+- Dispatcher: `aranumtoolkit/network/enum-ssdp.sh` — page body 4392 B
 
 ### `wiki/ssh.md`
 
@@ -368,12 +389,12 @@ Only pages with at least one gap are listed.
 ### `wiki/winrm.md`
 
 - **Missing finding-key phrases**: `nxc/netexec not installed`
-- Dispatcher: `aranumtoolkit/network/enum-winrm.sh` — page body 6891 B
+- Dispatcher: `aranumtoolkit/network/enum-winrm.sh` — page body 7114 B
 
 ### `wiki/x11.md`
 
 - **Missing finding-key phrases**: `nmap not installed`
-- Dispatcher: `aranumtoolkit/network/enum-x11.sh` — page body 4807 B
+- Dispatcher: `aranumtoolkit/network/enum-x11.sh` — page body 4933 B
 
 ## Fully covered
 

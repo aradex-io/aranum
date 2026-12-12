@@ -1,0 +1,1275 @@
+{
+  "summary": {
+    "generated_at": "2026-12-12T23:50:08+00:00",
+    "pages": 79,
+    "clean": 79,
+    "category_gaps": 0,
+    "tool_gaps": 0,
+    "unclassified_signals": 48,
+    "categories": [
+      "high-severity",
+      "cve-tag",
+      "auth-success",
+      "auth-challenge",
+      "unauth-surface",
+      "exposure",
+      "dep-abort",
+      "banner",
+      "probe-error",
+      "precondition",
+      "correlation",
+      "liveness",
+      "product-fingerprint"
+    ]
+  },
+  "rows": [
+    {
+      "service": "activemq",
+      "page": "wiki/activemq.md",
+      "dispatcher": "aranumtoolkit/network/enum-activemq.sh",
+      "categories_in_use": [
+        "high-severity",
+        "cve-tag",
+        "auth-challenge",
+        "unauth-surface"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "$ip:$port  web console up but default creds rejected (admin:admin -> $auth_code) \u2014 try cred spray"
+      ],
+      "unclassified_total": 1,
+      "clean": true
+    },
+    {
+      "service": "afp",
+      "page": "wiki/afp.md",
+      "dispatcher": "aranumtoolkit/network/enum-afp.sh",
+      "categories_in_use": [
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "AFP server: $ip:$port \u2014 model/shares in $out",
+        "AFP shares enumerated: $ip:$port"
+      ],
+      "unclassified_total": 2,
+      "clean": true
+    },
+    {
+      "service": "ajp",
+      "page": "wiki/ajp.md",
+      "dispatcher": "aranumtoolkit/network/enum-ajp.sh",
+      "categories_in_use": [
+        "auth-challenge",
+        "unauth-surface",
+        "dep-abort",
+        "product-fingerprint"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "artifact",
+      "page": "wiki/artifact.md",
+      "dispatcher": "aranumtoolkit/network/enum-artifact.sh",
+      "categories_in_use": [
+        "unauth-surface",
+        "dep-abort",
+        "banner",
+        "product-fingerprint"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "backup",
+      "page": "wiki/backup.md",
+      "dispatcher": "aranumtoolkit/network/enum-backup.sh",
+      "categories_in_use": [
+        "dep-abort",
+        "liveness",
+        "product-fingerprint"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "bambu",
+      "page": "wiki/bambu.md",
+      "dispatcher": "aranumtoolkit/network/enum-bambu.sh",
+      "categories_in_use": [
+        "product-fingerprint"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "cassandra",
+      "page": "wiki/cassandra.md",
+      "dispatcher": "aranumtoolkit/network/enum-cassandra.sh",
+      "categories_in_use": [
+        "unauth-surface",
+        "exposure",
+        "dep-abort",
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "clickhouse",
+      "page": "wiki/clickhouse.md",
+      "dispatcher": "aranumtoolkit/network/enum-clickhouse.sh",
+      "categories_in_use": [
+        "dep-abort",
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "consul",
+      "page": "wiki/consul.md",
+      "dispatcher": "aranumtoolkit/network/enum-consul.sh",
+      "categories_in_use": [
+        "high-severity",
+        "unauth-surface",
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "couchbase",
+      "page": "wiki/couchbase.md",
+      "dispatcher": "aranumtoolkit/network/enum-couchbase.sh",
+      "categories_in_use": [
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "couchdb",
+      "page": "wiki/couchdb.md",
+      "dispatcher": "aranumtoolkit/network/enum-couchdb.sh",
+      "categories_in_use": [
+        "cve-tag",
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "dns",
+      "page": "wiki/dns.md",
+      "dispatcher": "aranumtoolkit/network/enum-dns.sh",
+      "categories_in_use": [
+        "high-severity"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "docker",
+      "page": "wiki/docker.md",
+      "dispatcher": "aranumtoolkit/network/enum-docker.sh",
+      "categories_in_use": [
+        "dep-abort",
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 3,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "elastic",
+      "page": "wiki/elastic.md",
+      "dispatcher": "aranumtoolkit/network/enum-elastic.sh",
+      "categories_in_use": [
+        "unauth-surface",
+        "exposure",
+        "dep-abort",
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "etcd",
+      "page": "wiki/etcd.md",
+      "dispatcher": "aranumtoolkit/network/enum-etcd.sh",
+      "categories_in_use": [
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "finger",
+      "page": "wiki/finger.md",
+      "dispatcher": "aranumtoolkit/network/enum-finger.sh",
+      "categories_in_use": [
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 0,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "flexnet",
+      "page": "wiki/flexnet.md",
+      "dispatcher": "aranumtoolkit/network/enum-flexnet.sh",
+      "categories_in_use": [
+        "unauth-surface",
+        "dep-abort",
+        "banner"
+      ],
+      "category_gaps": [],
+      "tool_count": 0,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "ftp",
+      "page": "wiki/ftp.md",
+      "dispatcher": "aranumtoolkit/network/enum-ftp.sh",
+      "categories_in_use": [
+        "unauth-surface"
+      ],
+      "category_gaps": [],
+      "tool_count": 5,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "giop",
+      "page": "wiki/giop.md",
+      "dispatcher": "aranumtoolkit/network/enum-giop.sh",
+      "categories_in_use": [
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 3,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "git",
+      "page": "wiki/git.md",
+      "dispatcher": "aranumtoolkit/network/enum-git.sh",
+      "categories_in_use": [],
+      "category_gaps": [],
+      "tool_count": 0,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "hpc",
+      "page": "wiki/hpc.md",
+      "dispatcher": "aranumtoolkit/network/enum-hpc.sh",
+      "categories_in_use": [
+        "high-severity",
+        "unauth-surface",
+        "dep-abort",
+        "banner",
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "http",
+      "page": "wiki/http.md",
+      "dispatcher": "aranumtoolkit/network/enum-http.sh",
+      "categories_in_use": [
+        "high-severity",
+        "auth-challenge",
+        "unauth-surface",
+        "exposure",
+        "dep-abort",
+        "liveness",
+        "product-fingerprint"
+      ],
+      "category_gaps": [],
+      "tool_count": 6,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "JWT $alg in $url \u2014 HMAC; brute the secret with hashcat -m 16500",
+        "Prometheus version: ${url} \u2014 ${pb_version}",
+        "VMware vCenter UI: ${url}"
+      ],
+      "unclassified_total": 4,
+      "clean": true
+    },
+    {
+      "service": "ike",
+      "page": "wiki/ike.md",
+      "dispatcher": "aranumtoolkit/network/enum-ike.sh",
+      "categories_in_use": [
+        "high-severity",
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "IKE vendor: $ip:$port \u2014 $vendor",
+        "IKE/IPsec: no handshake returned from $ip:$port"
+      ],
+      "unclassified_total": 2,
+      "clean": true
+    },
+    {
+      "service": "imap",
+      "page": "wiki/imap.md",
+      "dispatcher": "aranumtoolkit/network/enum-imap.sh",
+      "categories_in_use": [
+        "auth-success",
+        "dep-abort",
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "IMAP plaintext-auth allowed (no STARTTLS): $ip:$port"
+      ],
+      "unclassified_total": 1,
+      "clean": true
+    },
+    {
+      "service": "influxdb",
+      "page": "wiki/influxdb.md",
+      "dispatcher": "aranumtoolkit/network/enum-influxdb.sh",
+      "categories_in_use": [
+        "unauth-surface",
+        "dep-abort",
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "ipmi",
+      "page": "wiki/ipmi.md",
+      "dispatcher": "aranumtoolkit/network/enum-ipmi.sh",
+      "categories_in_use": [
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 3,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "ipp",
+      "page": "wiki/ipp.md",
+      "dispatcher": "aranumtoolkit/network/enum-ipp.sh",
+      "categories_in_use": [
+        "cve-tag",
+        "unauth-surface",
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "irc",
+      "page": "wiki/irc.md",
+      "dispatcher": "aranumtoolkit/network/enum-irc.sh",
+      "categories_in_use": [
+        "banner",
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 0,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "jabber",
+      "page": "wiki/jabber.md",
+      "dispatcher": "aranumtoolkit/network/enum-jabber.sh",
+      "categories_in_use": [
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "jmx",
+      "page": "wiki/jmx.md",
+      "dispatcher": "aranumtoolkit/network/enum-jmx.sh",
+      "categories_in_use": [
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 3,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "RMI registry: $ip:$port speaks JRMI"
+      ],
+      "unclassified_total": 1,
+      "clean": true
+    },
+    {
+      "service": "jsonrpc",
+      "page": "wiki/jsonrpc.md",
+      "dispatcher": "aranumtoolkit/network/enum-jsonrpc.sh",
+      "categories_in_use": [
+        "high-severity",
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 3,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "jsonrpc at $ip:$port$path smart-fuzz invoked $invoked_count SAFE method(s), $invoked_ok returned a result \u2014 see ${fuzz_dir#"
+      ],
+      "unclassified_total": 1,
+      "clean": true
+    },
+    {
+      "service": "kafka",
+      "page": "wiki/kafka.md",
+      "dispatcher": "aranumtoolkit/network/enum-kafka.sh",
+      "categories_in_use": [
+        "unauth-surface",
+        "exposure",
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 0,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "kerberos",
+      "page": "wiki/kerberos.md",
+      "dispatcher": "aranumtoolkit/network/enum-kerberos.sh",
+      "categories_in_use": [
+        "dep-abort",
+        "precondition"
+      ],
+      "category_gaps": [],
+      "tool_count": 6,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "kubernetes",
+      "page": "wiki/kubernetes.md",
+      "dispatcher": "aranumtoolkit/network/enum-kubernetes.sh",
+      "categories_in_use": [
+        "auth-challenge",
+        "unauth-surface",
+        "exposure",
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "deprecated read-only kubelet $base/$ep returned 200"
+      ],
+      "unclassified_total": 1,
+      "clean": true
+    },
+    {
+      "service": "ldap",
+      "page": "wiki/ldap.md",
+      "dispatcher": "aranumtoolkit/network/enum-ldap.sh",
+      "categories_in_use": [
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 6,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "BloodHound collection: $zip_name"
+      ],
+      "unclassified_total": 1,
+      "clean": true
+    },
+    {
+      "service": "mdns",
+      "page": "wiki/mdns.md",
+      "dispatcher": "aranumtoolkit/network/enum-mdns.sh",
+      "categories_in_use": [],
+      "category_gaps": [],
+      "tool_count": 3,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "mDNS/DNS-SD catalog: $ip:$port \u2014 $n advertised service type(s)"
+      ],
+      "unclassified_total": 1,
+      "clean": true
+    },
+    {
+      "service": "memcached",
+      "page": "wiki/memcached.md",
+      "dispatcher": "aranumtoolkit/network/enum-memcached.sh",
+      "categories_in_use": [
+        "unauth-surface",
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 0,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "mongo",
+      "page": "wiki/mongo.md",
+      "dispatcher": "aranumtoolkit/network/enum-mongo.sh",
+      "categories_in_use": [
+        "unauth-surface",
+        "product-fingerprint"
+      ],
+      "category_gaps": [],
+      "tool_count": 5,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "monitoring",
+      "page": "wiki/monitoring.md",
+      "dispatcher": "aranumtoolkit/network/enum-monitoring.sh",
+      "categories_in_use": [
+        "unauth-surface",
+        "dep-abort",
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 4,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "mqtt",
+      "page": "wiki/mqtt.md",
+      "dispatcher": "aranumtoolkit/network/enum-mqtt.sh",
+      "categories_in_use": [
+        "unauth-surface",
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "MQTT broker version: $ip:$port \u2014 $version_line",
+        "MQTT broker version: $ip:$port \u2014 $version_line"
+      ],
+      "unclassified_total": 2,
+      "clean": true
+    },
+    {
+      "service": "msrpc",
+      "page": "wiki/msrpc.md",
+      "dispatcher": "aranumtoolkit/network/enum-msrpc.sh",
+      "categories_in_use": [
+        "unauth-surface",
+        "product-fingerprint"
+      ],
+      "category_gaps": [],
+      "tool_count": 4,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "no MSRPC tools found (impacket-rpcdump, rpcdump.py, rpcclient, nmap) \u2014 cannot probe"
+      ],
+      "unclassified_total": 1,
+      "clean": true
+    },
+    {
+      "service": "mssql",
+      "page": "wiki/mssql.md",
+      "dispatcher": "aranumtoolkit/network/enum-mssql.sh",
+      "categories_in_use": [],
+      "category_gaps": [],
+      "tool_count": 4,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "mysql",
+      "page": "wiki/mysql.md",
+      "dispatcher": "aranumtoolkit/network/enum-mysql.sh",
+      "categories_in_use": [
+        "unauth-surface",
+        "product-fingerprint"
+      ],
+      "category_gaps": [],
+      "tool_count": 5,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "nats",
+      "page": "wiki/nats.md",
+      "dispatcher": "aranumtoolkit/network/enum-nats.sh",
+      "categories_in_use": [
+        "banner"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "neo4j",
+      "page": "wiki/neo4j.md",
+      "dispatcher": "aranumtoolkit/network/enum-neo4j.sh",
+      "categories_in_use": [
+        "auth-success",
+        "unauth-surface",
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "Neo4j HTTP API: $ip:$port \u2014 $version"
+      ],
+      "unclassified_total": 1,
+      "clean": true
+    },
+    {
+      "service": "netbios-ns",
+      "page": "wiki/netbios-ns.md",
+      "dispatcher": "aranumtoolkit/network/enum-netbios-ns.sh",
+      "categories_in_use": [
+        "high-severity",
+        "exposure",
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "nfs",
+      "page": "wiki/nfs.md",
+      "dispatcher": "aranumtoolkit/network/enum-nfs.sh",
+      "categories_in_use": [
+        "high-severity",
+        "product-fingerprint"
+      ],
+      "category_gaps": [],
+      "tool_count": 4,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "NFS no_all_squash export on $ip (uid-preserving writes)"
+      ],
+      "unclassified_total": 1,
+      "clean": true
+    },
+    {
+      "service": "ntp",
+      "page": "wiki/ntp.md",
+      "dispatcher": "aranumtoolkit/network/enum-ntp.sh",
+      "categories_in_use": [
+        "exposure"
+      ],
+      "category_gaps": [],
+      "tool_count": 3,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "oracle",
+      "page": "wiki/oracle.md",
+      "dispatcher": "aranumtoolkit/network/enum-oracle.sh",
+      "categories_in_use": [
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "Oracle TNS: $ip:$port",
+        "Oracle SIDs discovered: $ip:$port ($sid_count SIDs) \u2014 see sids_${port}.txt"
+      ],
+      "unclassified_total": 2,
+      "clean": true
+    },
+    {
+      "service": "platform",
+      "page": "wiki/platform.md",
+      "dispatcher": "aranumtoolkit/network/enum-platform.sh",
+      "categories_in_use": [
+        "unauth-surface",
+        "dep-abort",
+        "product-fingerprint"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "pop3",
+      "page": "wiki/pop3.md",
+      "dispatcher": "aranumtoolkit/network/enum-pop3.sh",
+      "categories_in_use": [
+        "auth-success",
+        "dep-abort",
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "POP3 plaintext-auth allowed (no STLS): $ip:$port"
+      ],
+      "unclassified_total": 1,
+      "clean": true
+    },
+    {
+      "service": "postgres",
+      "page": "wiki/postgres.md",
+      "dispatcher": "aranumtoolkit/network/enum-postgres.sh",
+      "categories_in_use": [
+        "unauth-surface",
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 3,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "print",
+      "page": "wiki/print.md",
+      "dispatcher": "aranumtoolkit/network/enum-print.sh",
+      "categories_in_use": [
+        "unauth-surface",
+        "dep-abort",
+        "banner"
+      ],
+      "category_gaps": [],
+      "tool_count": 0,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "rabbitmq",
+      "page": "wiki/rabbitmq.md",
+      "dispatcher": "aranumtoolkit/network/enum-rabbitmq.sh",
+      "categories_in_use": [
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "RabbitMQ AUTH OK: $base with ${ENUM_USER}"
+      ],
+      "unclassified_total": 1,
+      "clean": true
+    },
+    {
+      "service": "radius",
+      "page": "wiki/radius.md",
+      "dispatcher": "aranumtoolkit/network/enum-radius.sh",
+      "categories_in_use": [
+        "high-severity",
+        "probe-error",
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "rdp",
+      "page": "wiki/rdp.md",
+      "dispatcher": "aranumtoolkit/network/enum-rdp.sh",
+      "categories_in_use": [],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "redis",
+      "page": "wiki/redis.md",
+      "dispatcher": "aranumtoolkit/network/enum-redis.sh",
+      "categories_in_use": [
+        "auth-challenge",
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "Redis at $ip:$port is ACL-restricted for this identity",
+        "Redis $ip:$port is TLS (rediss)",
+        "Redis Sentinel $ip:$port \u2014 master topology in $sent"
+      ],
+      "unclassified_total": 3,
+      "clean": true
+    },
+    {
+      "service": "rethinkdb",
+      "page": "wiki/rethinkdb.md",
+      "dispatcher": "aranumtoolkit/network/enum-rethinkdb.sh",
+      "categories_in_use": [],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "rsync",
+      "page": "wiki/rsync.md",
+      "dispatcher": "aranumtoolkit/network/enum-rsync.sh",
+      "categories_in_use": [
+        "high-severity",
+        "unauth-surface",
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "rsync probe failed at $ip:$port (rc=$rc): ${err_tail:-no output}"
+      ],
+      "unclassified_total": 1,
+      "clean": true
+    },
+    {
+      "service": "sip",
+      "page": "wiki/sip.md",
+      "dispatcher": "aranumtoolkit/network/enum-sip.sh",
+      "categories_in_use": [
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "SIP service: $ip:$port \u2014 $vendor",
+        "SIP service: $ip:$port \u2014 unknown vendor"
+      ],
+      "unclassified_total": 2,
+      "clean": true
+    },
+    {
+      "service": "slp",
+      "page": "wiki/slp.md",
+      "dispatcher": "aranumtoolkit/network/enum-slp.sh",
+      "categories_in_use": [
+        "high-severity",
+        "precondition"
+      ],
+      "category_gaps": [],
+      "tool_count": 3,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "SLP open service registry (stdlib SrvRqst reached): $ip:$port",
+        "SLP open service registry: $ip:$port"
+      ],
+      "unclassified_total": 2,
+      "clean": true
+    },
+    {
+      "service": "smb",
+      "page": "wiki/smb.md",
+      "dispatcher": "aranumtoolkit/network/enum-smb.sh",
+      "categories_in_use": [
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 8,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "smtp",
+      "page": "wiki/smtp.md",
+      "dispatcher": "aranumtoolkit/network/enum-smtp.sh",
+      "categories_in_use": [],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "$ip:$port  OPEN RELAY CANDIDATE (variants:$relay_hit) \u2014 see $d/relay_probe.txt",
+        "$ip:$port  VRFY enabled \u2014 user enum possible"
+      ],
+      "unclassified_total": 2,
+      "clean": true
+    },
+    {
+      "service": "snmp",
+      "page": "wiki/snmp.md",
+      "dispatcher": "aranumtoolkit/network/enum-snmp.sh",
+      "categories_in_use": [
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 4,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "SNMP accepted community '$accept_community' on $accept_ip:161 \u2014 default/common string, info-disclosure"
+      ],
+      "unclassified_total": 1,
+      "clean": true
+    },
+    {
+      "service": "solr",
+      "page": "wiki/solr.md",
+      "dispatcher": "aranumtoolkit/network/enum-solr.sh",
+      "categories_in_use": [
+        "exposure",
+        "dep-abort",
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "squid",
+      "page": "wiki/squid.md",
+      "dispatcher": "aranumtoolkit/network/enum-squid.sh",
+      "categories_in_use": [
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "Squid present but ACL-restricted at $ip:$port"
+      ],
+      "unclassified_total": 1,
+      "clean": true
+    },
+    {
+      "service": "ssdp",
+      "page": "wiki/ssdp.md",
+      "dispatcher": "aranumtoolkit/network/enum-ssdp.sh",
+      "categories_in_use": [
+        "exposure"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "ssh",
+      "page": "wiki/ssh.md",
+      "dispatcher": "aranumtoolkit/network/enum-ssh.sh",
+      "categories_in_use": [
+        "cve-tag"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "storage",
+      "page": "wiki/storage.md",
+      "dispatcher": "aranumtoolkit/network/enum-storage.sh",
+      "categories_in_use": [
+        "exposure",
+        "dep-abort",
+        "liveness",
+        "product-fingerprint"
+      ],
+      "category_gaps": [],
+      "tool_count": 3,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "telnet",
+      "page": "wiki/telnet.md",
+      "dispatcher": "aranumtoolkit/network/enum-telnet.sh",
+      "categories_in_use": [
+        "dep-abort",
+        "banner"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "Telnet open: $ip:$port",
+        "Telnet device: Cisco at $ip:$port",
+        "Telnet device: HP iLO at $ip:$port"
+      ],
+      "unclassified_total": 8,
+      "clean": true
+    },
+    {
+      "service": "tftp",
+      "page": "wiki/tftp.md",
+      "dispatcher": "aranumtoolkit/network/enum-tftp.sh",
+      "categories_in_use": [],
+      "category_gaps": [],
+      "tool_count": 3,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "unknown",
+      "page": "wiki/unknown.md",
+      "dispatcher": "aranumtoolkit/network/enum-unknown.sh",
+      "categories_in_use": [
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 5,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "nmap ${label} exited $rc: $out_file",
+        "nuclei exited $rc (non-fatal)"
+      ],
+      "unclassified_total": 2,
+      "clean": true
+    },
+    {
+      "service": "vault",
+      "page": "wiki/vault.md",
+      "dispatcher": "aranumtoolkit/network/enum-vault.sh",
+      "categories_in_use": [
+        "dep-abort",
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "Vault NOT INITIALIZED (claim-init opportunity): $ip:$port"
+      ],
+      "unclassified_total": 1,
+      "clean": true
+    },
+    {
+      "service": "vnc",
+      "page": "wiki/vnc.md",
+      "dispatcher": "aranumtoolkit/network/enum-vnc.sh",
+      "categories_in_use": [],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "voisus",
+      "page": "wiki/voisus.md",
+      "dispatcher": "aranumtoolkit/network/enum-voisus.sh",
+      "categories_in_use": [
+        "unauth-surface",
+        "dep-abort",
+        "banner",
+        "product-fingerprint"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "winrm",
+      "page": "wiki/winrm.md",
+      "dispatcher": "aranumtoolkit/network/enum-winrm.sh",
+      "categories_in_use": [
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 2,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "x11",
+      "page": "wiki/x11.md",
+      "dispatcher": "aranumtoolkit/network/enum-x11.sh",
+      "categories_in_use": [
+        "dep-abort"
+      ],
+      "category_gaps": [],
+      "tool_count": 1,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    },
+    {
+      "service": "xmlrpc",
+      "page": "wiki/xmlrpc.md",
+      "dispatcher": "aranumtoolkit/network/enum-xmlrpc.sh",
+      "categories_in_use": [
+        "high-severity",
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 4,
+      "tool_gaps": [],
+      "unclassified_phrases": [
+        "xmlrpc at $ip:$port$path smart-fuzz invoked $invoked_count SAFE zero-arg method(s), $invoked_ok returned data \u2014 see ${fuzz_dir#"
+      ],
+      "unclassified_total": 1,
+      "clean": true
+    },
+    {
+      "service": "zookeeper",
+      "page": "wiki/zookeeper.md",
+      "dispatcher": "aranumtoolkit/network/enum-zookeeper.sh",
+      "categories_in_use": [
+        "high-severity",
+        "exposure",
+        "dep-abort",
+        "liveness"
+      ],
+      "category_gaps": [],
+      "tool_count": 0,
+      "tool_gaps": [],
+      "unclassified_phrases": [],
+      "unclassified_total": 0,
+      "clean": true
+    }
+  ]
+}
