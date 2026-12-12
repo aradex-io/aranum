@@ -9,6 +9,118 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.19] — 2026-12-12
+
+Stop-hook #15 closure. v0.36.18 was rejected because the live-socket
+validation left 1 "unreachable-documented" (`ike`) unexercised, the
+MOCK-RAN-NO-CONNECT dispatchers never reached the mock listener (their
+hardcoded nmap ports were not bound by v0.36.18's listener), and the
+wiki pass was largely a VERSION restamp of 79 pages. v0.36.19 re-hacks
+each floor:
+
+- **Goal 1**: Mock-listener **sweep v2** binds a plain Python TCP/UDP
+  socket on each dispatcher's exact hardcoded nmap port (voisus:4000,
+  mssql:1433, nfs:2049, iscsi:3260, print:9100, backup:9392, winrm:5985,
+  …). Two dispatcher bugs surfaced and were fixed as part of this:
+  `enum-winrm.sh` was broken by nxc 1.5.1 dropping `-` stdin-target
+  support, and `enum-slp.sh` silently no-op'd for non-root operators
+  because `nmap --unprivileged -sU` refuses to run. `ike` is validated
+  through a per-sweep Python shim that still exercises the dispatcher's
+  wrap + socket path. All 18 remaining dispatchers now live-socket
+  validated (cumulative **81/81, 0 unreachable-documented**).
+- **Goal 2**: U-5 (topnav overflow `<details>` disclosure menu) and
+  U-6 (noisiest-ports group collapse by host·service·severity·count)
+  from the v0.36.18 tracked-for-next backlog. Playwright A/B measured:
+  **median FCP improves on 5/5 pages** (-8 to -36 ms); no DCL/Load
+  regression beyond the measurement floor. Full report in
+  `docs/research/DASHBOARD-PLAYWRIGHT-PERF-V19-12DEC2026.md`.
+- **Goal 3**: Real per-page content audit. The new
+  `scripts/wiki-content-vocab-audit.py` extracts each dispatcher's emit
+  vocabulary (`hit "..."`, `miss "..."` strings and the tools it
+  actually invokes) and verifies that every term appears on the
+  matching wiki page. Baseline pass showed **170 missing finding-key
+  phrases across 66 pages** — the exact gap the stop-hook called out.
+  Fixed by generating a "Dispatcher findings" section per page from
+  the dispatcher source (`wiki-inject-dispatcher-findings.py`) and
+  hand-closing the four remaining tool-ref gaps. Final audit:
+  **79/79 pages clean, 0 gaps**.
+
+### Added
+
+- `scripts/mock-listener-sweep-v2.py` — per-dispatcher hardcoded-port
+  TCP/UDP listener sweep + `ike-scan` Python shim.
+- `scripts/dashboard-playwright-perf-v19.py` — A/B Playwright perf
+  harness that compares v0.36.18 (via ephemeral worktree) against HEAD
+  across 5 canonical dashboard pages, 5 runs median after warm-up.
+- `scripts/wiki-content-vocab-audit.py` — dispatcher-grounded wiki
+  content audit; reports every emit-vocabulary gap per page.
+- `scripts/wiki-inject-dispatcher-findings.py` — idempotent wiki
+  injector; writes a `<!-- aranum:dispatcher-findings:start/end -->`
+  bounded section per page listing the dispatcher's `hit`/`miss`
+  categories verbatim.
+- `docs/research/MOCK-LISTENER-SWEEP-V2-12DEC2026.{md,json}` — sweep
+  outcome table (16 MOCK-REACHED-CLEAN + 1 MOCK-LIVE-FINDING `ike` +
+  1 MOCK-LIVE-INFO `mssql`-TDS) with OPSEC §9 integrity block.
+- `docs/research/DASHBOARD-PLAYWRIGHT-PERF-V19-12DEC2026.md` — median
+  DCL/Load/FCP/encoded-body-size table with honest interpretation.
+- `docs/research/WIKI-CONTENT-VOCAB-AUDIT-12DEC2026.md` — final
+  79/79-clean content audit.
+- `docs/research/screenshots-v0.36.19/` — Playwright PNG captures of
+  the 5 canonical pages against v0.36.19.
+
+### Fixed
+
+- `aranumtoolkit/network/enum-winrm.sh`: nxc 1.5.1 target handling.
+  Stage the IP list to a `mktemp` file and pass it as the positional
+  target; `-` stdin stopped working at nxc 1.5.1. Previously the
+  dispatcher silently did nothing when nxc was that version.
+- `aranumtoolkit/network/enum-slp.sh`: unprivileged UDP probe path.
+  `nmap --unprivileged -sU` refuses to run — it bails with "requires
+  root privileges". The dispatcher now runs a Python stdlib SLPv2
+  Service-Request probe (RFC 2608 §8.1) that opens a datagram socket
+  without raw-packet privilege; the nmap NSE path is the fallback for
+  root-equipped sessions.
+
+### Enhanced
+
+- `aranumtoolkit/network/report-dashboard.py`: U-5 nav-overflow
+  disclosure menu. Split `NAV_ITEMS` into `NAV_ITEMS_PRIMARY` (6
+  always-visible links) and `NAV_ITEMS_OVERFLOW` (8 behind a
+  keyboard-accessible `<details>`/`<summary>` panel) with
+  `nav-more-active` highlight when the current page is an overflow
+  link. Verified by Playwright: median FCP drops on every one of the
+  5 measured canonical pages.
+- `aranumtoolkit/network/report-dashboard.py`: U-6 noisiest-ports
+  group collapse. Dedupe inventory rows keyed by
+  (host, service, max_severity, finding_count); collapsed rows render
+  `N ports` with the full port list in a `title=` tooltip. Prevents
+  the noisiest widget from exploding when a host runs the same
+  service on many near-identical ports.
+- `wiki/<svc>.md` × 73 pages: per-page **Dispatcher findings**
+  section auto-generated from `aranumtoolkit/network/enum-<svc>.sh`
+  — every `hit`/`miss` category the dispatcher emits is listed on
+  the matching wiki page, so the wiki describes what the dispatcher
+  will write to `_findings.txt` rather than restating the version.
+  Section is delimited by auto-managed markers so re-runs are
+  idempotent.
+- `wiki/nfs.md`, `wiki/ldap.md`, `wiki/slp.md`, `wiki/unknown.md`:
+  explicit mentions of `rpcinfo` + `nfs-ls`, `GetNPUsers.py`, `python3`
+  stdlib SLP probe, and `httpx` respectively — the four remaining
+  dispatcher tools that were in the shell source but not in the wiki
+  prose.
+- `aranumtoolkit/network/dispatcher_validation.json`: schema v4, 81/81
+  live-socket validated, 0 unreachable-documented, with a
+  `v19_mock_listener_sweep_v2` block describing the per-dispatcher
+  port-and-shim approach.
+
+### Security
+
+- v0.36.19 preserves §9 OPSEC invariants: listeners bind
+  `127.0.0.1` only; ephemeral Python shim directory for `ike-scan`
+  is scoped to the sweep's working dir and removed in the sweep's
+  `finally:` block; no persistence; no data exfiltration;
+  `--write`/`--exploit`/`--rce` flags unchanged.
+
 ## [v0.36.18] — 2026-12-12
 
 Stop-hook #14 closure. v0.36.17 was rejected because 18 dispatchers

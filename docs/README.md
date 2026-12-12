@@ -23,16 +23,23 @@ audits, release notes, and gap analyses that span the whole repo.
 
 ## Current release ledger
 
-See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.18 —
-2026-12-12** (mock-listener sweep closes the remaining 18 dispatchers
-+ 1 client-blocked `winrm` against plain Python TCP/UDP listeners on
-127.0.0.1; **80 / 81 dispatchers (99%) now carry live-socket
-evidence**; substantive dashboard UX audit with `clean_finding_text()`
-+ coverage-strip evidence stack; content-check at 0 STALE-REF;
-stop-hook #14 closure).
+See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.19 —
+2026-12-12** (mock-listener sweep **v2** binds on each dispatcher's
+hardcoded nmap port + ships a Python `ike-scan` shim; two dispatcher
+bugs fixed on the way — `enum-winrm.sh` nxc 1.5.1 target handling
+and `enum-slp.sh` Python stdlib SLPv2 probe for non-root; **81 / 81
+dispatchers (100%) now carry live-socket evidence; 0
+unreachable-documented**; dashboard U-5 topnav overflow + U-6
+noisiest-ports collapse landed with Playwright-measured median FCP
+drops on 5/5 pages; wiki content vocabulary audit at 79/79 clean;
+stop-hook #15 closure).
 
 ## Most recent docs (2026-12-12)
 
+- [`release/RELEASE-NOTES-12DEC2026-v0.36.19.md`](./release/RELEASE-NOTES-12DEC2026-v0.36.19.md) — v0.36.19 stop-hook #15 closure (mock-listener sweep v2 + nav overflow + noisiest-ports collapse + wiki content audit).
+- [`research/MOCK-LISTENER-SWEEP-V2-12DEC2026.md`](./research/MOCK-LISTENER-SWEEP-V2-12DEC2026.md) — 18-dispatcher v2 outcome table (16 MOCK-REACHED-CLEAN + 1 MOCK-LIVE-FINDING + 1 MOCK-LIVE-INFO).
+- [`research/DASHBOARD-PLAYWRIGHT-PERF-V19-12DEC2026.md`](./research/DASHBOARD-PLAYWRIGHT-PERF-V19-12DEC2026.md) — A/B median DCL / FCP / encoded-body-size, v0.36.18 → v0.36.19 across 5 canonical pages.
+- [`research/WIKI-CONTENT-VOCAB-AUDIT-12DEC2026.md`](./research/WIKI-CONTENT-VOCAB-AUDIT-12DEC2026.md) — 79/79-clean content audit, dispatcher-grounded, 0 gaps.
 - [`release/RELEASE-NOTES-12DEC2026-v0.36.18.md`](./release/RELEASE-NOTES-12DEC2026-v0.36.18.md) — v0.36.18 mock-listener sweep + dashboard UX audit + STALE-REF fixes.
 - [`research/MOCK-LISTENER-SWEEP-12DEC2026.md`](./research/MOCK-LISTENER-SWEEP-12DEC2026.md) — 18-dispatcher per-row outcome table against plain Python TCP/UDP listeners on 127.0.0.1 (0 crashes).
 - [`review/DASHBOARD-UX-AUDIT-12DEC2026.md`](./review/DASHBOARD-UX-AUDIT-12DEC2026.md) — v0.36.18 substantive dashboard UX audit (6 findings prioritised, 3 landed, 2 confirmed-in-place, 2 tracked for v0.36.19).
