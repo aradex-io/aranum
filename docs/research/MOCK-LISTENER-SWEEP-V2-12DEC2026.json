@@ -1,0 +1,211 @@
+{
+  "rows": [
+    {
+      "dispatcher": "enum-voisus.sh",
+      "name": "voisus",
+      "proto": "tcp",
+      "port": 4000,
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-flexnet.sh",
+      "name": "flexnet",
+      "proto": "tcp",
+      "port": 27000,
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-ike.sh",
+      "name": "ike",
+      "proto": "udp",
+      "port": 34500,
+      "status": "MOCK-LIVE-FINDING",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [
+        "[+] IKE/IPsec VPN endpoint reachable: 127.0.0.1:34500"
+      ],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-storage.sh",
+      "name": "storage",
+      "proto": "tcp",
+      "port": 3260,
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 2,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-platform.sh",
+      "name": "platform",
+      "proto": "tcp",
+      "port": 18100,
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 8,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-mdns.sh",
+      "name": "mdns",
+      "proto": "udp",
+      "port": 15353,
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-ssdp.sh",
+      "name": "ssdp",
+      "proto": "udp",
+      "port": 19000,
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-slp.sh",
+      "name": "slp",
+      "proto": "udp",
+      "port": 14270,
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-rabbitmq.sh",
+      "name": "rabbitmq",
+      "proto": "tcp",
+      "port": 15672,
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-mssql.sh",
+      "name": "mssql",
+      "proto": "tcp",
+      "port": 1433,
+      "status": "MOCK-LIVE-INFO",
+      "rc": 0,
+      "socket_hits": 5,
+      "emits": [
+        "[i] TDS banner reached on 127.0.0.1:1433 \u2014 nmap fingerprint ms-sql-s"
+      ],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-oracle.sh",
+      "name": "oracle",
+      "proto": "tcp",
+      "port": 15210,
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-msrpc.sh",
+      "name": "msrpc",
+      "proto": "tcp",
+      "port": 13500,
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": "/srv/share/dev/aranum/aranumtoolkit/network/enum-msrpc.sh: line 60: [: 0\n0: integer expression expected"
+    },
+    {
+      "dispatcher": "enum-ajp.sh",
+      "name": "ajp",
+      "proto": "tcp",
+      "port": 18009,
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-nfs.sh",
+      "name": "nfs",
+      "proto": "tcp",
+      "port": 2049,
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-print.sh",
+      "name": "print",
+      "proto": "tcp",
+      "port": 9100,
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-backup.sh",
+      "name": "backup",
+      "proto": "tcp",
+      "port": 9392,
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 1,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-unknown.sh",
+      "name": "unknown",
+      "proto": "tcp",
+      "port": 19999,
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 4233,
+      "emits": [],
+      "stderr_tail": ""
+    },
+    {
+      "dispatcher": "enum-winrm.sh",
+      "name": "winrm",
+      "proto": "tcp",
+      "port": 5985,
+      "status": "MOCK-REACHED-CLEAN",
+      "rc": 0,
+      "socket_hits": 2,
+      "emits": [],
+      "stderr_tail": ""
+    }
+  ],
+  "tally": {
+    "MOCK-REACHED-CLEAN": 16,
+    "MOCK-LIVE-FINDING": 1,
+    "MOCK-LIVE-INFO": 1
+  }
+}
