@@ -771,6 +771,54 @@ class TestAuthInventorySynth(unittest.TestCase):
             self.assertIn(".chip-auth", css)
 
 
+class TestCrossPageSearchH2(unittest.TestCase):
+    """H-2 (DASHBOARD-UX-AUDIT-11DEC2026): data.json must carry a `findings[]`
+    array with sev/host/svc/title/line/page for every finding, and dashboard.js
+    must own a cross-page dropdown that reads it."""
+
+    def _run_dashboard(self, scan: Path, out: Path) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [PY, str(NET / "report-dashboard.py"), str(scan), "--output", str(out)],
+            capture_output=True, text=True, timeout=90)
+
+    def test_data_json_includes_findings_and_js_wires_dropdown(self):
+        with tempfile.TemporaryDirectory() as d:
+            scan = Path(d) / "scan"
+            host_dir = scan / "smb" / "10.0.0.5_port445"
+            host_dir.mkdir(parents=True)
+            (host_dir / "findings.txt").write_text(
+                "HIGH: SMBv1 ENABLED on 10.0.0.5:445\n"
+                "CRITICAL: anonymous pipe listing on 10.0.0.5\n")
+            out = Path(d) / "dash"
+            r = self._run_dashboard(scan, out)
+            self.assertEqual(r.returncode, 0, r.stderr)
+
+            # data.json carries findings[] with the expected row shape.
+            import json
+            data = json.loads((out / "data.json").read_text())
+            self.assertIn("findings", data)
+            self.assertIsInstance(data["findings"], list)
+            self.assertGreaterEqual(len(data["findings"]), 1)
+            row = data["findings"][0]
+            # Row shape — audit requires sev / host / svc / title / line / page.
+            for k in ("sev", "host", "svc", "title", "line", "page"):
+                self.assertIn(k, row, f"finding row missing key: {k}")
+
+            # dashboard.js carries the cross-page dropdown handler.
+            dash_js = (out / "assets" / "dashboard.js").read_text()
+            self.assertIn("search-dropdown", dash_js)
+            self.assertIn("MAX_RESULTS", dash_js)
+            self.assertIn("renderDropdown", dash_js)
+            # The dropdown renders from data.findings — the search is now
+            # cross-page, not just per-page row-hide.
+            self.assertIn("d.findings", dash_js)
+
+            # Dropdown CSS styles ship with the dashboard.
+            css = (out / "assets" / "dashboard.css").read_text()
+            self.assertIn(".search-dropdown", css)
+            self.assertIn(".sr-row", css)
+
+
 class TestKbCatalogLazyLoad(unittest.TestCase):
     """M-13 (DASHBOARD-UX-AUDIT-11DEC2026): per-row KB guidance panels are
     emitted as `<details data-kb-id="X">` stubs — bodies live in a single

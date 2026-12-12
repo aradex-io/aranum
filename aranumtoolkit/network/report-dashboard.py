@@ -2036,7 +2036,29 @@ def render_coverage(model: dict) -> str:
 
 # --------------------------------------------------------------- data.json
 def export_data_json(model: dict) -> str:
-    """Compact payload used for client-side search/jumping."""
+    """Compact payload used for client-side search/jumping.
+
+    H-2 (DASHBOARD-UX-AUDIT-11DEC2026): includes `findings[]` so the global
+    search can show cross-page hits in a dropdown. Previously only summary
+    rows (hosts, services, inbox titles) were exported — searching for a
+    string that appeared only in a finding line returned no matches."""
+    # H-2: compact per-finding rows. Severity + host + svc + title + line
+    # (truncated) + destination page is enough to resolve a match to a
+    # clickable result. `line` is capped so a pathological multi-KB finding
+    # doesn't bloat data.json.
+    findings_rows: list[dict] = []
+    for f in model.get("findings", []):
+        line = str(f.get("text") or "")
+        if len(line) > 240:
+            line = line[:237] + "…"
+        findings_rows.append({
+            "sev":   f.get("severity", "info"),
+            "host":  f.get("host", ""),
+            "svc":   f.get("service", ""),
+            "title": str(f.get("title") or "")[:160],
+            "line":  line,
+            "page":  target_page(f),
+        })
     payload = {
         "generated_at": model["generated_at"],
         "out_dir": model["out_dir"],
@@ -2046,6 +2068,7 @@ def export_data_json(model: dict) -> str:
             "n_services": len(model["summary"]["services"]),
             "n_ports": len(model["inventory"]),
         },
+        "findings": findings_rows,
         "inventory": [
             {
                 "host":     r["host"],
@@ -2340,6 +2363,27 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
 .chip-info     { background: color-mix(in srgb, var(--sev-info) 22%, transparent);     color: var(--sev-info);     border: 1px solid color-mix(in srgb, var(--sev-info) 40%, transparent); }
 .chip-warn     { background: color-mix(in srgb, var(--sev-high) 22%, transparent);     color: var(--sev-high);     border: 1px solid color-mix(in srgb, var(--sev-high) 40%, transparent); }
 .chip-auth     { background: color-mix(in srgb, #a371f7 22%, transparent);              color: #a371f7;              border: 1px solid color-mix(in srgb, #a371f7 40%, transparent); font-weight: 600; letter-spacing: 0.04em; }
+/* H-2 — cross-page search dropdown */
+.search-dropdown {
+  position: absolute; z-index: 60;
+  max-height: 60vh; overflow-y: auto;
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 4px 0; font-size: 0.9em;
+}
+.search-dropdown .sr-sec { padding: 4px 0; }
+.search-dropdown .sr-sec + .sr-sec { border-top: 1px solid var(--border-soft); }
+.search-dropdown .sr-h { padding: 4px 12px; font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.search-dropdown .sr-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 12px; text-decoration: none; color: var(--text);
+}
+.search-dropdown .sr-row:hover,
+.search-dropdown .sr-row:focus { background: var(--bg-elev-2); color: var(--text-strong); outline: none; }
+.search-dropdown .sr-kind { display: inline-block; min-width: 36px; font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.search-dropdown .sr-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 auto; }
+.search-dropdown .sr-meta { margin-left: auto; font-size: 0.8em; }
+.search-dropdown .sr-empty { padding: 10px 12px; color: var(--text-muted); }
 /* S3 — posture status chips + host x group matrix */
 .chip-st-fail { background: color-mix(in srgb, var(--sev-high) 22%, transparent); color: var(--sev-high); border: 1px solid color-mix(in srgb, var(--sev-high) 40%, transparent); }
 .chip-st-warn { background: color-mix(in srgb, var(--sev-medium) 22%, transparent); color: var(--sev-medium); border: 1px solid color-mix(in srgb, var(--sev-medium) 40%, transparent); }
@@ -2560,6 +2604,96 @@ JS_TEMPLATE = r"""
   const search = document.getElementById("globalsearch");
   const matchEl = document.getElementById("searchmatches");
   if (search) {
+    // H-2: cross-page search dropdown. Rendered lazily under the search box
+    // once typing starts; bounded to MAX_RESULTS so a short word on a big
+    // report doesn't drop 500 rows into the DOM.
+    const MAX_RESULTS = 15;
+    let dataCache = null;
+    const loadData = () =>
+      dataCache ? Promise.resolve(dataCache)
+                : fetch("data.json").then(r => r.json()).then(d => { dataCache = d; return d; }).catch(() => null);
+
+    let dropdown = null;
+    const ensureDropdown = () => {
+      if (dropdown) return dropdown;
+      dropdown = document.createElement("div");
+      dropdown.id = "search-dropdown";
+      dropdown.className = "search-dropdown";
+      dropdown.hidden = true;
+      // Live region so screen readers announce result-count changes; the
+      // body of the dropdown is a plain list that `focus → tab` reaches.
+      dropdown.setAttribute("role", "listbox");
+      dropdown.setAttribute("aria-label", "Cross-page search results");
+      document.body.appendChild(dropdown);
+      return dropdown;
+    };
+    const hideDropdown = () => {
+      if (dropdown) { dropdown.hidden = true; dropdown.innerHTML = ""; }
+    };
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+      ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const positionDropdown = () => {
+      if (!dropdown) return;
+      const r = search.getBoundingClientRect();
+      dropdown.style.left = (r.left + window.scrollX) + "px";
+      dropdown.style.top = (r.bottom + window.scrollY + 4) + "px";
+      dropdown.style.width = Math.max(r.width, 420) + "px";
+    };
+    const renderDropdown = async q => {
+      const body = q.toLowerCase();
+      const d = await loadData();
+      if (!d) { hideDropdown(); return; }
+      const sections = [];
+      // Hosts (ip substring).
+      const hosts = (d.hosts || []).filter(h => (h.ip || "").toLowerCase().includes(body)).slice(0, 4);
+      // Services (name substring).
+      const svcs = (d.services || []).filter(s => (s.name || "").toLowerCase().includes(body)).slice(0, 4);
+      // Findings (title || line || host || svc).
+      const matches = (d.findings || []).filter(f => {
+        return (f.title || "").toLowerCase().includes(body)
+            || (f.line || "").toLowerCase().includes(body)
+            || (f.host || "").toLowerCase().includes(body)
+            || (f.svc  || "").toLowerCase().includes(body);
+      }).slice(0, MAX_RESULTS);
+      if (hosts.length === 0 && svcs.length === 0 && matches.length === 0) {
+        ensureDropdown().innerHTML = '<div class="sr-empty">no cross-page matches for <code>' + esc(q) + '</code></div>';
+        positionDropdown(); dropdown.hidden = false; return;
+      }
+      if (hosts.length) {
+        const rows = hosts.map(h =>
+          '<a class="sr-row" href="' + esc(h.page) + '" role="option">'
+          + '<span class="sr-kind">host</span>'
+          + '<code class="mono">' + esc(h.ip) + '</code>'
+          + '<span class="sr-meta muted">' + h.findings + ' findings · ' + esc(h.max_severity || "") + '</span>'
+          + '</a>').join("");
+        sections.push('<div class="sr-sec"><div class="sr-h">Hosts</div>' + rows + '</div>');
+      }
+      if (svcs.length) {
+        const rows = svcs.map(s =>
+          '<a class="sr-row" href="' + esc(s.page) + '" role="option">'
+          + '<span class="sr-kind">svc</span>'
+          + '<code class="mono">' + esc(s.name) + '</code>'
+          + '<span class="sr-meta muted">' + s.findings + ' findings · ' + esc(s.max_severity || "") + '</span>'
+          + '</a>').join("");
+        sections.push('<div class="sr-sec"><div class="sr-h">Services</div>' + rows + '</div>');
+      }
+      if (matches.length) {
+        const rows = matches.map(f =>
+          '<a class="sr-row" href="' + esc(f.page) + '" role="option">'
+          + '<span class="chip chip-' + esc((f.sev || "info").toLowerCase()) + '" data-severity="' + esc((f.sev || "info").toLowerCase()) + '">' + esc((f.sev || "info").toUpperCase()) + '</span>'
+          + '<code class="mono">' + esc(f.host || "") + (f.svc ? ' · ' + esc(f.svc) : "") + '</code>'
+          + '<span class="sr-title">' + esc(f.title || f.line || "") + '</span>'
+          + '</a>').join("");
+        const totalFinds = (d.findings || []).filter(f =>
+          (f.title || "").toLowerCase().includes(body) || (f.line || "").toLowerCase().includes(body)
+          || (f.host || "").toLowerCase().includes(body) || (f.svc || "").toLowerCase().includes(body)).length;
+        const extra = totalFinds > matches.length ? ' <span class="muted">(+' + (totalFinds - matches.length) + ' more)</span>' : '';
+        sections.push('<div class="sr-sec"><div class="sr-h">Findings' + extra + '</div>' + rows + '</div>');
+      }
+      ensureDropdown().innerHTML = sections.join("");
+      positionDropdown(); dropdown.hidden = false;
+    };
+
     const applyFilter = () => {
       const q = search.value.trim().toLowerCase();
       let total = 0, matched = 0;
@@ -2578,16 +2712,31 @@ JS_TEMPLATE = r"""
         else if (total === 0) matchEl.textContent = "";
         else matchEl.textContent = `${matched} / ${total}`;
       }
+      // H-2: cross-page dropdown — only fire on >= 3 chars to keep single-key
+      // typing fast and to skip the `>host` / `>svc` quick-jump prefix.
+      if (q.length >= 3 && !q.startsWith(">")) { renderDropdown(q); }
+      else { hideDropdown(); }
     };
     search.addEventListener("input", applyFilter);
+    search.addEventListener("focus", () => {
+      const q = search.value.trim();
+      if (q.length >= 3 && !q.startsWith(">")) renderDropdown(q.toLowerCase());
+    });
+    // Blur hides the dropdown AFTER any click on it resolves (mousedown on a
+    // result would otherwise trigger blur first and cancel the navigation).
+    search.addEventListener("blur", () => { setTimeout(hideDropdown, 120); });
+    window.addEventListener("resize", positionDropdown);
+    window.addEventListener("scroll", positionDropdown, true);
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && dropdown && !dropdown.hidden) {
+        hideDropdown();
+        search.blur();
+      }
+    });
 
     // Quick-jump: pressing Enter when search starts with `>` jumps to a page.
     // > host 10.0.0.5  → host_10-0-0-5.html (best match from data.json)
     // > svc smb        → service_smb.html
-    let dataCache = null;
-    const loadData = () =>
-      dataCache ? Promise.resolve(dataCache)
-                : fetch("data.json").then(r => r.json()).then(d => { dataCache = d; return d; }).catch(() => null);
     search.addEventListener("keydown", async e => {
       if (e.key !== "Enter") return;
       const q = search.value.trim();
