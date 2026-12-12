@@ -9,6 +9,9 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+### Enhanced
+- `network/enum-ajp.sh`: emit a `[i]` info line when nmap confirms `ajp13` on the port even if the `ajp-methods` / `ajp-auth` scripts cannot complete a usable exchange. A stock Tomcat 9 AJP connector refuses the parseable OPTIONS-shape the scripts expect, so the dispatcher used to drop a reached-but-unexploitable service with only a `[-] miss` line. Operators need to know the port responded as AJP13 even when no finding scored. Refs: CHANGELOG [Unreleased] / network, live-sweep rev4 report 11DEC2026 §1.
+
 ### Added
 - `docs/research/LIVE-SWEEP-REV4-11DEC2026-report.md`: rev4 live-sweep campaign report — 20 dispatchers exercised against disposable `docker` containers on `127.0.0.1`, eight `LIVE-CONTAINER` rows (0 → 8 vs rev3), including rev3's two scoring-regression closers (`artifact` via Server-header fallback `61548c5`, `jmx` via `/metrics` HTTP cross-check `4241281`) and six new first-live-test rows (`irc`, `mongo`, `redis`, `memcached`, `mysql`, `elastic`). Documents the dual-pass scoring contract introduced in the rev4 driver (pass1 = `^(hit|err|crit):` in `.txt`, pass2 = `^\[(\+|!|!!)\]` in ANSI-stripped `_dispatcher.stdout`) and five open rev5-driver gaps (probed-no-hit sub-status, `--doctor` host-dep preflight, host-port conflict handling, `lscr.io` fallback, Geth `--http` dev-mode `setup_cmd`).
 

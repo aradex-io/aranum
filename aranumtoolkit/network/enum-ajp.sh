@@ -46,6 +46,13 @@ while read -r target; do
     if grep -qE '^\| ajp-(headers|methods|auth|brute):' "$OUT/$ip/ajp_${port}.txt" 2>/dev/null; then
         has_script_result=1
     fi
+    # Reached-but-unexploitable info marker. Even if ajp-methods / ajp-auth
+    # cannot parse the connector, nmap confirming ajp13 on the port is itself
+    # worth surfacing — operators need to know the service responded, not
+    # just that we found no finding to flag.
+    if [ "$is_ajp" = 1 ]; then
+        printf "[i] port %s/tcp confirmed open — AJP13 (nmap fingerprint) on %s:%s\n" "$port" "$ip" "$port"
+    fi
     if [ "$is_ajp" = 0 ] || [ "$has_script_result" = 0 ]; then
         miss "AJP not confirmed at $ip:$port (nmap did not fingerprint as ajp13 and no ajp-* script returned data)"
         throttle_sleep
