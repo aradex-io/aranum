@@ -9,6 +9,14 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.4] — 2026-12-11
+
+### Fixed
+- `network/enum-snmp.sh`: the rev5 open-gap patch (v0.36.3) matched accepted-community lines on `^\[`, but `onesixtyone` actually emits `<ip> [<community>] <sysDescr>` (IP first, bracketed community second). Under the wrong regex the dispatcher kept parking accepted communities silently in `onesixtyone.txt` — the exact silent-by-design behaviour the rev5 patch was meant to close. Regex is now `^([0-9]{1,3}\.){3}[0-9]{1,3} \[[^]]+\]` and `accept_ip` reads from `$1`. Live-validated against `polinux/snmpd` on `127.0.0.1:161` with the default `public` community: `[i] onesixtyone: 1 community-string response(s) seen` + `[+] SNMP accepted community 'public' on 127.0.0.1:161 — default/common string, info-disclosure`. See `docs/research/LIVE-SWEEP-REV6-11DEC2026-report.md`. Refs: rev5 open gap §2 (redo), rev6 §SNMP.
+
+### Enhanced
+- `network/report-dashboard.py`: `evidence_path` cells can now be clickable links via a new `--evidence-base URL` CLI arg (DASHBOARD-UX-AUDIT-11DEC2026 M-14 — moves from "half-open" to "landed"). Default behaviour (no base) is identical to v0.36.3: a plain `<code class="mono small">…</code>` cell. With a base configured, each render site wraps its evidence path in `<a href="<base>/<path>" class="mono small evidence-link" rel="noopener">`, letting operators one-click open the raw artifact. New `render_evidence_cell(evidence_path)` helper centralizes the behaviour; the previous five call sites (`render_severity_detail:1332`, `:1541`, host-detail/service-detail/severity-group table rows at `:1680`, `:1905`) now dispatch through it. Base is set once at startup via `set_evidence_base(args.evidence_base)` and is `rstrip`-normalized so trailing slashes don't produce double-slash URLs; leading slashes on evidence paths are stripped at join time. HTML + href are both escaped to keep XSS-safe. Six new `TestEvidenceBaseM14` regression cases cover: default plain render, base-wraps-anchor, empty-path, rstrip, absolute-path, XSS-escape. Refs: DASHBOARD-UX-AUDIT-11DEC2026 M-14.
+
 ## [v0.36.3] — 2026-12-11
 
 ### Enhanced

@@ -311,3 +311,15 @@ Unchanged from §6: **M-15** (virtualized inbox), **M-16** (real ATT&CK rollup p
 ### Summary — 11DEC2026 third pass
 
 Of the original 24 findings, **19 are now LANDED** (prior 13 + H-2 + H-3 + H-5 + M-13 + L-20 + L-22) — leaving **4 explicit "Later" scope deferrals** (M-15, M-16, M-18, H-8 full) and **1 half-open** (M-14 clickable evidence paths, which needs a `--evidence-base` CLI flag). The parent/children sprint is effectively closed; the next pass is either (a) M-14 plumbing or (b) a new audit against the v0.36.3 generator.
+
+---
+
+## 8. Status after v0.36.4 — 2026-12-11 (fourth pass)
+
+| ID | Landed as | Note |
+|---|---|---|
+| M-14 | commit landed in v0.36.4 | `report-dashboard.py` gains `--evidence-base URL` CLI arg; new `render_evidence_cell(evidence_path)` helper wraps every `evidence_path` render site in `<a href="<base>/<path>" class="mono small evidence-link" rel="noopener">`. Default (no base) is identical to v0.36.3 plain-`<code>` output, so untouched runs are byte-stable. 6 new `TestEvidenceBaseM14` cases cover default / base / empty / trailing-slash / absolute-path / XSS-escape. |
+
+### Audit tally after v0.36.4
+
+Of the original 24 findings, **20 are now LANDED** (prior 19 + M-14) — leaving **4 explicit "Later" scope deferrals** (M-15 virtualized inbox, M-16 ATT&CK rollup, M-18 print stylesheet, H-8 full path tooltip). The audit effectively closes at 20/24; the remaining 4 are scope-bounded and tracked in the backlog, not in this document.
