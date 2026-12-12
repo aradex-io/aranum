@@ -54,7 +54,16 @@ a lab exists) before merge.
 - **Findings:** CORBA Naming Service enumeration (unauth leak); JacORB /
   OmniORB version from error reply; TLS 684 cert.
 
-### A.3 — `enum-backup-engine.sh` — unified backup-agent dispatcher
+### A.3 — `enum-backup.sh` (extended) — unified backup-agent dispatcher
+
+> **Naming note:** this plan originally proposed the name
+> `enum-backup-engine.sh`. During implementation the three new vendor
+> families (Bacula, BackupExec, NDMP) were added as additional branches
+> inside the pre-existing `network/enum-backup.sh` rather than as a new
+> file. The CHANGELOG entry (v0.36.0, "Enhanced — `network/enum-backup.sh`
+> + `network/nmap-parse.py`") and the shipped file reflect that; this
+> plan section's heading uses the as-shipped name.
+
 
 Four vendor families in one dispatcher (family is detected from the
 listening-port set, then the right probe runs):
