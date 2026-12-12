@@ -96,10 +96,20 @@ class TestDashboardKB(unittest.TestCase):
         self.assertIn("nuclei timed out", idx)
 
     def test_categories_page_and_copy_buttons(self):
+        """Categories + AD pages still expose KB guidance panels, and the KB
+        catalog ships them with copy buttons. M-13 moved the body (and its
+        data-copy buttons) out of the per-page HTML into assets/kb.js, so the
+        page carries data-kb-id stubs and the catalog carries data-copy."""
         cats = self._read("categories.html")
-        self.assertIn("data-copy", cats)  # KB guidance exposes copy buttons
-        # The AD page's guidance expander also carries a copy button.
-        self.assertIn("data-copy", self._read("ad.html"))
+        # KB guidance still renders as <details class="kb-guide"> stubs.
+        self.assertIn('class="kb-guide"', cats)
+        self.assertIn("data-kb-id=", cats)
+        ad = self._read("ad.html")
+        self.assertIn('class="kb-guide"', ad)
+        self.assertIn("data-kb-id=", ad)
+        # Copy buttons live in the catalog, which is loaded on first expand.
+        kb_js = (self.out / "assets" / "kb.js").read_text()
+        self.assertIn("data-copy", kb_js)
 
 
 if __name__ == "__main__":

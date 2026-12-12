@@ -771,5 +771,89 @@ class TestAuthInventorySynth(unittest.TestCase):
             self.assertIn(".chip-auth", css)
 
 
+class TestKbCatalogLazyLoad(unittest.TestCase):
+    """M-13 (DASHBOARD-UX-AUDIT-11DEC2026): per-row KB guidance panels are
+    emitted as `<details data-kb-id="X">` stubs — bodies live in a single
+    `assets/kb.js` catalog and are lazy-loaded on first expand. Verifies the
+    catalog ships, the stubs reference it, and a page that contains a KB-id
+    finding does NOT inline the full body in the HTML."""
+
+    def _run_dashboard(self, scan: Path, out: Path) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [PY, str(NET / "report-dashboard.py"), str(scan), "--output", str(out)],
+            capture_output=True, text=True, timeout=90)
+
+    def test_kb_catalog_shipped_as_separate_asset(self):
+        """assets/kb.js is emitted alongside dashboard.js, carries the
+        window.ARANUM_KB assignment, is non-empty, loads BEFORE dashboard.js
+        in every page template, and the lazy-expand handler is wired up."""
+        with tempfile.TemporaryDirectory() as d:
+            scan = Path(d) / "scan"
+            # Minimal tree — the catalog ships regardless of findings, since
+            # it's derived from finding-kb.json, not from the scan.
+            (scan / "smb" / "10.0.0.5_port445").mkdir(parents=True)
+            (scan / "smb" / "10.0.0.5_port445" / "findings.txt").write_text(
+                "HIGH: SMBv1 ENABLED on 10.0.0.5:445\n")
+            out = Path(d) / "dash"
+            r = self._run_dashboard(scan, out)
+            self.assertEqual(r.returncode, 0, r.stderr)
+
+            # kb.js is emitted and carries the catalog assignment.
+            kb_js_path = out / "assets" / "kb.js"
+            self.assertTrue(kb_js_path.is_file(), "assets/kb.js was not written")
+            kb_js = kb_js_path.read_text()
+            self.assertIn("window.ARANUM_KB", kb_js)
+            # Catalog is non-empty (finding-kb.json has dozens of classes).
+            self.assertRegex(kb_js, r'"[A-Z][A-Z0-9_-]+":\s*\{"title"')
+            # Catalog payload must have some bodies with KB-formatting classes.
+            self.assertIn('kb-block', kb_js)
+
+            # The page template loads kb.js BEFORE dashboard.js so the handler
+            # can look up catalog entries on first toggle.
+            index = (out / "index.html").read_text()
+            kb_pos = index.find('src="assets/kb.js"')
+            dash_pos = index.find('src="assets/dashboard.js"')
+            self.assertGreaterEqual(kb_pos, 0, "kb.js script tag missing from index")
+            self.assertGreaterEqual(dash_pos, 0, "dashboard.js script tag missing from index")
+            self.assertLess(kb_pos, dash_pos, "kb.js must load before dashboard.js")
+
+            # The lazy-expand handler is in dashboard.js.
+            dash_js = (out / "assets" / "dashboard.js").read_text()
+            self.assertIn("details.kb-guide[data-kb-id]", dash_js)
+            self.assertIn("window.ARANUM_KB", dash_js)
+
+    def test_kb_guidance_html_emits_stub_when_kb_id_present(self):
+        """kb_guidance_html(f) must emit a <details data-kb-id="…"> placeholder
+        (not the inline body) when the finding carries a known kb_id."""
+        # Import the generator module directly so we can unit-test the
+        # rendering function without a full scan tree.
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "report_dashboard_mod", NET / "report-dashboard.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        # Pick any kb_id from the loaded KB. finding-kb.json always ships one.
+        kb_ids = list((mod._FINDING_KB.get("classes") or {}).keys())
+        self.assertTrue(kb_ids, "no KB classes loaded — finding-kb.json empty?")
+        kb_id = kb_ids[0]
+
+        finding = {
+            "kb_id": kb_id,
+            "kb_match": "rule",
+            "severity": "high",
+            "title": "test finding",
+            "text": "test",
+        }
+        html = mod.kb_guidance_html(finding)
+        self.assertIn('class="kb-guide"', html)
+        self.assertIn(f'data-kb-id="{kb_id}"', html)
+        # Stub body has NO inline `.kb-why` / `.kb-block` content — those live
+        # in kb.js and are injected on expand.
+        self.assertNotIn('class="kb-why"', html)
+        self.assertNotIn('class="kb-block"', html)
+        self.assertIn('Loading', html)
+
+
 if __name__ == "__main__":
     unittest.main()

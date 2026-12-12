@@ -965,6 +965,7 @@ def render_page(title: str, body: str, active: str, breadcrumbs: list[tuple[str,
 <footer class="footer">
   <span>aranum <code>{_dashboard_version()}</code> · report-dashboard · generated <code>{_generated_at()}</code></span>
 </footer>
+<script src="assets/kb.js"></script>
 <script src="assets/dashboard.js"></script>
 </body>
 </html>
@@ -2755,6 +2756,31 @@ JS_TEMPLATE = r"""
       }, 1600);
     }
   });
+
+  // ---- M-13: lazy-load KB-guide bodies from window.ARANUM_KB (assets/kb.js) ----
+  // Per-finding markup is just <details data-kb-id="X"><summary/><div.kb-body/></details>;
+  // body is populated on first `open` of the <details>, so pages with repeated KB
+  // classes ship a per-row stub (~80 chars) instead of the full body (~1-2 KB).
+  document.querySelectorAll("details.kb-guide[data-kb-id]").forEach(d => {
+    d.addEventListener("toggle", () => {
+      if (!d.open) return;
+      const body = d.querySelector(".kb-body");
+      if (!body || body.dataset.loaded === "1") return;
+      const id = d.getAttribute("data-kb-id") || "";
+      const kb = (window.ARANUM_KB || {})[id];
+      if (kb && typeof kb.body === "string") {
+        body.innerHTML = kb.body;
+      } else {
+        // Catalog missing the id (page generated after KB JSON changed) — never
+        // leave the panel as "Loading…"; say what happened, loudly enough to
+        // read, so the operator knows to regenerate.
+        body.innerHTML = '<p class="kb-why">Guidance unavailable (kb-id <code>' +
+          id.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])) +
+          '</code> not in kb.js — regenerate the dashboard).</p>';
+      }
+      body.dataset.loaded = "1";
+    });
+  });
 })();
 """
 
@@ -2829,12 +2855,13 @@ def _kb_cmd_row(label: str, cmd: str) -> str:
             f'title="Copy">⧉</button></div></div>')
 
 
-def kb_guidance_html(f: dict) -> str:
-    """Collapsible 'How to test / How to fix' guidance for one finding, drawn
-    from its KB class. Empty string when there is no KB class for the finding."""
-    cls = _kb_class(f)
-    if not cls:
-        return ""
+def _kb_body_html(cls: dict) -> str:
+    """Render the inner KB-guide body (tests + fixes + refs) for one KB class.
+
+    Shared between `kb_guidance_html` (inline fallback) and the per-id dict
+    emitted to `assets/kb.js` (M-13 — lazy-load path that lets per-row
+    markup drop from 800-1500 chars to ~80 chars + a data-kb-id attribute).
+    """
     parts: list[str] = []
     if cls.get("why"):
         parts.append(f'<p class="kb-why">{e(str(cls["why"]))}</p>')
@@ -2858,9 +2885,62 @@ def kb_guidance_html(f: dict) -> str:
         links = " · ".join(f'<a href="{e(r)}" target="_blank" rel="noopener">{e(_short_ref(r))}</a>'
                            for r in refs)
         parts.append(f'<div class="kb-refs">References: {links}</div>')
+    return "".join(parts)
+
+
+def kb_guidance_html(f: dict) -> str:
+    """Collapsible 'How to test / How to fix' guidance for one finding, drawn
+    from its KB class. Empty string when there is no KB class for the finding.
+
+    M-13: emit a lazy-expand placeholder when the finding has a kb_id — the
+    body is served from `assets/kb.js` on first click. Legacy inline body
+    stays as the fallback when no kb_id (rule-level info-card use case)."""
+    cls = _kb_class(f)
+    if not cls:
+        return ""
     title = e(str(cls.get("title", "guidance")))
+    kb_id = str(f.get("kb_id") or "").strip()
+    if kb_id:
+        # Placeholder — body lives in window.ARANUM_KB[kb_id] in assets/kb.js.
+        # The lazy-expand handler in dashboard.js populates on first `open`.
+        return (f'<details class="kb-guide" data-kb-id="{e(kb_id)}">'
+                f'<summary>Test &amp; remediation — {title}</summary>'
+                f'<div class="kb-body"><span class="muted">Loading…</span></div></details>')
+    # No kb_id → inline fallback (keeps info-card and rule-level use cases working).
+    body = _kb_body_html(cls)
     return (f'<details class="kb-guide"><summary>Test &amp; remediation — {title}</summary>'
-            f'<div class="kb-body">{"".join(parts)}</div></details>')
+            f'<div class="kb-body">{body}</div></details>')
+
+
+def _build_kb_catalog() -> dict[str, dict[str, str]]:
+    """M-13: per-kb_id {title, body_html} map, serialized to assets/kb.js.
+
+    Every KB class from finding-kb.json is emitted — generation cost is
+    constant (dozens of entries), and shipping the full catalog once is
+    cheaper than inlining the per-id body N times across dozens of pages.
+    """
+    catalog: dict[str, dict[str, str]] = {}
+    for kb_id, cls in (_FINDING_KB.get("classes") or {}).items():
+        if not isinstance(cls, dict):
+            continue
+        catalog[str(kb_id)] = {
+            "title": str(cls.get("title", "guidance")),
+            "body": _kb_body_html(cls),
+        }
+    return catalog
+
+
+def _render_kb_catalog_js() -> str:
+    """Serialize the KB catalog to a `window.ARANUM_KB = {...}` script body.
+
+    Uses json.dumps so embedded `</script>` sequences in KB bodies are
+    escaped — any closing tag in a hint or shell snippet would otherwise
+    terminate the script tag early."""
+    import json
+    payload = json.dumps(_build_kb_catalog(), ensure_ascii=False, separators=(",", ":"))
+    # </script> inside a JS string literal would end the inline script; neutralize.
+    payload = payload.replace("</", "<\\/")
+    return f"window.ARANUM_KB = {payload};\n"
 
 
 # AD attack-path families: rule_id substring -> family. First match wins.
@@ -3552,6 +3632,12 @@ def main() -> int:
         js_path = assets_dir / "dashboard.js"
         if not js_path.is_file():
             js_path.write_text(JS_TEMPLATE, encoding="utf-8")
+        # M-13: KB catalog — parent-index pages don't reference kb_id bodies,
+        # but child pages they link do. Writing it here keeps the parent dir
+        # self-contained when the shared assets/ get copied around.
+        kb_path = assets_dir / "kb.js"
+        if not kb_path.is_file():
+            kb_path.write_text(_render_kb_catalog_js(), encoding="utf-8")
         campaign_title = parent_dir.parent.name or "campaign"
         html_out = render_parent_index(sources, campaign_title=campaign_title)
         # --output may override the default location so callers can generate a
@@ -3653,6 +3739,7 @@ def main() -> int:
     # Assets + data
     (out / "assets" / "dashboard.css").write_text(CSS_TEMPLATE, encoding="utf-8")
     (out / "assets" / "dashboard.js").write_text(JS_TEMPLATE, encoding="utf-8")
+    (out / "assets" / "kb.js").write_text(_render_kb_catalog_js(), encoding="utf-8")
     (out / "data.json").write_text(export_data_json(model), encoding="utf-8")
 
     # Summary to stdout

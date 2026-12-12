@@ -95,7 +95,13 @@ class TestDashboardPosture(unittest.TestCase):
         smb = re.search(r"WIN-SMB-SRVSIGN</code></td>.*?</tr>", checks, re.S).group(0)
         self.assertIn("chip-st-fail", smb)
         self.assertIn("RequireSecuritySignature=0", smb)
-        self.assertIn("data-copy", smb)                     # KB test/fix commands
+        # M-13: KB test/fix command rows live in assets/kb.js, loaded on
+        # expand. The row exposes a data-kb-id stub; the catalog carries the
+        # data-copy buttons for the KB class the row references.
+        self.assertIn('data-kb-id="WIN-SMB-SRVSIGN"', smb)
+        kb_js = (self.out / "assets" / "kb.js").read_text()
+        self.assertIn("data-copy", kb_js)
+        self.assertIn("WIN-SMB-SRVSIGN", kb_js)
         self.assertNotIn("AD-PWPOL-MINLEN", page)           # domain checks live on the AD page
 
     def test_host_page_posture_card(self):
