@@ -1,8 +1,8 @@
 # All-informational content check — 2026-12-11
 
-**UTC timestamp**: `2026-12-12T03:46:16+00:00`  
-**Current version** (from `VERSION`): `0.36.11`  
-**Pages graded**: 112
+**UTC timestamp**: `2026-12-12T07:10:58+00:00`  
+**Current version** (from `VERSION`): `0.36.17`  
+**Pages graded**: 119
 
 ## Scope
 
@@ -30,19 +30,34 @@ Goes beyond the wiki + renderer wiring already in
 
 | Status | Count |
 |---|---|
-| `CURRENT` | 112 |
-| **total** | **112** |
+| `CURRENT` | 113 |
+| `STALE-REF` | 6 |
+| **total** | **119** |
 
-All pages `CURRENT`. Goal 3 content-check closed.
+## Pages needing attention
+
+| Page | Status | Detail |
+|---|---|---|
+| `README.md` | `STALE-REF` | `v2-sweep.py` |
+| `CHANGELOG.md` | `STALE-REF` | `server.py`; `server.py`; `server.py`; `enum-X.sh`; `enum-X.sh` |
+| `docs/release/RELEASE-NOTES-11DEC2026-v0.36.12.md` | `STALE-REF` | `enum-X.sh`; `enum-X.sh` |
+| `docs/release/RELEASE-NOTES-11DEC2026-v0.36.13.md` | `STALE-REF` | `enum-X.sh`; `enum-linux.sh`; `enum-fast.sh` |
+| `docs/release/RELEASE-NOTES-11DEC2026-v0.36.14.md` | `STALE-REF` | `server.py`; `enum-X.sh`; `enum-X.sh`; `enum-X.sh` |
+| `docs/release/RELEASE-NOTES-11DEC2026-v0.36.15.md` | `STALE-REF` | `fixture-server.py` |
 
 ## Per-page detail
 
 | Page | Status | Version OK |
 |---|---|---|
-| `README.md` | `CURRENT` | yes |
-| `CHANGELOG.md` | `CURRENT` | yes |
+| `README.md` | `STALE-REF` | yes |
+| `CHANGELOG.md` | `STALE-REF` | yes |
 | `docs/release/RELEASE-NOTES-11DEC2026-v0.36.1.md` | `CURRENT` | yes |
 | `docs/release/RELEASE-NOTES-11DEC2026-v0.36.10.md` | `CURRENT` | yes |
+| `docs/release/RELEASE-NOTES-11DEC2026-v0.36.11.md` | `CURRENT` | yes |
+| `docs/release/RELEASE-NOTES-11DEC2026-v0.36.12.md` | `STALE-REF` | yes |
+| `docs/release/RELEASE-NOTES-11DEC2026-v0.36.13.md` | `STALE-REF` | yes |
+| `docs/release/RELEASE-NOTES-11DEC2026-v0.36.14.md` | `STALE-REF` | yes |
+| `docs/release/RELEASE-NOTES-11DEC2026-v0.36.15.md` | `STALE-REF` | yes |
 | `docs/release/RELEASE-NOTES-11DEC2026-v0.36.2.md` | `CURRENT` | yes |
 | `docs/release/RELEASE-NOTES-11DEC2026-v0.36.3.md` | `CURRENT` | yes |
 | `docs/release/RELEASE-NOTES-11DEC2026-v0.36.4.md` | `CURRENT` | yes |
@@ -51,6 +66,8 @@ All pages `CURRENT`. Goal 3 content-check closed.
 | `docs/release/RELEASE-NOTES-11DEC2026-v0.36.7.md` | `CURRENT` | yes |
 | `docs/release/RELEASE-NOTES-11DEC2026-v0.36.8.md` | `CURRENT` | yes |
 | `docs/release/RELEASE-NOTES-11DEC2026-v0.36.9.md` | `CURRENT` | yes |
+| `docs/release/RELEASE-NOTES-12DEC2026-v0.36.16.md` | `CURRENT` | yes |
+| `docs/release/RELEASE-NOTES-12DEC2026-v0.36.17.md` | `CURRENT` | yes |
 | `dashboard(fixture=all-services.xml)/ad.html` | `CURRENT` | yes |
 | `dashboard(fixture=all-services.xml)/attack.html` | `CURRENT` | yes |
 | `dashboard(fixture=all-services.xml)/categories.html` | `CURRENT` | yes |

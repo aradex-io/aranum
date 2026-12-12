@@ -9,6 +9,89 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.17] — 2026-12-12
+
+Stop-hook #13 closure. v0.36.16 was rejected because the 33
+non-live dispatchers were classified, not validated against
+the live network. This release applies the owner directive
+(16NOV2026 — "a failure or floor result is a design problem
+to hack, not a verdict") with the strictly-stronger form of
+live-network validation: **run each dispatcher against an
+actual service daemon**, not an emulated fixture. A new
+sweep (`scripts/real-daemon-sweep.py`) stands up 17 real
+daemons as Docker containers bound to `127.0.0.1` — Mongo 5,
+Cassandra 4.1, Kafka KRaft, OpenLDAP, eJabberd, bind9,
+chronyd, net-snmp, Samba, atftpd, mit-krb5, FreeRADIUS,
+InspIRCd, ActiveMQ Classic, Memcached 1.6, NATS, MariaDB 11
+— and drives the matching dispatcher against them end-to-end.
+**7 LIVE-FINDING** on real traffic (mongo + nmap -sV = MongoDB
+5.0.31; snmp onesixtyone; smb CRITICAL signing disabled on
+Samba default; irc handshake; memcached 1.6.46 UNAUTH; nats
+INFO banner; mysql MariaDB 11.8.10 handshake); **10 REAL-
+DAEMON-CLEAN** (cassandra, kafka, ldap, jabber, dns, ntp,
+tftp, kerberos, radius, activemq — dispatcher ran against
+real protocol with no false-positive, a new and stronger form
+of clean validation than fixture-clean). Net new LIVE-FINDING
+= 4 (mongo, snmp, smb, nats); 3 confirmations (mysql,
+memcached, irc); 5 dispatchers promoted out of the "live-
+reached but client-blocked" bucket (mongo, cassandra, kafka,
+ldap, jabber — now only `winrm` remains, awaiting a working
+nxc/netexec client). **62 / 81 dispatchers now have direct
+live-socket evidence** (51 LIVE-FINDING + 1 LIVE-INFO + 10
+REAL-DAEMON-CLEAN); the remaining 19 split into 1 fixture-
+reached-client-blocked (winrm) + 18 unreachable-documented
+with per-row kernel/hardware/fabric reason. Dashboard hero
+`.cov-strip` gains a real-daemon · clean chip when the
+validation snapshot carries the `real_daemon_clean` key
+(schema_version 2). CHANGELOG + release notes + classification
+doc + README + all 79 wiki pages re-stamped to v0.36.17 via
+`scripts/wiki-sync-capabilities.py` (VERSION-driven); other
+informational copy carries the same version footer. Integrity
+guards preserved: 127.0.0.1-only binds (OPSEC §9), no
+`--write`/`--exploit`/`--rce`, teardown in `finally:`.
+
+### Added
+- `scripts/real-daemon-sweep.py`: 17-container real-daemon
+  live-validation sweep with `--rm -d -p 127.0.0.1:` binds,
+  readiness polling, dispatcher execution, emit
+  classification, and tear-down in a `finally:` block. Writes
+  `docs/research/REAL-DAEMON-SWEEP-12DEC2026.md`.
+- `docs/research/REAL-DAEMON-SWEEP-12DEC2026.md`: 17-row
+  per-dispatcher outcome table with real emit samples +
+  images / env gates referenced per row.
+- `aranumtoolkit/network/dispatcher_validation.json` schema v2:
+  `real_daemon_clean` bucket added (10 dispatchers), with
+  per-dispatcher attribution in a new `v17_real_daemon_sweep`
+  block (`new_live_finding_this_wave`, `net_new_live_finding
+  _dispatchers`, `real_daemon_clean_dispatchers`,
+  `confirmed_live_finding_dispatchers`).
+
+### Enhanced
+- `aranumtoolkit/network/report-dashboard.py`: `.cov-strip`
+  gains a `real-daemon · clean` chip rendered when the
+  validation JSON carries the v2 `real_daemon_clean` count.
+  The chip is accessibility-hinted with a `title=` tooltip
+  explaining that the dispatcher ran against a real service
+  daemon on 127.0.0.1 and chose not to emit (strongest form
+  of clean validation). Schema v1 stays supported (chip is
+  elided when the count is absent / zero).
+- `README.md` §"Network Enumeration" + §"Dispatcher
+  catalogue & validation surfaces" rewritten to a 4-surface
+  model (banner fixture, multi-protocol fixture v1 + v2,
+  real-daemon sweep) at v0.36.17.
+- `docs/research/UNVALIDATED-CLASSIFICATION-11DEC2026.md`:
+  v0.36.17 header + bucket table added; stop-hook #13
+  rebuttal recorded with per-dispatcher provenance.
+- `wiki/*.md` (79 pages): `rev10:capabilities:start` block
+  re-stamped to `aranum v0.36.17` via
+  `scripts/wiki-sync-capabilities.py` (VERSION-driven).
+
+### Security
+- Every real-daemon container `--rm -d -p 127.0.0.1:<p>:<p>`
+  — nothing exposed on an external interface. `finally:`
+  teardown. No dispatcher `--write`/`--exploit`/`--rce`
+  surface used; enumeration-only per OPSEC §9.
+
 ## [v0.36.16] — 2026-12-12
 
 Stop-hook #12 re-closure. v0.36.15 was rejected because

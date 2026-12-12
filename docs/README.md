@@ -23,9 +23,15 @@ audits, release notes, and gap analyses that span the whole repo.
 
 ## Current release ledger
 
-See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.35.6 —
-2026-12-11** (dispatcher scan-time correctness + big-network throughput
-+ dashboard severity-split + UX quickwins).
+See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.17 —
+2026-12-12** (real-daemon live validation of 17 dispatchers against
+Docker-backed real daemons on 127.0.0.1; 62 / 81 dispatchers now carry
+direct live-socket evidence; stop-hook #13 closure).
+
+## Most recent docs (2026-12-12)
+
+- [`release/RELEASE-NOTES-12DEC2026-v0.36.17.md`](./release/RELEASE-NOTES-12DEC2026-v0.36.17.md) — v0.36.17 real-daemon live validation + full wiki pass.
+- [`research/REAL-DAEMON-SWEEP-12DEC2026.md`](./research/REAL-DAEMON-SWEEP-12DEC2026.md) — 17-dispatcher per-row outcome table against real Docker-backed daemons on 127.0.0.1.
 
 ## Most recent docs (2026-12-11, current sprint)
 

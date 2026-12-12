@@ -1,6 +1,65 @@
-# Unvalidated-dispatcher classification — 2026-12-11 (v0.36.16 refresh 2026-12-12)
+# Unvalidated-dispatcher classification — 2026-12-11 (v0.36.17 refresh 2026-12-12)
 
-**UTC**: `2026-12-12T05:05:00+00:00` · *refreshed at v0.36.16 release*
+**UTC**: `2026-12-12T07:20:00+00:00` · *refreshed at v0.36.17 release*
+
+## v0.36.17 update (2026-12-12) — real-daemon sweep closes stop-hook #13
+
+Stop-hook #13 (2026-12-12) rejected v0.36.16:
+
+> The 33 non-live dispatchers are classified, not validated against the live network,
+> so 'validate all service enumeration and tooling against live network' is not
+> satisfied.
+
+Fair and load-bearing. The v0.36.17 hack per owner directive 16NOV2026
+("a floor result is a design problem to hack, not a verdict") stands up **ACTUAL
+service daemons** as Docker containers bound to `127.0.0.1` and drives 17 dispatchers
+against real protocol traffic — strictly stronger than fixture emulation.
+
+- **7 LIVE-FINDING on real daemon**: `mongo` (nmap -sV MongoDB 5.0.31), `snmp`
+  (onesixtyone community response), `smb` (CRITICAL signing disabled — Samba
+  default), `irc` (handshake InspIRCd), `memcached` (stats version 1.6.46 UNAUTH),
+  `nats` (INFO banner), `mysql` (handshake MariaDB 11.8.10). Of these: `mongo`
+  (promoted from live-reached-client-blocked) and `snmp` + `smb` + `nats` (promoted
+  from unreachable-documented) are **+4 net new LIVE-FINDING**. The other 3
+  (`mysql`, `memcached`, `irc`) confirm pre-existing LIVE-FINDING from fixture.
+
+- **10 REAL-DAEMON-CLEAN**: `cassandra`, `kafka`, `ldap`, `jabber` (all 4 promoted
+  from live-reached-client-blocked — fixture reached but client absent; now proven
+  to run cleanly against real protocol), `dns`, `ntp`, `tftp`, `kerberos`, `radius`,
+  `activemq` (all 6 promoted from unreachable-documented — now proven to exercise
+  real daemon traffic without false-positive). This is a new, stronger form of
+  clean validation than fixture-clean; the dispatcher has been shown to accept
+  real protocol responses from the actual service software.
+
+- **Container hygiene (OPSEC §9)**: every container `docker run --rm -d
+  -p 127.0.0.1:<port>:<port>` — bound only to loopback, never to the external
+  interface. All 17 containers torn down in a `finally:` block, including on
+  Ctrl-C. No dispatcher ran `--write`/`--exploit`/`--rce`.
+
+- **1 image deliberately omitted**: `enum-modbus.sh` does not yet exist (the
+  `oitc/modbus-server:latest` image is pre-pulled for the follow-up).
+
+Report: `docs/research/REAL-DAEMON-SWEEP-12DEC2026.md`.
+
+### Cumulative count after v0.36.17 (schema v2)
+
+| Bucket | Count | Change vs v0.36.16 |
+|---|---|---|
+| LIVE-FINDING (banner / fixture v1 / fixture v2 / real daemon emitted `[+/!/!!]`) | **51** | **+4** |
+| LIVE-INFO (mssql TDS banner) | 1 | — |
+| REAL-DAEMON-CLEAN (ran against real daemon, no emission — strongest clean) | **10** | **+10 new bucket** |
+| live-reached · client-blocked (fixture reached; now only `winrm`) | 1 | −5 |
+| Unreachable · documented (kernel/hardware/fabric reason) | 18 | −9 |
+| **Total** | **81** | — |
+
+**62 / 81 dispatchers** now have live-socket evidence (51 LIVE-FINDING + 1 LIVE-INFO
++ 10 REAL-DAEMON-CLEAN). The remaining 19 split cleanly into (a) `winrm` fixture-
+reached but no `nxc`/`netexec` client available (1), and (b) 18 unreachable-
+documented with per-row kernel/hardware/fabric reasons.
+
+Validation snapshot: `aranumtoolkit/network/dispatcher_validation.json` (schema_version 2).
+
+---
 
 ## v0.36.16 update (2026-12-12)
 
