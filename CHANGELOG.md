@@ -9,6 +9,13 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+### Added
+- `network/_giop_probe.py`: stdlib-only GIOP 1.0 Request builder — closes rev5 open gap §1. The legacy `_giop_magic_probe` in `enum-giop.sh` sent a zero-length GIOP Request header, which modern ORBs (Payara, newer TAO, recent OmniORB) silently drop instead of answering with a `MessageError`. The new helper builds a CDR-aligned GIOP 1.0 Request calling the standard `_non_existent` method against the `INIT` object key (big-endian, every primitive on its CDR-mandated alignment). Every compliant ORB has to decode and reply (Reply / LocateReply / MessageError / UserException). Writes raw reply bytes to `--out` and a one-line verdict (`ok giop reply bytes=N`, `no-reply`, `not-giop`, `tcp-error`) to stderr. `enum-giop.sh` prefers it when `python3` is available, parses the verdict line, and emits `[i]` markers for the three reached-but-non-GIOP cases so a reached-but-silent ORB registers as `probed-reached-info` in the sweep driver. Legacy probe kept as fallback for python-less hosts. Live-validated against `payara/server-full:latest` (IIOP on 3700): new probe elicits a 3128-byte GIOP 1.0 Reply carrying `IDL:omg.org/CORBA/BAD_PARAM:1.0`; the legacy probe got no reply. Refs: rev5 open gap §1.
+
+### Enhanced
+- `network/enum-snmp.sh`: emit a `[i]` info line + `hit` on every accepted community string onesixtyone discovers (rev5 open gap §2). Previously the dispatcher parked these in `onesixtyone.txt` and said nothing — a reached-but-no-snmpwalk host registered as `probed-no-hit`. An accepted default/common community string is itself a Low-severity info-disclosure finding. Refs: rev5 open gap §2.
+- `network/enum-ftp.sh`: surface two more reached-service signals (rev5 open gap §2). Discovery phase now extracts the first `^220` greeting line (trimmed to 200 chars) and prints a `[i] FTP greeting reached on <ip>:<port> — <banner>` line regardless of whether the anonymous listing scored. Enumeration phase detects anonymous-listing success via dir-listing prefixes (`drwx` / `-rwx` / `l`) OR a `226`-without-`530` transcript shape, and emits `hit "FTP anonymous login accepted on <ip>:<port> — listable root"`. Refs: rev5 open gap §2.
+
 ## [v0.36.2] — 2026-12-11
 
 ### Enhanced
