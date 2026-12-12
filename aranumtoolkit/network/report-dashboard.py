@@ -2578,8 +2578,10 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
 }
 .iconbtn {
   background: var(--bg-elev); border: 1px solid var(--border);
-  color: var(--text); width: 32px; height: 32px; border-radius: 6px;
-  cursor: pointer; font-size: 14px;
+  color: var(--text); min-width: 32px; height: 32px; border-radius: 6px;
+  cursor: pointer; font-size: 14px; padding: 0 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; white-space: nowrap;
 }
 .iconbtn:hover { background: var(--bg-elev-2); }
 
@@ -3086,7 +3088,7 @@ kbd {
    the WCAG 2.5.5 Level AAA 44px minimum. Enlarge below the tablet
    breakpoint so one-thumb operation on a phone doesn't miss. */
 @media (max-width: 760px) {
-  .iconbtn { width: 44px; height: 44px; font-size: 16px; }
+  .iconbtn { min-width: 44px; height: 44px; font-size: 16px; padding: 0 12px; }
   .nav-link { padding: 10px 14px; }
   .data th, .data td { padding: 10px 10px; }
   .tile { padding: 18px 16px; }
