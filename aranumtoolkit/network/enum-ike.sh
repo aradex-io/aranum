@@ -38,8 +38,15 @@ while read -r target; do
     log "ike: probing $ip:$port (IKEv1 main mode)"
 
     # ---- IKEv1 Main Mode probe ------------------------------------------------
+    # IKE_SCAN_DPORT overrides the default destination UDP port (500) — used by
+    # the in-repo mock-listener sweep to validate against a listener on a
+    # non-privileged port. Default production behaviour (UDP 500) unchanged.
     main_out="$OUT/$ip/ike_main_${port}.txt"
-    timeout 15 ike-scan -M "$ip" > "$main_out" 2>&1 || true
+    ike_dport_args=()
+    if [ -n "${IKE_SCAN_DPORT:-}" ]; then
+        ike_dport_args=(--dport="${IKE_SCAN_DPORT}" --sport=0)
+    fi
+    timeout 15 ike-scan -M "${ike_dport_args[@]}" "$ip" > "$main_out" 2>&1 || true
 
     # ike-scan always returns rc=0; gate hits on response content.
     # A real response contains "Handshake returned"; a no-response scan shows
