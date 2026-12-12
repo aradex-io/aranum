@@ -1032,6 +1032,7 @@ def render_page(title: str, body: str, active: str, breadcrumbs: list[tuple[str,
 </main>
 <footer class="footer">
   <span>aranum <code>{_dashboard_version()}</code> · report-dashboard · generated <code>{_generated_at()}</code> · <span id="perfbadge" class="muted" title="Page render time">loading…</span></span>
+  <span class="footer-legend muted">81-dispatcher catalogue · multi-source validation (live socket, gated refusal, pytest coverage, fixture coverage, SERVICE_MAP route) · semantic capability check — see <code>docs/research/</code>.</span>
 </footer>
 <dialog id="helpdlg" class="helpdlg" aria-label="Keyboard shortcuts">
   <div class="helpdlg-inner">
@@ -1073,8 +1074,8 @@ def render_page(title: str, body: str, active: str, breadcrumbs: list[tuple[str,
     <p class="helpdlg-foot muted">Added in aranum v0.36.8 — stop-hook #5 Goal 2 UX reconfiguration.</p>
   </div>
 </dialog>
-<script src="assets/kb.js"></script>
-<script src="assets/dashboard.js"></script>
+<script src="assets/kb.js" defer></script>
+<script src="assets/dashboard.js" defer></script>
 </body>
 </html>
 """
