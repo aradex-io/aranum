@@ -95,6 +95,9 @@ attributes offline (hexdump / pyrad) when the byte-0 classification is not enoug
   a deliberately-wrong Message-Authenticator for the BlastRADIUS (CVE-2024-3596) precondition
   check.
 
+A RADIUS server that returns any valid Access-Reject / Access-Challenge / Access-Accept response is marked as reachable — the dispatcher treats any protocol-correct reply as a liveness hit, which in turn gates the BlastRADIUS precondition line.
+
+
 ## Gotchas
 - Probes may count against NAS-side lockout — always use a username you've confirmed does **not** exist (`aratool-probe` in the dispatcher is designed for this).
 - UDP: no response can mean filtered, dropped, or "silently discarded because the shared secret is wrong" — absence isn't a clean signal.

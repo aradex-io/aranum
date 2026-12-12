@@ -67,6 +67,9 @@ curl -s -u Administrator:password http://H:8091/pools/default/buckets
     (saved unconditionally, **not** inspected — treat empty files as
     inconclusive, not as "no buckets")
 
+A Couchbase probe cannot run without curl installed; the dispatcher's dependency guard emits a skipping line and the probe exits without hitting `pools/default`.
+
+
 ## Gotchas
 - A `401` on `/pools` means RBAC/auth is enforced — try `Administrator:password` and other setup defaults, then move on.
 - Data lives on other ports: 11210 (KV/memcached), 8093 (N1QL/query), 18091 (TLS mgmt) — 8091 is just the control plane.

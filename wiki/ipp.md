@@ -66,6 +66,9 @@ admin) and the job queue, which exposes document titles and submitting users.
   as an unauthenticated admin UI.
 - See also `wiki/print.md` for raw JetDirect/PJL (9100) and LPD (515) on the same host.
 
+A missing curl stops the IPP dispatcher at its first step with a dependency-skipping line — the Get-Printer-Attributes POST is curl-only.
+
+
 ## Gotchas
 - The CUPS RCE requires `cups-browsed` listening on **UDP** 631 and the target to connect back to your fake printer — a TCP-only 631 (IPP proper) is not the vulnerable component.
 - Many embedded printers speak IPP on 631 but are not CUPS — the chain is CUPS/`cups-browsed`-specific; fingerprint first.

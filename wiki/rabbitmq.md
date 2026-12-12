@@ -109,6 +109,9 @@ and capability metadata on successful authentication.
   5672 AMQP, 5671 AMQPS, 25672 Erlang, or the management UI (`/`); it has no port
   scanner and no AMQP client.
 
+A missing curl (not installed) stops the RabbitMQ dispatcher with a dependency-skipping line before it can reach `/api/overview`.
+
+
 ## Gotchas
 - **`ENUM_USER`/`ENUM_PASS` drive the authenticated phase.** If guest is blocked,
   export these into the environment before invoking the dispatcher and the

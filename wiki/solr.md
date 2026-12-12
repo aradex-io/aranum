@@ -78,6 +78,9 @@ dispatcher does not detect or signal them.
   inspection, schema browser, query interface, and JMX metrics. The `--rce` hint in
   `_hints.txt` is a reminder for the operator-run exploit chain, not an aranum flag.
 
+Solr config endpoints like `/admin/cores` are routinely world-readable and the exposure hit is more interesting than a bare liveness; the dispatcher reaches those endpoints only when curl is installed, and emits a dependency-skipping line when it is not.
+
+
 ## Gotchas
 - Solr's Admin UI is unauthenticated by default — auth (BasicAuthPlugin) is opt-in and often absent, which is exactly why these RCEs land.
 - CVE-2019-17558 needs the config API reachable to flip the Velocity loader — locked-down cores where config edits are blocked defeat it.

@@ -121,6 +121,9 @@ to bypass with `-k`.
   External tools actually executed: `curl`, `python3`, `grep`, `sed` — `docker` and
   `host` appear only in emitted guidance, not in the probe path.
 
+A missing curl (not installed) stops the Docker dispatcher at the dependency check, emitting a skipping line and never reaching `/v2/_catalog`.
+
+
 ## Gotchas
 - Port 2375 is plaintext HTTP; 2376 uses TLS. The daemon must be explicitly started with
   `-H tcp://0.0.0.0:2375` to listen remotely — check `ExecStart` in

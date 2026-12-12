@@ -96,6 +96,9 @@ Before you launch ajpShooter or the Metasploit module:
   the UNAUTH heuristic is triggered by the **absence** of `Authentication: Required`,
   which is also the case when the auth script failed.
 
+Tomcat Manager is a common AJP mount and when it responds the dispatcher records an `auth required` challenge, which the operator then has to beat with working login credentials before anything else can run.
+
+
 ## Gotchas
 - AJP is typically bound to `0.0.0.0` by default on older Tomcat installs but may be
   loopback-only on newer or hardened deployments — confirm reachability before testing.

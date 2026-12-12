@@ -80,6 +80,9 @@ because the export path *does* persist a file.
     `ENUM_NEO4J_DEFAULT_CRED=1`. It does **not** test Bolt creds, and failed attempts can
     lock the account if a lockout policy is set.
 
+A `Neo4j DEFAULT CRED (neo4j/neo4j) WORKED` line is the auth success signal — the dispatcher records working credentials specifically when the first-run default password is still in place.
+
+
 ## Gotchas
 - Neo4j 4.x+ forces a password change on first `neo4j:neo4j` login — you may authenticate but be required to reset before any query runs; note it as a valid-cred finding.
 - `apoc.import.file_use_neo4j_config=true` (default) confines file access to the import dir — file read may be sandboxed; test the actual path.

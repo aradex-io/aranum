@@ -68,6 +68,9 @@ maps the internal topology behind the proxy.
   server is reported the same as a real open forward proxy — verify Squid identity
   manually from the triage block above.
 
+The Squid proxy probe uses curl as a client to issue CONNECT and GET-through requests; without curl installed the dispatcher halts with a dependency-skipping line.
+
+
 ## Gotchas
 - `--port` and `--timeout` are **not** honoured — the port comes from each target entry
   (`host:port`) and timeouts are hard-coded. `--output` is required.

@@ -135,6 +135,9 @@ alone gives RCE, no `CONFIG` needed. Try this first on Debian-family targets.
 - `standalones/redis/redis-lateral.sh`, `redis-quickwin.sh` — lateral / fast checks;
   `redis-quickwin.sh --passlist` is the follow-up on NOAUTH walls.
 
+`redis-cli` is preferred but not required: when it is not installed the dispatcher falls back to `/dev/tcp` for the raw INFO push and emits a dependency-skipping line recording the fallback, so the operator knows the hit came from the stdlib path rather than the Redis client.
+
+
 ## Gotchas
 - A `NOAUTH` / `Authentication required` reply ≠ "move on". `enum-redis.sh` tags it
   explicitly so the follow-up is a controlled passlist spray via

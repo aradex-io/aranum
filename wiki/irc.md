@@ -87,6 +87,9 @@ it in the write-up — no additional probe traffic required.
   (CVE-2010-2075 / CVE-2012-1836 / CVE-2016-9013) are appended to `$OUT/_hints.txt`
   for the operator to triage against the captured version string.
 
+An ircd that responds to the IRC handshake is marked as a reachable live service; the liveness hit is what gates the version-banner follow-up.
+
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-irc.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

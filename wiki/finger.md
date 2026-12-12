@@ -56,6 +56,9 @@ SSH/SMTP/RDP spray lists — matching responses are not confirmations.
   are hardcoded (8s/5s for the empty query, 6s/4s for each account probe); `--timeout` does
   not govern them. `timeout` is a runtime dependency alongside `nc`.
 
+A finger daemon that responds on 79/tcp with any non-empty text is counted as a live service here — that liveness marker is what gates the shortlist of username probes that follow.
+
+
 ## Gotchas
 - Many `fingerd` builds disable arbitrary-user lookups or `@` chaining — you may get logged-in users only, or nothing.
 - Classic `user@host@target` relay chaining is blocked on modern daemons.

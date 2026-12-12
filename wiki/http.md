@@ -172,6 +172,9 @@ credentials; internal SSRF reaches services not exposed externally.
 - `standalones/creds/default-creds-sweep.py` — credential spray against discovered panels.
 - `standalones/creds/default-creds.json` — credential list for the sweep.
 
+If projectdiscovery httpx is not installed the dispatcher logs a dependency-skipping line and falls back to a curl-driven alive-check that still determines whether each URL responds — the fallback is bounded by a wall-clock variable so a partial alive list is distinguishable from a clean one.
+
+
 ## Gotchas
 - WAFs/rate-limiting: slow down (`-rate` / `--delay`) or reduce parallelism; nikto is
   loud and will get blocked fast on protected targets.

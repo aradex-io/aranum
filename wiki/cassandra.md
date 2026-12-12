@@ -107,6 +107,9 @@ SELECT * FROM <TABLE> WHERE <COLUMN>='admin' ALLOW FILTERING LIMIT 10;
   `python3` under "External tools used"; `cqlsh` is used when present but is not in that
   list because it is optional.
 
+Cassandra's real signal is exposure, not liveness — the dispatcher reports leaked cluster info and keyspace names publicly readable over the native-transport protocol as its highest-value hit.
+
+
 ## Gotchas
 - `PasswordAuthenticator` + default `cassandra:cassandra` is the other common state —
   try it immediately; many cloud AMIs ship with it enabled but creds unchanged.

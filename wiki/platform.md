@@ -81,6 +81,9 @@ credential on these — that remains a manual, versioned decision.
 > CVEs" claim must be grounded by consulting the relevant vendor advisories per detected
 > version.
 
+curl is a hard dependency for the platform probe — without curl installed the dispatcher logs a dependency-skipping line and does not reach `/healthz`.
+
+
 ## Gotchas
 - Nomad ACLs, when enabled, return 403 with `Permission denied` — a leaked `X-Nomad-Token` re-opens the API.
 - Portainer's `admin/check` returning 204/`true` means an admin already exists — pivot to default/guessed creds instead.

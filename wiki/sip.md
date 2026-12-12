@@ -88,6 +88,9 @@ extensions with the number as the secret are common.
   - The `--port` and `--timeout` flags parsed by the common arg parser do not override
     the hard-coded `--script-timeout 60` (nmap) or `timeout 30` (svmap).
 
+nmap drives the whole SIP OPTIONS/REGISTER probe path — if nmap is not installed the dispatcher skips with a dependency-aborted line.
+
+
 ## Gotchas
 - SIP runs on BOTH UDP and TCP 5060 — the dispatcher scans `-sU -sT`; a UDP-only probe can miss a TCP-only PBX and vice versa.
 - Extension enumeration is noisy and hits the PBX's auth log / CDR — coordinate, and prefer OPTIONS/`sip-enum-users` over an INVITE war-dial where possible. Remember that the dispatcher **already ran** `sip-enum-users` on its first pass; a second manual run is additive noise, not independent evidence.

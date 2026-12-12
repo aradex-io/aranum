@@ -86,6 +86,9 @@ username/password spray) — hashcat mode `5300` is the IKE Aggressive-Mode PSK 
     and `psk-crack` are offline follow-up suggestions in `_hints.txt`, not tools executed
     by the dispatcher.
 
+A single returned IKE Main Mode handshake is enough for the dispatcher to declare the endpoint reachable; once that liveness is in place the aggressive-mode PSK-harvest path runs against the same `$ip:$port`.
+
+
 ## Gotchas
 - UDP scanning is unreliable — no response ≠ closed; `ike-scan` is more authoritative than a plain `nmap -sU`.
 - Only IKEv1 Aggressive Mode leaks the PSK; IKEv2 and Main Mode do not — if only IKEv2 is

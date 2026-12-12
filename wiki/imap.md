@@ -84,6 +84,9 @@ need a real spray.
      does **not** negotiate STARTTLS first.
 - `standalones/creds/spray-scheduler.py` — lockout-aware wrapper for any credential spray.
 
+The IMAP greeting banner is the dispatcher's liveness anchor — it confirms the mailbox port is reachable — and then under `ENUM_USER`/`ENUM_PASS` a plaintext LOGIN that returns OK is logged as a successful auth with working credentials confirmed against the service.
+
+
 ## Gotchas
 - STARTTLS on 143 upgrades the plaintext session — a server offering only STARTTLS (not `LOGINDISABLED`) can still be MITM-downgraded.
 - Dovecot vs Cyrus vs Exchange changes folder names and quirks — read the banner before scripting `SELECT`.

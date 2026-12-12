@@ -121,6 +121,9 @@ Version families worth checking against the extracted/banner-grabbed build:
   not currently cite CVE-2025-23120, CVE-2025-34028, or CVE-2025-3928 — compare against
   vendor advisories directly.
 
+The outer guard trips with a dependency-skipping line when neither curl nor nc is installed, and inner sub-probes (Veeam, Commvault) each skip individually when curl is missing, so a partially tooled host still produces per-vendor evidence from whichever path did run.
+
+
 ## Gotchas
 - These are the crown jewels — coordinate tightly; a mistimed "restore test" can overwrite production data.
 - Many appliances present a generic nginx/IIS front — rely on the product-specific API path, not the server header.

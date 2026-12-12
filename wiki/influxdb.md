@@ -81,6 +81,9 @@ the endpoint was actually open, so read the saved body before claiming the leak 
   `--write` capability is unused today. Drive 2.x onboarding and 8088 backup manually
   when the triage branch asks for them.
 
+Without curl installed the InfluxDB dispatcher logs a dependency-skipping line and `/ping` / `/debug/vars` go unqueried.
+
+
 ## Gotchas
 - InfluxDB 2.x (also 8086) uses token/org auth by default — `SHOW DATABASES` won't work; check `/api/v2/setup` (a `true` "allowed" means it's un-onboarded and you can seize the initial admin token).
 - 8088 is the RPC/backup port — `influxd backup` against it can pull the full data set if reachable.

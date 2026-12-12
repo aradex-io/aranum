@@ -84,6 +84,9 @@ those fields the body actually contains before reporting them.
     actually invoked — the `_hints.txt` follow-up names `etcdctl` for
     v3 reads but the dispatcher never runs it.
 
+If curl is not installed the etcd dispatcher never reaches `/version` and simply reports its own dependency-skipping line.
+
+
 ## Gotchas
 - Properly hardened etcd requires mutual TLS (`--client-cert-auth`) → curl returns 401/`Unauthorized`; a leaked apiserver client cert re-opens it.
 - The v2 API is **disabled by default in etcd 3.5+** and **removed in 3.6**

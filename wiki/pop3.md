@@ -69,6 +69,9 @@ harvested usernames frequently lands.
 - `standalones/creds/spray-scheduler.py` — lockout-aware spray wrapper (the dispatcher itself
   is **not** lockout-aware — use this scheduler whenever you actually intend a spray).
 
+The dispatcher's POP3 greeting hit is the liveness anchor — once the service responds the follow-up authentication check runs, and a USER/PASS pair that returns +OK is recorded as a successful auth with the account's credentials worked against cleartext POP3.
+
+
 ## Gotchas
 - `pop3-brute` is active — the dispatcher kicks it off whenever `nmap` is installed, including
   after a failed reachability check, so expect lockouts and account-trail noise even on an

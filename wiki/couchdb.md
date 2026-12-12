@@ -114,6 +114,9 @@ shell command runs as the `couchdb` OS user.
   basic auth with every request — use this to turn a 401 run into an
   authenticated enumeration without re-launching.
 
+CouchDB probing is all curl — the dispatcher skips with a dependency line if curl is not installed and leaves `/_all_dbs` unqueried.
+
+
 ## Gotchas
 - A `401` on `/` establishes authentication only for that endpoint; review
   every endpoint result independently, and rerun with

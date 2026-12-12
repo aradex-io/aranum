@@ -115,6 +115,9 @@ set is small; a short spray often hits before needing a full wordlist attack.
   `sys_topics_<port>.txt` (captured topics) and `mqtt_<port>.probelog` (verdict line) —
   read both when the dispatcher looks quiet.
 
+If neither python3 nor mosquitto_sub is installed the MQTT dispatcher exits at its dependency guard with a skipping line and no topic-inventory evidence.
+
+
 ## Gotchas
 - `$SYS/#` topics are sometimes disabled (`sys_interval 0` in `mosquitto.conf`) — absence
   of `$SYS` output doesn't confirm auth is required.

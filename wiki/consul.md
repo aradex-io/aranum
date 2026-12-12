@@ -91,6 +91,9 @@ handing you the next set of internal targets.
   the common arg parser — it has no `--port` flag of its own, and the port
   comes from each line of the targets file.
 
+The Consul dispatcher is curl-driven, so if curl is not installed it halts with a dependency-skipping line and no `/v1/agent/self` evidence is collected.
+
+
 ## Gotchas
 - ACLs enabled → calls return 403 `Permission denied`; a leaked `X-Consul-Token` (in KV, env, or Vault) re-opens everything.
 - Script checks are disabled by default since Consul 0.9. The HTTP-API step

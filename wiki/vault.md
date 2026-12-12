@@ -85,6 +85,9 @@ aranum's hint file calls out. Tokens are the whole game with Vault.
      `init_<scheme>_<port>.txt`. The capabilities sync block lists `vault` as an external
      tool, but the dispatcher never invokes it — every request is via `curl`.
 
+The Vault dispatcher uses curl against `/v1/sys/health`; curl not installed aborts it with a dependency-skipping line, and when the tool IS present the endpoint responds with the seal status plus an HTTP 2xx alive-verdict in one pass.
+
+
 ## Gotchas
 - A **sealed** vault leaks version/topology but won't serve secrets until unsealed with the key shares — note the version and move on.
 - No default creds: brute-forcing a root token is infeasible — the real paths are an uninitialized vault, a leaked token, or a version-specific auth CVE.

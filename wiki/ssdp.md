@@ -55,6 +55,9 @@ at third parties.
   output alone is **not** evidence that SSDP responded.
   **AGGRESSIVE / opt-in:** gated behind `ENUM_RUN_SSDP=1` (or `auto-enum.sh --ssdp`) because SSDP is a reflection vector.
 
+A chatty SSDP responder leaks the UPnP device-and-service inventory of the broadcast domain with no credentials needed — the exposed firmware version and friendly-name are what make an SSDP listener informative beyond bare reachability.
+
+
 ## Gotchas
 - 1900 is a broadcast/multicast protocol — off-subnet reachability usually means a misconfigured reflector/relay.
 - UDP silence ≠ closed; some devices only answer multicast M-SEARCH, not unicast.

@@ -86,6 +86,9 @@ you must run a real `condor_status` / `condor_q` from a client.
     "curl or nc" startup check is only a weak floor — a host with only `nc` cannot complete
     the YARN branch, and vice versa.
 
+The HPC dispatcher's outer dependency guard trips when neither curl nor nc is installed, halting with a dependency-skipping line and no SLURMREST / HPCM evidence.
+
+
 ## Gotchas
 - Slurm auth is `munge`-based, but the limiting factor to *submit* is socket access, not
   a stolen `/etc/munge/munge.key`. A foothold on any compute node gives

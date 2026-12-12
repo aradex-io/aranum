@@ -94,6 +94,9 @@ disclose job data.
     parser but has no effect on either probe.
 - See `wiki/ipp.md` for IPP/CUPS (631) on the same device.
 
+Without nc installed the print dispatcher cannot send a raw PCL banner-grab payload to 9100 and halts with a dependency-skipping line; when nc IS present the raw banner it captures — model, firmware version — is logged under `$OUT/$ip/print_${port}.txt`.
+
+
 ## Gotchas
 - A dispatcher hit on 9100 proves the device answered a PJL info query — nothing more. "PJL
   exposes a filesystem" is a known PJL capability; the dispatcher does not test it. Run

@@ -74,6 +74,9 @@ at minimum leaks version for CVE mapping. The dispatcher calls `/services/info`,
     typically produces no finding **and** no auth-gated log line. Treat silence on 8089 as
     inconclusive, not as "not Splunk".
 
+Zabbix and NRPE agents are the main unauthenticated surface — the dispatcher's unauth probes look for responses that leak monitored-host identity with no credentials needed; those probes each dependency-skip when nc or python3 is not installed, and the miss is logged per sub-probe.
+
+
 ## Gotchas
 - Zabbix agent by default only answers hosts in its `Server=` allowlist. A non-allowlisted
   source either gets refused or gets `ZBX_NOTSUPPORTED` on every key. The dispatcher's two-evidence

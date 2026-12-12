@@ -113,6 +113,9 @@ auth is rare but sometimes configured on hardened management hosts.
   correlating results from SMB/Kerberos/RDP dispatchers into a single findings file.
 - `standalones/creds/hash-format.py` — format captured hashes for PTH input.
 
+The WinRM dispatcher's credentialed enumeration routes through nxc/netexec — when that tool is not installed the dispatcher emits a dependency-skipping line and no AD-user / share / interactive-shell evidence is written.
+
+
 ## Gotchas
 - WinRM is only enabled by default on Windows Server; workstations require `Enable-PSRemoting`
   or GPO push. An open 5985 on a workstation is a deliberate config — high value target.

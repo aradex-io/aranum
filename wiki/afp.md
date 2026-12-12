@@ -62,6 +62,9 @@ AFP (`mount_afp afp://user@H/VOL`) or try SMB — Macs usually run both — befo
   `IP:port` in the targets file, so the Capabilities block's `--port`/`--timeout`
   entries are the auto-synced common-arg shape, not an afp-specific control.
 
+If `nmap` is not installed the dispatcher aborts with a skipping-dependency line and writes nothing under `$OUT/$ip/` for AFP — install the Nmap package before running it.
+
+
 ## Gotchas
 - Macs almost always run SMB (445) alongside AFP — pair the two; creds/shares often overlap.
 - Guest access can be enabled for AFP but disabled per-volume — `afp-showmount` may list volumes you still can't mount as guest.

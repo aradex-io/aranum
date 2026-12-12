@@ -128,6 +128,9 @@ pseudo-root mount above, not a v3 downgrade.
   present.
 - No standalone exploit helper exists for NFS; manual steps above apply.
 
+When `showmount` returns empty but `rpcinfo` still answers, the dispatcher's fingerprint path identifies the host as likely NFSv4-only rather than treating silence as a dead port — the identified product is still NFS, just the v4 line.
+
+
 ## Gotchas
 - `Permission denied` on mount even with a listed export → your source IP may be outside
   the allowed CIDR in `/etc/exports`; confirm with `showmount -e`.

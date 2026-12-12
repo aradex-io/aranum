@@ -145,6 +145,9 @@ in with that guess.
   dispatcher).
 - `standalones/windows/Get-ADCSMisconfig.ps1` — host-local ADCS template auditor.
 
+Without nxc/netexec installed the credentialed LDAP paths are dependency-skipping and only the anonymous-bind probes run — the skip line makes clear that any `--users` enumeration was dependency-aborted.
+
+
 ## Gotchas
 - Port 3268 is the Global Catalog (GC) — it exposes data from all domains in the forest,
   not just the local domain; use `-b ''` (empty base) for cross-domain queries.

@@ -78,6 +78,9 @@ policy over the same RPC surface — no creds needed.
   135 and the suffix is label-only.
 - See also `wiki/smb.md`, `wiki/ldap.md`, `wiki/kerberos.md` for the relay/AD side.
 
+After the endpoint mapper is reachable the dispatcher writes a product fingerprint line — the interface count plus anonymous srvinfo together identify the service as Windows MSRPC, not a generic DCE/RPC listener.
+
+
 ## Gotchas
 - The mapper (135) hands out *dynamic* high ports for each interface — the actual RPC call goes there, so firewalls that only allow 135 may still block the follow-up.
 - Coercion is loud and logged (machine-account auth to an unusual host) — coordinate with the blue team / engagement owner.

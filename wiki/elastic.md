@@ -126,6 +126,9 @@ indices and exfiltrate the data as files from the repo path.
   before probing — a catch-all HTTP route can produce misleading evidence; confirm
   `cluster_name` + `tagline` in the saved JSON before acting on a finding.
 
+Elastic's probe needs curl installed; if it is missing the dispatcher logs a dependency-skipping line, and when curl IS present the first check against `_cluster/health` is a liveness assertion — the endpoint responds with a JSON body before any version hits are recorded.
+
+
 ## Gotchas
 - ES 8.0+ enables TLS and auth by default; you'll get a `401` or TLS handshake failure
   — try `https://` and check for a misconfigured or self-signed cert.

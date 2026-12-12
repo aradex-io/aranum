@@ -90,6 +90,9 @@ write-ups. `detect` is read-only; `exploit`/`cleanup` are gated per ADR-001.
 - `standalones/jabber/jabber-admin-api-probe.sh` — ejabberd/Prosody/Openfire admin-surface detection.
 - `standalones/jabber/openfire-cve-2023-32315.py` — Openfire RCE (`detect`/`exploit`/`cleanup`, gated). Read `standalones/jabber/README.md` + ADR-001 first.
 
+Of the four Jabber probe phases, phases 1/3/4 are skipping when nc is not installed and phase 2 is skipping when openssl is not installed, each with a per-phase dependency-missing line so a partially tooled host still produces usable evidence.
+
+
 ## Gotchas
 - STARTTLS is usually mandatory on 5222 before SASL — the **standalone** enum tools
   (`jabber-user-enum.py` / `jabber-validate.py`) handle it, but `enum-jabber.sh`'s SASL,

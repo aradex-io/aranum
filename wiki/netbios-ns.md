@@ -66,6 +66,9 @@ before labeling anything "rogue".
   as the name and `-` as the workgroup. Treat an nmblookup-sourced "mismatch" with extra
   skepticism and verify by re-running `nmblookup -A H` by hand.
 
+If neither `nbtscan` nor `nmblookup` is installed the dispatcher cannot query NetBIOS at all and emits a dependency-skipping line — install Samba's `nmblookup` or the standalone `nbtscan` package first.
+
+
 ## Gotchas
 - UDP 137 is often filtered across VLANs even when SMB (445) is reachable — absence here doesn't mean the host is down.
 - The `<03>` logged-in-user record only appears if the Messenger service registered it — modern Windows frequently omits it.

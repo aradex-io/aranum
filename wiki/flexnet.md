@@ -78,6 +78,9 @@ Siemens (`mgcld`), Altium (`altiumlmd`), and Intel/Quartus (`quartuslm`) mapping
   govern either probe — banner collection is fixed at 5/4 seconds, `lmstat` at 20 seconds.
   Runtime deps: `nc` (required), `timeout` (unconditional), `lmutil` (conditional).
 
+FlexNet license servers routinely leak feature counts and active-user lists over an unauthenticated lmstat response; the dispatcher's UNAUTH line is what records that unauthenticated surface, so even a hardened-looking FLEXlm deployment deserves a second look.
+
+
 ## Gotchas
 - `lmutil` must be installed on your box (ships with the vendor product, e.g. MATLAB's `bin/glnxa64`) — the dispatcher falls back to banner-only evidence without it, and the lmstat follow-up never fires.
 - The `lmgrd` master port (27000-27009) is fixed, but the **vendor daemon** picks a random high port each restart unless pinned — firewall rules often miss it.
