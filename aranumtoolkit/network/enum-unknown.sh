@@ -4,9 +4,15 @@
 # Strategy (each is best-effort, results dropped per ip_port dir):
 #   1. Raw TCP banner grab (5s)
 #   2. HTTP probe (both schemes) — many oddball ports turn out to be web
+#      Prefers `httpx` when installed (HTTP/2, SNI, redirects, weird
+#      ports handled correctly); falls back to `curl -ksI` otherwise.
 #   3. nmap -sV --version-all -sC for baseline service ID + default NSE
 #   4. targeted NSE follow-up: http-* for HTTP-like ports, ssl-* for TLS,
 #      and protocol NSE sets for obvious SSH/FTP/SMTP/Redis/VNC/RDP banners
+#   4a. UNKNOWN→HTTP UPGRADE: every port that answered HTTP in step 2 or 4
+#       is re-dispatched into enum-http.sh so the full product-fingerprint
+#       phase (nuclei, ffuf, 40+ product detectors) runs on them. Turns off
+#       the silent gap where an unknown-port web server only got nmap NSE.
 #   5. nuclei (if installed) with no tag filter — catches generic exposures
 #   6. amap if present — alt protocol fingerprinter
 set -uo pipefail
@@ -148,13 +154,26 @@ banner_probe() {
         printf "\r\n\r\n" | timeout 5 nc -nv -w 3 "$ip" "$port" 2>&1 | head -50
     } > "$d/banner.txt" 2>&1
 
-    # HTTP — try both schemes; harmless if not HTTP
-    for scheme in http https; do
-        timeout 5 curl -ksI --max-time 5 "$scheme://$ip:$port/" \
-            > "$d/http_${scheme}.txt" 2>&1 || true
-        # 0-byte responses are noise
-        [ -s "$d/http_${scheme}.txt" ] || rm -f "$d/http_${scheme}.txt"
-    done
+    # HTTP — try both schemes; harmless if not HTTP. Prefer httpx when
+    # available (HTTP/2 + SNI + redirect-follow + weird-port handling);
+    # curl -ksI remains for hosts without httpx installed.
+    if command -v httpx >/dev/null 2>&1; then
+        for scheme in http https; do
+            echo "$scheme://$ip:$port/" | \
+                timeout 10 httpx -silent -nc -timeout 5 -retries 1 \
+                    -status-code -content-length -title -server \
+                    -tech-detect -response-time -no-color \
+                    -o "$d/http_${scheme}.txt" 2>/dev/null || true
+            [ -s "$d/http_${scheme}.txt" ] || rm -f "$d/http_${scheme}.txt"
+        done
+    else
+        for scheme in http https; do
+            timeout 5 curl -ksI --max-time 5 "$scheme://$ip:$port/" \
+                > "$d/http_${scheme}.txt" 2>&1 || true
+            # 0-byte responses are noise
+            [ -s "$d/http_${scheme}.txt" ] || rm -f "$d/http_${scheme}.txt"
+        done
+    fi
 
     # Mark interesting results
     if [ -s "$d/banner.txt" ] && grep -qE 'SSH-|HTTP/|RFB |^220 |^\* OK |Welcome|VNC|MySQL|PostgreSQL|Redis|smtp|220 ProFTPD|\+OK|<\?xml' "$d/banner.txt"; then
@@ -206,7 +225,9 @@ if have nmap; then
         [ -z "$t" ] && continue
         d="$OUT/$(safe "$t")"
         [ -d "$d" ] || continue
-        if grep -hE '^HTTP/' "$d"/http_*.txt "$d/banner.txt" >/dev/null 2>&1; then
+        # Detect HTTP in either curl output (starts with `HTTP/`) or
+        # httpx output (starts with `http://` or `https://` + status).
+        if grep -hE '^HTTP/|^https?://' "$d"/http_*.txt "$d/banner.txt" >/dev/null 2>&1; then
             append_unique "$t" "$OUT/_http_targets.txt"
         fi
         if [ -s "$d/http_https.txt" ] \
@@ -232,6 +253,44 @@ if have nmap; then
     run_grouped_nmap "redis_nse" "${ENUM_UNKNOWN_REDIS_NSE:-redis-info}" "$OUT/_redis_targets.txt"
     run_grouped_nmap "vnc_nse"   "${ENUM_UNKNOWN_VNC_NSE:-vnc-info,realvnc-auth-bypass}" "$OUT/_vnc_targets.txt"
     run_grouped_nmap "rdp_nse"   "${ENUM_UNKNOWN_RDP_NSE:-rdp-enum-encryption,rdp-ntlm-info}" "$OUT/_rdp_targets.txt"
+fi
+
+# ---------- 4a. UNKNOWN → HTTP upgrade ----------
+# Every port confirmed as HTTP in step 2 or 4 is re-dispatched into
+# enum-http.sh so the full product-fingerprint phase C.13 (nuclei,
+# ffuf, 40+ product detectors, cert+SAN pivot, …) runs on the port
+# — not just nmap's http-* NSE set. This closes the long-standing
+# silent gap where an oddball-port web server got lighter treatment
+# than a known 80/443.
+#
+# Opt-out:   NO_HTTP_UPGRADE=1
+# Honors:    --write (passed through), --timeout (passed through)
+if [ "${NO_HTTP_UPGRADE:-0}" = "1" ]; then
+    log "unknown→http upgrade skipped (NO_HTTP_UPGRADE=1)"
+elif [ -s "$OUT/_http_targets.txt" ]; then
+    upgrade_count=$(wc -l < "$OUT/_http_targets.txt" | tr -d ' ')
+    log "[i] unknown→http upgrade: $upgrade_count ports re-dispatching into enum-http.sh"
+    http_out="$OUT/_http_upgrade"
+    mkdir -p "$http_out"
+    # Pass through the same --write scope and timeout the operator set
+    # for the parent run; never escalate privileges silently.
+    http_extra=()
+    [ "${ARANUM_WRITE:-0}" = "1" ] && http_extra+=(--write)
+    [ -n "${ARANUM_TIMEOUT:-}" ] && http_extra+=(--timeout "$ARANUM_TIMEOUT")
+    if "$SCRIPT_DIR/enum-http.sh" \
+            --targets "$OUT/_http_targets.txt" \
+            --output "$http_out" \
+            "${http_extra[@]}" \
+            > "$http_out/_upgrade.log" 2>&1
+    then
+        printf "\033[1;32m[+]\033[0m unknown→http upgrade completed on %s targets — see %s\n" \
+            "$upgrade_count" "$http_out" | tee -a "$OUT/_findings.txt"
+    else
+        rc=$?
+        err "unknown→http upgrade exited $rc — partial output in $http_out, log at $http_out/_upgrade.log"
+    fi
+else
+    log "no HTTP-shaped ports found during unknown probe — skipping upgrade"
 fi
 
 # ---------- 5. nuclei (no tag filter) ----------
