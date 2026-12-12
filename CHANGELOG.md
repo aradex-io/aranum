@@ -9,6 +9,16 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.5] — 2026-12-11
+
+### Enhanced
+- `network/report-dashboard.py`: added `@media print { ... }` block to the generator's CSS (DASHBOARD-UX-AUDIT-11DEC2026 M-18 — moves from "Later" to "landed"). Dark-theme dashboards now print cleanly on white: `--bg`/`--text`/`--border` are overridden inside `@media print` so the whole page renders light-on-white regardless of the live theme; interactive chrome (`.topnav`, `.navtools`, `.expand-btn`, `.copybtn`, `#exportbtn`, search/export dropdowns, scrollbar helpers) is hidden; severity chips (`.chip-critical`, `.chip-high`, `.chip-medium`, `.chip-low`) get solid pastel fills with `-webkit-print-color-adjust: exact` + `print-color-adjust: exact` so chips still read as chips on paper; collapsed `<details>` is forced open so no section hides behind a chevron; `.data` tables and `tr`/`thead`/`tbody` get `page-break-inside: avoid`, headings get `page-break-after: avoid` so multi-page prints don't orphan; links print as blue underlines. Five new `TestPrintStylesheetM18` regression cases cover: `@media print` block present, every chrome-hide selector carries `display: none !important`, dark-theme background override, severity-chip fills (tolerant of multi-space formatting), `<details>` expansion. Refs: DASHBOARD-UX-AUDIT-11DEC2026 M-18.
+
+### Documentation
+- `docs/research/LIVE-SWEEP-REV7-11DEC2026-report.md`: new report. Rev7 extends live-container validation to four dispatchers that rev4 could not score because no fixture existed at the time — `enum-cassandra.sh`, `enum-rabbitmq.sh`, `enum-zookeeper.sh`, `enum-nats.sh`. All four scored live against disposable Docker containers on `127.0.0.1`: cassandra `[+] CQL native-transport proto=v5 cql=3.4.5`, rabbitmq `[!] CRITICAL guest/guest on /api/overview`, zookeeper `[+] reachable + 4LW exposed + config HIGH-VALUE`, nats `[+] INFO banner`. Live-validated dispatcher count is now 24/37 (rev4 20 + rev6 4 + rev7 4). Remaining 13 (SCADA/OT + specialty + a few niche RPC/DB) are tracked for rev8.
+- `docs/review/DASHBOARD-UX-AUDIT-11DEC2026.md`: §9 fifth-pass status entry naming M-18 as landed. Audit tally is now 21/24; remaining 3 are explicit scope deferrals (M-15 virtualized inbox, M-16 ATT&CK rollup, H-8 full path tooltip) with each deferral's reason noted. The audit is effectively closed.
+- `docs/plans/PLAN-004-11DEC2026-dispatcher-coverage-expansion.md`: §A.3 heading renamed from the proposed `enum-backup-engine.sh` to the as-shipped `enum-backup.sh (extended)` with a Naming note explaining the plan→ship difference (the three new vendor families were folded into the pre-existing `network/enum-backup.sh` rather than shipped as a new file).
+
 ## [v0.36.4] — 2026-12-11
 
 ### Fixed
