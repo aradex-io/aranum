@@ -59,8 +59,12 @@ Live-validated dispatcher count is **now 24/37** at v0.36.5:
 
 The remaining 13 dispatchers (mostly SCADA/OT —
 `enum-s7.sh`/`enum-modbus.sh`/`enum-bacnet.sh`/`enum-dnp3.sh`/`enum-opcua.sh`
-— plus specialty `enum-voisus.sh`/`enum-backup.sh`/`enum-chef.sh` and
-a few niche RPC/DB) still lack a live-container row. Rev8 scope: find
+— plus specialty `enum-voisus.sh`/`enum-backup.sh` and a few niche
+RPC/DB) still lack a live-container row. (This paragraph originally
+also named `enum-chef.sh`, a planned Chef-infrastructure dispatcher
+that was never shipped — the aranum-provisioner use case it was
+intended for folded into `enum-platform.sh` instead. Corrected
+11DEC2026 by the v0.36.14 page-walkthrough audit.) Rev8 scope: find
 or build the missing fixtures, or formalize "no public fixture
 available" in the per-dispatcher README matrix.
 
