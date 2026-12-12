@@ -1198,6 +1198,58 @@ def render_index(model: dict) -> str:
         f" ({n_hosts_with_findings} with findings)"
         if n_hosts_with_findings < n_hosts_total else ""
     )
+    # UX-26 (v0.36.12 stop-hook #8): when no severity tile has a count
+    # the `<section class="tiles">` wrapper used to render empty — a
+    # visible gap on the landing page.  Suppress the wrapper and, on a
+    # truly zero-findings run, surface a context-aware zero-state card
+    # so the operator knows whether the run was clean or bare.
+    if tiles:
+        tiles_html = (
+            f'<section class="tiles">\n{"".join(tiles)}\n</section>'
+        )
+    elif n_findings == 0:
+        # Distinguish bare run (no data captured) from clean scan.
+        has_run_data = (n_hosts_total > 0 or n_events > 0 or n_ports > 0)
+        if has_run_data:
+            zero_title = "Clean run — no findings"
+            zero_body = (
+                f"Scanned {n_hosts_total} host"
+                f"{'s' if n_hosts_total != 1 else ''}, "
+                f"{n_ports} port{'s' if n_ports != 1 else ''}, "
+                f"{n_events} event{'s' if n_events != 1 else ''}. "
+                "No scoring hits.  Inventory and timeline are still "
+                "populated."
+            )
+            zero_cta = (
+                '<a href="inventory.html">inventory</a> · '
+                '<a href="timeline.html">timeline</a> · '
+                '<a href="coverage.html">coverage</a>'
+            )
+        else:
+            zero_title = "No run data captured"
+            zero_body = (
+                "This scan directory contains no hosts, no probe "
+                "events, and no findings.  Did `auto-enum.sh` fail "
+                "before writing per-host dirs, or is the output "
+                "directory wrong?"
+            )
+            zero_cta = (
+                '<a href="coverage.html">coverage</a> · '
+                '<a href="inventory.html">inventory</a>'
+            )
+        tiles_html = (
+            '<section class="card zero-state" aria-live="polite">\n'
+            f'  <h2 class="card-title">{e(zero_title)}</h2>\n'
+            f'  <p class="card-sub">{zero_body}</p>\n'
+            f'  <p class="card-foot">{zero_cta}</p>\n'
+            '</section>'
+        )
+    else:
+        # Findings exist but every severity bucket is somehow empty —
+        # unreachable in practice.  Keep silent to avoid a confusing
+        # "zero" banner on a non-zero run.
+        tiles_html = ""
+
     body = f"""
 <section class="hero">
   <p class="hero-sub">
@@ -1211,9 +1263,7 @@ def render_index(model: dict) -> str:
   {'<p class="hero-cta"><a href="inventory.html">→ open the inventory (master port table)</a></p>' if not _credentialed_run else ''}
 </section>
 
-<section class="tiles">
-{''.join(tiles)}
-</section>
+{tiles_html}
 
 <section class="grid2">
   <div class="card">
@@ -2567,6 +2617,19 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
 .tile-high     { border-left: 3px solid var(--sev-high); }
 .tile-medium   { border-left: 3px solid var(--sev-medium); }
 .tile-low      { border-left: 3px solid var(--sev-low); }
+/* UX-26 (v0.36.12 stop-hook #8): zero-state card for runs with no
+   severity tiles — replaces the previously-empty <section class="tiles">
+   wrapper so the index doesn't render a visible gap on zero-findings
+   runs.  Context-aware copy distinguishes "clean" from "bare" runs. */
+.zero-state {
+  border-left: 3px solid var(--text-muted);
+  background: linear-gradient(0deg, var(--bg-elev), var(--bg));
+}
+.zero-state .card-title { color: var(--text-strong); }
+.zero-state .card-foot a {
+  color: var(--text-strong);
+  text-decoration: underline; text-underline-offset: 2px;
+}
 .tile-info     { border-left: 3px solid var(--sev-info); }
 
 /* big tiles (severity landing) */
