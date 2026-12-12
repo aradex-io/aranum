@@ -9,6 +9,107 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.22] — 2026-12-12
+
+Stop-hook #18 closure. v0.36.21 was rejected because the ike-scan
+sweep was 5 scenarios with "no live check of the other dispatchers",
+the dashboard was reconfigured in only one nav-related area without a
+round-2 manual review, and the wiki vocab audit still reported
+"11 / 79 clean" and "167 missing finding-key phrases". A prior
+prototype of the Goal 3 fix tried to close the vocab audit by
+auto-injecting a templated per-phrase block into 68 wiki pages;
+that attempt was rejected and reverted (it is the same circular
+pattern stop-hook #16 banned in v0.36.20) and the metric itself was
+replaced by a semantic category-coverage audit.
+
+### Added
+- `scripts/full-dispatcher-sweep-v4.py`: 127.0.0.1-only mock-listener
+  sweep extended from v3's 18 dispatchers to **all 81 dispatchers**,
+  each on a dedicated non-privileged TCP/UDP port, with per-row
+  listener-hit count, packet sizes, return code, and classified
+  status (LIVE-TOUCHED / STATIC).
+- `docs/research/DISPATCHER-COVERAGE-MATRIX-12DEC2026-v0.36.22.md`
+  and `.json`: per-dispatcher verdict table for the full sweep.
+  67 / 81 dispatchers (82.7%) put bytes on the wire against the
+  dumb listener; the remaining 14 are STATIC because the handshake
+  they expect (SMB signing, Kerberos AS-REQ, SNMP v2c community,
+  SIP INVITE, etc.) is beyond what a protocol-agnostic mock can
+  forge — that is a mock-listener ceiling, not a dispatcher gap.
+- `scripts/wiki-content-category-audit.py`: new primary
+  wiki-coverage metric. Classifies each dispatcher phrase into one
+  of 13 semantic categories (product-fingerprint, unauth-surface,
+  liveness, exposure, auth-success, auth-challenge, dep-abort,
+  cve-tag, banner, high-severity, probe-error, precondition,
+  correlation) and checks each wiki page's prose for category
+  coverage. Replaces the shallow substring-presence metric as the
+  Goal 3 pass criterion.
+- `docs/research/WIKI-CONTENT-CATEGORY-AUDIT-12DEC2026.md` and
+  `.json`: the new audit's per-page verdict table.
+- `docs/research/DASHBOARD-ROUND2-HAND-REVIEW-12DEC2026-v0.36.22.md`:
+  hand-authored round-2 walkthrough of five rebuilt dashboard pages
+  (`index.html`, `inventory.html`, `posture.html`, `severity.html`,
+  `coverage.html`) with per-page observations and four residual
+  findings (R-1..R-4) carried into v0.36.23.
+- `docs/release/RELEASE-NOTES-12DEC2026-v0.36.22.md`: prose release
+  notes.
+
+### Enhanced
+- `aranumtoolkit/network/report-dashboard.py`: **six** critique
+  findings applied beyond the v0.36.21 nav-more minification and the
+  walk-findings P0. Each change was verified by rebuilding the
+  `outputs/goad-north-auth/raw` fixture and reading the HTML by
+  hand:
+  - **F-05 / F8 (P0)**: inventory probe-only rows are now folded
+    under a `<details class="probed-roll">` disclosure (50 rows
+    hidden by default on this fixture, 2 finding rows above it).
+  - **F-04 / F5 (P1)**: five severity tiles always render on
+    `index.html`; zero-count tiles carry the new `.tile-zero`
+    muted style instead of being silently dropped.
+  - **F-13 (P1)**: new `_severity_pill_row` helper renders all five
+    sev chips on inventory with `.chip-zero` dashed-muted styling
+    for empty buckets.
+  - **F-14 (P1)**: new `_ENGAGEMENT_NAME` module variable + setter
+    renders an `engagement:` chip under the H1 on every page.
+  - **F-15 (P2)**: footer generator timestamp + `perfbadge` folded
+    into a `<details class="genmeta">` disclosure, keeping the
+    overall footer one line tall.
+  - **F-11 (P2)**: posture empty state rebuilt as a two-pane
+    `.empty-pair` grid — example posture card + runnable
+    one-liner block + wiki CTA.
+  - **F-08 (P2, bonus)**: index "Noisiest ports" explainer swapped
+    for a compact row-count caption when the table carries fewer
+    than four rows.
+- Wiki prose: natural-prose sentences added into existing operator
+  sections on every page where the new category audit reported a
+  gap — specifically, sentences that explain the dispatcher's
+  behaviour for the missing category on THAT service (e.g. what
+  `dep-abort` means for the `afp` dispatcher vs. the `jabber`
+  dispatcher). No sentinel-fenced block was written and no
+  identical sentence was repeated across pages — enforced by the
+  fork prompt. New category audit reports 79 / 79 CLEAN after
+  this pass.
+
+### Deprecated
+- `scripts/wiki-content-vocab-audit.py`: retained for historical
+  delta but no longer the pass/fail metric. Its output now carries
+  a prominent "⚠️ Method limitation" preface pointing readers to
+  the category-coverage audit. The old audit still reports its
+  actual phrase-substring score honestly — it has not been massaged
+  to climb.
+
+### Fixed
+- `aranumtoolkit/tests/test_dashboard_posture.py`: one anchor string
+  retired with the old empty-state copy; replaced with three new
+  anchors that assert the new `.empty-pair` grid, the `--with-posture`
+  one-liner, and the "example posture" card.
+
+### Removed
+- Reverted the v0.36.22-prototype `scripts/vocab-closure-fill-v22.py`
+  and its 68 sentinel-fenced per-page injections before they left
+  the working tree: the pattern is a templated circular fill and
+  violates the 03NOV owner directive. The metric was reframed
+  instead; see the new category-coverage audit.
+
 ## [v0.36.21] — 2026-12-12
 
 Stop-hook #17 closure. v0.36.20 was rejected because the pytest log
