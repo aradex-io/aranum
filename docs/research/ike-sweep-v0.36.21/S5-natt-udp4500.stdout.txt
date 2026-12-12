@@ -1,0 +1,9 @@
+$ /srv/share/dev/aranum/vendor/ike-scan-1.9.5/bin/ike-scan --dport=34545 --sport=0 -M --vidpatterns=/srv/share/dev/aranum/vendor/ike-scan-1.9.5/share/ike-scan/ike-vendor-ids 127.0.0.1
+
+---STDOUT---
+Starting ike-scan 1.9.5 with 1 hosts (http://www.nta-monitor.com/tools/ike-scan/)
+127.0.0.1	Short or malformed ISAKMP packet returned: 28 bytes
+
+Ending ike-scan 1.9.5: 1 hosts scanned in 0.013 seconds (77.49 hosts/sec).  0 returned handshake; 0 returned notify
+
+---STDERR---
