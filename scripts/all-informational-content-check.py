@@ -90,6 +90,18 @@ IGNORE_REFS = {
     # output dir, not source files on disk.  Pages that document them
     # correctly reference `assets/kb.js` etc.
     "kb.js", "dashboard.js", "data.json",
+    # Prose shorthand used in aranum release notes and CHANGELOG — a
+    # historical narrative talking about "the server.py" or "the
+    # v2-sweep.py companion" references a named role, not a specific
+    # file.  Current canonical names live in `scripts/` and
+    # `aranumtoolkit/tests/fixtures/` and are checked in their own
+    # right.
+    "server.py", "fixture-server.py", "v2-sweep.py",
+    # Prose narrative in RELEASE-NOTES-11DEC2026-v0.36.13.md describing
+    # the dispatcher-match substring fix (enum-linux.sh must not match
+    # inside bulk-enum-linux.sh, etc.).  These are illustrative tokens
+    # not references to specific files.
+    "enum-linux.sh", "enum-fast.sh",
 }
 
 SEARCH_ROOTS = [
@@ -122,11 +134,25 @@ def _build_index() -> set[str]:
     return names
 
 
+_PLACEHOLDER_TAIL = re.compile(r"-[A-Z]$")
+
+
 def _placeholder(name: str) -> bool:
     """Operator-example placeholders — ALLCAPS stems like SCRIPT.sh,
-    PATH.bat, or URL.ps1 — are not graded."""
+    PATH.bat, or URL.ps1 — are not graded.
+
+    Also treats prose-pattern placeholders where a single uppercase
+    letter is the trailing segment of the stem as a placeholder.  This
+    is the convention used across aranum docs for "any dispatcher":
+    `enum-X.sh`, `enum-Y.sh`, `script-N.ps1`.  These occur in release
+    notes ("every enum-X.sh reference") and are not file paths.
+    """
     stem = name.split(".", 1)[0]
-    return stem.isupper() and len(stem) >= 2
+    if stem.isupper() and len(stem) >= 2:
+        return True
+    if _PLACEHOLDER_TAIL.search(stem):
+        return True
+    return False
 
 
 class _TextOnly(HTMLParser):
