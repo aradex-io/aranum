@@ -447,9 +447,13 @@ By default the report server binds to `127.0.0.1` on the first free port at or a
 | `timeline.html` | chronological events from `run.log` |
 | `coverage.html` | dispatch matrix (hosts × services) with severity-coloured cells |
 | `posture.html` | **host posture** — status tiles, host × check-group matrix with a score, and every check across hosts with failing hosts + test/fix guidance (populated by `--with-posture`) |
-| `data.json` | client-side search payload (consumed by the embedded JS) |
+| `data.json` | client-side search payload — includes a cross-page `findings[]` array (consumed by the embedded search + export JS) |
 
 Keyboard shortcuts inside the dashboard: `/` focuses the search box; `Esc` clears it; type `>host 10.0.0` then Enter to jump to a host page; `>svc smb` jumps to a service page. Dark theme by default with a toggle in the top nav.
+
+**Global search dropdown** (since v0.36.2): typing 3+ chars into the top-nav search box opens a grouped dropdown with Hosts / Services / Findings sections so you can jump directly to any finding from any page. **Export dropdown** (since v0.36.3): the top-nav `⬇ Export` button exposes a Structured section (findings.json / findings.sarif / posture.json / data.json — only rows whose file actually exists are shown, via a HEAD probe) and a Spreadsheet section (all-findings CSV + Critical-&-High inbox CSV, built client-side as a Blob).
+
+**Credentialed-run posture** (since v0.36.2): when a run has no scanned port inventory (credentialed-only), host-detail pages gain an `AUTH` chip and the Port × Service table is seeded from `DEFAULT_PORTS` (WinRM / SSH-key / LinEnum / etc.) so the "quick service jump" and finding counts stay coherent.
 
 Pass `--bulk` when generating from a `bulk-enum-linux.sh`/`bulk-enum-windows.py` tree instead of an `auto-enum.sh` tree.
 
