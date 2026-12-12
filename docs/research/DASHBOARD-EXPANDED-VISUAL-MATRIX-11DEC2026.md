@@ -1,6 +1,6 @@
 # Dashboard expanded visual + perf matrix — 2026-12-11
 
-**UTC**: `2026-12-12T05:35:06+00:00`
+**UTC**: `2026-12-12T06:22:49+00:00`
 
 ## Why this report exists
 
@@ -23,15 +23,15 @@ on the populated + heavy fixtures.
 
 | Fixture | Viewport | FCP | DCL | Load | Transferred (B) |
 |---|---|---|---|---|---|
-| bare | mobile (375×667) | 196.0 ms | 161.9 ms | 165.0 ms | 7,809 |
-| bare | tablet (768×1024) | 188.0 ms | 143.8 ms | 147.8 ms | 7,809 |
-| bare | desktop (1920×1080) | 232.0 ms | 139.7 ms | 152.0 ms | 7,809 |
-| populated | mobile (375×667) | 188.0 ms | 146.8 ms | 163.9 ms | 7,829 |
-| populated | tablet (768×1024) | 208.0 ms | 152.0 ms | 163.2 ms | 7,829 |
-| populated | desktop (1920×1080) | 232.0 ms | 53.5 ms | 154.9 ms | 7,829 |
-| heavy | mobile (375×667) | 180.0 ms | 143.2 ms | 147.0 ms | 7,813 |
-| heavy | tablet (768×1024) | 208.0 ms | 143.0 ms | 172.1 ms | 7,813 |
-| heavy | desktop (1920×1080) | 248.0 ms | 155.9 ms | 164.0 ms | 7,813 |
+| bare | mobile (375×667) | 272.0 ms | 231.5 ms | 234.6 ms | 8,307 |
+| bare | tablet (768×1024) | 336.0 ms | 255.1 ms | 260.7 ms | 8,307 |
+| bare | desktop (1920×1080) | 336.0 ms | 221.4 ms | 228.4 ms | 8,307 |
+| populated | mobile (375×667) | 288.0 ms | 220.0 ms | 261.0 ms | 8,327 |
+| populated | tablet (768×1024) | 204.0 ms | 153.6 ms | 163.4 ms | 8,327 |
+| populated | desktop (1920×1080) | 220.0 ms | 145.8 ms | 148.5 ms | 8,327 |
+| heavy | mobile (375×667) | 180.0 ms | 152.6 ms | 156.4 ms | 8,311 |
+| heavy | tablet (768×1024) | 200.0 ms | 151.7 ms | 158.0 ms | 8,311 |
+| heavy | desktop (1920×1080) | 232.0 ms | 151.3 ms | 165.1 ms | 8,311 |
 
 ## Screenshot matrix
 
@@ -47,24 +47,14 @@ All PNGs in `docs/research/screenshots-v0.36.15-matrix/` at `deviceScaleFactor=2
 
 ### populated (desktop 1920x1080)
 
-- Interactive-target size failures (w<24 or h<24 px): **5**
-  - `<a>` text="→ open the inventory (master port table)" 301x15
-  - `<a>` text="coverage" 58x15
-  - `<a>` text="inventory" 60x15
-  - `<a>` text="→ all hosts" 67x15
-  - `<a>` text="→ all services" 84x15
+- Interactive-target size failures (w<24 or h<24 px): **0**
 
 - focusable_without_outline=0/26
 - interactives_checked=24
 
 ### heavy (desktop 1920x1080)
 
-- Interactive-target size failures (w<24 or h<24 px): **5**
-  - `<a>` text="→ open the inventory (master port table)" 301x15
-  - `<a>` text="coverage" 58x15
-  - `<a>` text="inventory" 60x15
-  - `<a>` text="→ all hosts" 67x15
-  - `<a>` text="→ all services" 84x15
+- Interactive-target size failures (w<24 or h<24 px): **0**
 
 - focusable_without_outline=0/26
 - interactives_checked=24

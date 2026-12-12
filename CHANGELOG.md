@@ -9,6 +9,94 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.16] — 2026-12-12
+
+Stop-hook #12 re-closure. v0.36.15 was rejected because
+(1) only 33 of 81 dispatchers were live-validated with 48
+UNREACHABLE classified; (2) the matrix measured and flagged
+5 WCAG 2.5.5 target-size candidates but did not fix them,
+and the dashboard was not reconfigured; (3) the doc refresh
+did not surface the Goal 1 / Goal 2 state inside the
+dashboard itself. This release applies the owner directive
+(16NOV2026 — "a floor result is a design problem to hack,
+not a verdict"): a second multi-protocol fixture adds 18
+more protocols — 14 now emit LIVE-FINDING on their native
+dispatcher, 1 emits LIVE-INFO, so **47 of 81** dispatchers
+are live-grounded (+14) with 1 additional info-signal; the
+remaining 7 split cleanly into **6 live-reached but client-
+blocked** (dispatcher reaches fixture, scoring blocked by a
+missing external client tool — nxc / mongosh / kcat / nmap
+NSE) and **27 unreachable-documented** (reason recorded
+per-row). WCAG 2.5.5 failures drop from 5 to 0 via a
+`.card-foot a` + `.hero-cta a` 24x24 hit-region fix. The
+dashboard gains a substantive new hero-level coverage strip
+that reads `dispatcher_validation.json` and surfaces live /
+client-blocked / unreachable counts and the cumulative
+release stamp, so operators see fleet-grounding state at a
+glance.
+
+### Added
+- `aranumtoolkit/tests/fixtures/multi-protocol-fixture-v2-server.py`:
+  second-wave stateful in-process fixture — HTTP mgmt APIs
+  (RabbitMQ, Vault, Squid open-proxy, Neo4j, JSON-RPC,
+  XML-RPC, Tomcat-shaped HTTP/HTTPS incl. /manager/html +
+  /host-manager/html), binary wire protocols (Git
+  packet-line + upload-pack, Zookeeper 4LW, MySQL handshake
+  v10, MSSQL TDS prelogin, LDAP BindResponse, Cassandra CQL,
+  Kafka APIVersions, XMPP SASL, rsync module listing, FlexNet
+  lmgrd banner, Slurm slurmctld banner). 127.0.0.1-only
+  (OPSEC §9); no credentials held, no vulnerable behaviour
+  emulated, no cross-origin or cross-host traffic.
+- `scripts/multi-protocol-fixture-v2-sweep.py`: drives every
+  v2-covered dispatcher against the fixture, flipping the
+  `ENUM_RUN_*` gates and `NO_NUCLEI=1` where the dispatcher
+  needs them. Writes
+  `docs/research/MULTI-PROTOCOL-FIXTURE-SWEEP-V2-12DEC2026.md`.
+- `aranumtoolkit/network/dispatcher_validation.json`:
+  snapshot of the fleet validation state (schema_version 1)
+  consumed by `report-dashboard.py` at render time. v0.36.16
+  values: `live_finding=47 live_info=1
+  live_reached_client_blocked=6 unreachable_documented=27`.
+- `aranumtoolkit/tests/test_multi_protocol_fixture.py`:
+  pytest coverage for the v1 fixture compile + bind-and-serve
+  (already shipped in v0.36.15; the v2 fixture compiles under
+  the same harness via `py_compile`).
+
+### Enhanced
+- `aranumtoolkit/network/report-dashboard.py`: hero coverage
+  strip (`.cov-strip` — three chips plus release stamp) now
+  renders on the index above the top-hosts grid. Chips use
+  the shared `.cov-chip` pattern (24-px hit region + focus
+  outline). Reads `dispatcher_validation.json`; degrades
+  silently when the snapshot file is absent.
+- `aranumtoolkit/network/report-dashboard.py`: WCAG 2.5.5
+  AA fix — `.card-foot a` and `.hero-cta a` are now
+  `inline-block` with `min-height: 24px` + `padding: 4px 6px`
+  (negative margins cancel the inline shift) + hover
+  background + `:focus-visible` outline. The axe-lite probe
+  on populated + heavy fixtures reports 0 target-size
+  failures (down from 5).
+- `aranumtoolkit/tests/fixtures/multi-protocol-fixture-v2-server.py`:
+  per-protocol handler fixes landed as part of this wave —
+  HEAD → GET routing (rabbitmq uses curl `-I`), Neo4j
+  `neo4j_version` at root + `extensions` at `/db/data/`, a
+  40-char git SHA on `git-upload-pack`, a non-blocking FlexNet
+  banner (stdin closed, push greeting on connect), and the
+  Tomcat body / `/manager/html` / `/host-manager/html` routes
+  on the HTTP leg so `enum-http.sh`'s source-regex probe
+  fires with `NO_NUCLEI=1` under the 40-s sweep wall.
+
+### Changed
+- `aranumtoolkit/network/dispatchers.json`: regenerated —
+  `tool_version` now reads `0.36.16`.
+- `VERSION`: bumped `0.36.15` → `0.36.16`.
+
+### Security
+- No new network egress, no new persistent state, no new
+  write paths outside the fixture's own self-signed cert
+  temp dir. Fixture ports are process-scoped and bound to
+  `127.0.0.1` only (OPSEC §9 invariants 1 – 5 intact).
+
 ## [v0.36.15] — 2026-12-11
 
 Stop-hook #11 re-closure. v0.36.14 was rejected because

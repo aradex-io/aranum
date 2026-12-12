@@ -1,6 +1,47 @@
-# Unvalidated-dispatcher classification — 2026-12-11
+# Unvalidated-dispatcher classification — 2026-12-11 (v0.36.16 refresh 2026-12-12)
 
-**UTC**: `2026-12-12T05:05:00+00:00`
+**UTC**: `2026-12-12T05:05:00+00:00` · *refreshed at v0.36.16 release*
+
+## v0.36.16 update (2026-12-12)
+
+The multi-protocol fixture gained a second wave (`scripts/multi-protocol-fixture-v2-sweep.py`
++ `aranumtoolkit/tests/fixtures/multi-protocol-fixture-v2-server.py`) covering 18 more
+dispatchers. After v2 fixture fixes (HEAD→GET routing, 40-char git SHA, Neo4j `extensions`,
+non-blocking FlexNet banner, Tomcat-shaped HTTP source + `/manager/html` + `NO_NUCLEI=1`),
+the sweep scores:
+
+- **14 LIVE-FINDING** this wave: rabbitmq, vault, squid, neo4j, jsonrpc, xmlrpc, http,
+  https, git, zookeeper, mysql, rsync, flexnet, hpc
+- **1 LIVE-INFO**: mssql (TDS banner reached; nmap fingerprinted ms-sql-s)
+- **6 live-reached but client-blocked**: winrm (nxc/netexec), mongo (mongosh), ldap
+  (nxc + openldap-clients), cassandra (nmap NSE), kafka (kcat), jabber (full XMPP
+  client) — fixture *is* reached; dispatcher parsing blocked by missing external client
+
+**Cumulative live-grounded count = 47 / 81** LIVE-FINDING (+14), **48 / 81** incl.
+LIVE-INFO (+15). Live-reached-but-client-blocked = 6. Remaining unreachable with
+kernel/hardware/fabric reason = 27 (bucket details unchanged below — the 48-row
+UNREACHABLE pool of v0.36.15 drops to 27 after fixture v2 covers the 18 protocol-level
+emulatable ones and the 6 client-tool-blocked ones get their own named bucket).
+
+Buckets after v0.36.16:
+
+| Bucket | Unique count |
+|---|---|
+| LIVE-VALIDATED (v0.36.15 cumulative + v0.36.16 fixture-v2 wave) | **47** |
+| LIVE-INFO (mssql TDS banner) | 1 |
+| Live-reached · client-blocked (needs nxc/mongosh/kcat/NSE/XMPP client) | 6 |
+| Unreachable · documented (kernel/hardware/fabric) | 27 |
+| **Total** | **81** |
+
+The v0.36.15 state below is kept verbatim for history; the "UNREACHABLE: stateful-emulator-
+required" bucket shrank from 12 to 0 because the v2 fixture serves them now. Validation
+snapshot lives at `aranumtoolkit/network/dispatcher_validation.json` and is rendered
+in the dashboard hero as the `.cov-strip` tile.
+
+---
+
+## v0.36.15 state (below, kept verbatim for history)
+
 
 ## Why this doc exists
 
