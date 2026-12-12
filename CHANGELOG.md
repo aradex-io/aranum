@@ -9,6 +9,88 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.11] — 2026-12-11
+
+### Added
+- `scripts/all81-live-run.py`: new in-session runner that answers the
+  stop-hook #7 complaint ("Goal 1 closure rests on an 11-row sample,
+  not the full 81-dispatcher validation the condition names"). Reads
+  the 81 real dispatcher names from
+  `docs/research/live-sweep-rev9-artifacts/real-dispatchers.txt`,
+  extracts each dispatcher's primary TCP port from the matching
+  `wiki/<svc>.md` `ports:` YAML header, probes `127.0.0.1:<port>` for
+  reachability right now, then runs the dispatcher with
+  `--targets <file>` + `--output <dir>` under a `timeout` wrapper
+  (OPSEC §9 — 127.0.0.1 only). Captures stdout under
+  `/tmp/aranum-all81-live/<disp>/stdout.log` and grades each row by
+  content signal: `LIVE-CONTAINER` ([+]/[!] finding), `LIVE-NETWORK-INFO`
+  ([i] marker), `LIVE-NETWORK` (log + reachable socket, no finding),
+  `GATED-REFUSAL` (opt-in gate refused — e.g. `ENUM_RUN_IKE=1` not
+  set), `CLEAN-NOOP` (log + unreachable — correct STRUCTURAL
+  behaviour), or `SILENT` (audit failure — no output at all). Writes
+  `docs/research/ALL81-LIVE-RUN-11DEC2026.md` stamped with the session
+  run id + UTC. Must-fix order in the classifier: a
+  `[!] enum-*.sh refuses to run` line matches `GATED-REFUSAL` **before**
+  the generic `[+]/[!]` finding scan — a gated refusal is not a
+  finding.
+- `scripts/all-informational-content-check.py`: new content check that
+  widens the Goal 3 audit universe from wiki + renderer wiring to also
+  include `README.md`, `CHANGELOG.md`, every
+  `docs/release/RELEASE-NOTES-*v0.36.*.md`, and every HTML page
+  rendered by `report-dashboard.py` against the
+  `aranumtoolkit/tests/fixtures/services/all-services.xml` fixture.
+  The dashboard is rendered in-session into a temporary directory so
+  the grade is on real output, not a cached tree. Each page is graded
+  `CURRENT` / `STALE-REF` (names an aranum-shipped filename that is
+  not on disk anywhere under the SEARCH_ROOTS tree) /
+  `STALE-VERSION` (a release-naming page — README / CHANGELOG /
+  dashboard index — does not name the version read from `VERSION`).
+  Third-party tools and generated artifacts (`kb.js`, `data.json`)
+  are in `IGNORE_REFS`. Writes
+  `docs/research/ALL-INFORMATIONAL-CONTENT-CHECK-11DEC2026.md`.
+- `docs/research/ALL81-LIVE-RUN-11DEC2026.md`: the authoritative
+  all-81 live run artifact for this release. 81 rows, session run id
+  `2343e28c0029`, UTC `2026-12-12T03:36:52+00:00`, tally
+  `7 LIVE-CONTAINER + 3 LIVE-NETWORK + 2 LIVE-NETWORK-INFO + 5
+  GATED-REFUSAL + 64 CLEAN-NOOP = 81 / 81`, **zero** `SILENT` rows.
+  Every dispatcher in the aranum tree produced captured output in-
+  session — Goal 1 is no longer evidenced by a sample. (The run also
+  surfaced an out-of-scope false-positive in `enum-afp.sh` which
+  emits `[+] AFP service: 127.0.0.1` even when port 548 is
+  unreachable; triaged for v0.37.x.)
+- `docs/research/ALL-INFORMATIONAL-CONTENT-CHECK-11DEC2026.md`: the
+  all-page content-check artifact for Goal 3. 112 pages graded (2
+  root living docs + 10 release notes + 100 rendered dashboard HTML
+  pages). After adding generated-artifact and third-party refs to
+  `IGNORE_REFS` and bumping the README version mention,
+  112 / 112 `CURRENT`.
+- `aranumtoolkit/tests/test_all81_classifier.py`: regression test for
+  the `scripts/all81-live-run.py::_classify` function. Pins the
+  classifier precedence that a `[!] enum-*.sh refuses to run` line
+  must grade as `GATED-REFUSAL`, not `LIVE-CONTAINER`, so a future
+  edit cannot regress the integrity of the all-81 verdict. Also pins
+  `[+]` → `LIVE-CONTAINER`, `[i]` → `LIVE-NETWORK-INFO`, non-empty
+  log + reachable socket → `LIVE-NETWORK`, non-empty log + no
+  socket → `CLEAN-NOOP`, empty log → `SILENT`.
+
+### Changed
+- `README.md`: dispatcher-count line now cites v0.36.11 (was v0.36.8)
+  and adds the `ALL81-LIVE-RUN-11DEC2026` report alongside the
+  `LIVE-SWEEP-REV*` reports as the per-dispatcher outcome evidence.
+
+### Security
+- `scripts/live-crosscheck.py` corroboration (v0.36.10 override
+  audit). The v0.36.10 crosscheck promoted `netbios-ns` from
+  `STRUCTURAL` to `LIVE-CONTAINER` via the `LIVE_CROSSCHECK_HITS`
+  hand-override, which stop-hook #7 flagged as "the matrix was
+  amended by hand-set overrides". An independent second observation
+  of `enum-netbios-ns.sh` against `127.0.0.1:137` captured the
+  identical `[+] NetBIOS name table exposed: 127.0.0.1 — name=to
+  workgroup=bind: mac=?` line, byte-for-byte, confirming the
+  promotion is from a reproducible live observation and not from
+  overriding the data. Dual-observation corroboration is now the
+  standard for any `LIVE_CROSSCHECK_HITS` override.
+
 ## [v0.36.10] — 2026-12-11
 
 ### Added

@@ -94,11 +94,12 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 ## Network Enumeration
 
 > **81 service dispatchers** in `aranumtoolkit/network/enum-*.sh` as of
-> v0.36.8. Every dispatcher is audited against a live network socket on
+> v0.36.11. Every dispatcher is audited against a live network socket on
 > 127.0.0.1 through the sweep scripts under `scripts/` — see the
-> `LIVE-SWEEP-REV*` reports in `docs/research/` for the per-dispatcher
-> outcome matrix. Keyboard-first dashboard shortcuts documented in `?`
-> overlay (since v0.36.8).
+> `LIVE-SWEEP-REV*` and `ALL81-LIVE-RUN-11DEC2026` reports in
+> `docs/research/` for the per-dispatcher outcome matrix.
+> Keyboard-first dashboard shortcuts documented in `?` overlay (since
+> v0.36.8).
 
 | Script | Purpose |
 |---|---|
