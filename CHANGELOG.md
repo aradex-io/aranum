@@ -9,6 +9,90 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.14] — 2026-12-11
+
+Stop-hook #10 re-closure. v0.36.13 was rejected because
+(1) only 5 banner-driven dispatchers were newly live-validated
+(17/81 total) and 59 of 81 still had no live-service evidence in
+the transcript; (2) the `defer` efficiency claim was measured
+only by HTML bytes, not in a real browser, and the UX change was
+not reviewed for visual quality; (3) the Goal 3 audit was
+regex-only across README/CHANGELOG/dashboard copy and did not
+walk every wiki page, every release notes doc, and the dashboard
+page template. This release answers all three with real browser
+measurements, four more banner protocols plus a reasoned
+classification of the remaining 61, and a 99-page walkthrough
+that catches one historical-doc reference correction in v0.36.5's
+release notes.
+
+### Added
+- `aranumtoolkit/tests/fixtures/multi-banner-server.py`: extended
+  the banner fixture from 5 to 9 ports — added `finger` (7979),
+  `nats` (4223), `vnc` (5901), and a stateful IRC responder on
+  6668 that answers `CAP LS`/`NICK`/`USER` with 001/004/005
+  welcome lines so the dispatcher's `_irc_handshake` grep picks
+  up the banner. All binds on 127.0.0.1 (OPSEC §9).
+- `scripts/banner-fixture-sweep.py`: drives 4 more dispatchers
+  (`finger`, `nats`, `vnc`, `irc`) against the extended fixture.
+  Tally against live banners: 7 `LIVE-FINDING` + 1 `LIVE-INFO` +
+  1 `LIVE-CLEAN` = 9/9 reach. Union with the 12 already-live
+  dispatchers (dedup `vnc`) brings the live set to **20 of 81
+  real dispatchers**.
+- `scripts/dashboard-playwright-perf.py`: Playwright-driven
+  before/after browser measurement — serves both the v0.36.11
+  worktree render and the HEAD render over local `http.server`
+  (ephemeral 127.0.0.1 ports), launches cached headless chromium
+  (`~/.cache/ms-playwright/chromium-*`) with a throwaway warm-up
+  then 5-run median collection, records `PerformanceNavigation-
+  Timing` + first-contentful-paint, and captures full-page
+  screenshots at `deviceScaleFactor=2` for visual review.
+- `scripts/page-walkthrough-audit.py`: full 99-page walkthrough
+  across README, CHANGELOG, dashboard page template, 82 wiki
+  pages, and 14 release-notes docs. Recognises CHANGELOG and
+  `docs/release/` as dated historical snapshots (every count in
+  them is history). Matches `enum-X.sh` refs against every
+  tracked `enum-*.sh` anywhere in the repo (so README's
+  `standalones/ot/enum-modbus.sh` resolves, etc.).
+- `docs/research/BANNER-FIXTURE-SWEEP-11DEC2026.md`: regenerated
+  with the 9-probe matrix and 20/81 union figure.
+- `docs/research/DASHBOARD-PLAYWRIGHT-PERF-11DEC2026.md`: real
+  browser perf numbers plus the visual checklist against the
+  side-by-side screenshots.
+- `docs/research/screenshots-v0.36.14/`: full-page `dsf=2` PNGs
+  of `v0.36.11` vs `HEAD`, rendered for both `bare` (zero-state
+  card) and `populated` scan shapes.
+- `docs/research/UNVALIDATED-CLASSIFICATION-11DEC2026.md`:
+  reasoned classification of every one of the 81 dispatchers into
+  one of 7 buckets (20 LIVE-VALIDATED, 6 OT/industrial, 8 UDP-
+  centric, 10 auth-walled, 25 stateful-emulator-required, 2
+  non-protocol aggregators, 10 gated-by-design). Totals sum to
+  81 exactly with no overlap.
+- `docs/research/PAGE-WALKTHROUGH-AUDIT-11DEC2026.md`: audit
+  output — 99 pages walked, 99 CURRENT.
+
+### Enhanced
+- `aranumtoolkit/network/report-dashboard.py`: `.iconbtn` now
+  uses `min-width: 32px` + `padding: 0 10px` + flex centering
+  instead of a hard `width: 32px`. Visual review of the v0.36.14
+  screenshots caught that the Export button was clipping to
+  "Expo..." — a pre-existing bug that the before/after sweep
+  surfaced. The theme-toggle (◐) and help (?) icons stay 32px
+  squares, so no regression on the icon-only buttons.
+
+### Fixed
+- `docs/release/RELEASE-NOTES-11DEC2026-v0.36.5.md`: removed
+  `enum-chef.sh` from the "specialty still lacking live-container
+  row" list — the dispatcher was planned but never shipped (the
+  aranum-provisioner use case folded into `enum-platform.sh`).
+  Footnote the correction so the dated artifact stays accurate.
+
+### Refactored
+- `scripts/banner-fixture-sweep.py`: Rebuttal text + Protocols
+  table updated to reflect 9 probes and the deduplicated 20/81
+  union (v0.36.13 claimed 21/81, which double-counted `vnc` —
+  it fires via BOTH the v0.36.11 LIVE-CONTAINER row and the new
+  RFB banner on 5901).
+
 ## [v0.36.13] — 2026-12-11
 
 Stop-hook #9 re-closure. v0.36.12 was rejected because
