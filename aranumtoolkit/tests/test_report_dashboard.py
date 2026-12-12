@@ -715,5 +715,61 @@ class TestSeverityPageKBRollup(unittest.TestCase):
             self.assertIn("&gt;svc", html)
 
 
+class TestAuthInventorySynth(unittest.TestCase):
+    """H-5 (DASHBOARD-UX-AUDIT-11DEC2026): host-detail page for a credentialed
+    enum (findings exist but ports_per_host_svc is empty) must synthesize
+    inventory rows from DEFAULT_PORTS and tag them with an AUTH chip, instead
+    of claiming the host was never probed."""
+
+    def _run_dashboard(self, scan: Path, out: Path) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [PY, str(NET / "report-dashboard.py"), str(scan), "--output", str(out)],
+            capture_output=True, text=True, timeout=90)
+
+    def test_credentialed_host_renders_auth_chip_and_default_ports(self):
+        """An auto-enum layout for `winrm` with no `_port` suffix and no
+        `_targets_winrm.txt` has zero ports in the inventory. Findings still
+        attribute. The host page must render AUTH-tagged DEFAULT_PORTS rows
+        and the empty-state + hero copy must switch to the credentialed
+        phrasing."""
+        with tempfile.TemporaryDirectory() as d:
+            scan = Path(d) / "scan"
+            # No _targets_*.txt file and no `_port` suffix on the host dir
+            # means port-discovery finds nothing. The evidence_path will
+            # carry the service name "winrm", which triggers the H-5
+            # credentialed-enum heuristic.
+            host_dir = scan / "winrm" / "192.168.56.12"
+            host_dir.mkdir(parents=True)
+            # Severity-graded finding WITHOUT any port reference, so the
+            # port-discovery pipeline sees no ports from the finding-text path
+            # and must fall back to DEFAULT_PORTS — exactly the shape that
+            # H-5 upgrades to AUTH.
+            (host_dir / "findings.txt").write_text(
+                "CRITICAL: SeBackupPrivilege ENABLED grants raw-FS read\n")
+            out = Path(d) / "dash"
+            r = self._run_dashboard(scan, out)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            host_page = (out / "host_192.168.56.12.html").read_text()
+
+            # Hero switches to the credentialed phrasing — NOT "0 ports".
+            self.assertIn("credentialed enum", host_page)
+            self.assertNotIn("0 ports across 1 service", host_page)
+
+            # Inventory table must carry the AUTH chip, not the empty-state
+            # "was this host actually probed?" copy.
+            self.assertIn("chip-auth", host_page)
+            self.assertIn(">AUTH<", host_page)
+            self.assertNotIn("was this host actually probed?", host_page)
+
+            # Default winrm ports (5985, 5986) are present — one row per
+            # port (these are visible in the table rows, not just inline).
+            self.assertIn('data-port="5985"', host_page)
+            self.assertIn('data-port="5986"', host_page)
+
+            # CSS defines the chip-auth style so the class is not unstyled.
+            css = (out / "assets" / "dashboard.css").read_text()
+            self.assertIn(".chip-auth", css)
+
+
 if __name__ == "__main__":
     unittest.main()

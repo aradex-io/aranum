@@ -172,6 +172,27 @@ DEFAULT_PORTS: dict[str, list[int]] = {
     "http":        [80, 443, 8080, 8443],
 }
 
+
+# H-5 — credentialed-enum evidence tokens. A finding whose evidence_path
+# carries one of these came from a credentialed collector (no network port
+# scan), so inventory rows seeded from DEFAULT_PORTS for that host render as
+# AUTH instead of claiming they were probed.
+_AUTH_EVIDENCE_HINTS = ("winrm", "ssh-key", "ssh_key", "winenum", "linenum")
+
+
+def _is_credentialed_host(fs: list[dict]) -> bool:
+    """Return True when at least one finding on this host came from a
+    credentialed enum (evidence_path carries winrm/ssh-key/winenum/linenum).
+
+    Used by H-5 to decide whether to render inventory rows as AUTH rather
+    than PROBED when the port column was synthesized from DEFAULT_PORTS.
+    """
+    for f in fs:
+        ep = (f.get("evidence_path") or "").lower()
+        if any(h in ep for h in _AUTH_EVIDENCE_HINTS):
+            return True
+    return False
+
 # Regex for finding ports inside artifact filenames like:
 #   seal_https_8200.txt     → 8200
 #   jetdirect_9100_banner.bin → 9100
@@ -729,6 +750,10 @@ def build_index(out_dir: Path, bulk: bool, rules_path: Path | None) -> dict:
     # Last-resort defaults: if a (host, service) ended up with no port at
     # all but we know it was probed (has artifacts or findings), inject the
     # service's default port(s) so the inventory row isn't blank.
+    # Track which pairs got seeded from DEFAULT_PORTS so render_host_detail
+    # can tag them AUTH (H-5) instead of claiming they were probed when the
+    # evidence is credentialed.
+    seeded_from_defaults: set[tuple[str, str]] = set()
     seen_pairs = set()
     for h in services_per_host:
         for s in services_per_host[h]:
@@ -740,6 +765,8 @@ def build_index(out_dir: Path, bulk: bool, rules_path: Path | None) -> dict:
         if not ports_per_host_svc.get((h, s)):
             for p in DEFAULT_PORTS.get(s, []):
                 ports_per_host_svc[(h, s)].add(p)
+            if DEFAULT_PORTS.get(s):
+                seeded_from_defaults.add((h, s))
 
     # ----- inventory records (host, port, service) flat list -----
     # Each record bundles findings, evidence files, and severity rollup.
@@ -808,8 +835,21 @@ def build_index(out_dir: Path, bulk: bool, rules_path: Path | None) -> dict:
             else:
                 for p in ports:
                     findings_per_port[p].append(f)
+        from_defaults = (host, svc) in seeded_from_defaults
+        host_is_credentialed = from_defaults and _is_credentialed_host(host_svc_findings)
         for port in sorted(ports):
             row_findings = findings_per_port.get(port, [])
+            if row_findings:
+                state = "findings"
+            elif host_is_credentialed:
+                # Port only exists because DEFAULT_PORTS seeded it on a host
+                # whose evidence came from a credentialed collector — surface
+                # that provenance rather than claim the port was probed (H-5).
+                state = "auth"
+            elif from_defaults:
+                state = "probed"
+            else:
+                state = "probed"
             inventory.append({
                 "host": host,
                 "port": port,
@@ -819,7 +859,9 @@ def build_index(out_dir: Path, bulk: bool, rules_path: Path | None) -> dict:
                 "findings": row_findings,
                 "evidence_files": evidence_files,
                 "evidence_previews": evidence_previews,
-                "state": "findings" if row_findings else "probed",
+                "state": state,
+                "source": "defaults" if from_defaults else "scan",
+                "credentialed": host_is_credentialed,
             })
 
     # Sort inventory: host, then port number
@@ -1212,16 +1254,28 @@ def _render_host_port_rows(model: dict, host: str, details_open: bool = True) ->
     Shared between the per-host detail page and the hosts-page inline-expand
     view. `details_open=True` expands the findings panel inside each row by
     default; the evidence-files sublist always stays collapsed (less noise).
+
+    Rows whose ``state`` is ``"auth"`` render an AUTH chip — those are
+    inventory rows whose port came from DEFAULT_PORTS on a credentialed host
+    (H-5), where no real port scan happened.
     """
     inv_rows = model["inventory_by_host"].get(host, [])
     out: list[str] = []
     open_attr = " open" if details_open else ""
     for r in inv_rows:
         sev = r["max_severity"]
-        state_chip = (
-            severity_chip(sev) if r["state"] == "findings"
-            else '<span class="chip chip-info">PROBED</span>'
+        auth_chip = (
+            ' <span class="chip chip-auth" title="credentialed enum — no network port scan">AUTH</span>'
+            if r.get("credentialed") else ""
         )
+        if r["state"] == "findings":
+            state_chip = severity_chip(sev) + auth_chip
+        elif r["state"] == "auth":
+            state_chip = (
+                '<span class="chip chip-auth" title="credentialed enum — no network port scan">AUTH</span>'
+            )
+        else:
+            state_chip = '<span class="chip chip-info">PROBED</span>'
         # Findings panel
         if r["findings"]:
             inner = []
@@ -1271,9 +1325,10 @@ def _render_host_port_rows(model: dict, host: str, details_open: bool = True) ->
             f"{r['n_findings']} finding{'s' if r['n_findings'] != 1 else ''}"
             if r['n_findings'] else "artifacts only"
         )
+        port_cell = f'{r["port"]}' if r["port"] else '<span class="muted" title="no default port">—</span>'
         out.append(f"""
         <tr data-port="{r['port']}" data-service="{e(r['service'])}" data-severity="{e(sev)}">
-          <td class="num">{r['port']}</td>
+          <td class="num">{port_cell}</td>
           <td><a href="service_{e(safe_name(r['service']))}.html">{e(r['service'])}</a></td>
           <td>{state_chip}</td>
           <td class="num">{r['n_findings']}</td>
@@ -1296,6 +1351,10 @@ def render_host_detail(model: dict, host: str) -> str:
     ms = max_severity(fs)
     sev_counts = Counter(f["severity"] for f in fs)
     inv_rows = model["inventory_by_host"].get(host, [])
+    # H-5: credentialed enum = every inventory row carries the credentialed
+    # marker (DEFAULT_PORTS-seeded on a host whose evidence came from a
+    # credentialed collector — no real network port scan).
+    credentialed = bool(inv_rows) and all(r.get("credentialed") for r in inv_rows)
 
     # Port × Service table — findings open by default per operator feedback.
     port_rows = _render_host_port_rows(model, host, details_open=True)
@@ -1309,19 +1368,34 @@ def render_host_detail(model: dict, host: str) -> str:
         for s in SEVERITY_ORDER if (n := sev_counts.get(s, 0))
     )
 
+    hero_port_phrase = (
+        f'credentialed enum — no network port scan · {len(svcs)} service{"s" if len(svcs) != 1 else ""}'
+        if credentialed else
+        f'{len(inv_rows)} port{"s" if len(inv_rows) != 1 else ""} across {len(svcs)} service{"s" if len(svcs) != 1 else ""}'
+    )
+    inventory_sub = (
+        'Credentialed-enum rows synthesized from <code class="mono small">DEFAULT_PORTS</code> — no network port scan was performed. Each row links to its service page; rows carry an AUTH chip.'
+        if credentialed else
+        'Every probed port on this host. Click a row to expand inline — no extra page load. Sortable by port or finding count.'
+    )
+    empty_cell = (
+        '<tr><td colspan="5" class="muted">credentialed enum — no network port scan for this host</td></tr>'
+        if credentialed else
+        '<tr><td colspan="5" class="muted">no port data — was this host actually probed?</td></tr>'
+    )
     body = f"""
 <section class="hero">
   <p class="hero-sub">
     Highest severity: {severity_chip(ms)}
     · {len(fs)} finding{'s' if len(fs) != 1 else ''}
-    · {len(inv_rows)} port{'s' if len(inv_rows) != 1 else ''} across {len(svcs)} service{'s' if len(svcs) != 1 else ''}.
+    · {hero_port_phrase}.
   </p>
   <p>{sev_summary or '<span class="muted">no findings emitted on this host</span>'}</p>
 </section>
 
 <section class="card">
   <h2 class="card-title">Port × Service inventory</h2>
-  <p class="card-sub">Every probed port on this host. Click a row to expand inline — no extra page load. Sortable by port or finding count.</p>
+  <p class="card-sub">{inventory_sub}</p>
   <table class="data sortable filterable" id="host-ports-table">
     <thead><tr>
       <th class="num" data-sort="num">Port</th>
@@ -1330,7 +1404,7 @@ def render_host_detail(model: dict, host: str) -> str:
       <th class="num" data-sort="num">Findings</th>
       <th>Detail</th>
     </tr></thead>
-    <tbody>{port_rows if port_rows else '<tr><td colspan="5" class="muted">no port data — was this host actually probed?</td></tr>'}</tbody>
+    <tbody>{port_rows if port_rows else empty_cell}</tbody>
   </table>
 </section>
 
@@ -2264,6 +2338,7 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
 .chip-low      { background: color-mix(in srgb, var(--sev-low) 22%, transparent);      color: var(--sev-low);      border: 1px solid color-mix(in srgb, var(--sev-low) 40%, transparent); }
 .chip-info     { background: color-mix(in srgb, var(--sev-info) 22%, transparent);     color: var(--sev-info);     border: 1px solid color-mix(in srgb, var(--sev-info) 40%, transparent); }
 .chip-warn     { background: color-mix(in srgb, var(--sev-high) 22%, transparent);     color: var(--sev-high);     border: 1px solid color-mix(in srgb, var(--sev-high) 40%, transparent); }
+.chip-auth     { background: color-mix(in srgb, #a371f7 22%, transparent);              color: #a371f7;              border: 1px solid color-mix(in srgb, #a371f7 40%, transparent); font-weight: 600; letter-spacing: 0.04em; }
 /* S3 — posture status chips + host x group matrix */
 .chip-st-fail { background: color-mix(in srgb, var(--sev-high) 22%, transparent); color: var(--sev-high); border: 1px solid color-mix(in srgb, var(--sev-high) 40%, transparent); }
 .chip-st-warn { background: color-mix(in srgb, var(--sev-medium) 22%, transparent); color: var(--sev-medium); border: 1px solid color-mix(in srgb, var(--sev-medium) 40%, transparent); }
