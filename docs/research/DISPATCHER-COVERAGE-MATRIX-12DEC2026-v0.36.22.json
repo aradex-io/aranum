@@ -1,0 +1,1390 @@
+{
+  "started": "2026-12-12T23:38:34+00:00",
+  "ended": "2026-12-12T23:42:02+00:00",
+  "by_status": {
+    "STATIC": 14,
+    "LIVE-TOUCHED": 67
+  },
+  "nonzero_hits": 67,
+  "rows": [
+    {
+      "name": "activemq",
+      "dispatcher": "enum-activemq.sh",
+      "port": 11616,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 0,
+      "rc": 0,
+      "status": "STATIC",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "afp",
+      "dispatcher": "enum-afp.sh",
+      "port": 10548,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "ajp",
+      "dispatcher": "enum-ajp.sh",
+      "port": 18009,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "artifact",
+      "dispatcher": "enum-artifact.sh",
+      "port": 18081,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 8,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        172,
+        191,
+        199,
+        188,
+        517,
+        517,
+        517,
+        517
+      ],
+      "note": ""
+    },
+    {
+      "name": "backup",
+      "dispatcher": "enum-backup.sh",
+      "port": 9392,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        517
+      ],
+      "note": ""
+    },
+    {
+      "name": "bambu",
+      "dispatcher": "enum-bambu.sh",
+      "port": 18989,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 0,
+      "rc": 0,
+      "status": "STATIC",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "cassandra",
+      "dispatcher": "enum-cassandra.sh",
+      "port": 19042,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 4,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        9,
+        9,
+        9
+      ],
+      "note": ""
+    },
+    {
+      "name": "clickhouse",
+      "dispatcher": "enum-clickhouse.sh",
+      "port": 18123,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 2,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        83,
+        517
+      ],
+      "note": ""
+    },
+    {
+      "name": "consul",
+      "dispatcher": "enum-consul.sh",
+      "port": 18500,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 4,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        182,
+        183,
+        188,
+        180
+      ],
+      "note": ""
+    },
+    {
+      "name": "couchbase",
+      "dispatcher": "enum-couchbase.sh",
+      "port": 18091,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 3,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        84,
+        92,
+        100
+      ],
+      "note": ""
+    },
+    {
+      "name": "couchdb",
+      "dispatcher": "enum-couchdb.sh",
+      "port": 15984,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        80
+      ],
+      "note": ""
+    },
+    {
+      "name": "dns",
+      "dispatcher": "enum-dns.sh",
+      "port": 15353,
+      "proto": "udp",
+      "env_add": {},
+      "hits": 0,
+      "rc": 0,
+      "status": "STATIC",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "docker",
+      "dispatcher": "enum-docker.sh",
+      "port": 12375,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        86
+      ],
+      "note": ""
+    },
+    {
+      "name": "elastic",
+      "dispatcher": "enum-elastic.sh",
+      "port": 19200,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 2,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        79,
+        517
+      ],
+      "note": ""
+    },
+    {
+      "name": "etcd",
+      "dispatcher": "enum-etcd.sh",
+      "port": 12379,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 2,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        86,
+        517
+      ],
+      "note": ""
+    },
+    {
+      "name": "finger",
+      "dispatcher": "enum-finger.sh",
+      "port": 10079,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 6,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        2,
+        6,
+        7,
+        6,
+        6,
+        7
+      ],
+      "note": ""
+    },
+    {
+      "name": "flexnet",
+      "dispatcher": "enum-flexnet.sh",
+      "port": 27000,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "ftp",
+      "dispatcher": "enum-ftp.sh",
+      "port": 10021,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 3,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "giop",
+      "dispatcher": "enum-giop.sh",
+      "port": 12809,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        56
+      ],
+      "note": ""
+    },
+    {
+      "name": "git",
+      "dispatcher": "enum-git.sh",
+      "port": 19418,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        54
+      ],
+      "note": ""
+    },
+    {
+      "name": "hpc",
+      "dispatcher": "enum-hpc.sh",
+      "port": 17937,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 0,
+      "rc": 0,
+      "status": "STATIC",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "http",
+      "dispatcher": "enum-http.sh",
+      "port": 10080,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 4,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        79,
+        517,
+        170,
+        517
+      ],
+      "note": ""
+    },
+    {
+      "name": "https",
+      "dispatcher": "enum-https.sh",
+      "port": 10443,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 2,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        517,
+        517
+      ],
+      "note": ""
+    },
+    {
+      "name": "ike",
+      "dispatcher": "enum-ike.sh",
+      "port": 34500,
+      "proto": "udp",
+      "env_add": {
+        "ENUM_RUN_IKE": "1",
+        "IKE_SCAN_DPORT": "34500"
+      },
+      "hits": 3,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        336,
+        336,
+        336
+      ],
+      "note": "real ike-scan"
+    },
+    {
+      "name": "imap",
+      "dispatcher": "enum-imap.sh",
+      "port": 10143,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 2,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        26
+      ],
+      "note": ""
+    },
+    {
+      "name": "influxdb",
+      "dispatcher": "enum-influxdb.sh",
+      "port": 18086,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 3,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        173,
+        203,
+        179
+      ],
+      "note": ""
+    },
+    {
+      "name": "ipmi",
+      "dispatcher": "enum-ipmi.sh",
+      "port": 10623,
+      "proto": "udp",
+      "env_add": {},
+      "hits": 0,
+      "rc": 0,
+      "status": "STATIC",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "ipp",
+      "dispatcher": "enum-ipp.sh",
+      "port": 10631,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 3,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        169,
+        177,
+        174
+      ],
+      "note": ""
+    },
+    {
+      "name": "irc",
+      "dispatcher": "enum-irc.sh",
+      "port": 6667,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        60
+      ],
+      "note": ""
+    },
+    {
+      "name": "jabber",
+      "dispatcher": "enum-jabber.sh",
+      "port": 15222,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 3,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        114,
+        135
+      ],
+      "note": ""
+    },
+    {
+      "name": "jmx",
+      "dispatcher": "enum-jmx.sh",
+      "port": 11099,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 4,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        7,
+        176,
+        517
+      ],
+      "note": ""
+    },
+    {
+      "name": "jsonrpc",
+      "dispatcher": "enum-jsonrpc.sh",
+      "port": 18545,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 12,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        196,
+        214,
+        200,
+        218,
+        201,
+        219,
+        204,
+        222,
+        203,
+        221
+      ],
+      "note": ""
+    },
+    {
+      "name": "kafka",
+      "dispatcher": "enum-kafka.sh",
+      "port": 19092,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 0,
+      "rc": 0,
+      "status": "STATIC",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "kerberos",
+      "dispatcher": "enum-kerberos.sh",
+      "port": 10088,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 0,
+      "rc": 0,
+      "status": "STATIC",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "kubernetes",
+      "dispatcher": "enum-kubernetes.sh",
+      "port": 16443,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        517
+      ],
+      "note": ""
+    },
+    {
+      "name": "ldap",
+      "dispatcher": "enum-ldap.sh",
+      "port": 10389,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        14
+      ],
+      "note": ""
+    },
+    {
+      "name": "mdns",
+      "dispatcher": "enum-mdns.sh",
+      "port": 15354,
+      "proto": "udp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        46
+      ],
+      "note": ""
+    },
+    {
+      "name": "memcached",
+      "dispatcher": "enum-memcached.sh",
+      "port": 11211,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        13
+      ],
+      "note": ""
+    },
+    {
+      "name": "mongo",
+      "dispatcher": "enum-mongo.sh",
+      "port": 27017,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 5,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        0,
+        0,
+        25
+      ],
+      "note": ""
+    },
+    {
+      "name": "monitoring",
+      "dispatcher": "enum-monitoring.sh",
+      "port": 9100,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 0,
+      "rc": 0,
+      "status": "STATIC",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "mqtt",
+      "dispatcher": "enum-mqtt.sh",
+      "port": 11883,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        26
+      ],
+      "note": ""
+    },
+    {
+      "name": "msrpc",
+      "dispatcher": "enum-msrpc.sh",
+      "port": 13500,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [
+        "/srv/share/dev/aranum/aranumtoolkit/network/enum-msrpc.sh: line 60: [: 0",
+        "0: integer expression expected"
+      ],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "mssql",
+      "dispatcher": "enum-mssql.sh",
+      "port": 1433,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 5,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        187,
+        41,
+        41,
+        170
+      ],
+      "note": ""
+    },
+    {
+      "name": "mysql",
+      "dispatcher": "enum-mysql.sh",
+      "port": 3306,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 4,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "nats",
+      "dispatcher": "enum-nats.sh",
+      "port": 14222,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 2,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        83,
+        517
+      ],
+      "note": ""
+    },
+    {
+      "name": "neo4j",
+      "dispatcher": "enum-neo4j.sh",
+      "port": 17687,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 0,
+      "rc": 0,
+      "status": "STATIC",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "netbios-ns",
+      "dispatcher": "enum-netbios-ns.sh",
+      "port": 10137,
+      "proto": "udp",
+      "env_add": {},
+      "hits": 0,
+      "rc": 0,
+      "status": "STATIC",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "nfs",
+      "dispatcher": "enum-nfs.sh",
+      "port": 2049,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "ntp",
+      "dispatcher": "enum-ntp.sh",
+      "port": 10123,
+      "proto": "udp",
+      "env_add": {
+        "ENUM_RUN_NTP": "1"
+      },
+      "hits": 2,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        12,
+        44
+      ],
+      "note": ""
+    },
+    {
+      "name": "oracle",
+      "dispatcher": "enum-oracle.sh",
+      "port": 15210,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "platform",
+      "dispatcher": "enum-platform.sh",
+      "port": 18100,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 8,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        185,
+        179,
+        195,
+        180,
+        517,
+        517,
+        517,
+        517
+      ],
+      "note": ""
+    },
+    {
+      "name": "pop3",
+      "dispatcher": "enum-pop3.sh",
+      "port": 10110,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 2,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        12
+      ],
+      "note": ""
+    },
+    {
+      "name": "postgres",
+      "dispatcher": "enum-postgres.sh",
+      "port": 15432,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 3,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        8,
+        8,
+        8
+      ],
+      "note": ""
+    },
+    {
+      "name": "print",
+      "dispatcher": "enum-print.sh",
+      "port": 9100,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        72
+      ],
+      "note": ""
+    },
+    {
+      "name": "rabbitmq",
+      "dispatcher": "enum-rabbitmq.sh",
+      "port": 15672,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        131
+      ],
+      "note": ""
+    },
+    {
+      "name": "radius",
+      "dispatcher": "enum-radius.sh",
+      "port": 11812,
+      "proto": "udp",
+      "env_add": {
+        "ENUM_RUN_RADIUS": "1"
+      },
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        65
+      ],
+      "note": ""
+    },
+    {
+      "name": "rdp",
+      "dispatcher": "enum-rdp.sh",
+      "port": 13389,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 0,
+      "rc": 0,
+      "status": "STATIC",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "redis",
+      "dispatcher": "enum-redis.sh",
+      "port": 16379,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 2,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        6
+      ],
+      "note": ""
+    },
+    {
+      "name": "rethinkdb",
+      "dispatcher": "enum-rethinkdb.sh",
+      "port": 28015,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 2,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        4,
+        79
+      ],
+      "note": ""
+    },
+    {
+      "name": "rsync",
+      "dispatcher": "enum-rsync.sh",
+      "port": 10873,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        41
+      ],
+      "note": ""
+    },
+    {
+      "name": "sip",
+      "dispatcher": "enum-sip.sh",
+      "port": 15060,
+      "proto": "udp",
+      "env_add": {},
+      "hits": 0,
+      "rc": 0,
+      "status": "STATIC",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "slp",
+      "dispatcher": "enum-slp.sh",
+      "port": 14270,
+      "proto": "udp",
+      "env_add": {
+        "ENUM_RUN_SLP": "1"
+      },
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        54
+      ],
+      "note": ""
+    },
+    {
+      "name": "smb",
+      "dispatcher": "enum-smb.sh",
+      "port": 10445,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 0,
+      "rc": 0,
+      "status": "STATIC",
+      "findings_tail": [],
+      "stderr_tail": [
+        "xargs: warning: options --max-args and --replace/-I/-i are mutually exclusive, ignoring previous --max-args value"
+      ],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "smtp",
+      "dispatcher": "enum-smtp.sh",
+      "port": 10025,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 7,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        5,
+        24,
+        75,
+        95,
+        73,
+        105,
+        106
+      ],
+      "note": ""
+    },
+    {
+      "name": "snmp",
+      "dispatcher": "enum-snmp.sh",
+      "port": 10161,
+      "proto": "udp",
+      "env_add": {},
+      "hits": 0,
+      "rc": 0,
+      "status": "STATIC",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "solr",
+      "dispatcher": "enum-solr.sh",
+      "port": 18983,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 2,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        199,
+        193
+      ],
+      "note": ""
+    },
+    {
+      "name": "squid",
+      "dispatcher": "enum-squid.sh",
+      "port": 13128,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        123
+      ],
+      "note": ""
+    },
+    {
+      "name": "ssdp",
+      "dispatcher": "enum-ssdp.sh",
+      "port": 19000,
+      "proto": "udp",
+      "env_add": {
+        "ENUM_RUN_SSDP": "1"
+      },
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        89
+      ],
+      "note": ""
+    },
+    {
+      "name": "ssh",
+      "dispatcher": "enum-ssh.sh",
+      "port": 10022,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 2,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        42
+      ],
+      "note": ""
+    },
+    {
+      "name": "storage",
+      "dispatcher": "enum-storage.sh",
+      "port": 3260,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 2,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        144
+      ],
+      "note": ""
+    },
+    {
+      "name": "telnet",
+      "dispatcher": "enum-telnet.sh",
+      "port": 10023,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 9068,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        517,
+        517,
+        517,
+        517,
+        517,
+        517,
+        517,
+        517,
+        517,
+        517
+      ],
+      "note": ""
+    },
+    {
+      "name": "tftp",
+      "dispatcher": "enum-tftp.sh",
+      "port": 10069,
+      "proto": "udp",
+      "env_add": {},
+      "hits": 8,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        23,
+        23,
+        20,
+        22,
+        18,
+        29,
+        22,
+        19
+      ],
+      "note": ""
+    },
+    {
+      "name": "unknown",
+      "dispatcher": "enum-unknown.sh",
+      "port": 19999,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 3844,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        4,
+        25,
+        14,
+        161,
+        161,
+        1511,
+        1511,
+        1511,
+        1511,
+        192
+      ],
+      "note": ""
+    },
+    {
+      "name": "vault",
+      "dispatcher": "enum-vault.sh",
+      "port": 18200,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 4,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        187,
+        182,
+        517,
+        517
+      ],
+      "note": ""
+    },
+    {
+      "name": "vnc",
+      "dispatcher": "enum-vnc.sh",
+      "port": 5900,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 5,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [],
+      "note": ""
+    },
+    {
+      "name": "voisus",
+      "dispatcher": "enum-voisus.sh",
+      "port": 4000,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        0
+      ],
+      "note": ""
+    },
+    {
+      "name": "winrm",
+      "dispatcher": "enum-winrm.sh",
+      "port": 5985,
+      "proto": "tcp",
+      "env_add": {
+        "ENUM_USER": "testuser",
+        "ENUM_PASS": "testpass"
+      },
+      "hits": 2,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        321,
+        321
+      ],
+      "note": ""
+    },
+    {
+      "name": "x11",
+      "dispatcher": "enum-x11.sh",
+      "port": 6000,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 2,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        12
+      ],
+      "note": ""
+    },
+    {
+      "name": "xmlrpc",
+      "dispatcher": "enum-xmlrpc.sh",
+      "port": 18080,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 6,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        259,
+        255,
+        253,
+        259,
+        271,
+        249
+      ],
+      "note": ""
+    },
+    {
+      "name": "xmpp",
+      "dispatcher": "enum-xmpp.sh",
+      "port": 15223,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 3,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        114,
+        135
+      ],
+      "note": ""
+    },
+    {
+      "name": "zookeeper",
+      "dispatcher": "enum-zookeeper.sh",
+      "port": 12181,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 8,
+      "rc": 0,
+      "status": "LIVE-TOUCHED",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "note": ""
+    }
+  ]
+}
