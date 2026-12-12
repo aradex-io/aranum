@@ -1298,11 +1298,16 @@ class TestEvidenceBaseM14(unittest.TestCase):
         mod.set_evidence_base(None)
 
     def test_default_is_plain_code(self):
+        # H-8 full (v0.36.6): every truncated path cell carries a title
+        # tooltip even without an evidence base. The anchor is still
+        # withheld without the base — that was and remains the M-14
+        # invariant.
         mod = _load_dashboard()
         html = mod.render_evidence_cell("artifacts/http/80/banner.txt")
         self.assertEqual(
             html,
-            '<code class="mono small">artifacts/http/80/banner.txt</code>',
+            '<code class="mono small" title="artifacts/http/80/banner.txt">'
+            "artifacts/http/80/banner.txt</code>",
         )
         self.assertNotIn("<a ", html)
 
