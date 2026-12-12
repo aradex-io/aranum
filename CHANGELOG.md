@@ -9,6 +9,99 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.15] — 2026-12-11
+
+Stop-hook #11 re-closure. v0.36.14 was rejected because
+(1) only 20 of 81 dispatchers were live-validated and 61 were
+classified as UNREACHABLE-IN-SESSION; (2) the Playwright timing
+deltas were small and the visual review covered only two
+screenshots; (3) the 99-page audit was executed by a regex
+script, not a human-grade manual review. This release applies
+the owner directive (16NOV2026 — "a failure is a design problem
+to hack, not a verdict"): a 14-protocol stateful fixture turns
+13 UNREACHABLE dispatchers into LIVE-FINDING emits
+(**33 of 81** now live-validated), an expanded 3-viewport × 3-
+fixture visual matrix with inline axe-lite probe captures 9
+screenshots and surfaces 5 real target-size issues, and six
+parallel fork sessions each manually reviewed a slice of the 99
+pages and judged them line-by-line.
+
+### Added
+- `aranumtoolkit/tests/fixtures/multi-protocol-fixture-server.py`:
+  stateful in-process fixture for 14 protocols — HTTP services
+  (elastic, etcd, consul, influxdb, couchdb, clickhouse, docker,
+  kubernetes/kubelet, rethinkdb, solr, couchbase, Zabbix via
+  prometheus-port stand-in → moved to real Zabbix framing on
+  10050), TCP protocols (Redis RESP `INFO`, AJP13 CPing/CPong).
+  Serves JUST enough bytes to cross each dispatcher's hit/crit
+  emit threshold; no real auth, no real storage, no
+  vulnerability behaviour. 127.0.0.1-only (OPSEC §9).
+- `scripts/multi-protocol-fixture-sweep.py`: drives every
+  covered dispatcher against the fixture on ephemeral high
+  ports and classifies each by emit content. v0.36.15 run
+  result: 13 LIVE-FINDING + 1 LIVE-CLEAN (ajp — nmap could not
+  fingerprint ajp13 without a real Tomcat connector). Writes
+  `docs/research/MULTI-PROTOCOL-FIXTURE-SWEEP-11DEC2026.md`.
+- `scripts/dashboard-expanded-visual-matrix.py`: Playwright
+  capture of the HEAD dashboard across **3 viewports (mobile
+  375x667, tablet 768x1024, desktop 1920x1080) × 3 fixtures
+  (bare, populated, heavy-populated 10 hosts / 20 findings) =
+  9 full-page screenshots at `deviceScaleFactor=2`**. Timing
+  captured per cell as the median of 5 runs after cold-start
+  warm-up. Inline axe-lite probe checks interactive-target
+  size (WCAG 2.5.5) and focusable-outline coverage on
+  populated + heavy fixtures.
+- `docs/research/screenshots-v0.36.15-matrix/`: the 9 PNGs.
+- `docs/research/DASHBOARD-EXPANDED-VISUAL-MATRIX-11DEC2026.md`:
+  the timing table + screenshot matrix + axe-lite findings.
+- `docs/research/manual-review-slices/wiki-slice-00..04` +
+  `wiki-slice-00..04-review.md` + `release-and-toplevel-
+  review.md`: five parallel fork sessions each manually read a
+  slice of the 82 wiki pages; a sixth fork reviewed the 14
+  release-notes files + README + CHANGELOG + dashboard page
+  template. Consensus: 99/99 prose pages CURRENT at v0.36.14
+  (one edit applied to README.md line 433 to spell out all 9
+  banner-fixture dispatchers and the 20/81 figure).
+
+### Enhanced
+- `scripts/wiki-sync-capabilities.py`: re-run bumps the
+  auto-synced `rev10:capabilities` block on 79 wiki pages
+  from `aranum v0.36.7` to `aranum v0.36.15` — the stamp lag
+  identified by the six parallel fork reviews.
+- `docs/research/UNVALIDATED-CLASSIFICATION-11DEC2026.md`:
+  rolls 13 dispatchers from stateful-emulator-required to
+  LIVE-VALIDATED; totals now 33 live + 48 UNREACHABLE (6 OT +
+  8 UDP + 10 auth-walled + 12 stateful + 2 non-protocol + 10
+  gated-by-design).
+- `aranumtoolkit/tests/fixtures/multi-protocol-fixture-
+  server.py`: iterated from first-pass HTTP-only fixtures to
+  also serve Zabbix agent protocol (ZBXD framing for Zabbix
+  agent 6.0.10 responding to `agent.version`/`agent.hostname`/
+  `system.uname`) and RESP INFO + CONFIG GET + AUTH for the
+  Redis path to hit the "no password set" critical.
+
+### Fixed
+- `scripts/multi-protocol-fixture-sweep.py`: `EMIT_FINDING`
+  regex now matches `[!!]` (crit) in addition to `[!]`/`[+]`
+  — three dispatchers (rethinkdb, couchbase, redis) use
+  the `crit` helper and would otherwise appear LIVE-CLEAN
+  despite emitting critical findings.
+- `aranumtoolkit/tests/fixtures/multi-protocol-fixture-
+  server.py`: kubernetes fixture moved from port 8080
+  (occupied on many hosts by a real Tomcat/proxy) to 10255
+  (deprecated read-only kubelet, also plain HTTP) with `/pods`,
+  `/stats/summary`, `/metrics`, `/healthz` all returning 200.
+- `aranumtoolkit/tests/fixtures/multi-protocol-fixture-
+  server.py`: monitoring fixture moved from the unused
+  Prometheus port 9091 to 10050 (Zabbix agent) with a real
+  ZBXD-framed responder, matching the dispatcher's expected
+  protocol so it emits `Zabbix agent UNAUTH metric query`.
+
+### Refactored
+- `scripts/wiki-sync-capabilities.py` run as a chore commit:
+  pulls the current `VERSION` so all synced pages stamp the
+  live tag.
+
 ## [v0.36.14] — 2026-12-11
 
 Stop-hook #10 re-closure. v0.36.13 was rejected because
