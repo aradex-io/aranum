@@ -64,9 +64,9 @@ handing you the next set of internal targets.
 - HackTricks `8500-pentesting-consul`; HashiCorp Consul HTTP API docs; Consul script-check RCE writeups.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-consul.sh @ aranum v0.36.15 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-consul.sh @ aranum v0.36.17 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.15)
+## Capabilities (aranum v0.36.17)
 
 ### CLI flags
 

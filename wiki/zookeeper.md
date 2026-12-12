@@ -64,9 +64,9 @@ service credentials — grep the recursive listing, then `get` the promising pat
 - ZooKeeper admin guide (four-letter words, `4lw.commands.whitelist`); HackTricks `2181-pentesting-zookeeper`; Kafka/ZooKeeper znode layout docs.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-zookeeper.sh @ aranum v0.36.15 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-zookeeper.sh @ aranum v0.36.17 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.15)
+## Capabilities (aranum v0.36.17)
 
 ### CLI flags
 

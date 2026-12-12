@@ -67,9 +67,9 @@ whether a credential spray or Kerberos ticket is the way in.
 - `kcat` (edenhill) README; HackTricks `9092-pentesting-kafka`; Apache Kafka protocol/security docs.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-kafka.sh @ aranum v0.36.15 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-kafka.sh @ aranum v0.36.17 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.15)
+## Capabilities (aranum v0.36.17)
 
 ### CLI flags
 

@@ -73,9 +73,9 @@ gated per ADR-001.
 - CVE-2023-32315 (Openfire) advisories; XEP-0077 / XEP-0030 specs; `standalones/jabber/README.md`; ADR-001-19MAY2026-jabber-scope.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-jabber.sh @ aranum v0.36.15 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-jabber.sh @ aranum v0.36.17 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.15)
+## Capabilities (aranum v0.36.17)
 
 ### CLI flags
 

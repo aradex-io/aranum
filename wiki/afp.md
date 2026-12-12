@@ -49,9 +49,9 @@ contents. Treat mounted data as sensitive — scope which volumes you touch.
 - HackTricks `548-pentesting-apple-filing-protocol-afp`; nmap `afp-serverinfo` / `afp-showmount` docs; aranum `enum-afp.sh` header.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-afp.sh @ aranum v0.36.15 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-afp.sh @ aranum v0.36.17 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.15)
+## Capabilities (aranum v0.36.17)
 
 ### CLI flags
 

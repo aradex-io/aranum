@@ -51,9 +51,9 @@ and API keys live in past commits. `gitleaks`/`trufflehog` walk every commit for
 - HackTricks `9418-pentesting-git`; git-daemon(1) / gitprotocol-pack docs; gitleaks / trufflehog; aranum `enum-git.sh` header.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-git.sh @ aranum v0.36.15 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-git.sh @ aranum v0.36.17 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.15)
+## Capabilities (aranum v0.36.17)
 
 ### CLI flags
 

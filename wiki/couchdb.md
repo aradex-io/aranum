@@ -105,9 +105,9 @@ shell command runs as the `couchdb` OS user.
   0xdf HTB Canape write-up.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-couchdb.sh @ aranum v0.36.15 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-couchdb.sh @ aranum v0.36.17 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.15)
+## Capabilities (aranum v0.36.17)
 
 ### CLI flags
 

@@ -97,9 +97,9 @@ responses captured in `_fuzz/`. **`UNSAFE`, `CRITICAL`, and `UNKNOWN` are never 
 flag or no flag** — per aranum OPSEC §9 invariant #1 (no writes without explicit opt-in).
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-xmlrpc.sh @ aranum v0.36.15 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-xmlrpc.sh @ aranum v0.36.17 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.15)
+## Capabilities (aranum v0.36.17)
 
 ### CLI flags
 
