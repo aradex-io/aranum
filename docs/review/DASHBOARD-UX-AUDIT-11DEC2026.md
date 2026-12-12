@@ -323,3 +323,15 @@ Of the original 24 findings, **19 are now LANDED** (prior 13 + H-2 + H-3 + H-5 +
 ### Audit tally after v0.36.4
 
 Of the original 24 findings, **20 are now LANDED** (prior 19 + M-14) — leaving **4 explicit "Later" scope deferrals** (M-15 virtualized inbox, M-16 ATT&CK rollup, M-18 print stylesheet, H-8 full path tooltip). The audit effectively closes at 20/24; the remaining 4 are scope-bounded and tracked in the backlog, not in this document.
+
+---
+
+## 9. Status after v0.36.5 — 2026-12-11 (fifth pass)
+
+| ID | Landed as | Note |
+|---|---|---|
+| M-18 | commit landed in v0.36.5 | `report-dashboard.py` CSS gains a `@media print { ... }` block that forces white background + black text (overrides dark-theme vars), hides interactive chrome (topnav, navtools, expand/copy buttons, search box, export dropdown), paints severity chips with solid print-safe fills (`-webkit-print-color-adjust: exact`), expands collapsed `<details>` so no section hides behind a chevron, and marks `thead/tr/table` as `page-break-inside: avoid` for sane multi-page layout. Links surface as blue underlines. 5 new `TestPrintStylesheetM18` cases cover presence of the `@media print` block, chrome-hide selectors, theme override, chip fills, and `<details>` expansion. |
+
+### Audit tally after v0.36.5
+
+Of the original 24 findings, **21 are now LANDED** (prior 20 + M-18) — leaving **3 explicit "Later" scope deferrals**: **M-15** (virtualized inbox — only material above ~2000 findings, not worth the complexity yet), **M-16** (real ATT&CK rollup page — pending a product decision about the shape of the rollup, not a code gap), and **H-8 full** (path tooltip on every page — half-landed via H-8 partial; full coverage is a mechanical sweep deferred to the next audit). The audit now stands at 21/24 with the remaining 3 items each having an explicit reason-to-defer; no additional UX work is planned against this audit document. The next dashboard pass will be a fresh audit against the v0.36.5+ generator, not more backlog grinding here.
