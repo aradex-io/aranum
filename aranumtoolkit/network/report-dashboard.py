@@ -1347,6 +1347,26 @@ def _render_host_port_rows(model: dict, host: str, details_open: bool = True) ->
     return "".join(out)
 
 
+def _render_quick_service_jump(svcs, svc_chips: str, inv_rows: list) -> str:
+    """L-20 (DASHBOARD-UX-AUDIT-11DEC2026): the single-chip "Quick service
+    jump" card is visual noise when a host has 0–1 services *and* the
+    Port × Service inventory already links every one of those services —
+    in that case the port rows already carry `service_<svc>.html`
+    anchors and the jump card just repeats them. Suppress in that case
+    only; keep the card for multi-service hosts and for the degenerate
+    inventory-empty case where the jump card is the only service link."""
+    if not svcs:
+        return ""  # no services → nothing to jump to
+    inv_services = {r.get("service") for r in (inv_rows or [])}
+    only_svc = next(iter(svcs))
+    if len(svcs) <= 1 and only_svc in inv_services:
+        return ""
+    return f"""<section class="card">
+  <h2 class="card-title">Quick service jump</h2>
+  <p>{svc_chips}</p>
+</section>"""
+
+
 def render_host_detail(model: dict, host: str) -> str:
     fs = model["by_host"].get(host, [])
     svcs = model["services_per_host"].get(host, [])
@@ -1411,10 +1431,7 @@ def render_host_detail(model: dict, host: str) -> str:
 </section>
 
 {render_host_posture_card(model, host)}
-<section class="card">
-  <h2 class="card-title">Quick service jump</h2>
-  <p>{svc_chips or '<span class="muted">no services routed to this host</span>'}</p>
-</section>
+{_render_quick_service_jump(svcs, svc_chips, inv_rows)}
 """
     return render_page(
         f"Host · {host}",
@@ -2724,15 +2741,39 @@ JS_TEMPLATE = r"""
     const applyFilter = () => {
       const q = search.value.trim().toLowerCase();
       let total = 0, matched = 0;
+      // L-22: posture-group header rows ride along with their data rows.
+      // Hide a group only when every data row following it (until the next
+      // group) is hidden; show it otherwise. Walk the posture tables first
+      // in a separate pass so the normal filter loop can skip them.
+      document.querySelectorAll("table.filterable").forEach(tbl => {
+        const groups = tbl.querySelectorAll("tbody tr.posture-group");
+        if (!groups.length) return;
+        groups.forEach(g => { g.style.display = ""; }); // reset
+      });
       document.querySelectorAll("table.filterable tbody tr").forEach(tr => {
         // Skip nested data-inner rows — they live inside expanded details
         // and are filtered transitively by their parent row visibility.
         if (tr.closest("table.data-inner")) return;
+        // posture-group rows are counted + filtered in the group-aware
+        // post-pass below, not here.
+        if (tr.classList.contains("posture-group")) return;
         total += 1;
         if (!q) { tr.style.display = ""; matched += 1; return; }
         const text = tr.textContent.toLowerCase();
         if (text.indexOf(q) !== -1) { tr.style.display = ""; matched += 1; }
         else { tr.style.display = "none"; }
+      });
+      // L-22 post-pass: hide a posture-group header when every row after
+      // it (until the next group) is hidden; otherwise keep it visible so
+      // matched rows carry their label.
+      document.querySelectorAll("table.filterable tbody tr.posture-group").forEach(g => {
+        let any = false;
+        let n = g.nextElementSibling;
+        while (n && !n.classList.contains("posture-group")) {
+          if (n.style.display !== "none") { any = true; break; }
+          n = n.nextElementSibling;
+        }
+        g.style.display = any ? "" : "none";
       });
       if (matchEl) {
         if (!q) matchEl.textContent = "";
@@ -3626,7 +3667,7 @@ def render_host_posture_card(model: dict, host: str) -> str:
   <h2 class="card-title">Posture <span class="chip chip-info">{e(str(rec.get('os', '')))}</span></h2>
   <p class="card-sub">Read-only host hardening checks ({len(checks)}). Score {_posture_score(counts)}
   (PASS of PASS+FAIL+WARN){member_html}. {summary}</p>
-  <table class="data posture-host">
+  <table class="data filterable posture-host">
     <thead><tr><th>Status</th><th>Check</th><th>Detail &amp; guidance</th></tr></thead>
     <tbody>{''.join(sections)}</tbody>
   </table>

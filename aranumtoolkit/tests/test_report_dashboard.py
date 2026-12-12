@@ -819,6 +819,78 @@ class TestCrossPageSearchH2(unittest.TestCase):
             self.assertIn(".sr-row", css)
 
 
+class TestAuditQuickwinsL20L22(unittest.TestCase):
+    """L-20 (DASHBOARD-UX-AUDIT-11DEC2026): suppress the single-service
+    "Quick service jump" card on host-detail pages when the host has 0 or 1
+    services routed to it — a one-chip jump card is pure visual noise.
+
+    L-22 (same): posture-host table carries `class="filterable"` and the
+    search filter is aware of posture-group header rows (hides a group
+    when every data row under it is hidden; otherwise keeps it visible
+    so matched rows don't orphan from their group label).
+    """
+
+    def _run_dashboard(self, scan: Path, out: Path) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [PY, str(NET / "report-dashboard.py"), str(scan), "--output", str(out)],
+            capture_output=True, text=True, timeout=90)
+
+    def _render_host(self, svcs: list[str], inventory: list[dict] | None = None) -> str:
+        """Run the host-detail renderer against a minimal model with the
+        given services routed to host 10.0.0.5, so we can assert on the
+        card presence for a 1-service vs multi-service host."""
+        dash = _load_dashboard()
+        inv = inventory or []
+        model = {
+            "by_host": {"10.0.0.5": []},
+            "by_service": {},
+            "hosts_per_service": {s: {"10.0.0.5"} for s in svcs},
+            "services_per_host": {"10.0.0.5": set(svcs)},
+            "inventory": inv,
+            "inventory_by_host": {"10.0.0.5": inv} if inv else {},
+            "findings": [],
+            "posture": {},
+            "ports_per_host_svc": {},
+            "domain_membership": {},
+            "scope": {},
+        }
+        return dash.render_host_detail(model, "10.0.0.5")
+
+    def test_jump_hidden_when_single_svc_already_linked_via_inventory(self):
+        # The inventory row already carries service_smb.html — the
+        # jump card is pure duplication.
+        inv = [{"host": "10.0.0.5", "port": 445, "service": "smb",
+                "n_findings": 0, "max_severity": "info", "findings": [],
+                "evidence_files": [], "evidence_previews": [], "state": "probed"}]
+        html = self._render_host(["smb"], inventory=inv)
+        self.assertNotIn("Quick service jump", html)
+
+    def test_jump_rendered_when_single_svc_has_no_inventory_row(self):
+        # No inventory row → the jump card is the only link to the service.
+        # Must still render.
+        html = self._render_host(["winrm"])
+        self.assertIn("Quick service jump", html)
+        self.assertIn('href="service_winrm.html"', html)
+
+    def test_quick_service_jump_hidden_on_zero_service_host(self):
+        html = self._render_host([])
+        self.assertNotIn("Quick service jump", html)
+
+    def test_quick_service_jump_rendered_when_two_services(self):
+        html = self._render_host(["smb", "http"])
+        self.assertIn("Quick service jump", html)
+
+    def test_posture_host_table_filterable_and_group_aware_filter(self):
+        # The JS filter logic must carry a posture-group carve-out so group
+        # header rows don't orphan their data rows on filter.
+        dash_js = REPORT_DASH_SRC
+        # posture-host table carries filterable
+        self.assertIn('class="data filterable posture-host"', dash_js)
+        # Filter JS knows about posture-group
+        self.assertIn('tr.posture-group', dash_js)
+        self.assertIn('classList.contains("posture-group")', dash_js)
+
+
 class TestExportMenuH3(unittest.TestCase):
     """H-3 (DASHBOARD-UX-AUDIT-11DEC2026): the navbar must own an Export
     dropdown offering sibling-file downloads (JSON / SARIF / posture) plus
