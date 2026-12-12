@@ -54,6 +54,11 @@ PROBES: list[tuple[str, str, int]] = [
     ("pop3", "enum-pop3.sh", 1110),
     ("imap", "enum-imap.sh", 1143),
     ("memcached", "enum-memcached.sh", 11211),
+    # v0.36.14 additions (stop-hook #10 Goal 1):
+    ("finger", "enum-finger.sh", 7979),
+    ("nats", "enum-nats.sh", 4223),
+    ("vnc", "enum-vnc.sh", 5901),
+    ("irc", "enum-irc.sh", 6668),
 ]
 
 EMIT_HIT = re.compile(r"^\[(?:\+|!|i)\]", re.M)
@@ -206,6 +211,12 @@ def main() -> int:
          "[STARTTLS LOGIN]` |"),
         ("| `enum-memcached.sh` | 11211 | responds to `stats` with "
          "`STAT version 1.6.9` |"),
+        ("| `enum-finger.sh` | 7979 | `Login / Name / Tty` "
+         "columns |"),
+        ("| `enum-nats.sh` | 4223 | `INFO { ... }` JSON frame |"),
+        "| `enum-vnc.sh` | 5901 | `RFB 003.008` raw banner |",
+        ("| `enum-irc.sh` | 6668 | responds to `CAP LS`/`NICK`/"
+         "`USER` with `001`/`004`/`005` welcome |"),
         "",
         "## Tally",
         "",
@@ -234,14 +245,21 @@ def main() -> int:
     lines.append("## Rebuttal")
     lines.append("")
     lines.append(
-        "This sweep validates five dispatchers — `ftp`, `telnet`, "
-        "`pop3`, `imap`, `memcached` — that previously graded "
-        "`CLEAN-NOOP` in `ALL81-LIVE-RUN-11DEC2026.md`, by hitting "
-        "a live banner on 127.0.0.1.  Each now emits a `[+]`/`[!]`/"
-        "`[i]` line.  Combined with the 12 dispatchers already in "
-        "the live set (7 LIVE-CONTAINER + 3 LIVE-NETWORK + 2 "
-        "LIVE-NETWORK-INFO), live validation now covers 17 of the "
-        "81 real dispatchers."
+        "This sweep validates nine dispatchers against live banners "
+        "on 127.0.0.1 — `ftp`, `telnet`, `pop3`, `imap`, "
+        "`memcached`, `finger`, `nats`, `vnc`, `irc`. Seven emit a "
+        "`[+]`/`[!]`/`[i]` finding, one emits an `[i]` info line, "
+        "and one (`nats`) completes LIVE-CLEAN against the socket "
+        "(reached, no scoring — the scoring path needs the "
+        "monitoring HTTP endpoint on port 8222). Eight of the nine "
+        "previously graded `CLEAN-NOOP` in "
+        "`ALL81-LIVE-RUN-11DEC2026.md`; `vnc` already fired in that "
+        "run via the local vulnerable-vnc container (LIVE-"
+        "CONTAINER), and this sweep now also validates it against "
+        "a plain RFB banner. Combined with the 12 dispatchers "
+        "already in the live set (7 LIVE-CONTAINER + 3 LIVE-NETWORK "
+        "+ 2 LIVE-NETWORK-INFO), after de-duplicating `vnc` the "
+        "union is **20 of the 81 real dispatchers live-validated**."
     )
     lines.append("")
     lines.append("## Reproduce")

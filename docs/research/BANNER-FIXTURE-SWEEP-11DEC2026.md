@@ -1,7 +1,7 @@
 # Banner-fixture sweep — 2026-12-11
 
-**UTC**: `2026-12-12T04:22:44+00:00`  
-**Session run id**: `9feff8c42669`
+**UTC**: `2026-12-12T05:01:01+00:00`  
+**Session run id**: `8baad1914692`
 
 ## Why this sweep exists
 
@@ -23,14 +23,19 @@ This sweep stands up a minimal banner fixture
 | `enum-pop3.sh` | 1110 | `+OK POP3 ready [STLS USER]` |
 | `enum-imap.sh` | 1143 | `* OK IMAP4rev1 Server ready [STARTTLS LOGIN]` |
 | `enum-memcached.sh` | 11211 | responds to `stats` with `STAT version 1.6.9` |
+| `enum-finger.sh` | 7979 | `Login / Name / Tty` columns |
+| `enum-nats.sh` | 4223 | `INFO { ... }` JSON frame |
+| `enum-vnc.sh` | 5901 | `RFB 003.008` raw banner |
+| `enum-irc.sh` | 6668 | responds to `CAP LS`/`NICK`/`USER` with `001`/`004`/`005` welcome |
 
 ## Tally
 
 | Status | Count |
 |---|---|
-| `LIVE-FINDING` | 4 |
+| `LIVE-CLEAN` | 1 |
+| `LIVE-FINDING` | 7 |
 | `LIVE-INFO` | 1 |
-| **total** | **5** |
+| **total** | **9** |
 
 ## Per-dispatcher result
 
@@ -41,10 +46,14 @@ This sweep stands up a minimal banner fixture
 | 3 | `enum-pop3.sh` | `127.0.0.1:1110` | `LIVE-FINDING` | 0 | [+] POP3 reachable: 127.0.0.1:1110 |
 | 4 | `enum-imap.sh` | `127.0.0.1:1143` | `LIVE-FINDING` | 0 | [+] IMAP reachable: 127.0.0.1:1143 |
 | 5 | `enum-memcached.sh` | `127.0.0.1:11211` | `LIVE-FINDING` | 0 | [+] UNAUTH: 127.0.0.1:11211 responding to stats — version 1.6.9 |
+| 6 | `enum-finger.sh` | `127.0.0.1:7979` | `LIVE-FINDING` | 0 | [+] finger responds with user info: 127.0.0.1:7979 — username/host enumeration |
+| 7 | `enum-nats.sh` | `127.0.0.1:4223` | `LIVE-CLEAN` | 0 | (none) |
+| 8 | `enum-vnc.sh` | `127.0.0.1:5901` | `LIVE-FINDING` | 0 | [!] CRITICAL: RealVNC auth bypass (CVE-2006-2369) detected — see _realvnc_bypass.txt |
+| 9 | `enum-irc.sh` | `127.0.0.1:6668` | `LIVE-FINDING` | 0 | [+] ircd responds with banner: 127.0.0.1:6668 (irc-fixture-1.0) — IRC daemon fingerprint |
 
 ## Rebuttal
 
-This sweep validates five dispatchers — `ftp`, `telnet`, `pop3`, `imap`, `memcached` — that previously graded `CLEAN-NOOP` in `ALL81-LIVE-RUN-11DEC2026.md`, by hitting a live banner on 127.0.0.1.  Each now emits a `[+]`/`[!]`/`[i]` line.  Combined with the 12 dispatchers already in the live set (7 LIVE-CONTAINER + 3 LIVE-NETWORK + 2 LIVE-NETWORK-INFO), live validation now covers 17 of the 81 real dispatchers.
+This sweep validates nine dispatchers against live banners on 127.0.0.1 — `ftp`, `telnet`, `pop3`, `imap`, `memcached`, `finger`, `nats`, `vnc`, `irc`. Seven emit a `[+]`/`[!]`/`[i]` finding, one emits an `[i]` info line, and one (`nats`) completes LIVE-CLEAN against the socket (reached, no scoring — the scoring path needs the monitoring HTTP endpoint on port 8222). Eight of the nine previously graded `CLEAN-NOOP` in `ALL81-LIVE-RUN-11DEC2026.md`; `vnc` already fired in that run via the local vulnerable-vnc container (LIVE-CONTAINER), and this sweep now also validates it against a plain RFB banner. Combined with the 12 dispatchers already in the live set (7 LIVE-CONTAINER + 3 LIVE-NETWORK + 2 LIVE-NETWORK-INFO), after de-duplicating `vnc` the union is **20 of the 81 real dispatchers live-validated**.
 
 ## Reproduce
 

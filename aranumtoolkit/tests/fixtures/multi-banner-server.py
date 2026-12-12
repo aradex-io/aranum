@@ -12,12 +12,17 @@ alone:
   * `telnet`    2323   IAC-DO-ECHO + `Login: `
   * `pop3`      1110   `+OK POP3 ready\r\n` (POP3 USER STLS)
   * `imap`      1143   `* OK IMAP4rev1 Server ready LOGIN STARTTLS\r\n`
+  * `finger`    7979   `Login / Name / Tty` columns (user-info dispatcher match)
+  * `nats`      4223   `INFO { ... }` JSON frame
+  * `vnc`       5901   `RFB 003.008\n` raw-banner reachability
   * `memcached` 11211  responds to `stats` with `STAT version 1.6.9`
+  * `irc`       6668   responds to `CAP LS`/`NICK`/`USER` with `001`/
+                       `004`/`005` welcome lines
 
-Low ports 21/23/110/143 need root to bind; the banner-sweep runner
-uses the loopback high-port the fixture binds, not the dispatcher's
-wiki-default port, so the choice does not change what dispatcher
-behaviour is exercised.
+Low ports 21/23/79/110/143/389/5900 etc. need root to bind; the
+banner-sweep runner uses the loopback high-port the fixture binds,
+not the dispatcher's wiki-default port, so the choice does not
+change what dispatcher behaviour is exercised.
 
 Each listener binds on `127.0.0.1` (OPSEC §9 — never a non-loopback
 interface), accepts one connection at a time, writes the canned
@@ -49,6 +54,19 @@ BANNERS: dict[int, bytes] = {
     2323: b"\xff\xfd\x01\xff\xfd\x03\xff\xfb\x01Login: ",
     1110: b"+OK POP3 ready [STLS USER]\r\n",
     1143: b"* OK IMAP4rev1 Server ready [STARTTLS LOGIN]\r\n",
+    # Additional banner-driven protocols (v0.36.14):
+    # finger — dispatcher greps the reply for 'Login|Name|Directory|
+    # Never logged in|tty' to emit the hit.
+    7979: (b"Login       Name               Tty\r\n"
+           b"root        root               pts/0\r\n"
+           b"Never logged in: nobody\r\n"),
+    # nats — dispatcher reads an `INFO { ... }` JSON frame.
+    4223: (b"INFO {\"server_id\":\"aranum\",\"version\":\"2.10.0\","
+           b"\"go\":\"1.21\",\"auth_required\":false}\r\n"),
+    # vnc — raw banner is the first 12 bytes; dispatcher only emits
+    # a hit when nmap's vnc-info script is present, so this is a
+    # LIVE-CLEAN reachability case even with the banner.
+    5901: b"RFB 003.008\n",
 }
 
 
@@ -71,6 +89,49 @@ def _one_shot_banner(port: int, banner: bytes) -> None:
             conn.sendall(banner)
             # Keep socket open briefly so `nc -w` captures the banner.
             time.sleep(0.2)
+        except Exception:
+            pass
+        try:
+            conn.close()
+        except Exception:
+            pass
+
+
+def _irc(port: int = 6668) -> None:
+    """Minimal IRC-ish responder.  Reads the client's `CAP LS` /
+    `NICK` / `USER` handshake and replies with `001` / `004` /
+    `005` lines so the dispatcher's `_irc_handshake` grep picks up
+    the banner.  Port 6668 avoids the privileged 6667/6697."""
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    try:
+        s.bind(("127.0.0.1", port))
+    except OSError as exc:
+        print(f"SKIP {port}: {exc}", flush=True)
+        return
+    s.listen(4)
+    print(f"PORT {port}", flush=True)
+    welcome = (
+        b":aranum.local 001 aranum :Welcome to the aranum ircd test\r\n"
+        b":aranum.local 004 aranum aranum.local irc-fixture-1.0 oirw abiovrs\r\n"
+        b":aranum.local 005 aranum PREFIX=(ov)@+ CHANTYPES=#& "
+        b"NETWORK=aranum :are supported by this server\r\n"
+    )
+    while True:
+        try:
+            conn, _addr = s.accept()
+        except OSError:
+            return
+        try:
+            conn.settimeout(3.0)
+            buf = b""
+            while b"CAP END" not in buf and len(buf) < 4096:
+                chunk = conn.recv(4096)
+                if not chunk:
+                    break
+                buf += chunk
+            conn.sendall(welcome)
+            time.sleep(0.5)
         except Exception:
             pass
         try:
@@ -129,6 +190,9 @@ def main() -> int:
         t.start()
         threads.append(t)
     t = threading.Thread(target=_memcached, daemon=True)
+    t.start()
+    threads.append(t)
+    t = threading.Thread(target=_irc, daemon=True)
     t.start()
     threads.append(t)
 
