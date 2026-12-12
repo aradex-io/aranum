@@ -424,6 +424,16 @@ python3 ./aranumtoolkit/network/report.py ./enum-results --redact
 
 `auto-enum.sh` also writes a central `run.log` capturing tool versions, per-dispatcher exit codes, and elapsed times; `--resume` skips services with a `.done` marker from a prior run.
 
+## Dispatcher catalogue & validation surfaces (v0.36.13)
+
+The toolkit ships with an **81-dispatcher catalogue** of service-enumeration scripts (ground truth: `docs/research/live-sweep-rev9-artifacts/real-dispatchers.txt`). Three in-repo audits keep the catalogue honest:
+
+- **Multi-source validation** — `scripts/dispatcher-validation-sources.py` grades every dispatcher on five surfaces: live-socket emit, opt-in gated refusal, pytest coverage, fixture coverage, and `SERVICE_MAP` route (`nmap-parse.py`). Current state: 37 multi-validated, 44 single-surface, 0 unvalidated. Report: `docs/research/DISPATCHER-VALIDATION-SOURCES-11DEC2026.md`.
+- **Semantic capability check** — `scripts/capability-semantic-check.py` extracts each dispatcher's emit vocabulary (CVE ids, product tokens, hyphenated tech terms) from its `hit`/`err`/`crit`/`info`/`miss` lines and verifies the matching `wiki/<svc>.md` names ≥70 % of them. `--fix` grows underdoc wikis honestly from the dispatcher's own emits. Report: `docs/research/CAPABILITY-SEMANTIC-CHECK-11DEC2026.md`.
+- **Banner-fixture sweep** — `scripts/banner-fixture-sweep.py` stands up minimal banner listeners on 127.0.0.1 and validates `ftp`, `telnet`, `pop3`, `imap`, `memcached` against live sockets (all five emit `[+]`/`[i]` findings). Report: `docs/research/BANNER-FIXTURE-SWEEP-11DEC2026.md`.
+
+The dashboard's index landing uses a context-aware **UX-26 zero-state card** (introduced in v0.36.12) so a run with no findings surfaces either "No run data captured" (bare) or "Clean run — no findings" (clean inventory + timeline) instead of a blank gap.
+
 ## Standalone dashboard (since v0.29.0)
 
 For a polished multi-page view of the run — severity tiles, per-host detail, per-service detail, coverage matrix, timeline — generate the dashboard:
