@@ -89,25 +89,3 @@ own admin and take the registry.
 `curl`, `docker`, `host`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-artifact.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-artifact.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- Artifact Docker Registry UNAUTH catalog surface: …
-- Artifact Docker Registry detected: … — status=…
-- Artifact Sonatype Nexus detected: … — version=…
-- Artifact Sonatype Nexus detected: … — server-banner=\
-- Artifact JFrog Artifactory detected: … — version=…
-- Artifact Harbor registry detected: … — version=…
-
-### Documented non-findings (`miss` calls)
-
-- curl not installed — artifact dispatcher cannot probe
-
-<!-- aranum:dispatcher-findings:end -->

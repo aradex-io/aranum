@@ -81,21 +81,3 @@ plus the process command line — sometimes revealing config paths and flags.
 - [CVE-2019-20933](https://nvd.nist.gov/vuln/detail/CVE-2019-20933)
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-influxdb.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-influxdb.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- InfluxDB reachable: — …
-- InfluxDB UNAUTH query API
-
-### Documented non-findings (`miss` calls)
-
-- curl not installed — influxdb dispatcher cannot probe
-
-<!-- aranum:dispatcher-findings:end -->

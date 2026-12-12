@@ -92,20 +92,3 @@ snmpwalk -v3 -l noAuthNoPriv -u OPERATOR H 1.3.6.1.2.1.1  # valid user = differe
 `host`, `nmap`, `onesixtyone`, `snmpwalk`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-snmp.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-snmp.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- SNMP accepted community '…' on …:161 — default/common string, info-disclosure
-
-### Documented non-findings (`miss` calls)
-
-- onesixtyone not installed
-
-<!-- aranum:dispatcher-findings:end -->

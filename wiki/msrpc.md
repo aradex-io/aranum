@@ -81,21 +81,3 @@ policy over the same RPC surface — no creds needed.
 `impacket`, `nmap`, `rpcclient`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-msrpc.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-msrpc.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- MSRPC endpoint mapper open: — … interfaces
-- MSRPC anonymous srvinfo
-
-### Documented non-findings (`miss` calls)
-
-- no MSRPC tools found (impacket-rpcdump, rpcdump.py, rpcclient, nmap) — cannot probe
-
-<!-- aranum:dispatcher-findings:end -->

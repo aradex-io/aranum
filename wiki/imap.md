@@ -82,22 +82,3 @@ often lands. Respect lockout thresholds — use the spray scheduler.
 `nc`, `nmap`, `openssl`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-imap.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-imap.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- IMAP reachable
-- IMAP plaintext-auth allowed (no STARTTLS)
-- IMAP AUTH SUCCESS
-
-### Documented non-findings (`miss` calls)
-
-- openssl not installed — skipping TLS banner for
-
-<!-- aranum:dispatcher-findings:end -->

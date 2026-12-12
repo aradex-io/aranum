@@ -80,23 +80,3 @@ version, and slot layout — reconnaissance for a `condor_submit` foothold.
 `curl`, `host`, `nc`, `nmap`, `node`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-hpc.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-hpc.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- Slurm scheduler reachable: — role=…
-- HTCondor collector reachable: — banner=\
-- YARN ResourceManager UNAUTH: — hadoop=… state=…
-- YARN UNAUTH app inventory: — … app(s) disclosed
-
-### Documented non-findings (`miss` calls)
-
-- neither curl nor nc available — hpc dispatcher cannot probe
-
-<!-- aranum:dispatcher-findings:end -->

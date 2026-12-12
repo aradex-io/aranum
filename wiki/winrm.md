@@ -99,16 +99,3 @@ auth is rare but sometimes configured on hardened management hosts.
 - `--targets`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-winrm.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-winrm.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Documented non-findings (`miss` calls)
-
-- nxc/netexec not installed
-
-<!-- aranum:dispatcher-findings:end -->

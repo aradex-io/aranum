@@ -80,22 +80,3 @@ username/password spray) — hashcat mode `5300` is the IKE Aggressive-Mode PSK 
 `hashcat`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-ike.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-ike.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- IKE/IPsec VPN endpoint reachable
-- IKE vendor: — …
-- AGGRESSIVE MODE PSK HASH HARVESTED: — see ike_aggressive_….txt
-
-### Documented non-findings (`miss` calls)
-
-- IKE/IPsec: no handshake returned from
-
-<!-- aranum:dispatcher-findings:end -->

@@ -126,16 +126,3 @@ spoofing you capture USER/PASS before writing a single packet to the server.
 `curl`, `host`, `nmap`, `openssl`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-ftp.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-ftp.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- FTP anonymous login accepted on — listable root
-
-<!-- aranum:dispatcher-findings:end -->

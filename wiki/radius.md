@@ -88,23 +88,3 @@ whether Message-Authenticator is enforced — all without guessing real credenti
 - [CVE-2024-3596](https://nvd.nist.gov/vuln/detail/CVE-2024-3596)
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-radius.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-radius.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- RADIUS server reachable: — code=…
-- CRITICAL: RADIUS Access-Accept to bogus credential
-- RADIUS BlastRADIUS (CVE-2024-3596) precondition: lacks Message-Authenticator enforcement
-
-### Documented non-findings (`miss` calls)
-
-- RADIUS server did not respond at (likely silent-drop or not RADIUS)
-- RADIUS probe error for (see dispatcher log)
-
-<!-- aranum:dispatcher-findings:end -->

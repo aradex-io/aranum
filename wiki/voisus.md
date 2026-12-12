@@ -77,23 +77,3 @@ malformed frame can disrupt live sim comms, which is unacceptable on a training 
 `curl`, `host`, `nc`, `net`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-voisus.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-voisus.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- Voisus admin UI detected: …:// … [LAB-UNTESTED]
-- Voisus /api/v1/status returned data without auth: [LAB-UNTESTED — manual confirm]
-- Voisus ACE-channel banner at : …… [LAB-UNTESTED]
-
-### Documented non-findings (`miss` calls)
-
-- curl missing — skipping voisus admin probe
-- nc missing — skipping voisus ACE probe
-
-<!-- aranum:dispatcher-findings:end -->

@@ -118,18 +118,3 @@ flag or no flag** — per aranum OPSEC §9 invariant #1 (no writes without expli
 - [CVE-2013-0235](https://nvd.nist.gov/vuln/detail/CVE-2013-0235)
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-xmlrpc.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-xmlrpc.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- xmlrpc at … answered system.listMethods: … method(s) returned — XML-RPC endpoint
-- xmlrpc at … classified: SAFE=… UNSAFE=… CRITICAL=… UNKNOWN=…
-- xmlrpc at … smart-fuzz invoked … SAFE zero-arg method(s), … returned data — see ${fuzz_dir#
-
-<!-- aranum:dispatcher-findings:end -->

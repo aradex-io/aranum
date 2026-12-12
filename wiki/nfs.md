@@ -109,32 +109,3 @@ model more directly.
 `nmap`
 
 <!-- rev10:capabilities:end -->
-
-<!-- capability-vocab:start -->
-
-## Capability emit vocabulary
-
-Tokens this dispatcher emits that the wiki didn't name
-before.  Kept close to the dispatcher's own wording so a
-future semantic check sees the coverage.
-
-- `Try` — emitted via `NFS: showmount failed on $ip — likely NFSv4-only (no MOUNT/rpcbind). Try: mount -t nfs4 -o ro $ip:/ /mnt`
-- `setuid-root` — emitted via `NFS no_root_squash export on $ip — mount + setuid-root = local root:`
-- `uid-preserving` — emitted via `NFS no_all_squash export on $ip (uid-preserving writes)`
-
-<!-- capability-vocab:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-nfs.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-nfs.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- NFS no_all_squash export on … (uid-preserving writes)
-- NFS insecure export on … (allows >1024 source ports)
-- NFS: showmount failed on … — likely NFSv4-only (no MOUNT/rpcbind). Try: mount -t nfs4 -o ro …:/ /mnt
-
-<!-- aranum:dispatcher-findings:end -->

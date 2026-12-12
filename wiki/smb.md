@@ -139,17 +139,3 @@ explicit scope approval** (resetting breaks domain replication).
 `enum4linux`, `enum4linux-ng`, `host`, `impacket`, `impacket-ntlmrelayx`, `nmap`, `rpcclient`, `smbclient`, `smbmap`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-smb.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-smb.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Documented non-findings (`miss` calls)
-
-- nxc/netexec not installed
-- enum4linux-ng not installed (pip install enum4linux-ng)
-
-<!-- aranum:dispatcher-findings:end -->

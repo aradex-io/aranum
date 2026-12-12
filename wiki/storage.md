@@ -91,27 +91,3 @@ data and which nodes to target next.
 `curl`, `host`, `nc`, `nmap`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-storage.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-storage.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- Storage iSCSI target exposed
-- Storage Gluster management reachable
-- Storage Ceph monitor reachable
-- Storage MinIO detected: …
-- Storage Ceph/RADOSGW object gateway detected: …
-
-### Documented non-findings (`miss` calls)
-
-- nmap not installed — skipping iSCSI NSE probe
-- nc not installed — skipping Gluster reachability probe
-- nc not installed — skipping Ceph monitor reachability probe
-- curl not installed — skipping HTTP storage probe
-
-<!-- aranum:dispatcher-findings:end -->

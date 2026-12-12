@@ -82,21 +82,3 @@ handing you the next set of internal targets.
 - [CVE-2020-7955](https://nvd.nist.gov/vuln/detail/CVE-2020-7955)
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-consul.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-consul.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- Consul UNAUTH agent API
-- Consul UNAUTH KV dump (HIGH-VALUE)
-
-### Documented non-findings (`miss` calls)
-
-- curl not installed — consul dispatcher cannot probe
-
-<!-- aranum:dispatcher-findings:end -->

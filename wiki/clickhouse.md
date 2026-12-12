@@ -82,20 +82,3 @@ faster on wide analytics tables.
 `curl`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-clickhouse.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-clickhouse.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- ClickHouse HTTP interface alive at …
-
-### Documented non-findings (`miss` calls)
-
-- curl not installed — clickhouse dispatcher cannot probe
-
-<!-- aranum:dispatcher-findings:end -->

@@ -84,26 +84,3 @@ at minimum leaks version for CVE mapping.
 - [CVE-2017-7714](https://nvd.nist.gov/vuln/detail/CVE-2017-7714)
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-monitoring.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-monitoring.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- Zabbix agent UNAUTH metric query: — version=… uname=…
-- Zabbix server reachable: — version=…
-- Nagios NRPE reachable: — evidence=…
-- Splunk mgmt API UNAUTH: — version=… build=…
-
-### Documented non-findings (`miss` calls)
-
-- nc not installed — skipping zabbix-agent probe
-- nc not installed — skipping zabbix-server probe
-- python3 not installed — skipping NRPE probe
-- curl not installed — skipping splunk probe
-
-<!-- aranum:dispatcher-findings:end -->

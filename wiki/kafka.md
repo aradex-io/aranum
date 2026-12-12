@@ -78,21 +78,3 @@ whether a credential spray or Kerberos ticket is the way in.
 - `--timeout`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-kafka.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-kafka.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- Kafka UNAUTH broker
-- Kafka topics exposed: — … topics
-
-### Documented non-findings (`miss` calls)
-
-- neither kcat nor kafkacat installed — kafka dispatcher cannot probe
-
-<!-- aranum:dispatcher-findings:end -->

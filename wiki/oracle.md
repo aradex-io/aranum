@@ -185,21 +185,3 @@ what a given account can actually do.
 - [CVE-2012-1675](https://nvd.nist.gov/vuln/detail/CVE-2012-1675)
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-oracle.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-oracle.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- Oracle TNS
-- Oracle SIDs discovered: (… SIDs) — see sids_….txt
-
-### Documented non-findings (`miss` calls)
-
-- nmap not installed — oracle dispatcher cannot probe
-
-<!-- aranum:dispatcher-findings:end -->

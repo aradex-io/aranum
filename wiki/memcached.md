@@ -93,20 +93,3 @@ knowing the key name from the dump step above.
 `nc`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-memcached.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-memcached.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- UNAUTH: responding to stats — version …
-
-### Documented non-findings (`miss` calls)
-
-- nc not installed — memcached dispatcher cannot probe
-
-<!-- aranum:dispatcher-findings:end -->

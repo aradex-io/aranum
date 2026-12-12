@@ -138,17 +138,3 @@ Version-specific: check banner and MTA before running.
 `nc`, `nmap`, `openssl`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-smtp.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-smtp.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- OPEN RELAY CANDIDATE (variants:…) — see …/relay_probe.txt
-- VRFY enabled — user enum possible
-
-<!-- aranum:dispatcher-findings:end -->

@@ -92,21 +92,3 @@ old 5.x/6.x and CVE-2021-27905 (replication-handler SSRF).
 - [CVE-2023-50386](https://nvd.nist.gov/vuln/detail/CVE-2023-50386)
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-solr.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-solr.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- Solr reachable: — …
-- Solr cores exposed: — … cores
-
-### Documented non-findings (`miss` calls)
-
-- curl not installed — solr dispatcher cannot probe
-
-<!-- aranum:dispatcher-findings:end -->

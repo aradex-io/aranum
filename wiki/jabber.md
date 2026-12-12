@@ -89,17 +89,3 @@ gated per ADR-001.
 `curl`, `host`, `nc`, `openssl`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-jabber.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-jabber.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Documented non-findings (`miss` calls)
-
-- nc not installed — phases 1/3/4 will be skipped
-- openssl not installed — phase 2 and STARTTLS-needing parts of phase 3 will be skipped
-
-<!-- aranum:dispatcher-findings:end -->

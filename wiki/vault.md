@@ -81,21 +81,3 @@ them, then read the KV paths directly. Tokens are the whole game with Vault.
 `curl`, `vault`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-vault.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-vault.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- Vault reachable (…): — sealed=… version=… cluster=…
-- Vault NOT INITIALIZED (claim-init opportunity)
-
-### Documented non-findings (`miss` calls)
-
-- curl not installed — vault dispatcher cannot probe
-
-<!-- aranum:dispatcher-findings:end -->

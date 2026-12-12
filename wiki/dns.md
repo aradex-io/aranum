@@ -123,16 +123,3 @@ hashing but is still brute-forceable offline with hashcat if the iteration count
 `dig`, `host`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-dns.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-dns.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Documented non-findings (`miss` calls)
-
-- dnsrecon wordlist not found at … — skipping brute force (set ENUM_DNS_BRUTE_LIST to override)
-
-<!-- aranum:dispatcher-findings:end -->

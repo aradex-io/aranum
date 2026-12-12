@@ -76,21 +76,3 @@ nbtscan -r 10.10.10.0/24 | awk '{print $NF, $1}' | sort
 `host`, `nbtscan`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-netbios-ns.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-netbios-ns.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- NetBIOS name table exposed: … — name=… workgroup=… mac=…
-- NetBIOS workgroup mismatch (HIGH-VALUE — rogue host?): … — …
-
-### Documented non-findings (`miss` calls)
-
-- neither nbtscan nor nmblookup installed — netbios-ns dispatcher cannot probe
-
-<!-- aranum:dispatcher-findings:end -->
