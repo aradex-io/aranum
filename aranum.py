@@ -62,6 +62,7 @@ _COMMANDS = {
     # Orchestrated here so sweep can reuse the shared report chain.
     "sweep": ("handler", None),
     "export-recce": ("python", INTEROP_DIR / "aranum_to_recce.py"),
+    "fuzz": ("python", _script_path("fuzz-cli.py")),
 }
 _LOCAL_COMMANDS = {"queue", "version", "selftest", "deps-check"}
 _RUN_REPORT_FLAGS = {"-report", "--report"}

