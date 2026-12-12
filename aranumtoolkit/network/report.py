@@ -2601,7 +2601,16 @@ def walk_findings(out_dir: Path, rules, service_metadata: dict | None = None,
         # Two layouts in use across the toolkit:
         #   $OUT/$service/<ip>/<file>          (most dispatchers)
         #   $OUT/$service/<ip>_<port>/<file>   (enum-jabber, enum-docker, ...)
-        for host_dir in sorted(p for p in svc_dir.iterdir() if p.is_dir()):
+        # v0.36.21 (stop-hook #17 P0): when callers pass the campaign-level
+        # dir (goad/) instead of goad/raw/, walk_findings would iterate
+        # goad/reports/ as a service, then goad/reports/dashboard/ as a host,
+        # and ingest the regenerated dashboard's own HTML/CSS/JS as findings
+        # (sev-critical, SEVERITY_RANK, etc.). The top-level check above does
+        # not catch this because `reports/` itself does not look like a
+        # dashboard — `reports/dashboard/` is the dashboard. Skip any host_dir
+        # that is itself a generated dashboard tree.
+        for host_dir in sorted(p for p in svc_dir.iterdir()
+                                if p.is_dir() and not _is_generated_dashboard_dir(p)):
             context_path = host_dir / "_task-context.json"
             protocol = ""
             if context_path.is_file():
