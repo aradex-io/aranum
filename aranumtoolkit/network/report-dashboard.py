@@ -2664,6 +2664,55 @@ details.evidence-preview pre {
 .hostdetail-link { margin-left: auto; font-size: 12px; }
 .hosts-with-detail tbody tr.hostrow:hover td { background: var(--bg-elev-2); cursor: default; }
 .hosts-with-detail tbody tr.hostdetail:hover td { background: var(--bg); }
+
+/* M-18 — print stylesheet. Chip fills are color-mix() translucent over the
+   screen background; on paper the fill vanishes and the near-white text
+   washes out. For print: force solid chip backgrounds on a white sheet
+   with black text, hide interactive chrome (topnav/expand/copy/export/
+   search dropdowns), expand every details block so collapsed KB guidance
+   still prints, and switch the page to a white background with black
+   text so the dark-theme CSS variables don't bleed through. Scoped
+   under @media print so screen appearance is unchanged. */
+@media print {
+  :root, [data-theme="dark"] {
+    --bg: #ffffff;
+    --bg-elev: #ffffff;
+    --bg-elev-2: #f3f3f3;
+    --text: #000000;
+    --text-strong: #000000;
+    --text-muted: #333333;
+    --border: #888888;
+    --link: #0033cc;
+  }
+  body { background: #ffffff; color: #000000; }
+  .topnav, .navtools, .expand-btn, .copybtn, #exportbtn,
+  .search-dropdown, .export-dropdown, button.sr-only,
+  input[type="search"], .scrollbar { display: none !important; }
+  /* Make every chip readable on paper with a solid fill + black text. */
+  .chip, .chip-critical, .chip-high, .chip-medium, .chip-low,
+  .chip-info, .chip-auth, .chip-host {
+    background: #e6e6e6 !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .chip-critical { background: #ffb3b3 !important; }
+  .chip-high    { background: #ffd39a !important; }
+  .chip-medium  { background: #fff3b0 !important; }
+  .chip-low     { background: #cce5ff !important; }
+  /* Expand every <details> so collapsed KB guidance + evidence still
+     appears on the printed page. */
+  details > * { display: block !important; }
+  details[open] > summary { font-weight: 600; }
+  details > summary::-webkit-details-marker { display: none; }
+  /* Tables span the page and don't get cut mid-row where possible. */
+  .data { width: 100%; }
+  .data tr, .data tbody, .data thead { page-break-inside: avoid; }
+  a { color: #0033cc !important; text-decoration: underline; }
+  /* Avoid orphan page breaks right after a heading. */
+  h1, h2, h3, h4 { page-break-after: avoid; }
+}
 """
 
 JS_TEMPLATE = r"""

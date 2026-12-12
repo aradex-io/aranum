@@ -1031,6 +1031,55 @@ class TestKbCatalogLazyLoad(unittest.TestCase):
         self.assertIn('Loading', html)
 
 
+class TestPrintStylesheetM18(unittest.TestCase):
+    """DASHBOARD-UX-AUDIT-11DEC2026 M-18: a print stylesheet so chips
+    stay readable on paper and interactive chrome is hidden."""
+
+    def test_css_has_print_media_block(self):
+        mod = _load_dashboard()
+        css = mod.CSS_TEMPLATE
+        self.assertIn("@media print", css)
+
+    def test_print_hides_interactive_chrome(self):
+        mod = _load_dashboard()
+        css = mod.CSS_TEMPLATE
+        # Everything that is clickable in the browser goes away on paper
+        for selector in (".topnav", ".navtools", ".expand-btn",
+                         ".copybtn", "#exportbtn",
+                         ".search-dropdown", ".export-dropdown"):
+            self.assertIn(selector, css)
+        self.assertIn("display: none !important", css)
+
+    def test_print_overrides_dark_theme_bg(self):
+        mod = _load_dashboard()
+        css = mod.CSS_TEMPLATE
+        # Dark-theme CSS variables must flip to a white page on print
+        self.assertIn("--bg: #ffffff", css)
+        self.assertIn("background: #ffffff", css)
+        self.assertIn("color: #000000", css)
+
+    def test_print_severity_chips_have_solid_fills(self):
+        import re
+        mod = _load_dashboard()
+        css = mod.CSS_TEMPLATE
+        # Each severity chip gets a solid fill so it's visible on paper
+        for selector, fill in (
+            (".chip-critical", "#ffb3b3"),
+            (".chip-high", "#ffd39a"),
+            (".chip-medium", "#fff3b0"),
+            (".chip-low", "#cce5ff"),
+        ):
+            # Tolerate any whitespace between the selector and the `{`.
+            pattern = re.escape(selector) + r"\s*\{ background: " + re.escape(fill) + r" !important"
+            self.assertRegex(css, pattern)
+
+    def test_print_expands_details_blocks(self):
+        mod = _load_dashboard()
+        css = mod.CSS_TEMPLATE
+        # Collapsed KB guidance + evidence previews should expand on paper
+        self.assertIn("details > * { display: block !important", css)
+
+
 class TestEvidenceBaseM14(unittest.TestCase):
     """DASHBOARD-UX-AUDIT-11DEC2026 M-14: --evidence-base makes evidence
     paths clickable without changing default plain-text behaviour."""
