@@ -982,23 +982,25 @@ def render_navbar(active: str, parent_href: str | None = None) -> str:
         cls = "nav-link active" if label.lower() == active.lower() else "nav-link"
         items.append(f'<a class="{cls}" href="{href_}">{e(label)}</a>')
     return f"""
+<a href="#maincontent" class="skiplink">Skip to main content</a>
 <header class="topnav">
   <div class="brand">
     <span class="brand-mark">▣</span>
     <span class="brand-text">aranum</span>
     <span class="brand-sub">engagement dashboard</span>
   </div>
-  <nav class="navlinks">{''.join(items)}</nav>
+  <nav class="navlinks" aria-label="Primary">{''.join(items)}</nav>
   <div class="navtools">
     <input class="search" id="globalsearch"
            placeholder="search · &gt;host &lt;ip&gt; · &gt;svc &lt;name&gt;"
+           aria-label="Search findings, hosts, and services"
            type="search" />
-    <span class="search-matches muted" id="searchmatches"></span>
+    <span class="search-matches muted" id="searchmatches" aria-live="polite"></span>
     <button class="iconbtn" id="exportbtn" aria-label="Export findings" aria-haspopup="menu" aria-expanded="false">⬇ Export</button>
-    <button class="iconbtn" id="themetoggle" aria-label="Toggle theme">◐</button>
+    <button class="iconbtn" id="themetoggle" aria-label="Toggle light/dark theme" title="Toggle theme (t)">◐</button>
+    <button class="iconbtn" id="helpbtn" aria-label="Keyboard shortcuts" aria-haspopup="dialog" title="Keyboard shortcuts (?)">?</button>
   </div>
-</header>
-"""
+</header>"""
 
 
 def render_page(title: str, body: str, active: str, breadcrumbs: list[tuple[str, str]] | None = None) -> str:
@@ -1023,14 +1025,54 @@ def render_page(title: str, body: str, active: str, breadcrumbs: list[tuple[str,
 </head>
 <body>
 {render_navbar(active)}
-<main class="container">
+<main class="container" id="maincontent" tabindex="-1">
 {crumb_html}
 <h1 class="pagetitle">{e(title)}</h1>
 {body}
 </main>
 <footer class="footer">
-  <span>aranum <code>{_dashboard_version()}</code> · report-dashboard · generated <code>{_generated_at()}</code></span>
+  <span>aranum <code>{_dashboard_version()}</code> · report-dashboard · generated <code>{_generated_at()}</code> · <span id="perfbadge" class="muted" title="Page render time">loading…</span></span>
 </footer>
+<dialog id="helpdlg" class="helpdlg" aria-label="Keyboard shortcuts">
+  <div class="helpdlg-inner">
+    <div class="helpdlg-head">
+      <h2 class="helpdlg-title">Keyboard shortcuts</h2>
+      <button class="iconbtn" id="helpclose" aria-label="Close">✕</button>
+    </div>
+    <div class="helpdlg-grid">
+      <div class="helpdlg-sec">
+        <div class="helpdlg-sec-h">Navigate</div>
+        <dl>
+          <dt><kbd>g</kbd> <kbd>i</kbd></dt><dd>Inbox</dd>
+          <dt><kbd>g</kbd> <kbd>h</kbd></dt><dd>Hosts</dd>
+          <dt><kbd>g</kbd> <kbd>s</kbd></dt><dd>Services</dd>
+          <dt><kbd>g</kbd> <kbd>v</kbd></dt><dd>Severity</dd>
+          <dt><kbd>g</kbd> <kbd>k</kbd></dt><dd>Wiki</dd>
+          <dt><kbd>g</kbd> <kbd>d</kbd></dt><dd>Dashboard (index)</dd>
+        </dl>
+      </div>
+      <div class="helpdlg-sec">
+        <div class="helpdlg-sec-h">Search</div>
+        <dl>
+          <dt><kbd>/</kbd></dt><dd>Focus search</dd>
+          <dt><kbd>Esc</kbd></dt><dd>Clear + unfocus</dd>
+          <dt><kbd>&gt;host</kbd> &lt;ip&gt;</dt><dd>Jump to host page</dd>
+          <dt><kbd>&gt;svc</kbd> &lt;name&gt;</dt><dd>Jump to service page</dd>
+        </dl>
+      </div>
+      <div class="helpdlg-sec">
+        <div class="helpdlg-sec-h">View</div>
+        <dl>
+          <dt><kbd>t</kbd></dt><dd>Toggle light/dark theme</dd>
+          <dt><kbd>e</kbd></dt><dd>Open export menu</dd>
+          <dt><kbd>?</kbd></dt><dd>Show this help</dd>
+          <dt><kbd>Esc</kbd></dt><dd>Close any dialog / dropdown</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="helpdlg-foot muted">Added in aranum v0.36.8 — stop-hook #5 Goal 2 UX reconfiguration.</p>
+  </div>
+</dialog>
 <script src="assets/kb.js"></script>
 <script src="assets/dashboard.js"></script>
 </body>
@@ -2890,7 +2932,124 @@ details.evidence-preview pre {
   a { color: #0033cc !important; text-decoration: underline; }
   /* Avoid orphan page breaks right after a heading. */
   h1, h2, h3, h4 { page-break-after: avoid; }
+  .skiplink, .helpdlg { display: none !important; }
 }
+
+/* v0.36.8 — stop-hook #5 Goal 2 UX reconfiguration:
+   skip-link, keyboard-help dialog, focus rings, mobile-tap targets,
+   perf badge. Everything is layered on top of the existing dashboard
+   — no existing selector is overridden. */
+
+/* Accessible skip-link: hidden off-screen until keyboard-focused. */
+.skiplink {
+  position: absolute; top: -40px; left: 8px; z-index: 100;
+  background: var(--bg-elev-2); color: var(--text-strong);
+  padding: 8px 14px; border-radius: var(--radius);
+  border: 1px solid var(--link);
+  text-decoration: none; font-weight: 600;
+  transition: top .15s;
+}
+.skiplink:focus {
+  top: 8px; outline: 2px solid var(--link); outline-offset: 2px;
+}
+
+/* Universal visible focus ring for keyboard users. Browsers without
+   :focus-visible fall back to the regular :focus rule, which already
+   has one on .search; this just raises the floor everywhere else. */
+*:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.nav-link:focus-visible,
+.iconbtn:focus-visible,
+.tile:focus-visible,
+.bigtile:focus-visible { outline-offset: 3px; }
+
+/* Keyboard-shortcut dialog (native <dialog>). Backdrop uses the
+   ::backdrop pseudo so the page behind dims without a bespoke
+   overlay element. */
+.helpdlg {
+  padding: 0; border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elev);
+  color: var(--text);
+  max-width: 720px; width: calc(100% - 32px);
+  box-shadow: var(--shadow);
+}
+.helpdlg::backdrop {
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(2px);
+}
+[data-theme="light"] .helpdlg::backdrop { background: rgba(0,0,0,0.35); }
+.helpdlg-inner { padding: 20px 24px 24px; }
+.helpdlg-head {
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border-soft);
+  margin: 0 0 14px; padding-bottom: 10px;
+}
+.helpdlg-title { margin: 0; font-size: 16px; font-weight: 600; color: var(--text-strong); }
+.helpdlg-grid {
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  .helpdlg-grid { grid-template-columns: 1fr; }
+}
+.helpdlg-sec-h {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--text-muted); text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.helpdlg dl {
+  display: grid; grid-template-columns: auto 1fr; gap: 6px 12px;
+  margin: 0;
+}
+.helpdlg dt { white-space: nowrap; }
+.helpdlg dd { margin: 0; color: var(--text-muted); font-size: 13px; }
+.helpdlg-foot { margin: 16px 0 0; font-size: 11.5px; }
+kbd {
+  display: inline-block; min-width: 1.6em; text-align: center;
+  padding: 1px 6px;
+  background: var(--bg-elev-2); border: 1px solid var(--border);
+  border-bottom-width: 2px; border-radius: 4px;
+  font-family: var(--font-mono); font-size: 11.5px;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+/* Mobile tap targets: the nav icons are 32px on desktop, which is below
+   the WCAG 2.5.5 Level AAA 44px minimum. Enlarge below the tablet
+   breakpoint so one-thumb operation on a phone doesn't miss. */
+@media (max-width: 760px) {
+  .iconbtn { width: 44px; height: 44px; font-size: 16px; }
+  .nav-link { padding: 10px 14px; }
+  .data th, .data td { padding: 10px 10px; }
+  .tile { padding: 18px 16px; }
+  .bigtile { padding: 20px 18px; }
+}
+
+/* Perf badge in the footer — JS populates with the dashboard's own
+   nav-to-domInteractive timing. Zero cost if the Performance API is
+   unavailable (badge stays "n/a"). */
+#perfbadge { font-family: var(--font-mono); font-size: 11px; }
+#perfbadge[data-slow="1"] { color: var(--sev-high); }
+
+/* "g-chord" hint toast — brief overlay telling the operator what their
+   first chord key did (e.g. "g — waiting for second key"). Vanishes on
+   second key or 1.5s timeout. */
+.chord-hint {
+  position: fixed; bottom: 24px; right: 24px; z-index: 50;
+  background: var(--bg-elev-2); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 8px 14px; font-size: 12.5px;
+  box-shadow: var(--shadow);
+  opacity: 0; transform: translateY(4px);
+  transition: opacity .12s, transform .12s;
+  pointer-events: none;
+}
+.chord-hint.show { opacity: 1; transform: translateY(0); }
+.chord-hint kbd { background: var(--bg); }
 """
 
 JS_TEMPLATE = r"""
@@ -3364,15 +3523,170 @@ JS_TEMPLATE = r"""
 
   // ---- highlight active row on hover for tables ---- (CSS already does this)
 
-  // ---- keyboard nav: `/` focuses search, Esc clears ----
+  // ---- keyboard nav ---------------------------------------------------
+  // v0.36.8 (Goal 2 UX reconfiguration): expanded from "/ to focus search"
+  // to a vim-style chord map + help dialog + single-key toggles. Everything
+  // below is additive to the original two behaviors.
+  //
+  //   /          focus search
+  //   Esc        clear search / close dialog
+  //   ?          show keyboard-shortcut help
+  //   t          toggle light/dark theme
+  //   e          open Export menu
+  //   g i|h|s|v|k|d   go to Inbox / Hosts / Services / Severity / Wiki / Dashboard
+  //
+  // A chord starts on bare `g`, with a 1500 ms window for the follow-up
+  // key; any other key cancels the chord. Chords are inert whenever the
+  // focus is inside an input/textarea/contenteditable or the help dialog
+  // is open, so typing a real `g` in the search box doesn't hijack it.
+  const NAV_MAP = {
+    i: "inbox.html",
+    h: "hosts.html",
+    s: "services.html",
+    v: "severity.html",
+    k: "wiki.html",
+    d: "index.html",
+    a: "ad.html",
+    c: "categories.html",
+    t: "timeline.html",
+    g: "guidance.html",
+    p: "posture.html",
+    y: "inventory.html",    // "y" for inventorY — "i" already means Inbox
+    o: "coverage.html",     // c is taken by Categories
+    x: "attack.html"        // "x" ≈ att&ck
+  };
+  const isTyping = () => {
+    const a = document.activeElement;
+    if (!a) return false;
+    const tag = a.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+    return a.isContentEditable === true;
+  };
+  const dlg = document.getElementById("helpdlg");
+  const helpBtn = document.getElementById("helpbtn");
+  const helpClose = document.getElementById("helpclose");
+  const openHelp = () => {
+    if (!dlg) return;
+    if (typeof dlg.showModal === "function") { dlg.showModal(); }
+    else { dlg.setAttribute("open", ""); }  // fallback for no-<dialog> support
+  };
+  const closeHelp = () => {
+    if (!dlg) return;
+    if (dlg.open && typeof dlg.close === "function") dlg.close();
+    else dlg.removeAttribute("open");
+  };
+  if (helpBtn) helpBtn.addEventListener("click", openHelp);
+  if (helpClose) helpClose.addEventListener("click", closeHelp);
+  if (dlg) {
+    // Click on backdrop (outside the inner card) closes.
+    dlg.addEventListener("click", ev => {
+      const inner = dlg.querySelector(".helpdlg-inner");
+      if (inner && !inner.contains(ev.target)) closeHelp();
+    });
+  }
+
+  // chord-hint toast
+  let chordHintEl = null;
+  const showChordHint = text => {
+    if (!chordHintEl) {
+      chordHintEl = document.createElement("div");
+      chordHintEl.className = "chord-hint";
+      chordHintEl.setAttribute("role", "status");
+      chordHintEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(chordHintEl);
+    }
+    chordHintEl.innerHTML = text;
+    requestAnimationFrame(() => chordHintEl.classList.add("show"));
+  };
+  const hideChordHint = () => {
+    if (chordHintEl) chordHintEl.classList.remove("show");
+  };
+
+  let chordArmed = false;
+  let chordTimer = null;
+  const disarmChord = () => {
+    chordArmed = false;
+    if (chordTimer) { clearTimeout(chordTimer); chordTimer = null; }
+    hideChordHint();
+  };
+
   document.addEventListener("keydown", e => {
+    // Preserve the original two behaviors (/, Esc on search) exactly.
     if (e.key === "/" && document.activeElement !== search) {
       if (search) { e.preventDefault(); search.focus(); search.select(); }
+      disarmChord(); return;
     }
     if (e.key === "Escape" && document.activeElement === search) {
       search.value = ""; search.dispatchEvent(new Event("input")); search.blur();
+      disarmChord(); return;
+    }
+    if (e.key === "Escape") {
+      // Chord cancel + help-dialog close.
+      if (dlg && dlg.open) { closeHelp(); return; }
+      disarmChord();
+      return;
+    }
+
+    if (isTyping()) return;
+    if (dlg && dlg.open) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+    // Single-key toggles.
+    if (!chordArmed) {
+      if (e.key === "?") { e.preventDefault(); openHelp(); return; }
+      if (e.key === "t" && themeBtn) { e.preventDefault(); themeBtn.click(); return; }
+      if (e.key === "e" && exportBtn) { e.preventDefault(); exportBtn.click(); return; }
+      if (e.key === "g") {
+        e.preventDefault();
+        chordArmed = true;
+        showChordHint('<kbd>g</kbd> &middot; waiting for second key (<kbd>i</kbd> inbox, <kbd>h</kbd> hosts, <kbd>s</kbd> services, <kbd>v</kbd> severity, <kbd>k</kbd> wiki)');
+        chordTimer = setTimeout(disarmChord, 1500);
+        return;
+      }
+      return;
+    }
+
+    // Chord continuation — a g-prefixed key.
+    const dest = NAV_MAP[e.key.toLowerCase()];
+    disarmChord();
+    if (dest) {
+      e.preventDefault();
+      window.location = dest;
     }
   });
+
+  // ---- perf badge: dashboard page-render timing in the footer ---------
+  // Reads from PerformanceNavigationTiming when available, falls back to
+  // document.readyState polling for older browsers. Marks the badge red
+  // (via [data-slow="1"]) if domInteractive > 500ms so a slow run on an
+  // older laptop is visible without opening DevTools.
+  const perfBadge = document.getElementById("perfbadge");
+  if (perfBadge) {
+    const render = () => {
+      try {
+        let ms = null;
+        if (performance.getEntriesByType) {
+          const [e0] = performance.getEntriesByType("navigation");
+          if (e0 && typeof e0.domInteractive === "number") {
+            ms = Math.round(e0.domInteractive - e0.startTime);
+          }
+        }
+        if (ms == null && performance.timing) {
+          const t = performance.timing;
+          if (t.navigationStart && t.domInteractive) {
+            ms = t.domInteractive - t.navigationStart;
+          }
+        }
+        if (ms == null) { perfBadge.textContent = "n/a"; return; }
+        perfBadge.textContent = ms + " ms";
+        if (ms > 500) perfBadge.setAttribute("data-slow", "1");
+      } catch (err) {
+        perfBadge.textContent = "n/a";
+      }
+    };
+    if (document.readyState === "complete") render();
+    else window.addEventListener("load", () => setTimeout(render, 0));
+  }
 
   // ---- copy-to-clipboard for KB test/fix commands (delegated) ----
   document.addEventListener("click", async e => {
