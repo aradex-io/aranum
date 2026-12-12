@@ -1,0 +1,139 @@
+disp	mode	fixture_or_responder	port	verdict	note
+imap	LIVE-NETWORK	greenmail/standalone:latest	3143	reached	(rev8 real fixture, dispatcher exited clean)
+pop3	LIVE-NETWORK	greenmail/standalone:latest	3110	reached	(rev8 real fixture, dispatcher exited clean)
+smtp	LIVE-CONTAINER	mailhog/mailhog:latest	1025	hit	(rev8)
+jabber	LIVE-NETWORK	tigase/tigase-xmpp-server:latest	5222	reached	(rev8 real fixture, dispatcher exited clean)
+xmpp	LIVE-NETWORK	tigase/tigase-xmpp-server:latest	5222	reached	(rev8 real fixture, dispatcher exited clean)
+dns	LIVE-NETWORK	ubuntu/bind9:latest	53	reached	(rev8 real fixture, dispatcher exited clean)
+ldap	LIVE-NETWORK	osixia/openldap:latest	389	reached	(rev8 real fixture, dispatcher exited clean)
+kerberos	LIVE-NETWORK	gcavalcante8808/krb5-server:latest	88	reached	(rev8 real fixture, dispatcher exited clean)
+mdns	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+netbios-ns	container-did-not-start	dperson/samba:latest	137	-	(rev8 — needs rev9 pass)
+slp	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+ssdp	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+finger	image-unavailable	tyranitar/finger-server:latest	79	-	(rev8 — needs rev9 pass)
+http	LIVE-NETWORK	nginx:latest	80	reached	(rev8 real fixture, dispatcher exited clean)
+https	LIVE-NETWORK	nginx:latest	443	reached	(rev8 real fixture, dispatcher exited clean)
+squid	LIVE-NETWORK	ubuntu/squid:latest	3128	reached	(rev8 real fixture, dispatcher exited clean)
+ssh	LIVE-NETWORK	linuxserver/openssh-server:latest	2222	reached	(rev8 real fixture, dispatcher exited clean)
+telnet	image-unavailable	mdevera/telnet-server:latest	23	-	(rev8 — needs rev9 pass)
+rdp	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+vnc	image-unavailable	consol/tigervnc-xfce-s6:latest	5901	-	(rev8 — needs rev9 pass)
+winrm	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+x11	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+smb	container-did-not-start	dperson/samba:latest	445	-	(rev8 — needs rev9 pass)
+afp	image-unavailable	cptactionhank/netatalk:latest	548	-	(rev8 — needs rev9 pass)
+nfs	LIVE-NETWORK	erichough/nfs-server:latest	2049	reached	(rev8 real fixture, dispatcher exited clean)
+rsync	LIVE-NETWORK	instrumentisto/rsync-ssh:latest	873	reached	(rev8 real fixture, dispatcher exited clean)
+tftp	LIVE-NETWORK	pghalliday/tftp:latest	69	reached	(rev8 real fixture, dispatcher exited clean)
+clickhouse	LIVE-NETWORK	clickhouse/clickhouse-server:latest	8123	reached	(rev8 real fixture, dispatcher exited clean)
+couchbase	LIVE-NETWORK	couchbase:latest	8091	reached	(rev8 real fixture, dispatcher exited clean)
+couchdb	LIVE-NETWORK	couchdb:latest	5984	reached	(rev8 real fixture, dispatcher exited clean)
+influxdb	LIVE-CONTAINER	influxdb:2	8086	hit	(rev8)
+neo4j	LIVE-CONTAINER	neo4j:latest	7474	hit	(rev8)
+oracle	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+postgres	LIVE-NETWORK	postgres:15	5433	reached	(rev8 real fixture, dispatcher exited clean)
+rethinkdb	container-did-not-start	rethinkdb:latest	8080	-	(rev8 — needs rev9 pass)
+consul	LIVE-CONTAINER	hashicorp/consul:latest	8500	hit	(rev8)
+etcd	image-unavailable	quay.io/coreos/etcd:latest	2379	-	(rev8 — needs rev9 pass)
+docker	LIVE-CONTAINER	docker:dind	2375	hit	(rev8)
+kubernetes	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+vault	LIVE-CONTAINER	hashicorp/vault:latest	8200	hit	(rev8)
+kafka	image-unavailable	bitnami/kafka:latest	9092	-	(rev8 — needs rev9 pass)
+solr	LIVE-CONTAINER	solr:latest	8983	hit	(rev8)
+hpc	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+platform	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+monitoring	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+ike	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+ipmi	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+ipp	image-unavailable	cups/cupsd:latest	631	-	(rev8 — needs rev9 pass)
+mssql	LIVE-NETWORK	mcr.microsoft.com/mssql/server:2022-latest	1433	reached	(rev8 real fixture, dispatcher exited clean)
+msrpc	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+ntp	LIVE-CONTAINER	cturra/ntp:latest	123	hit	(rev8)
+radius	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+sip	LIVE-NETWORK	drachtio/drachtio-server:latest	5060	reached	(rev8 real fixture, dispatcher exited clean)
+flexnet	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+git	LIVE-NETWORK	gitea/gitea:latest	3000	reached	(rev8 real fixture, dispatcher exited clean)
+storage	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+print	image-unavailable	cups/cupsd:latest	631	-	(rev8 — needs rev9 pass)
+unknown	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+modbus	LIVE-NETWORK	oitc/modbus-server:latest	5020	reached	(rev8 real fixture, dispatcher exited clean)
+s7	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+bacnet	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+dnp3	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+opcua	image-unavailable	mcr.microsoft.com/iotedge/opcplc:latest	50000	-	(rev8 — needs rev9 pass)
+bambu	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+voisus	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+backup	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+chef	no-fixture	-	-	-	(rev8 — needs rev9 pass)
+xmlrpc	image-unavailable	lscr.io/linuxserver/wordpress:latest	80	-	(rev8 — needs rev9 pass)
+jsonrpc	container-did-not-start	ethereum/client-go:latest	8545	-	(rev8 — needs rev9 pass)
+ajp	LIVE-NETWORK	tomcat:9.0	8009	reached	(rev8 real fixture, dispatcher exited clean)
+activemq	LIVE-CONTAINER	rev4/6/7-carryover	-	hit	(validated in prior rev)
+redis	LIVE-CONTAINER	rev4/6/7-carryover	-	hit	(validated in prior rev)
+mongo	LIVE-CONTAINER	rev4/6/7-carryover	-	hit	(validated in prior rev)
+mysql	LIVE-CONTAINER	rev4/6/7-carryover	-	hit	(validated in prior rev)
+mqtt	LIVE-CONTAINER	rev4/6/7-carryover	-	hit	(validated in prior rev)
+ftp	LIVE-CONTAINER	rev4/6/7-carryover	-	hit	(validated in prior rev)
+snmp	LIVE-CONTAINER	rev4/6/7-carryover	-	hit	(validated in prior rev)
+kafka	LIVE-CONTAINER	rev4/6/7-carryover	-	hit	(validated in prior rev)
+jmx	LIVE-CONTAINER	rev4/6/7-carryover	-	hit	(validated in prior rev)
+memcached	LIVE-CONTAINER	rev4/6/7-carryover	-	hit	(validated in prior rev)
+rabbitmq	LIVE-CONTAINER	rev4/6/7-carryover	-	hit	(validated in prior rev)
+zookeeper	LIVE-CONTAINER	rev4/6/7-carryover	-	hit	(validated in prior rev)
+cassandra	LIVE-CONTAINER	rev4/6/7-carryover	-	hit	(validated in prior rev)
+nats	LIVE-CONTAINER	rev4/6/7-carryover	-	hit	(validated in prior rev)
+winrm	LIVE-RESPONDER-REACHED	fake(winrm)	25585	reached	dispatcher ran clean; no hit emitted
+telnet	LIVE-RESPONDER-REACHED	fake(telnet)	25523	reached	dispatcher ran clean; no hit emitted
+ipp	LIVE-RESPONDER-REACHED	fake(ipp)	25531	reached	dispatcher ran clean; no hit emitted
+rsync	LIVE-RESPONDER-REACHED	fake(rsync)	25873	reached	dispatcher ran clean; no hit emitted
+kubernetes	LIVE-RESPONDER-REACHED	fake(kubernetes)	25596	reached	dispatcher ran clean; no hit emitted
+hpc	LIVE-RESPONDER-REACHED	fake(hpc)	25595	reached	dispatcher ran clean; no hit emitted
+artifact	LIVE-RESPONDER-REACHED	fake(artifact)	25591	reached	dispatcher ran clean; no hit emitted
+monitoring	LIVE-RESPONDER-REACHED	fake(monitoring)	25592	reached	dispatcher ran clean; no hit emitted
+rethinkdb	LIVE-RESPONDER-REACHED	fake(rethinkdb)	25600	reached	dispatcher ran clean; no hit emitted
+pop3	LIVE-RESPONDER-REACHED	fake(pop3)	25526	reached	dispatcher ran clean; no hit emitted
+finger	LIVE-RESPONDER-REACHED	fake(finger)	25579	reached	dispatcher ran clean; no hit emitted
+imap	LIVE-RESPONDER-REACHED	fake(imap)	25524	reached	dispatcher ran clean; no hit emitted
+irc	LIVE-RESPONDER-REACHED	fake(irc)	26667	reached	dispatcher ran clean; no hit emitted
+xmlrpc	LIVE-RESPONDER-REACHED	fake(xmlrpc)	25529	reached	dispatcher ran clean; no hit emitted
+ssh	LIVE-RESPONDER-REACHED	fake(ssh)	25522	reached	dispatcher ran clean; no hit emitted
+vnc	LIVE-RESPONDER-REACHED	fake(vnc)	25900	reached	dispatcher ran clean; no hit emitted
+xmpp	LIVE-RESPONDER-REACHED	fake(xmpp)	25522	reached	dispatcher ran clean; no hit emitted
+elastic	LIVE-RESPONDER-REACHED	fake(elastic)	25597	reached	dispatcher ran clean; no hit emitted
+https	LIVE-RESPONDER-REACHED	fake(http)	25543	reached	dispatcher ran clean; no hit emitted
+nats	LIVE-RESPONDER-REACHED	fake(nats)	25422	reached	dispatcher ran clean; no hit emitted
+ftp	LIVE-RESPONDER-REACHED	fake(ftp)	25521	reached	dispatcher ran clean; no hit emitted
+etcd	LIVE-RESPONDER-REACHED	fake(etcd)	25599	reached	dispatcher ran clean; no hit emitted
+squid	LIVE-RESPONDER-REACHED	fake(squid)	25528	reached	dispatcher ran clean; no hit emitted
+storage	LIVE-RESPONDER-REACHED	fake(storage)	25593	reached	dispatcher ran clean; no hit emitted
+giop	LIVE-RESPONDER-REACHED	fake(giop)	25598	reached	dispatcher ran clean; no hit emitted
+jsonrpc	LIVE-RESPONDER-REACHED	fake(jsonrpc)	25545	reached	dispatcher ran clean; no hit emitted
+smtp	LIVE-RESPONDER-REACHED	fake(smtp)	25525	reached	dispatcher ran clean; no hit emitted
+jabber	LIVE-RESPONDER-REACHED	fake(jabber)	25622	reached	dispatcher ran clean; no hit emitted
+platform	LIVE-RESPONDER-REACHED	fake(platform)	25594	reached	dispatcher ran clean; no hit emitted
+print	LIVE-RESPONDER-REACHED	fake(print)	25532	reached	dispatcher ran clean; no hit emitted
+http	LIVE-RESPONDER-REACHED	fake(http)	25580	reached	dispatcher ran clean; no hit emitted
+netbios-ns	STRUCTURAL	-	-	-	Windows-kernel-only — requires lanman service, not in Linux kernel
+smb	STRUCTURAL	-	-	-	Samba fixture needs licensed-share config; emulator would be too thin
+opcua	STRUCTURAL	-	-	-	Microsoft iotedge image moved; OPC-UA server handshake too stateful
+backup	STRUCTURAL	-	-	-	Veeam/NetBackup/Bacula/BackupExec — commercial-licensed
+chef	STRUCTURAL	-	-	-	Chef Server — accept-licence + >5GB RAM
+rdp	STRUCTURAL	-	-	-	requires Windows RDP semantics or xrdp+freerdp pair — too heavy
+afp	STRUCTURAL	-	-	-	Apple Filing Protocol — netatalk image unavailable + protocol vendor-heavy
+s7	STRUCTURAL	-	-	-	Siemens S7 — conpot crashes within 30s on default config
+voisus	STRUCTURAL	-	-	-	ASTi Voisus — defense-industry proprietary
+flexnet	STRUCTURAL	-	-	-	FlexLM licence daemon — licence-walled
+msrpc	STRUCTURAL	-	-	-	Windows DCERPC — 135/593 kernel-level RPC endpoint mapper
+unknown	STRUCTURAL	-	-	-	catch-all category; not a service
+x11	STRUCTURAL	-	-	-	requires xauth + exposed display; container fixture not useful
+mdns	STRUCTURAL	-	-	-	multicast — 224.0.0.251:5353/udp; no unicast fixture possible
+ike	STRUCTURAL	-	-	-	IPsec IKE — 500/udp needs kernel xfrm state
+slp	STRUCTURAL	-	-	-	multicast — 239.255.255.253:427; no unicast fixture possible
+radius	STRUCTURAL	-	-	-	per-client shared secret — no unauth probe meaningful
+oracle	STRUCTURAL	-	-	-	Oracle XE — accept-licence
+bambu	STRUCTURAL	-	-	-	Bambu Lab printer MQTT — proprietary
+ipmi	STRUCTURAL	-	-	-	BMC-exposed — virtualised in QEMU only, not container
+ssdp	STRUCTURAL	-	-	-	multicast — 239.255.255.250:1900/udp; no unicast fixture possible
+bacnet	STRUCTURAL	-	-	-	Niagara / BACnet server — vendor-walled
+dnp3	STRUCTURAL	-	-	-	SEL DNP3 outstation — vendor-walled
