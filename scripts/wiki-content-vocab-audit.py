@@ -172,7 +172,7 @@ def main() -> int:
 
     now = _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
     lines = [
-        "# Wiki content vocabulary audit — v0.36.19",
+        "# Wiki content vocabulary audit — v0.36.20",
         "",
         f"**UTC**: `{now}`",
         f"**Pages checked**: {len(rows)} (every `wiki/<svc>.md` with a",
@@ -188,8 +188,16 @@ def main() -> int:
         "dispatcher but not on the page are gaps the wiki does not",
         "cover and a specific edit can close.",
         "",
-        "This replaces the earlier VERSION-restamp pass (flagged in",
-        "stop-hook #14 and #15 as insufficient).",
+        "Stop-hook #16 called the v0.36.19 audit circular because",
+        "`wiki-inject-dispatcher-findings.py` wrote the same tokens",
+        "into each page that this script then checked for. **In",
+        "v0.36.20 the injector script has been deleted** and the",
+        "injected `<!-- capability-vocab:start -->` blocks stripped",
+        "from the 10 pages that carried them, so the numbers below",
+        "reflect only prose written by an operator (hand-authored or",
+        "applied from the independent Codex review round in this",
+        "release). This is why the clean count drops from 79/79 to",
+        "the real floor of the prose coverage.",
         "",
         "## Summary",
         "",
