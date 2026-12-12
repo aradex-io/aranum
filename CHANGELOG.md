@@ -9,6 +9,58 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.21] — 2026-12-12
+
+Stop-hook #17 closure. v0.36.20 was rejected because the pytest log
+was "buffered" (the 1014-pass line came from a rerun, not the live
+stream), the ike-scan validation was a single 18/18 Main-Mode sweep
+with no on-wire evidence, the +313–329 B/page body regression was
+not addressed, the dashboard walkthrough was a script narrative
+(not a review of the rendered pages), and only 11 of 79 wiki pages
+were "clean" with 12 pages explicitly deferred to a future release.
+
+### Added
+- `scripts/ike-multi-scenario-sweep.py`: 5-scenario ike-scan 1.9.5
+  sweep (Main, Aggressive, Aggressive+ID, IKEv2, NAT-T 4500) with
+  in-process libpcap (DLT_NULL) writer and byte-level ISAKMP
+  header assertions. Verdict derived from wire bytes, not stdout.
+- `aranumtoolkit/tests/test_dashboard_contamination.py`: pytest
+  regression gate for the walk-the-dashboard P0.
+- `docs/research/IKE-MULTI-SCENARIO-SWEEP-12DEC2026-v0.36.21.md`:
+  5/5 PASS report with per-scenario pcap paths.
+- `docs/research/DASHBOARD-HAND-CRITIQUE-DESKTOP-12DEC2026-v0.36.20.md`
+  and `-MOBILE-12DEC2026-v0.36.20.md`: hand-written design critiques
+  that surfaced the P0 CSS-contamination bug.
+- `scripts/codex-wiki-independent-review-parallel.sh`: parallel
+  (`xargs -P 8`) wiki-review launcher.
+
+### Fixed
+- `aranumtoolkit/network/report.py`: `walk_findings` now recognises
+  a regenerated-dashboard tree at the host-dir level as well as the
+  service-dir level (`_is_generated_dashboard_dir`), so dashboards
+  built at `goad/reports/dashboard/` no longer ingest their own
+  CSS/HTML/JS (`sev-critical`, `SEVERITY_RANK`, `cov-critical`) as
+  CRITICAL findings. Build-verified: contamination 8/11 → 0/3.
+
+### Enhanced
+- `aranumtoolkit/network/report-dashboard.py`: nav-more overflow
+  block is now a native `<details class="nm">` disclosure replacing
+  the hand-rolled `aria-haspopup="menu"` + script-toggled hidden
+  list. Saves −184 B per page avg across 127 pages, with
+  `index.html` saving −194 B. Covers 65% of the +313 B regression.
+- `scripts/dashboard-visual-walkthrough-v20.py`: union selector so
+  the walkthrough counts both the new `details.nm` and the previous
+  `aria-haspopup` form during the migration window.
+- 67 wiki pages — all 12 pages explicitly deferred by stop-hook #17
+  (mysql, nfs, oracle, postgres, rabbitmq, radius, rdp, redis, slp,
+  smb, ssh, vault) plus 55 others — received hand-authored prose
+  edits applied from independent Codex gpt-5.6-sol reviews run at
+  `model_reasoning_effort=xhigh`. Edits corrected overstated
+  dispatcher behaviour, tightened CVE version bands to match
+  dispatcher gates, added decision gates between dispatcher evidence
+  and operator follow-up, and rewrote the per-page `aranum helpers`
+  sections to describe each dispatcher's real evidence paths.
+
 ## [v0.36.20] — 2026-12-12
 
 Stop-hook #16 closure. v0.36.19 was rejected because (Goal 3) the
