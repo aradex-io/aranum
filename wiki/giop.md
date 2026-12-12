@@ -7,22 +7,31 @@ aliases: iiop, corba, corba-iiop, nsiiops
 
 # CORBA / GIOP — quick wins
 
-**When you see it:** a port accepting the GIOP 1.0 magic probe
-`GIOP\x01\x00\x00\x00\x00\x00\x00\x00` and replying with a GIOP `MessageError` (message
-type 0x06). That handshake confirms an ORB — TAO, omniORB, JacORB, and the legacy Sun
-ORB all have known pre-auth surface, including the anonymous naming service.
+**When you see it:** a port replying to a CDR-aligned GIOP 1.0 `Request` with any valid
+GIOP frame (`Reply` / `LocateReply` / `MessageError` / `UserException`). That handshake
+confirms an ORB — TAO, omniORB, JacORB, and the legacy Sun ORB all have known pre-auth
+surface, including the anonymous naming service. The former zero-body-length magic probe
+is silently dropped by modern ORBs (Payara, newer TAO, recent OmniORB); since v0.36.3
+the dispatcher uses the decodable `_non_existent` probe (via `_giop_probe.py`) which
+every compliant ORB has to answer.
 
-> Authorized testing only. Triage is the magic-byte probe only — no method invocation,
-> no object-reference enumeration without engagement sign-off.
+> Authorized testing only. Triage is the `_non_existent` probe only — no further method
+> invocation, no object-reference enumeration without engagement sign-off.
 
 ## Triage (read-only)
 ```sh
-# Magic probe + hex dump (dispatcher uses this exact sequence)
-printf 'GIOP\x01\x00\x00\x00\x00\x00\x00\x00' | nc -w 3 H 2809 | xxd -p | head
+# Preferred: stdlib GIOP 1.0 Request probe (shipped as _giop_probe.py). Calls
+# _non_existent on the standard INIT object key; captures the reply bytes to
+# --out and emits a one-line verdict on stderr:
+#   ok giop reply bytes=N   /  no-reply  /  not-giop  /  tcp-error
+python3 -I aranumtoolkit/network/_giop_probe.py H 2809 \
+    --timeout 3 --out giop-reply.bin
+xxd giop-reply.bin | head                         # first 4 bytes == 47494f50 (ASCII "GIOP")
+                                                  # byte 6 = GIOP minor; byte 7 = msgtype
+                                                  #   0 Request / 1 Reply / 4 MessageError / …
 
-# First 4 bytes of a healthy reply == 47494f50 (ASCII "GIOP")
-# Byte 7 = 0x06 (MessageError) — expected response to a malformed probe
-# Bytes 4-5 = ORB's GIOP major/minor version
+# Legacy fallback (only when python3 is unavailable; modern ORBs may drop it silently):
+printf 'GIOP\x01\x00\x00\x00\x00\x00\x00\x00' | nc -w 3 H 2809 | xxd -p | head
 
 # Nmap coverage for the common ORB ports
 nmap -sV --script "iiop-info,giop-info" -p 2809,2810,1049,1050,3528,3529,10500 H

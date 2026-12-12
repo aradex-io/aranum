@@ -7,9 +7,16 @@ aliases: mosquitto, mqtt-broker
 
 # MQTT — quick wins
 
-**When you see it:** 1883/tcp open and `mosquitto_sub -h H -t '#' -v` connects and starts
-printing messages — the broker allows anonymous access and you can read every topic in real
-time, including IoT sensor data, device commands, and potentially credentials in payloads.
+**When you see it:** the dispatcher reports `[+] MQTT UNAUTH broker: H:1883` and (when
+`$SYS/broker/version` publishes) a second `[+] MQTT broker version: … — <banner>` line.
+The broker allows anonymous CONNECT and you can read every topic in real time, including
+IoT sensor data, device commands, and potentially credentials in payloads. An
+auth-required broker shows as `[i] MQTT broker reached … but rejected anon CONNECT
+(connack-reject code=<N>)` — code 4 = bad user/pass, code 5 = not authorized.
+
+Since v0.36.3 the triage pass runs via the stdlib `_mqtt_probe.py` helper, so
+`mosquitto-clients` is no longer required on the probe host. `mosquitto_sub` remains
+as a fallback when `python3` is not on PATH.
 
 > Authorized testing only. Triage is read-only; steps marked ✏️ publish messages to the
 > target broker — injecting to command/control topics can cause physical actuators to
@@ -18,6 +25,15 @@ time, including IoT sensor data, device commands, and potentially credentials in
 ## Triage (read-only)
 ```sh
 nmap -sV -p 1883,8883 H                           # confirm MQTT + version
+
+# Stdlib substitute (shipped as aranumtoolkit/network/_mqtt_probe.py).
+# CONNECT + SUBSCRIBE $SYS/#, captures PUBLISH frames for 5 s; prints a verdict
+# on stderr: ok mqtt unauth connack=0 msgs=<N> / connack-reject code=<N> /
+# not-mqtt / no-reply / tcp-error.
+python3 -I aranumtoolkit/network/_mqtt_probe.py H 1883 \
+    --timeout 5 --duration 5 --out mqtt-sys.txt
+
+# Legacy fallback (only when python3 is unavailable):
 mosquitto_sub -h H -t '#' -v                      # subscribe ALL topics; Ctrl-C after sampling
 mosquitto_sub -h H -t '$SYS/#' -v                 # broker metadata: version, client count, uptime
 mosquitto_sub -h H -t '$SYS/broker/version' -C 1  # single message, broker version string
