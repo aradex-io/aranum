@@ -1,0 +1,174 @@
+{
+  "utc_start": "2026-12-12T20:53:27+00:00",
+  "utc_end": "2026-12-12T20:55:59+00:00",
+  "head_sha": "bd0ac7745de38efd7e4e9e680256db7d4310cef5",
+  "base_tag": "v0.36.18",
+  "lighthouse_bin": "/tmp/aranum-lighthouse/node_modules/.bin/lighthouse",
+  "chrome": "/home/net0ruser/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome",
+  "results": {
+    "v0.36.18": {
+      "index.html": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 96.0,
+          "best-practices": 96.0,
+          "seo": 90.0
+        },
+        "metrics": {
+          "fcp_ms": 242.9472,
+          "lcp_ms": 242.9472,
+          "si_ms": 364.63087317979176,
+          "tbt_ms": 0,
+          "cls": 0,
+          "ttfb_ms": 9
+        }
+      },
+      "severity.html": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 96.0,
+          "seo": 90.0
+        },
+        "metrics": {
+          "fcp_ms": 242.03789999999998,
+          "lcp_ms": 242.03789999999998,
+          "si_ms": 344.6380609636847,
+          "tbt_ms": 0,
+          "cls": 0.0002662529550827423,
+          "ttfb_ms": 1
+        }
+      },
+      "inventory.html": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 95.0,
+          "best-practices": 96.0,
+          "seo": 90.0
+        },
+        "metrics": {
+          "fcp_ms": 281.27559999999994,
+          "lcp_ms": 281.27559999999994,
+          "si_ms": 349.282885019741,
+          "tbt_ms": 1.181100000000015,
+          "cls": 0,
+          "ttfb_ms": 1
+        }
+      },
+      "coverage.html": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 95.0,
+          "best-practices": 96.0,
+          "seo": 90.0
+        },
+        "metrics": {
+          "fcp_ms": 246.7957,
+          "lcp_ms": 246.7957,
+          "si_ms": 335.6101677039019,
+          "tbt_ms": 0,
+          "cls": 0,
+          "ttfb_ms": 1
+        }
+      },
+      "posture.html": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 96.0,
+          "seo": 90.0
+        },
+        "metrics": {
+          "fcp_ms": 241.57850000000002,
+          "lcp_ms": 241.57850000000002,
+          "si_ms": 304.0269739038308,
+          "tbt_ms": 0,
+          "cls": 0.0001775019700551615,
+          "ttfb_ms": 1
+        }
+      }
+    },
+    "HEAD": {
+      "index.html": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 96.0,
+          "best-practices": 96.0,
+          "seo": 90.0
+        },
+        "metrics": {
+          "fcp_ms": 241.52229999999997,
+          "lcp_ms": 241.52229999999997,
+          "si_ms": 299.48437360303876,
+          "tbt_ms": 0,
+          "cls": 0,
+          "ttfb_ms": 1
+        }
+      },
+      "severity.html": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 96.0,
+          "seo": 90.0
+        },
+        "metrics": {
+          "fcp_ms": 241.67270000000002,
+          "lcp_ms": 241.67270000000002,
+          "si_ms": 258.2775404346927,
+          "tbt_ms": 0,
+          "cls": 0.0001775019700551615,
+          "ttfb_ms": 1
+        }
+      },
+      "inventory.html": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 95.0,
+          "best-practices": 96.0,
+          "seo": 90.0
+        },
+        "metrics": {
+          "fcp_ms": 287.7355,
+          "lcp_ms": 287.7355,
+          "si_ms": 349.10604582017265,
+          "tbt_ms": 0,
+          "cls": 0,
+          "ttfb_ms": 1
+        }
+      },
+      "coverage.html": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 95.0,
+          "best-practices": 96.0,
+          "seo": 90.0
+        },
+        "metrics": {
+          "fcp_ms": 244.9746,
+          "lcp_ms": 244.9746,
+          "si_ms": 345.1453703936053,
+          "tbt_ms": 2.5,
+          "cls": 4.75137461152283e-05,
+          "ttfb_ms": 1
+        }
+      },
+      "posture.html": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 96.0,
+          "seo": 90.0
+        },
+        "metrics": {
+          "fcp_ms": 241.9119,
+          "lcp_ms": 241.9119,
+          "si_ms": 305.5676828270738,
+          "tbt_ms": 0,
+          "cls": 0.0002662529550827423,
+          "ttfb_ms": 1
+        }
+      }
+    }
+  }
+}
