@@ -7,21 +7,32 @@ aliases: neo4j-http, bolt
 
 # Neo4j — quick wins
 
-**When you see it:** 7474/tcp (HTTP browser) or 7687/tcp (Bolt) open → a Neo4j graph
-database. Try the shipped default `neo4j:neo4j`; if APOC procedures are installed, an
-authenticated user can read local files and reach out over HTTP (SSRF), and older Bolt
-versions had an RMI/deserialization RCE.
+**When you see it:** 7474/tcp (HTTP browser) or 7687/tcp (Bolt) open → *candidate* Neo4j.
+The dispatcher only touches 7474 (HTTP) and 7687 (raw TCP banner); on 7687 it does **not**
+perform the Bolt handshake, so an open 7687 is "maybe Neo4j, maybe something else listening
+on the Bolt port". The default `neo4j:neo4j` login is worth trying (the dispatcher's gated
+check is HTTP-only on 7474 and tests the legacy `/db/data/` endpoint — it does not probe
+Bolt credentials). Neo4j Browser releases **before 4.4** are affected by **CVE-2021-34371**
+(JEXL-based RCE in the Browser interface). If the APOC plugin is installed, an authenticated
+user can read local files, make outbound HTTP (SSRF), and **write files** via `apoc.export.*`
+inside the import directory.
 
 > Authorized testing only. Triage is read-only. Steps marked ✏️ use APOC procedures that read
-> files / make outbound requests — get sign-off before using `apoc.load.*`.
+> files, make outbound requests, **or write files** — get sign-off before using `apoc.load.*`
+> or `apoc.export.*`.
 
 ## Triage (read-only)
 ```sh
-curl -s http://H:7474/                                  # browser UI + version JSON
+curl -s http://H:7474/                                  # browser UI + "neo4j_version" JSON
 curl -s http://H:7474/db/data/                          # legacy REST root (unauth?)
-nc -nv -w 3 H 7687                                        # Bolt reachable
+curl -ks https://H:7473/                                # HTTPS browser — the dispatcher skips 7473
+nc -nv -w 3 H 7687                                      # Bolt reachable — no handshake
 cypher-shell -a bolt://H:7687 -u neo4j -p neo4j "CALL dbms.components()"   # default creds + version
 ```
+
+If `/db/data/` is unauthenticated, read the version from `dbms.components()` or the HTTP
+root JSON and pick the right Cypher endpoint for enumeration: `/db/data/cypher` on pre-4.x
+releases, `/db/neo4j/tx` on 4.x+. Keep the query bounded (`LIMIT 10`) on the first probe.
 
 ## Quick wins
 
@@ -42,24 +53,44 @@ cypher-shell -a bolt://H:7687 -u neo4j -p neo4j "CALL dbms.security.listUsers()"
 ```
 *Why:* enumerates every database account and role — targets for reuse and privilege review.
 
-### APOC local file read / SSRF ✏️
+### APOC local file read / SSRF / sandboxed write ✏️
 ```sh
 cypher-shell -a bolt://H:7687 -u neo4j -p neo4j \
   "CALL apoc.load.json('file:///etc/passwd') YIELD value RETURN value"
 cypher-shell -a bolt://H:7687 -u neo4j -p neo4j \
   "CALL apoc.load.json('http://169.254.169.254/latest/meta-data/') YIELD value RETURN value"
+# File write inside the import directory (apoc.export.* family):
+cypher-shell -a bolt://H:7687 -u neo4j -p neo4j \
+  "CALL apoc.export.csv.all('aranum-probe.csv', {})"
 ```
 *Why:* when the APOC plugin is installed (extremely common), `apoc.load.json/csv` reads
 server-side files and issues outbound HTTP → arbitrary file read + SSRF to cloud metadata.
+`apoc.export.*` writes files inside the Neo4j import directory — pair with a web root
+(Tomcat/`static/`) mapped to that path and the write becomes an upload primitive. Marked ✏️
+because the export path *does* persist a file.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-neo4j.sh` — dispatcher (HTTP API version, unauth `/db/data/`, Bolt reachability; default-cred check gated on `ENUM_NEO4J_DEFAULT_CRED=1`).
+- `aranumtoolkit/network/enum-neo4j.sh` — dispatcher.
+  - HTTP API: only on `port == 7474` — fetches `/` for `"neo4j_version"` and `/db/data/` to
+    decide the unauth-API finding. **Nothing on 7473** (HTTPS browser) and nothing on other
+    HTTP ports.
+  - Bolt: only on `port == 7687` — raw TCP connect via `nc`. The dispatcher does **not**
+    speak Bolt; an open 7687 means "TCP reachable", not "confirmed Neo4j".
+  - Default credential probe: HTTP-only on 7474 against `/db/data/`, gated by
+    `ENUM_NEO4J_DEFAULT_CRED=1`. It does **not** test Bolt creds, and failed attempts can
+    lock the account if a lockout policy is set.
 
 ## Gotchas
 - Neo4j 4.x+ forces a password change on first `neo4j:neo4j` login — you may authenticate but be required to reset before any query runs; note it as a valid-cred finding.
 - `apoc.import.file_use_neo4j_config=true` (default) confines file access to the import dir — file read may be sandboxed; test the actual path.
-- 7473 is the HTTPS browser; 7687 Bolt may be TLS-only (`bolt+s://`).
-- Bolt RMI/Java deserialization CVEs affect only old 3.x lines — check `dbms.components()` before assuming.
+- 7473 is the HTTPS browser — the dispatcher does not touch it. Probe it manually
+  (`curl -ks https://H:7473/`) if the sweep already proves TCP reachability.
+- Bolt on 7687 may be TLS-only (`bolt+s://` / `neo4j+s://`), in which case the dispatcher's
+  banner read returns no meaningful bytes — treat `nc` silence here as "TLS Bolt, test with
+  `cypher-shell -a bolt+s://H:7687`".
+- The dispatcher's old warning about Bolt RMI/Java deserialization CVEs was stale; the real
+  pre-4.4 concern is **CVE-2021-34371** (Neo4j Browser JEXL RCE) — check `dbms.components()`
+  and map the version there.
 
 ## Sources
 - HackTricks `7474-pentesting-neo4j`; Neo4j APOC procedure docs; Neo4j default-credential/hardening notes.

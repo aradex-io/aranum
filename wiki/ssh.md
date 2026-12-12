@@ -8,8 +8,9 @@ aliases: openssh, dropbear, sshd
 # SSH — quick wins
 
 **When you see it:** 22/tcp open (or non-standard port), banner shows OpenSSH version →
-note the version immediately: pre-7.7 is user-enumerable, and weak algorithm support
-(flagged by ssh-audit) narrows the attack surface.
+note the version immediately: OpenSSH `<7.7` (the aranum dispatcher's exact condition —
+7.7 itself is not flagged) is user-enumerable, and weak algorithm support (flagged by
+ssh-audit) narrows the attack surface.
 
 > Authorized testing only. Triage is read-only; steps marked ✏️ write to or change state
 > on the target. Password spraying risks account lockout — confirm lockout policy first.
@@ -32,9 +33,13 @@ python3 ssh-username-enum.py --port 22 H --userList WORDLIST
 msf> use auxiliary/scanner/ssh/ssh_enumusers
 msf> set RHOSTS H; set USER_FILE WORDLIST; run
 ```
-*Why:* OpenSSH ≤7.7 responds differently to valid vs invalid usernames during public-key
-auth due to a timing/parsing difference in `SSH_MSG_USERAUTH_REQUEST` handling. Confirmed
-valid usernames feed directly into password spray or key search. CVE-2018-15473.
+*Why:* OpenSSH `<7.7` responds differently to valid vs invalid usernames during public-key
+auth due to a timing/parsing difference in `SSH_MSG_USERAUTH_REQUEST` handling — the aranum
+dispatcher's gate is strictly `<7.7`, so 7.7 itself is assessed manually and the wiki's
+older "≤7.7" / "pre-7.7" phrasing should not be read as a safety claim about 7.7.
+Confirmed valid usernames feed directly into password spray or key search. CVE-2018-15473.
+Calibrate the timing probe against a known-valid and a known-invalid user before trusting
+the per-username verdict — the signal is relative, not absolute.
 
 ### Password spray (lockout caution)
 ```sh
@@ -68,7 +73,27 @@ ssh-audit -p PORT H                              # non-default port
 *Why:* reports deprecated KEX (diffie-hellman-group1), weak MACs (MD5/96-bit),
 cipher-only modes, and Terrapin (CVE-2023-48795, requires on-path MitM to exploit).
 Copy the `ssh-audit` JSON output — it forms the evidence base for algorithm-hardening
-findings.
+findings. When `ssh-audit` is unavailable or silent, the aranum dispatcher falls back
+to a heuristic and flags every parsed OpenSSH version below 9.6 as a Terrapin
+candidate; that's a **candidate**, not a confirmation, and it still requires proving
+chacha20-poly1305 or CBC-with-encrypt-then-MAC is actually offered on the wire.
+
+### CVE-2024-6387 (regreSSHion) candidate triage
+```sh
+# dispatcher candidate windows: OpenSSH <4.4p1, and 8.5p1 — <9.8p1.
+# Banner alone is insufficient — distros backport.
+dpkg -s openssh-server 2>/dev/null | grep -E '^(Version|Package):'
+rpm -qi openssh-server 2>/dev/null | grep -E '^(Version|Release)'
+apt changelog openssh-server 2>/dev/null | head -40
+```
+*Why:* The aranum dispatcher flags CVE-2024-6387 candidates when the parsed
+`OpenSSH_<v>` falls in `<4.4p1` or `8.5p1..<9.8p1`. The banner is diagnostic only —
+Debian/Ubuntu/RHEL ship backported fixes under the same banner version, so an
+`openssh-server-8.8p1-X.Y.el9` may already carry the patch. Identify the exact
+distro package revision and check the vendor advisory before treating a banner-level
+candidate as vulnerable. For Terrapin candidates derived solely from
+`OpenSSH <9.6`, confirm the client/server actually offers chacha20-poly1305 or
+CBC-EtM before moving on.
 
 ### Local port forward (reach internal service)
 ```sh
@@ -104,8 +129,30 @@ ssh -i pivot_key USER@H
 key-based access. **Clean up during debrief**: remove the added line.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-ssh.sh` — banner grab, ssh-audit, auth-method probe,
-  optional nxc cred check; surfaces CVE-2018-15473 hint when version ≤7.7.
+- `aranumtoolkit/network/enum-ssh.sh` — runs in two phases.
+  **Phase 1 (always):** banner grab via `ssh -v` against the port, `ssh-audit`
+  for algorithm/CVE inventory, and an auth-methods probe
+  (`PreferredAuthentications=none`) to discover whether password, publickey
+  or keyboard-interactive is offered. The banner is parsed into an
+  `OpenSSH_<ver>` family and compared against three gates:
+  `<7.7` (CVE-2018-15473 candidate), `<4.4p1` or `8.5p1..<9.8p1`
+  (CVE-2024-6387 candidate), and `<9.6` (Terrapin candidate when ssh-audit
+  can't confirm). Each match is written as a candidate hint in
+  `_hints.txt`, not a confirmed finding.
+  **Phase 2 (gated on ENUM_USER + ENUM_PASS):** if credentials are
+  supplied, the dispatcher shells out to `nxc` / `netexec` for a batched
+  cred-check, and separately probes whether the server refuses password
+  auth outright (key-only configuration). ENUM_USER defaults to `root`
+  when unset — if you don't want the probe to drive a `root` login
+  attempt, export an explicit `ENUM_USER`. Both variables must be set for
+  nxc to run; a password-less or user-less invocation is a no-op in
+  phase 2.
+  **External tools:** `ssh`, `ssh-audit` (optional), `nxc`/`netexec`
+  (optional, for phase 2). The auto-generated capabilities block below
+  only lists `host` and `nc` because those are the direct shell
+  invocations the sync script captures; the actual external surface is
+  wider, so prefer this list when deciding which binaries to make
+  available.
 - `standalones/linux/` — post-access privilege-escalation helpers once you have a shell
   (sudo enum, SUID, cron, capabilities, etc.).
 

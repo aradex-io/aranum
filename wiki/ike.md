@@ -10,7 +10,10 @@ aliases: isakmp, ipsec, ike
 **When you see it:** UDP 500 (ISAKMP) or 4500 (NAT-T) responding to an IKE probe → a VPN
 gateway. The prize is **Aggressive Mode with PSK**: the gateway hands you a hash of the
 pre-shared key before authenticating, which cracks offline. This is an **opt-in / aggressive**
-surface in aranum (`--ike`, PSK harvest doubly gated).
+surface in aranum — the dispatcher is gated by `ENUM_RUN_IKE=1` (or `auto-enum.sh --ike`),
+and aggressive-mode PSK harvest is **doubly** gated by `ENUM_IKE_AGGRESSIVE_MODE=1`. The
+dispatcher probes **IKEv1 only**; the `ike-scan --ikev2` command shown below is operator-run
+follow-up, not a dispatcher capability.
 
 > Authorized testing only. Aggressive-mode PSK harvest sends real IKEv1 packets and can leak
 > the gateway's PSK hash — it is doubly gated (`ENUM_IKE_AGGRESSIVE_MODE=1`) for a reason.
@@ -20,8 +23,15 @@ surface in aranum (`--ike`, PSK harvest doubly gated).
 ```sh
 ike-scan -M H                          # main-mode handshake — confirms IKEv1 + vendor IDs
 nmap -sU -p 500 --script ike-version H # version / vendor fingerprint via NSE
-ike-scan --ikev2 -M H                  # is IKEv2 offered?
+ike-scan --ikev2 -M H                  # is IKEv2 offered? — IKEv2 is NOT probed by enum-ike.sh
 ```
+
+The dispatcher's main-mode probe is `ike-scan -M $ip` (optionally `--dport=$IKE_SCAN_DPORT
+--sport=0` when the mock-listener sweep sets that override, otherwise the default UDP 500).
+The parsed target port is only used in output labels and filenames (`ike_main_<port>.txt`,
+`ike_aggressive_<port>.txt`); supplying `--port 4500` does **not** steer the probe to UDP 4500.
+If you need to validate against UDP 4500 end-to-end, call `ike-scan` directly with an
+appropriate `--dport`.
 
 ## Quick wins
 
@@ -34,13 +44,22 @@ Fortinet, Checkpoint, strongSwan) → maps to appliance-specific CVEs and defaul
 
 ### Aggressive-mode PSK hash harvest ✏️
 ```sh
-ike-scan -A -M --pskcrack=psk.hash H          # request Aggressive Mode, save hash
+# What the dispatcher runs when ENUM_IKE_AGGRESSIVE_MODE=1 is also set:
+ike-scan -A H                                 # raw output -> OUT/<ip>/ike_aggressive_<port>.txt
+                                              # hit fires only if the output contains uppercase "HASH"
+
+# What to run yourself to get a hashcat/psk-crack-ready file:
+ike-scan -A --pskcrack=psk.hash H             # request Aggressive Mode, save crackable hash
 # try a group/ID name if the gateway needs one:
-ike-scan -A -M --id=vpn --pskcrack=psk.hash H
+ike-scan -A --id=vpn --pskcrack=psk.hash H
 ```
 *Why:* Aggressive Mode sends the PSK hash in the response *before* authenticating — capture
 it once and crack offline, no rate limit. The precondition is the gateway offering Aggressive
-Mode with PSK auth.
+Mode with PSK auth. The dispatcher's own invocation is `ike-scan -A` without `--pskcrack`,
+so it only saves raw ike-scan output and detects an uppercase `HASH` substring; it does
+**not** produce a `psk.hash` file. After an aranum aggressive-mode indication, rerun
+`ike-scan` with `--pskcrack=psk.hash` (and a valid `--id` if the gateway requires one) to
+produce the actual cracker input before invoking `psk-crack` or `hashcat`.
 
 ### Crack the captured PSK ✏️ (offline)
 ```sh
@@ -51,13 +70,31 @@ psk-crack -d /usr/share/wordlists/rockyou.txt psk.hash
 username/password spray) — hashcat mode `5300` is the IKE Aggressive-Mode PSK format.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-ike.sh` — **opt-in** dispatcher (`--ike`/`--aggressive`); main-mode probe + vendor-ID; aggressive-mode PSK harvest doubly gated behind `ENUM_IKE_AGGRESSIVE_MODE=1`.
+- `aranumtoolkit/network/enum-ike.sh` — **opt-in** dispatcher. Enabled with `ENUM_RUN_IKE=1`
+  (or `auto-enum.sh --ike`); aggressive-mode PSK harvest requires `ENUM_IKE_AGGRESSIVE_MODE=1`
+  **in addition** to `ENUM_RUN_IKE=1`. IKEv1 only — IKEv2 is not probed.
+  - **Main-mode probe:** `ike-scan -M $ip`, with `--dport=$IKE_SCAN_DPORT --sport=0` when
+    the env override is set (used by the in-repo mock-listener sweep). Hit fires on
+    `Handshake returned` in the output; Vendor ID lines are surfaced as a second hit when
+    present.
+  - **Aggressive-mode probe:** `ike-scan -A $ip` (no `--pskcrack`, no `--dport` override).
+    Raw output lands in `ike_aggressive_<port>.txt`; hit fires only when that output
+    contains uppercase `HASH`.
+  - **Timeouts:** both probes hardcode `timeout 15`. `--timeout` from the common-argument
+    parser does **not** govern the probe duration.
+  - **Required external tool:** `ike-scan` (the dispatcher exits 1 without it). `hashcat`
+    and `psk-crack` are offline follow-up suggestions in `_hints.txt`, not tools executed
+    by the dispatcher.
 
 ## Gotchas
 - UDP scanning is unreliable — no response ≠ closed; `ike-scan` is more authoritative than a plain `nmap -sU`.
-- Only IKEv1 Aggressive Mode leaks the PSK; IKEv2 and Main Mode do not — if only IKEv2 is offered, this path is dead.
+- Only IKEv1 Aggressive Mode leaks the PSK; IKEv2 and Main Mode do not — if only IKEv2 is
+  offered, this path is dead. The dispatcher is IKEv1-only; it does **not** execute
+  `--ikev2` probes even when you feed it a 4500/NAT-T endpoint.
 - Some gateways require a valid group/ID name before responding in Aggressive Mode — enumerate common ones (`vpn`, `group`, company name).
 - A cracked PSK usually still needs XAUTH creds for full access — treat it as one factor, not full compromise.
+- The capabilities block's "External tools used" lists only `hashcat`; the actually required
+  runtime dependency is `ike-scan`. `hashcat` is a suggested offline follow-up.
 
 ## Sources
 - `ike-scan`/`psk-crack` documentation (NTA Monitor); HackTricks `ipsec-ike-vpn-pentesting`; hashcat mode 5300 notes.

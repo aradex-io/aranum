@@ -12,8 +12,11 @@ is credential-driven: valid creds give full mailbox read (mail is a goldmine of 
 password-reset links), and a plaintext-auth-allowed banner means creds can be sniffed or
 sprayed cheaply.
 
-> Authorized testing only. Triage is read-only. A `LOGIN` attempt (marked ✏️) authenticates
-> against real accounts — confirm the account list is in scope and mind lockout policy.
+> Authorized testing only. The MANUAL triage commands below are read-only. The DISPATCHER
+> (`enum-imap.sh`) is **not** read-only: whenever `nmap` is installed it invokes
+> `imap-brute`, which attempts a dictionary login against the server. That can lock accounts
+> even without `ENUM_USER`/`ENUM_PASS` being set — confirm scope and lockout policy before
+> running `auto-enum.sh` against mail hosts.
 
 ## Triage (read-only)
 ```sh
@@ -27,33 +30,58 @@ nmap -sV --script imap-capabilities,imap-ntlm-info -p 143,993 H
 
 ### Capability / plaintext-auth check
 ```sh
-printf 'a CAPABILITY\r\n' | nc -w3 H 143 | tr ' ' '\n' | grep -i "AUTH\|LOGINDISABLED\|STARTTLS"
+printf 'a CAPABILITY\r\n' | nc -w3 H 143 | tr ' ' '\n' | grep -wi "AUTH\|LOGINDISABLED\|STARTTLS"
 ```
-*Why:* absence of `LOGINDISABLED` on the plaintext port means `LOGIN user pass` is accepted
-in the clear — sniffable and sprayable. `AUTH=NTLM` leaks the Windows domain/host via
-`imap-ntlm-info`.
+*Why:* a missing `LOGINDISABLED` token is a **necessary but not sufficient** signal — the
+dispatcher only looks for the `LOGIN` substring and can mis-fire on `LOGINDISABLED` itself,
+so decide by hand. `AUTH=NTLM` leaks the Windows domain/host via `imap-ntlm-info`.
+
+**Decision gate after `CAPABILITY`:**
+- `STARTTLS` advertised → open a TLS tunnel first:
+  `openssl s_client -starttls imap -connect H:143 -quiet` and only then send `LOGIN`.
+  The dispatcher's optional `ENUM_USER`/`ENUM_PASS` probe does **not** negotiate STARTTLS
+  on 143 — it sends the password in the clear over `nc`.
+- `LOGINDISABLED` advertised → do NOT attempt raw `LOGIN`; the server will refuse and you
+  risk fail-count hits for no gain.
+- Neither token → confirm cleartext auth really works with a single manual attempt before
+  assuming the whole port is open for spraying.
 
 ### Authenticated mailbox read ✏️
 ```sh
 openssl s_client -connect H:993 -quiet 2>/dev/null <<'EOF'
 a LOGIN USER PASS
-b SELECT INBOX
-c SEARCH ALL
-d FETCH 1:5 (BODY[HEADER])
+b LIST "" "*"                    # enumerate every folder, not just INBOX
+c SELECT INBOX
+d SEARCH ALL
+e FETCH 1:5 (BODY[HEADER.FIELDS (FROM TO SUBJECT)])
+f FETCH <n> BODY[]               # pull a full message when something looks interesting
+g LOGOUT
 EOF
 ```
 *Why:* one valid login exposes every folder; mailboxes routinely hold password-reset emails,
-API keys, VPN configs, and internal contact lists — often the fastest lateral pivot.
+API keys, VPN configs, and internal contact lists — often the fastest lateral pivot. The
+dispatcher's auth probe only selects `INBOX` and fetches 5 header-sets; use the
+`LIST "" "*"` + full-body steps above once you have a working credential.
 
-### Credential spray ✏️
+### Single-pair credential test ✏️
 ```sh
-nxc imap H -u users.txt -p passwords.txt        # or the repo dispatcher's ENUM_USER/PASS probe
+nxc imap H -u users.txt -p passwords.txt        # real spray, lockout-aware
+# The dispatcher's ENUM_USER/ENUM_PASS slot is a SINGLE-pair test, not a spray:
+ENUM_USER=alice ENUM_PASS=Winter2026 ./aranumtoolkit/network/enum-imap.sh --targets t.txt
 ```
-*Why:* mail creds are frequently reused for OWA/SSO; a small spray against harvested usernames
-often lands. Respect lockout thresholds — use the spray scheduler.
+*Why:* mail creds are frequently reused for OWA/SSO. The dispatcher accepts exactly one
+user/password pair and performs one `LOGIN` attempt per target — it is **not** a list-based
+or lockout-aware spray. Use `nxc imap` or `standalones/creds/spray-scheduler.py` when you
+need a real spray.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-imap.sh` — dispatcher (CAPABILITY banner, STARTTLS flag, optional `ENUM_USER`/`ENUM_PASS` login probe).
+- `aranumtoolkit/network/enum-imap.sh` — dispatcher. Three phases per target:
+  1. `CAPABILITY` banner via `nc` on 143 or `openssl s_client` on 993.
+  2. `imap-capabilities,imap-brute` nmap scripts when `nmap` is present —
+     **this will try credentials even with no `ENUM_USER` set**.
+  3. Optional single-pair `LOGIN` test gated on `ENUM_USER` + `ENUM_PASS`.
+     On 143 this test sends the password in the clear; the dispatcher
+     does **not** negotiate STARTTLS first.
 - `standalones/creds/spray-scheduler.py` — lockout-aware wrapper for any credential spray.
 
 ## Gotchas

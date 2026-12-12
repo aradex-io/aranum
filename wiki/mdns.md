@@ -7,9 +7,11 @@ aliases: dns-sd, bonjour, zeroconf, avahi
 
 # mDNS / DNS-SD — quick wins
 
-**When you see it:** 5353/udp answers a DNS-SD PTR query for `_services._dns-sd._udp.local` → the host
-hands you its whole advertised-service catalog plus, usually, its **real internal hostname**. High-value
-internal recon with no auth.
+**When you see it:** 5353/udp answers a DNS-SD PTR query for `_services._dns-sd._udp.local` →
+the host echoes back advertised service *types*. That alone does not give you the hostname,
+port, model, or software version — those come from follow-up PTR→SRV→A/TXT resolution, which
+the aranum helper does **not** do. Still high-value internal recon with no auth; just treat
+the helper's list as a starting catalog, not a finished one.
 
 > Authorized testing only. Commands assume you have written authorization for the
 > target. Read-only triage first; anything that writes/changes state is marked ✏️.
@@ -33,19 +35,27 @@ a free map of what else to hit on the box.
 
 ### Resolve to host + port (PTR → SRV → A)
 ```sh
+dns-sd -B _ssh._tcp local.                            # macOS: browse the type to learn INSTANCE names first
+avahi-browse -rt _ssh._tcp                            # Linux alternative: browse + resolve in one shot
 avahi-resolve -n HOSTNAME.local                       # advertised name → IP
-dns-sd -L "INSTANCE" _ssh._tcp local.                 # instance → host:port + TXT
+dns-sd -L "INSTANCE" _ssh._tcp local.                 # instance → host:port + TXT (needs an INSTANCE from -B)
 ```
 *Why:* chasing each advertised service down to SRV/A gives the real hostname, port, and TXT metadata
-(model, versions) — often the internal name that DNS won't tell you.
+(model, versions) — often the internal name that DNS won't tell you. The `-L` form **requires**
+an instance name — browse the type with `-B` or `avahi-browse -rt` first; the aranum helper does
+not surface instances.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-mdns.sh` — dispatcher (one unicast DNS-SD PTR query for `_services._dns-sd._udp.local` → advertised service types; stdlib socket, nmap `dns-service-discovery` fallback). Not amplification-gated (single unicast query).
+- `aranumtoolkit/network/enum-mdns.sh` — dispatcher. Sends **one** unicast DNS-SD PTR query for `_services._dns-sd._udp.local` to each target via a stdlib `AF_INET` socket (3 s timeout, IPv4-only — no `-6` fallback and no multicast). On empty Python output, falls back to `nmap --script dns-service-discovery` on the same port with a 30 s outer / 15 s script timeout, writing nmap evidence to a **separate** `mdns_nmap_<port>.txt`. Targets must carry an explicit `IP:port` — there is no built-in default to 5353. Not amplification-gated (single unicast query).
 
 ## Gotchas
 - mDNS is link-local by design — reachable off-subnet usually means a misconfigured reflector/relay (itself worth noting).
 - `avahi-browse`/`dns-sd` need to be on the same L2 segment; the unicast PTR probe works cross-subnet if the host answers.
 - UDP silence ≠ closed. Some stacks only answer multicast, not unicast 5353.
+- The hit count in the dispatcher's "N advertised service type(s)" line is **approximate**. The parser extracts printable byte runs that contain `_` or `local` from the full response, without parsing DNS names or joining labels, so echoed query labels (`_services`, `_dns-sd`, `_udp`, `local`) can be counted as separate "services". Treat the number as an upper bound and sort it out by eye in `mdns_<port>.txt`.
+- The nmap fallback is operationally silent. Its findings land in `mdns_nmap_<port>.txt`; the hit-detection step only reads the Python output file. If the Python probe got nothing but nmap *did*, no finding fires — always inspect the nmap file by hand when the dispatcher looks quiet.
+- The dispatcher is IPv4-only. For IPv6-only mDNS responders, run `avahi-browse -art` or `dig @ff02::fb -p 5353` by hand.
+- Targets must be written as `IP:port` (e.g. `192.168.1.10:5353`); a bare IP leaves the port empty and the probe silently no-ops on that line.
 
 ## Sources
 - HackTricks `5353-udp-multicast-dns-mdns`; nmap `dns-service-discovery` docs; avahi-browse / dns-sd man pages; aranum `enum-mdns.sh` header.

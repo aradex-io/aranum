@@ -18,17 +18,23 @@ Charybdis all have known pre-auth bugs on specific builds.
 
 ## Triage (read-only)
 ```sh
-# Plaintext IRC
-(printf 'CAP LS 302\r\nNICK a\r\nUSER a 0 * :a\r\nCAP END\r\nQUIT\r\n'; sleep 1) \
-    | nc -w 3 H 6667
+# Plaintext IRC — send CAP block, pause so slow daemons (ngIRCd, hybrid)
+# can emit 001/004/005 before the connection closes, THEN quit.
+# Shoving QUIT into the same buffer as CAP END races the server and loses MYINFO.
+(printf 'CAP LS 302\r\nNICK a\r\nUSER a 0 * :a\r\nCAP END\r\n'; sleep 0.5; printf 'QUIT :bye\r\n') \
+    | nc -w 6 H 6667
 
 # TLS-wrapped IRC (6697 / 994)
-(printf 'CAP LS 302\r\nNICK a\r\nUSER a 0 * :a\r\nCAP END\r\nQUIT\r\n'; sleep 1) \
+(printf 'CAP LS 302\r\nNICK a\r\nUSER a 0 * :a\r\nCAP END\r\n'; sleep 0.5; printf 'QUIT :bye\r\n') \
     | openssl s_client -quiet -servername H -connect H:6697 2>/dev/null
 
 # Nmap script coverage
 nmap -sV --script "irc-info,irc-botnet-channels,irc-unrealircd-backdoor" -p 6667,6697 H
 ```
+
+A daemon is considered up on the handshake if it emits any one of a 001 welcome,
+a 004 MYINFO, a 005 ISUPPORT, a `NOTICE AUTH` line, or a `CAP LS` reply — all five
+count for fingerprinting even when a 004 version string never arrives.
 
 ## Quick wins
 
@@ -41,24 +47,45 @@ nmap -sV --script "irc-info,irc-botnet-channels,irc-unrealircd-backdoor" -p 6667
 backdoor is triggered pre-auth by `AB;<shell-command>` and runs as the ircd user. Confirm
 build date / `/INFO` output before concluding — many distros ship a clean rebuild.
 
-### InspIRCd m_dnsbl / WHOIS crash (CVE-2023-51635)
-Version in MYINFO ≤ 3.17.1 with m_dnsbl loaded — remote crash on malformed DNSBL reply.
-Record the version and let the engagement decide if a crash is in scope.
+### InspIRCd ≤ 2.0.17 — DNS-reply buffer overflow (CVE-2012-1836)
+Version in MYINFO or the `InspIRCd-<ver>` fallback regex at or below 2.0.17 → a crafted
+DNS reply overflows the server's resolver buffer and can crash the daemon pre-auth.
+Record the version; let the engagement decide whether a deliberate crash is in scope.
 
-### ngIRCd operator-password disclosure
-```sh
-# ngIRCd 24 with OperServ loaded exposes /oper over regular NICK/USER sessions.
-# Dispatcher captures /INFO; operator user list disclosure is DoS-adjacent — stop here.
-```
+### ircd-hybrid ≤ 8.2.10 — SSL/TLS cert bypass (CVE-2016-9013)
+`ircd-hybrid-<ver>` fallback hit at or below 8.2.10 → certificate-verification flaw lets
+an attacker complete a TLS-fingerprint-auth sequence with a mismatched client cert.
+Relevant when the engagement covers IRC federation or SSL-backed oper authorization.
 
-### Charybdis / ircd-hybrid `/STATS p` operator list
-The dispatcher reports the detected family; unauth `/STATS` is read-only but discloses
-operator nicks. Combine with password spraying only under written engagement scope.
+### CAP LS → SASL-PLAIN credential exposure
+The dispatcher records the full `CAP LS 302` reply, which enumerates every SASL mechanism
+the server advertises. A `sasl=PLAIN` token on a plaintext port (194 / 529 / 6660-6669 /
+7000 / 7001 — anything that isn't `_irc_is_tls_port`) is a passive-sniff credential-exposure
+finding: once a real client authenticates, the password travels in base64 cleartext. Note
+it in the write-up — no additional probe traffic required.
 
 ## Avoid (don't do during triage)
 - No channel join. `JOIN #<anything>` leaves a trace in server logs.
 - No `OPER user pass` guessing. Most daemons log the attempt even if wrong.
 - No PRIVMSG to live users. Treat the whole handshake as a probe.
+
+## aranum helpers
+- `aranumtoolkit/network/enum-irc.sh` — handshake probe over `nc` (plaintext) or
+  `openssl s_client` (994 / 6697). Three decision points to be aware of:
+  1. **TLS cert names**: on 994 / 6697 the dispatcher wraps through `openssl s_client`
+     without recording the certificate — inspect the CN / SANs by hand
+     (`openssl s_client -connect H:6697 -servername H </dev/null | openssl x509 -text`).
+     IRC networks commonly embed federated hostnames of linked servers in the cert.
+  2. **sasl=PLAIN on a plaintext port**: the dispatcher flags the raw `CAP LS 302`
+     output but does not escalate the SASL mechanism itself — that's the operator's
+     call to note in the report (see the Quick win above).
+  3. **Legacy daemons that drop after CAP LS**: if `$OUT/<ip>/irc_<port>.txt` is empty
+     or contains only a disconnect, retry the handshake without IRCv3 negotiation
+     (`printf 'NICK a\r\nUSER a 0 * :a\r\n'; sleep 0.5; printf 'QUIT :bye\r\n'`) —
+     some pre-IRCv3 ircds reject unknown `CAP` lines and never emit 001.
+- Evidence lands at `$OUT/<ip>/irc_<port>.txt`; CVE follow-ups
+  (CVE-2010-2075 / CVE-2012-1836 / CVE-2016-9013) are appended to `$OUT/_hints.txt`
+  for the operator to triage against the captured version string.
 
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-irc.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->

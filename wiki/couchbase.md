@@ -7,9 +7,14 @@ aliases: couchbase-mgmt, couchbase-console
 
 # Couchbase — quick wins
 
-**When you see it:** 8091/tcp open and `GET /pools` returns JSON with `implementationVersion` /
-`"pools"` (no 401) → the management REST API is **unauthenticated**, leaking version and cluster
-topology. The web console default `Administrator:password` is a common finish.
+**When you see it:** 8091/tcp open and `GET /pools` returns a body that
+mentions `implementationVersion`, `clusterCompatibility`, or `"pools"`. Treat
+the aranum alert as a **lead**: the dispatcher does not retain the HTTP
+status code or validate that the body is real Couchbase JSON, so an error
+page, a reverse-proxy stub, or a 401 whose body happens to contain
+`"pools"` can still fire the finding. Independently confirm HTTP 200 and
+real JSON before trusting the "unauth" claim; the web-console default
+`Administrator:password` is a common finish when it *is* unauthenticated.
 
 > Authorized testing only. Commands assume you have written authorization for the
 > target. Read-only triage first; anything that writes/changes state is marked ✏️.
@@ -33,10 +38,15 @@ services (data/query/index) run where — patch-level tell + full cluster map, n
 
 ### Bucket enumeration → data ports
 ```sh
-curl -s http://H:8091/pools/default/buckets | python3 -m json.tool | grep -E '"name"|saslPassword'
+curl -is http://H:8091/pools/default/buckets | head -1                      # confirm 200, not 401
+curl -s  http://H:8091/pools/default/buckets | python3 -m json.tool | grep -E '"name"|saslPassword'
 ```
-*Why:* lists buckets and their settings. From here the data path opens up — memcached (11210) and N1QL
-(8093) may allow anonymous reads against the named buckets.
+*Why:* lists buckets and their settings. **Next step** — once you have a
+bucket name, test 11210 (KV/memcached) and 8093 (N1QL/query) reachability,
+pick one discovered bucket, and send a **single** read-only request with a
+Couchbase-aware client (`cbc`, `cbq`, or the SDK). That one request tells
+you whether the data ports enforce authentication or allow anonymous
+access — the REST unauth result alone does not predict it.
 
 ### Default console creds
 ```sh
@@ -46,12 +56,30 @@ curl -s -u Administrator:password http://H:8091/pools/default/buckets
 (not 401) with creds = full cluster admin over the REST API and console.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-couchbase.sh` — dispatcher (unauth `GET /pools`, `/pools/default`, `/pools/default/buckets`; flags version via `implementationVersion` when `/pools` is reachable).
+- `aranumtoolkit/network/enum-couchbase.sh` — plain-HTTP probe of three
+  endpoints. Artifacts per target in `${ip}_${port}/`:
+  - `pools.json`                — raw body of `GET /pools` (the only one
+    the dispatcher classifies; HIT when it matches `implementationVersion`
+    OR `clusterCompatibility` OR `"pools"`)
+  - `pools_default.json`        — raw body of `GET /pools/default`
+    (saved unconditionally, **not** inspected)
+  - `pools_default_buckets.json` — raw body of `GET /pools/default/buckets`
+    (saved unconditionally, **not** inspected — treat empty files as
+    inconclusive, not as "no buckets")
 
 ## Gotchas
 - A `401` on `/pools` means RBAC/auth is enforced — try `Administrator:password` and other setup defaults, then move on.
 - Data lives on other ports: 11210 (KV/memcached), 8093 (N1QL/query), 18091 (TLS mgmt) — 8091 is just the control plane.
 - Newer Couchbase forces a strong admin password at init, so defaults mostly land on older or lab clusters.
+- The dispatcher always builds an `http://` URL. Pointing `--port 18091`
+  at the TLS management port does **not** flip it to HTTPS — probe 18091
+  by hand with `curl -ks https://H:18091/pools`.
+- The dispatcher's HIT can fire with an empty `implementationVersion` value
+  when the body only matched on `clusterCompatibility` or `"pools"`. Open
+  `pools.json` and read the version yourself before reporting it.
+- `--timeout` is a common-arg wrapper; the dispatcher hard-codes 6 s connect
+  / 12 s total per `curl` and the user-supplied value does not reach those
+  calls today.
 
 ## Sources
 - HackTricks Couchbase notes; Couchbase REST API (`/pools`) docs; aranum `enum-couchbase.sh` header.

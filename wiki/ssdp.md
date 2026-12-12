@@ -29,7 +29,10 @@ printf 'M-SEARCH * HTTP/1.1\r\nHOST: H:1900\r\nMAN: "ssdp:discover"\r\nMX: 2\r\n
 curl -s http://H:PORT/rootDesc.xml            # path comes from the LOCATION header
 ```
 *Why:* the descriptor XML gives model, firmware, serial, and the presentation/control URLs — device
-fingerprint plus the SOAP endpoints you'd drive next. All unauthenticated.
+fingerprint plus the SOAP endpoints you'd drive next. The descriptor itself is
+unauthenticated, but what the dispatcher captures is only the `LOCATION` header — it
+does **not** fetch the descriptor body and it does **not** test authentication on the
+downstream SOAP/eventing endpoints, so treat follow-up SOAP calls as separate tests.
 
 ### Map the control/SUBSCRIBE surface (CallStranger — CVE-2020-12695)
 ```sh
@@ -40,13 +43,29 @@ or reflect/amplify traffic (CallStranger). Enumerate the control URLs; do **not*
 at third parties.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-ssdp.sh` — dispatcher (one unicast `M-SEARCH ST: ssdp:all` → device/service inventory + `LOCATION` XML URLs into `_hints.txt`; nmap `upnp-info` fallback).
+- `aranumtoolkit/network/enum-ssdp.sh` — sends one unicast `M-SEARCH ST: ssdp:all`
+  from a Python `AF_INET` (IPv4-only) socket with a 3-second timeout, writes raw
+  unicast replies to `ssdp_<port>.txt`, and extracts only `LOCATION` lines into
+  `_hints.txt`. When `ssdp_<port>.txt` is **empty**, the dispatcher falls back to
+  `nmap --script upnp-info,broadcast-upnp-info -sU -p <port>` into
+  `ssdp_nmap_<port>.txt` — a broader discovery than the "upnp-info fallback" phrase
+  implied. Fallback output is written but **not** post-processed; its hits are
+  invisible to `_hints.txt` and must be reviewed manually. Also note that the
+  generic `_hints.txt` footer is appended unconditionally, so finding it in the
+  output alone is **not** evidence that SSDP responded.
   **AGGRESSIVE / opt-in:** gated behind `ENUM_RUN_SSDP=1` (or `auto-enum.sh --ssdp`) because SSDP is a reflection vector.
 
 ## Gotchas
 - 1900 is a broadcast/multicast protocol — off-subnet reachability usually means a misconfigured reflector/relay.
 - UDP silence ≠ closed; some devices only answer multicast M-SEARCH, not unicast.
 - The interesting data is behind the `LOCATION` URL (often a high TCP port), not on 1900 itself.
+- The primary unicast probe is **IPv4-only** (`AF_INET` socket); IPv6-only SSDP
+  endpoints will only show up via the nmap fallback, if at all.
+- The capabilities block lists `responder`, but the dispatcher never invokes it —
+  only `python3` and `nmap` are actually called. `--ssdp` is a flag of
+  `auto-enum.sh`, not of this dispatcher, and `--timeout` does not override the
+  dispatcher's hard-coded 3-second socket, 30-second process, and 15-second NSE
+  timeouts.
 
 ## Sources
 - HackTricks `1900-udp-pentesting-upnp`; CVE-2020-12695 (CallStranger) advisory; nmap `upnp-info` docs; aranum `enum-ssdp.sh` header.

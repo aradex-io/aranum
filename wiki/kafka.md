@@ -8,8 +8,11 @@ aliases: kafka-broker
 # Kafka — quick wins
 
 **When you see it:** 9092/tcp open and `kcat -L -b H:9092` returns broker metadata without
-auth → a `PLAINTEXT` listener with no SASL. You can list every topic and consume messages —
-Kafka topics carry inter-service events, PII, and sometimes credentials in the payloads.
+auth → a `PLAINTEXT` listener with no SASL on the metadata path. That proves anonymous
+*metadata* access; topic visibility and READ/WRITE still require separate bounded tests,
+because Kafka ACLs can grant `Describe` on the cluster while denying `Read`/`Write` on
+individual topics. Topics that *are* readable commonly carry inter-service events, PII, and
+sometimes credentials in the payloads, so prove READ on a low-risk topic before scoping.
 
 > Authorized testing only. Triage is read-only. Consuming (`kcat -C`) reads messages; steps
 > marked ✏️ produce to a topic — get sign-off before publishing.
@@ -18,7 +21,7 @@ Kafka topics carry inter-service events, PII, and sometimes credentials in the p
 ```sh
 kcat -L -b H:9092                          # broker + topic/partition metadata (no auth = open)
 kcat -L -J -b H:9092                        # same, JSON
-kcat -L -b H:9093 -X security.protocol=SSL  # TLS listener variant
+kcat -L -b H:9093 -X security.protocol=SSL -X enable.ssl.certificate.verification=false  # TLS listener variant (match dispatcher: cert verify off)
 nmap -sV -p 9092,9093 H
 ```
 
@@ -55,13 +58,17 @@ kcat -L -b H:9092 -X security.protocol=SASL_PLAINTEXT -X sasl.mechanism=PLAIN \
 whether a credential spray or Kerberos ticket is the way in.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-kafka.sh` — dispatcher (`kcat`/`kafkacat` broker metadata, topic count, TLS variant for 9093).
+- `aranumtoolkit/network/enum-kafka.sh` — dispatcher. Picks `kcat` if present, else falls back to legacy `kafkacat`; no-ops only when *neither* is installed. Sends a single `kcat -L` metadata request per target with a hard 10-second timeout (the dispatcher's own `--timeout` is parsed but not consumed). TLS parameters are selected by **port equality**: exactly 9093 ⇒ `security.protocol=ssl` with cert verification off; every other port ⇒ plaintext. Hit fires only when metadata text and *at least one* `topic` line are both present in `$OUT/$ip/metadata_${port}.txt`.
 
 ## Gotchas
-- `kcat` (formerly `kafkacat`) is required — the dispatcher no-ops without it.
+- `kcat` *or* `kafkacat` is required — the dispatcher no-ops without it. The two binaries speak the same protocol, so the legacy name is still safe on Debian/Ubuntu hosts.
+- A silent run is **inconclusive**. Timeouts and `kcat` errors (SASL refusal, TLS handshake failure, host unreachable) are swallowed. When no hit fires, open `$OUT/$ip/metadata_${port}.txt` and read the error text before writing the target off.
+- Protocol selection is hard-coded by port. A nonstandard TLS listener on 9094 will be probed as plaintext and fail; re-run the manual `kcat` line with `security.protocol=ssl` for those cases.
+- `--timeout` on the dispatcher is cosmetic — both probes are pinned at 10 s regardless of the value you pass. `--port` is honoured by the helper but every triage command in this page hard-codes 9092/9093 for readability; substitute the real port when the target advertises something else.
 - Advertised listeners matter: the broker may return internal hostnames in metadata that don't resolve from your position — map them via `/etc/hosts` or target the advertised IP.
 - A broker can expose PLAINTEXT (9092) and SSL/SASL_SSL (9093) simultaneously — always test the plaintext port first.
 - ZooKeeper (2181) often backs older Kafka clusters and stores config/ACLs unauthenticated — see `wiki/zookeeper.md`.
+- The in-dispatcher follow-up hint says `kcat -C ... -c 50` reads the "last 50" messages, but `-c 50` without `-o <offset>` reads the *first* 50 from the current partition start. Use `-o -50 -e` if you really want the last 50.
 
 ## Sources
 - `kcat` (edenhill) README; HackTricks `9092-pentesting-kafka`; Apache Kafka protocol/security docs.

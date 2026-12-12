@@ -10,7 +10,16 @@ aliases: asti, voisus-admin
 **When you see it:** ports 4000 (ACE comms), 4040 (admin HTTP), or 4443 (admin HTTPS)
 on an air-gapped simulation range, flight-training lab, or military comms rig. ASTi
 Voisus is a proprietary voice-communications platform — detection is primarily by
-port + web-UI fingerprint. Expect proprietary ACE framing on 4000.
+port + web-UI fingerprint. The dispatcher also looks for `ASTi`, `Voisus`,
+`ACE Studio`, `ace-ui`, or `/voisus` strings in the admin UI body **or** a `Server:` /
+`X-Powered-By:` header matching `voisus`/`asti` — not merely page titles.
+
+> **Scope limitation.** `enum-voisus.sh` probes **only** 4000/tcp, 4040/tcp, and
+> 4443/tcp. It does **not** probe UDP 10001 (audio mux) or UDP 17500 (DIS-like radio
+> simulation traffic); those are mentioned in the dispatcher header as a UDP pattern
+> we haven't implemented yet. If you need UDP coverage, run it by hand (and only with
+> engagement authorization — any UDP packet to a live radio-sim port may be
+> interpreted by the server).
 
 > **Status:** every finding this dispatcher
 > (`aranumtoolkit/network/enum-voisus.sh`) produces is tagged `[LAB-UNTESTED]`.
@@ -20,12 +29,16 @@ port + web-UI fingerprint. Expect proprietary ACE framing on 4000.
 
 ## Triage (read-only)
 ```sh
-# Admin web UI — look for "Voisus" / "ASTi" page title and brand assets
+# Admin web UI — the dispatcher checks body AND Server/X-Powered-By headers for
+# ASTi, Voisus, ACE Studio, ace-ui, or /voisus. Mirror both passes manually:
+curl -sSkI --max-time 5 "https://H:4443/"            # headers: Server / X-Powered-By
 curl -sk --max-time 5 "https://H:4443/" | head -20
+curl -sSkI --max-time 5 "http://H:4040/"
 curl -sk --max-time 5 "http://H:4040/" | head -20
 
-# Common unauth API endpoints (proprietary — may return 404 on different builds)
+# The one API endpoint the dispatcher actually probes:
 curl -sk --max-time 5 "https://H:4443/api/v1/status"
+# /version is NOT probed by the dispatcher; if you want it, request it yourself:
 curl -sk --max-time 5 "https://H:4443/version"
 
 # Port 4000 — opaque banner only (do NOT attempt ACE handshake blind)
@@ -40,18 +53,49 @@ is reachable from the general-purpose user VLAN or (worse) the internet, that al
 a finding regardless of version. Record IP + port + page title; do not attempt
 authentication without engagement sign-off.
 
-### Unauthenticated /api/v1/status
+### Unauthenticated /api/v1/status — treat as PROVISIONAL
 ```sh
-# Some builds answer /api/v1/status without authentication. Parse JSON keys
-# "version", "hostname", "licensed_capacity" for inventory evidence.
+# The dispatcher hits this endpoint and matches on these strings in the body:
+# voisus | asti | ace | firmware | exercise | net_name.
+# BEFORE reporting, do all of:
+#   1. Confirm the HTTP status is 200 (not a 302 → login or a 401 challenge).
+#   2. Confirm Content-Type is JSON (not HTML with the word "ASTi" inside an
+#      error page or branded login — the dispatcher does not check this).
+#   3. Correlate with a successful root-page Voisus fingerprint (see previous
+#      block) on the same host:port.
+curl -sSki --max-time 6 "https://H:4443/api/v1/status"   # headers + body in one go
 ```
-*Why:* Voisus licenses are per-channel/per-user; unauth status exposure is both an
-information leak and a license-compliance signal.
+*Why:* `enum-voisus.sh` ignores HTTP status, redirects, auth challenges, and
+content type — it only greps the response body for the strings above. A branded
+error or login response can trigger the hit, so treat every `/api/v1/status`
+match as provisional. The high-value JSON keys for inventory are **`exercise`**,
+**`net_name`**, and **`ace_version`** (these tell you which radio net is active
+and what firmware is in play); `version`, `hostname`, and `licensed_capacity`
+are not what the dispatcher highlights — correlate before claiming a
+license-compliance signal.
 
-### Port 4000 — ACE framing
+### Pre-6.x firmware — session tokens in URL query strings
+*Why:* The dispatcher's `_hints.txt` names pre-6.x Voisus firmware as a legacy
+pattern that embeds session tokens directly in URL query strings. If the admin
+UI responds and the version hints at pre-6.x, grep captures for `?sid=`,
+`?token=`, or `?auth=` in the query and record them separately — tokens in a
+URL end up in proxy logs, referer headers, and bookmarks. The dispatcher names
+no Voisus CVE IDs (there is no public CVE DB for Voisus); consult the
+customer's vulnerability feed and ASTi's own advisory page.
+
+### Port 4000 — presumptive ACE banner (no framing validation)
 The aranum dispatcher captures the first 64 bytes of the 4000/tcp banner **without**
 sending an ACE handshake probe. ACE is a proprietary framed protocol; sending a
 malformed frame can disrupt live sim comms, which is unacceptable on a training range.
+
+**The dispatcher does NOT validate ACE framing.** Any non-empty TCP response on port
+4000 produces a `Voisus ACE-channel banner` hit — a low-confidence presumption, nothing
+more. Confirm the service is actually ACE Studio (rather than some other binary
+listener on 4000) by:
+- correlating with a positive Voisus admin-UI fingerprint on 4040/4443 of the same host
+- inspecting the hex/strings output recorded in `$OUT/<ip>/voisus_ace_4000.bin` against
+  known ACE Studio framing docs or a reference deployment
+- marking the finding `low-confidence` / `LAB-UNTESTED` until a live Voisus is on hand
 
 ## Avoid (don't do during triage)
 - No credential submission to 4040/4443 unless the engagement covers it.

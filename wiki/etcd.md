@@ -7,9 +7,15 @@ aliases: etcd-client, etcd-server
 
 # etcd — quick wins
 
-**When you see it:** 2379/tcp open and `/v2/keys/?recursive=true` returns data without a
-client cert → unauthenticated read of the entire key-value store. On a Kubernetes control
-plane that is *game over*: etcd holds every Secret, ServiceAccount token, and kubelet cert.
+**When you see it:** 2379/tcp open. The aranum dispatcher tries **both
+`http://` and `https://`** on the port and only continues on the scheme
+that returns HTTP 200 to `/version` — a silent run is "neither scheme
+answered", not "the service is hardened". Once a scheme succeeds, a
+successful v2 read (HTTP 200 with a real v2 envelope — `"action"` and
+`"node"` — and no auth-required message) means the entire key-value
+store is readable. On a Kubernetes control plane that is *game over*:
+etcd holds every Secret, ServiceAccount token, and kubelet cert. If
+v2 is unavailable (404), move to `etcdctl` v3 before concluding safety.
 
 > Authorized testing only. Triage is read-only (GET only). Anything that writes keys is out
 > of scope for enumeration — do not `PUT`/`DELETE` against a live control plane.
@@ -28,8 +34,12 @@ etcdctl --endpoints=https://H:2379 --insecure-skip-tls-verify endpoint status
 ```sh
 curl -sk "https://H:2379/v2/keys/?recursive=true" | python3 -m json.tool
 ```
-*Why:* the legacy v2 API needs no auth when client-cert enforcement is off; `?recursive=true`
-walks the whole tree — on k8s the `/registry/secrets/...` path holds base64 Secrets.
+*Why:* legacy v2 reads succeed only when **neither** mutual TLS **nor**
+etcd authentication/RBAC blocks the request. Confirm an HTTP 200 **and**
+a real v2 envelope (the body contains `"action"` and `"node"`) before
+treating it as exposure — a 404 "page not found" body is etcd 3.5+ with
+v2 disabled, not an unauth read. `?recursive=true` then walks the whole
+tree; on k8s the `/registry/secrets/...` path holds base64 Secrets.
 
 ### v3 API — read Kubernetes secrets
 ```sh
@@ -38,24 +48,59 @@ etcdctl --endpoints=https://H:2379 --insecure-skip-tls-verify \
 etcdctl --endpoints=https://H:2379 --insecure-skip-tls-verify \
   get /registry/secrets --prefix
 ```
-*Why:* v3 stores values under `/registry/...`; ServiceAccount tokens read here let you
-authenticate to the apiserver as any account, including `default` in `kube-system`.
+*Why:* v3 stores values under `/registry/...`. A recovered ServiceAccount
+token authenticates to the apiserver **as that specific ServiceAccount**;
+its reach depends on that account's RBAC permissions, not on etcd itself
+— high-value targets are tokens bound to broad roles (for example
+`default` in `kube-system`, or any `cluster-admin`-bound SA).
 
 ### Metrics → cluster topology
 ```sh
 curl -sk https://H:2379/metrics | grep -E "etcd_server_id|etcd_cluster_version|peer"
 ```
-*Why:* the unauthenticated `/metrics` endpoint leaks member IDs, peer URLs (2380), and
-version even when the KV store itself is locked down — maps the rest of the cluster.
+*Why:* `/metrics` commonly leaks member IDs, peer URLs (2380), and version
+even when the KV store itself is locked down. The aranum dispatcher
+classifies `/metrics` only on HTTP 200 **with** at least one `etcd_`
+metric line — it does not independently confirm member-ID / peer-URL /
+version disclosure, so run the grep above by hand to confirm which of
+those fields the body actually contains before reporting them.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-etcd.sh` — dispatcher (`/version`, unauth `/v2/keys?recursive`, `/metrics`; flags CRITICAL on data return).
+- `aranumtoolkit/network/enum-etcd.sh` — read-only HTTP probe over **both
+  `http://` and `https://`**, continuing only on whichever scheme returns
+  HTTP 200 to `/version`. Per-target artifacts under `${ip}_${port}/`
+  (one set per scheme that answered):
+  - `version_<scheme>.json` — `/version` body (kept only on HTTP 200)
+  - `v2_keys_<scheme>.json` — `/v2/keys/?recursive=true` body; kept
+    **only** when HTTP 200 AND the body contains both `"action"` and
+    `"node"` AND no auth-required message. CRITICAL fires on that same
+    gate.
+  - `metrics_<scheme>.txt` — `/metrics` body; kept **only** when HTTP
+    200 AND at least one `etcd_` metric line is present. CRITICAL fires
+    on that same gate.
+  - The dispatcher uses fixed curl timeouts (5s connect / 10–15s
+    per-request); the `--timeout` CLI flag is a common-arg wrapper and
+    does **not** reach these calls. Plain `curl` is the only tool
+    actually invoked — the `_hints.txt` follow-up names `etcdctl` for
+    v3 reads but the dispatcher never runs it.
 
 ## Gotchas
 - Properly hardened etcd requires mutual TLS (`--client-cert-auth`) → curl returns 401/`Unauthorized`; a leaked apiserver client cert re-opens it.
-- Modern k8s (etcd 3.4+) disables the v2 API by default — use `etcdctl` v3 (`ETCDCTL_API=3`) if `/v2/keys` 404s.
-- 2380 is the peer port (cluster-internal), not for client reads — target 2379.
+- The v2 API is **disabled by default in etcd 3.5+** and **removed in 3.6**
+  — use `etcdctl` v3 (`ETCDCTL_API=3`) when `/v2/keys` returns 404. (The
+  common "3.4+" shorthand is incorrect: 3.4 still ships v2 on by default.)
+- 2380 is the peer port (cluster-internal) — not for client reads, target
+  2379 for triage. Externally reachable 2380 is itself a finding: without
+  peer-TLS and `--peer-cert-allowed-cn`, an attacker can **join the
+  cluster**, so review peer-TLS and membership config whenever 2380 is
+  listening.
 - k8s Secrets are base64, not encrypted, unless `EncryptionConfiguration` is set — decode and check.
+- The auto-generated **Capabilities** block below lists `host` and `node`
+  as external tools and `--endpoints`, `--port`, `--timeout` as CLI flags;
+  these are artifacts of the wiki-sync-capabilities scanner — the
+  dispatcher invokes **only `curl`**, has no per-run `--endpoints` or
+  `--port` surface, and uses fixed curl timeouts. Trust this prose over
+  the sync block.
 
 ## Sources
 - HackTricks `2379-pentesting-etcd`; etcd API v2/v3 docs; Kubernetes etcd hardening guidance.

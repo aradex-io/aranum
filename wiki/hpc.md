@@ -10,7 +10,14 @@ aliases: slurm, slurmctld, condor, yarn
 **When you see it:** Slurm `slurmctld` (6817) / `slurmd` (6818), HTCondor collector (9618),
 or Hadoop YARN ResourceManager (8088) — cluster schedulers that run arbitrary jobs across
 many nodes. An unauthenticated YARN RM is a well-known unauth-RCE-via-job-submission surface.
-aranum is **read-side only** — it never submits a job.
+aranum is **read-side only** — it never submits a job, and the dispatcher's `--write` flag
+is inherited from the common-argument parser; `enum-hpc.sh` has no write or submission path
+that reads it.
+
+Slurm detection here is port-based only — the protocol is opaque to the dispatcher, so
+a 6817/6818 "hit" is a reachability + canonical-port role hint, not a protocol handshake.
+Confirm with `sinfo` / `scontrol` from a real Slurm client before treating the port as a
+verified controller or compute node.
 
 > Authorized testing only. Triage is read-only. Job submission = code execution on cluster
 > nodes; it is explicitly out of aranum scope — only run it with written exploitation sign-off.
@@ -29,10 +36,16 @@ nc -nv -w 4 H 9618                                   # HTCondor collector reacha
 ```sh
 curl -s http://H:8088/ws/v1/cluster/info | python3 -m json.tool
 curl -s http://H:8088/ws/v1/cluster/nodes          # every NodeManager + address
-curl -s http://H:8088/ws/v1/cluster/apps           # app history, users, queues
+curl -s "http://H:8088/ws/v1/cluster/apps?limit=20"  # app history, users, queues
+curl -s http://H:8088/ws/v1/cluster/scheduler      # queue capacity + priority config
 ```
 *Why:* when the RM REST API is unauthenticated (default in stock Hadoop), you read the whole
-cluster — versions, node inventory, running users, and app configs. The same API's
+cluster — versions, node inventory, running users, and app configs. The dispatcher itself
+captures `/cluster/info` and **at most 20** applications from `/cluster/apps?limit=20`; it
+does not fetch nodes, full application history, per-application configuration, or the
+scheduler endpoint — run those manually from this list. Once confirmed unauthenticated,
+record the `hadoopVersion` and send **Cloudera CDH `<2.7`** or **MapR `<6.0`** to
+vendor-advisory review (do not infer exploitability from version alone). The same API's
 `/apps/new-application` + submit is the RCE primitive (out of scope here, but confirm the
 surface is open).
 
@@ -47,18 +60,45 @@ munge / shared munge key = the door to job submission; version maps to known slu
 ### HTCondor collector query
 ```sh
 condor_status -pool H:9618        # daemons, slots, versions (needs condor client)
+condor_status -any -pool H:9618   # every machine in the pool + role
+condor_q -allusers -pool H:9618   # all queued jobs across users
 ```
 *Why:* the collector answers pool-wide status queries; it discloses every startd/schedd, its
-version, and slot layout — reconnaissance for a `condor_submit` foothold.
+version, and slot layout — reconnaissance for a `condor_submit` foothold. The dispatcher's
+own HTCondor branch is **not** a pool query: it opens an empty TCP connection to 9618 and
+looks for `DC_` / `CONDOR` / `shared_port` / `condor_` markers in whatever bytes the shared
+port returns, falling back to an nmap open-port check. To learn daemons, slots or versions
+you must run a real `condor_status` / `condor_q` from a client.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-hpc.sh` — dispatcher (Slurm 6817/6818, HTCondor 9618, YARN 8088; read-side only, no job submission).
+- `aranumtoolkit/network/enum-hpc.sh` — dispatcher.
+  - **Slurm (6817/6818):** nmap-banner probe only; two-evidence is "port open on a canonical
+    Slurm port", not a protocol handshake. Role is tagged `slurmctld (master)` for 6817 and
+    `slurmd (compute)` for 6818 by port number alone.
+  - **HTCondor (9618):** `nc`-delivered empty TCP; two-evidence requires `DC_` / `CONDOR` /
+    `shared_port` / `condor_` in the response, falling back to nmap-only "open with no
+    banner" logging.
+  - **YARN (8088):** `curl /ws/v1/cluster/info`; two-evidence requires `"clusterInfo"` AND
+    at least one of `hadoopVersion` / `resourceManagerVersion` / `state` / `startedOn`.
+    Follow-up pull is `/cluster/apps?limit=20`.
+  - Runtime deps: `nmap` is effectively required for the Slurm branch, `nc` for HTCondor,
+    `curl` for YARN, and `timeout` for the HTCondor `nc` probe. The capabilities block's
+    "curl or nc" startup check is only a weak floor — a host with only `nc` cannot complete
+    the YARN branch, and vice versa.
 
 ## Gotchas
-- Slurm auth is `munge`-based — without the shared `/etc/munge/munge.key` you cannot submit; the read-side `scontrol` may still answer.
-- YARN clusters with `yarn.acl.enable` / Kerberos return 401 — check for the plain HTTP RM before assuming it's locked.
+- Slurm auth is `munge`-based, but the limiting factor to *submit* is socket access, not
+  a stolen `/etc/munge/munge.key`. A foothold on any compute node gives
+  `/var/run/munge/munge.socket.2` and therefore the authentication capability — do **not**
+  exfiltrate without explicit authorization. Read-side `scontrol show config` may still
+  answer without any munge credential.
+- YARN clusters secured with Kerberos / SPNEGO return HTTP 401 on `/ws/v1/cluster/info`;
+  record the response and require the `clusterInfo` + YARN-specific JSON markers before
+  calling the endpoint unauthenticated. `yarn.acl.enable` alone is an ACL on queue
+  operations, not the authentication test.
 - 8088 is also generic alt-HTTP; require the `ws/v1/cluster` marker before calling it YARN.
-- Job submission on any of these executes on worker nodes as the scheduler/job user — treat as RCE and gate accordingly.
+- Job submission on any of these executes on worker nodes as the scheduler/job user — treat
+  as RCE and gate accordingly.
 
 ## Sources
 - Hadoop YARN ResourceManager REST API docs; SchedMD Slurm `scontrol`/`sinfo` reference; HTCondor manual; aranum iteration I-F.

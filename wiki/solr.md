@@ -28,9 +28,12 @@ curl -s "http://H:8983/solr/CORE/config?wt=json"                 # per-core conf
 ### Enumerate cores / collections
 ```sh
 curl -s "http://H:8983/solr/admin/cores?wt=json" | python3 -m json.tool
+curl -s "http://H:8983/solr/admin/collections?action=LIST&wt=json" | python3 -m json.tool
 ```
 *Why:* names the indexes and their config/schema — the target set for data queries and the
-core name you need for the RCE chains below.
+core name you need for the RCE chains below. Branch on the result: standalone cores and
+SolrCloud collections take different paths through the config and ConfigSet APIs, so decide
+which mode you are in before touching the write chains.
 
 ### Data query / secret hunting
 ```sh
@@ -46,27 +49,44 @@ tokens, and credentials in fields.
 # 2) request a Velocity template that runs a command. Public PoCs / Metasploit
 #    (exploit/multi/http/solr_velocity_rce) automate both steps.
 ```
-*Why:* Solr 5.0–8.3.1 lets the config API turn on `params.resource.loader.enabled`, after which
-a crafted `v.template` in a query executes Java/OS commands — unauth RCE. Command-level only;
-use the public module.
+*Why:* The dispatcher flags Solr `<8.2.0` as a CVE-2019-17558 candidate from the
+`solr-spec-version` field — a narrower band than the published 5.0–8.3.1 advisory range,
+and silent on anything in 8.2.0–8.3.1 because that gate only fires below 8.2.0. Confirm
+the Velocity plugin and a writable config API before any change; absence of an aranum
+warning for 8.2.0–8.3.1 is **not** evidence the target is safe. The chain itself: flip
+`params.resource.loader.enabled` via the config API, then land a `v.template` that runs
+Java/OS commands — unauth RCE. Use the public Metasploit module for the two-step orchestration.
 
-### ConfigSet / backup-restore RCE — CVE-2023-50386
+### ConfigSet / backup-restore RCE — CVE-2023-50386 ✏️
 ```sh
 # upload a malicious ConfigSet (with a lib/ jar) via the backup/restore or
 # configset upload API, then load it — public advisories detail the steps.
 ```
-*Why:* Solr ≤ 8.11.2 / 9.x < 9.4.1 lets an attacker smuggle executable code through ConfigSet
-upload + backup/restore → RCE. Also note CVE-2017-12629 (RunExecutableListener RCE + XXE) on
-old 5.x/6.x and CVE-2021-27905 (replication-handler SSRF).
+*Why (✏️ write action):* The dispatcher flags Solr `<8.11.4` (including 8.11.3, which the
+wiki previously missed) or 9.x `<9.4.1`; proceed only after confirming ConfigSet upload and
+RESTORE capability on the target, because the chain writes a ConfigSet jar and triggers a
+restore. Also note CVE-2017-12629 (RunExecutableListener RCE + XXE) on old 5.x/6.x and
+CVE-2021-27905 (replication-handler SSRF) — both are wiki-only context; the aranum
+dispatcher does not detect or signal them.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-solr.sh` — dispatcher (system info, core list; CVE-2019-17558 / CVE-2023-50386 version-range signals).
+- `aranumtoolkit/network/enum-solr.sh` — pulls `/admin/info/system`, `/admin/cores` and
+  per-core `/config`, then signals CVE-2019-17558 (`<8.2.0`) and CVE-2023-50386
+  (`<8.11.4`, or 9.x `<9.4.1`) when `solr-spec-version` is parseable. The dispatcher
+  is detection-only — it never writes to the target. `_hints.txt` points at the
+  follow-ups aranum does **not** automate: ConfigSet listing, replication-handler
+  inspection, schema browser, query interface, and JMX metrics. The `--rce` hint in
+  `_hints.txt` is a reminder for the operator-run exploit chain, not an aranum flag.
 
 ## Gotchas
 - Solr's Admin UI is unauthenticated by default — auth (BasicAuthPlugin) is opt-in and often absent, which is exactly why these RCEs land.
 - CVE-2019-17558 needs the config API reachable to flip the Velocity loader — locked-down cores where config edits are blocked defeat it.
 - 8984 is a common second node/replica; check both.
 - `RunExecutableListener` (CVE-2017-12629) is disabled by default in later 6.x/7.x — version-gate before trying.
+- The dispatcher is silent on CVEs whenever it can't parse `solr-spec-version` from
+  `/admin/info/system`. A clean aranum run against an auth-walled or hardened Solr
+  therefore prints no CVE candidates even for a vulnerable build — treat "no CVE line"
+  as "version unavailable" rather than "not vulnerable".
 
 ## Sources
 - CVE-2019-17558 / CVE-2023-50386 / CVE-2017-12629 / CVE-2021-27905 advisories; HackTricks `8983-pentesting-apache-solr`; Metasploit `solr_velocity_rce`.

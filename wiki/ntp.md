@@ -31,17 +31,29 @@ ntpq -c peers -c assoc H             # association / peer topology
 *Why:* the control (mode 6) `readvar` reply discloses ntpd version, kernel/OS, processor, and peer
 config unauthenticated — clean host fingerprinting and a patch-level tell for known ntpd CVEs.
 
+> The dispatcher only sends **one** system-level `readvar` (no association id) and truncates the
+> reply to 400 chars; use `ntpq -c peers` + `ntpq -c 'rv <assocID>'` by hand for peer topology —
+> those probes are not in the dispatcher's output.
+
 ### Mode-7 monlist — amplification precondition (CVE-2013-5211)
 ```sh
 nmap -sU -p123 --script ntp-monlist H
 ```
 *Why:* a `MON_GETLIST` response returns the last clients the server talked to — a big-amplitude
-reflection vector and a list of hosts that recently synced. A non-empty reply = the box is an
-amplification source. Do **not** drive amplification against arbitrary/internet-facing addresses.
+reflection vector and a list of hosts that recently synced. **The dispatcher treats any reply
+longer than eight bytes as a lead** — it does not inspect opcode, error status, list contents,
+or amplification ratio. Confirm a valid monlist response (and the actual response-to-request
+ratio) by hand before reporting it as an amplification finding. Do **not** drive amplification
+against arbitrary/internet-facing addresses.
 
 ## aranum helpers
 - `aranumtoolkit/network/enum-ntp.sh` — dispatcher (mode-6 readvar + single mode-7 monlist probe; stdlib socket, nmap `ntp-info`/`ntp-monlist` fallback).
   **AGGRESSIVE / opt-in:** gated behind `ENUM_RUN_NTP=1` (or `auto-enum.sh --ntp`) because monlist is an amplification vector.
+  Note that the nmap fallback **only** runs when the raw Python probe produced an empty file —
+  a successful mode-6 reply therefore suppresses NSE corroboration for a missed mode-7 reply (or
+  vice versa). The NSE output is also written to a separate `ntp_nmap_<port>.txt` which the
+  dispatcher's own hit/critical checks never scan, so any NSE-only finding will not raise an
+  alert. Review that file manually whenever the raw probe missed one of the two modes.
 
 ## Gotchas
 - monlist was removed/disabled after ntpd 4.2.7p26 (`disable monitor`) — modern boxes won't answer it, but readvar usually still does.

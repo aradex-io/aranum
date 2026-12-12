@@ -16,18 +16,29 @@ the proxy can reach.
 
 ## Triage (read-only)
 ```sh
-curl -sI -x http://H:3128 http://example.com/ | head    # 200 + Via/X-Cache = open
-curl -s  -x http://H:3128 http://example.com/ -o /dev/null -w '%{http_code}\n'
+curl -sS -D - -x http://H:3128 http://CONTROLLED-HOST/ -o /dev/null \
+    -w 'status=%{http_code}\n'                                   # headers + status
+curl -sS -o /dev/null -w 'status=%{http_code}\n' \
+    -x http://H:3128 https://CONTROLLED-HOST/                    # forces CONNECT
 ```
+
+Run against a URL you own: the proxy will fetch the resource on your behalf and
+`-D -` keeps the response headers (`Via:`, `X-Cache:`, `Server:`) in view so you can
+tell Squid from an unrelated 200/403.
 
 ## Quick wins
 
 ### Confirm open forward proxy
 ```sh
-curl -s -x http://H:3128 http://example.com/ | head
+curl -sS -D - -x http://H:3128 http://CONTROLLED-HOST/ -o /dev/null -w 'status=%{http_code}\n'
 ```
-*Why:* a benign external URL that comes back through the proxy (200 + `Via: squid`) proves it forwards
-for you. `Access Denied`/`X-Squid-Error`/403 = ACL-restricted — present but locked down.
+*Why:* a benign external URL you own that comes back through the proxy — `200` plus a
+`Via:` or `X-Cache:` header naming Squid — is what proves it forwards for you. A bare
+`200` with no Squid-specific header is a weaker signal: the dispatcher accepts it as
+`OPEN PROXY` but a real engagement should confirm the server identity. `403` can be
+either an ACL deny (expect `Access Denied` / `X-Squid-Error`) or the origin returning
+403 — those cases look identical to the dispatcher, so inspect the body before
+concluding ACL-restricted.
 
 ### Pivot to internal resources — **sensitive**
 ```sh
@@ -47,12 +58,33 @@ curl -s -x http://H:3128 http://H/squid-internal-mgr/config
 maps the internal topology behind the proxy.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-squid.sh` — dispatcher (proxies a request to `ENUM_PROXY_TEST_URL` (default `http://example.com/`); `200`/`Via: squid`/`X-Cache` = open pivot, `Access Denied`/403 = ACL-restricted).
+- `aranumtoolkit/network/enum-squid.sh` — proxies a `curl` request to
+  `ENUM_PROXY_TEST_URL` (default `http://example.com/`) through each `host:port` on
+  the targets file. The probe pulls only the response **body** (no `-i` / `-D`), then
+  text-matches for `OPEN PROXY` (any HTTP 200), a vague `squid` string, or `403`
+  (treated as ACL denial). Probe timeouts are hard-coded (`--connect-timeout 6
+  --max-time 15`); neither `--port` nor `--timeout` is read by the dispatcher.
+  Because headers are discarded before the match, a 200 from an unrelated non-Squid
+  server is reported the same as a real open forward proxy — verify Squid identity
+  manually from the triage block above.
 
 ## Gotchas
+- `--port` and `--timeout` are **not** honoured — the port comes from each target entry
+  (`host:port`) and timeouts are hard-coded. `--output` is required.
+- The dispatcher inspects the response **body only** and never the response headers,
+  so the `Via:` / `X-Cache:` story lives in triage, not in the dispatcher match.
+- A bare HTTP `200` from any origin — Squid or not — is reported as `OPEN PROXY`;
+  confirm Squid presence before claiming a proxy.
+- `403` is logged as ACL-restricted but could be the origin's own 403; read the body
+  for `Access Denied` / `X-Squid-Error` before acting on it.
+- Non-200/non-403 responses (auth challenges, redirects, 5xx, connection failures)
+  produce **no** operator-facing classification — treat silence as inconclusive, not
+  as "closed proxy".
 - Set `ENUM_PROXY_TEST_URL` to a host **you control/trust** — the probe egresses through the target.
 - ACL-restricted proxies still often allow `CONNECT` to specific ports, or leak via `cachemgr` — check both.
 - 8080 is shared by many services (Tomcat, generic HTTP); confirm it's actually Squid via the `Via`/`Server` header before treating it as a proxy.
+- `host` is listed in the capabilities block but the dispatcher never invokes it;
+  only `curl` is actually required.
 
 ## Sources
 - HackTricks `3128-pentesting-squid`; Squid cachemgr docs; aranum `enum-squid.sh` header.

@@ -9,10 +9,19 @@ aliases: mosquitto, mqtt-broker
 
 **When you see it:** the dispatcher reports `[+] MQTT UNAUTH broker: H:1883` and (when
 `$SYS/broker/version` publishes) a second `[+] MQTT broker version: … — <banner>` line.
-The broker allows anonymous CONNECT and you can read every topic in real time, including
-IoT sensor data, device commands, and potentially credentials in payloads. An
-auth-required broker shows as `[i] MQTT broker reached … but rejected anon CONNECT
-(connack-reject code=<N>)` — code 4 = bad user/pass, code 5 = not authorized.
+`MQTT UNAUTH` means **the broker accepted an anonymous CONNECT and the dispatcher's
+`$SYS/#` subscribe did not error**. It does **not** prove you can subscribe to `#`,
+read application payloads, or publish — those are three separate ACL checks and the
+dispatcher tests none of them. Confirm each by hand before claiming "reads all topics"
+in the report.
+
+An auth-required broker shows as `[i] MQTT broker reached … but rejected anon CONNECT
+(connack-reject code=<N>)`. CONNACK codes map as:
+- `1` = unacceptable protocol version (the broker answered but speaks a different MQTT dialect — try MQTT 5),
+- `2` = identifier rejected (client ID clash or policy — retry with a different `-i` value),
+- `3` = server unavailable (broker up but not serving yet; retry later),
+- `4` = bad user/pass (anonymous disabled; credentials expected),
+- `5` = not authorized (ACL blocks the anonymous client; credentials may or may not help).
 
 Since v0.36.3 the triage pass runs via the stdlib `_mqtt_probe.py` helper, so
 `mosquitto-clients` is no longer required on the probe host. `mosquitto_sub` remains
@@ -33,11 +42,19 @@ nmap -sV -p 1883,8883 H                           # confirm MQTT + version
 python3 -I aranumtoolkit/network/_mqtt_probe.py H 1883 \
     --timeout 5 --duration 5 --out mqtt-sys.txt
 
-# Legacy fallback (only when python3 is unavailable):
-mosquitto_sub -h H -t '#' -v                      # subscribe ALL topics; Ctrl-C after sampling
+# Legacy fallback (only when python3 is unavailable). The dispatcher's own fallback
+# only subscribes to `$SYS/#` with a 5 s / 50-message cap and forces TLS 1.2 on 8883 —
+# the `#` sweep below is a MANUAL follow-up, not something the dispatcher ran.
+mosquitto_sub -h H -t '#' -v                      # subscribe ALL topics; Ctrl-C after sampling (manual follow-up)
 mosquitto_sub -h H -t '$SYS/#' -v                 # broker metadata: version, client count, uptime
 mosquitto_sub -h H -t '$SYS/broker/version' -C 1  # single message, broker version string
 ```
+
+> After a dispatcher hit, start with the files it actually produced:
+> `sys_topics_<port>.txt` (captured topic/value pairs, if any) and
+> `mqtt_<port>.probelog` (the Python helper's one-line verdict). Then test `#` using the
+> exact reported port before deciding whether to pursue credentials or (separately
+> authorized) publishes.
 
 ## Quick wins
 
@@ -89,20 +106,32 @@ done
 set is small; a short spray often hits before needing a full wordlist attack.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-mqtt.sh` — dispatcher that produced this finding (anonymous
-  probe, `#` / `$SYS/#` topic sweep, credential spray, TLS detection).
+- `aranumtoolkit/network/enum-mqtt.sh` — dispatcher. Sends an anonymous CONNECT and
+  subscribes to **`$SYS/#` only** for ≤5 s / ≤50 messages via `_mqtt_probe.py`, with
+  `mosquitto_sub` as a fallback when `python3` is unavailable. It does **not** sweep
+  `#`, spray credentials, or publish — all three are hinted as manual follow-ups in
+  `_hints.txt`, not executed. TLS is **assumed** (not detected) when the target port is
+  exactly `8883`; the TLS fallback forces TLS 1.2. Evidence lands in
+  `sys_topics_<port>.txt` (captured topics) and `mqtt_<port>.probelog` (verdict line) —
+  read both when the dispatcher looks quiet.
 
 ## Gotchas
 - `$SYS/#` topics are sometimes disabled (`sys_interval 0` in `mosquitto.conf`) — absence
   of `$SYS` output doesn't confirm auth is required.
 - Some brokers allow anonymous subscribe but require auth to publish — test both directions
-  independently before concluding on write access.
+  independently before concluding on write access. The dispatcher's `MQTT UNAUTH` signal is
+  the first of those three checks (`$SYS/#` subscribe); the `#` and publish checks are yours.
 - High-frequency topics (sensor telemetry) can flood the terminal fast; pipe through
   `| head -100` or add `-C N` (capture N messages then exit) during triage.
 - MQTT 5.0 adds `CONNACK` reason codes; a code `0x87` (Not Authorized) vs. `0x85` (Client
   Identifier Not Valid) distinguishes auth failure from config issues.
 - ACLs are often per-topic prefix, not global — even on authenticated brokers, check whether
   your user can subscribe to `#` vs. only a narrow subtree.
+- The dispatcher's port-equality TLS rule only fires on exactly `8883`. A broker running
+  TLS on a non-standard port is probed as plaintext and will connack-reject or stay silent;
+  re-run with `openssl s_client` or `mosquitto_sub --tls-version tlsv1.2 --insecure` by hand.
+- When `mosquitto_sub` is the active transport (no `python3`), it is pinned to TLS 1.2 on
+  8883 via `--tls-version tlsv1.2` — brokers that require TLS 1.3-only will not connect.
 
 ## Sources
 - HackTricks `1883-pentesting-mqtt-mosquitto`; kh4sh3i/MQTT-Pentesting (GitHub);

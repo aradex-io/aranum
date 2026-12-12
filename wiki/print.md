@@ -8,13 +8,17 @@ aliases: jetdirect, pdl-datastream, lpd, printer
 # Network print — quick wins
 
 **When you see it:** 9100/tcp (raw/JetDirect/PJL) or 515/tcp (LPD) open → a network printer or
-print server. PJL over 9100 exposes a filesystem, NVRAM, and captured print jobs — no auth.
-PRET (Printer Exploitation Toolkit) automates the abuse. aranum's dispatcher is
-two-evidence-guarded and reports model + PJL filesystem follow-up hints.
+print server. PJL over 9100 **can** expose a filesystem, NVRAM, and captured print jobs — but
+a dispatcher hit alone proves only that the device answered to `@PJL INFO ID` /
+`PRODINFO` / `STATUS`. Filesystem, NVRAM, and captured-job access each need a separate probe
+(`PRET` or raw `FSDIRLIST`/`FSUPLOAD`) before you claim them. PRET automates the full abuse
+path; the dispatcher only fingerprints.
 
-> Authorized testing only. Triage is read-only. PJL filesystem writes / NVRAM changes / job
-> capture (marked ✏️) alter device state — get sign-off; some PJL commands can brick or reset
-> a printer.
+> Authorized testing only. Triage below is read-only (`nmap -sV pjl-ready-message`, a short
+> PJL info query, and a one-byte LPD short-form queue probe). PJL filesystem writes / NVRAM
+> changes / job capture (marked ✏️) alter device state — get sign-off; some PJL commands can
+> brick or reset a printer, and LPD `\x02 Receive job` can be weaponized for unauthenticated
+> print floods.
 
 ## Triage (read-only)
 ```sh
@@ -23,6 +27,20 @@ nc -nv -w 5 H 9100                                    # raw port reachable
 nmap -sV --script pjl-ready-message -p 9100 H          # model / ready message
 nc -nv -w 5 H 515                                       # LPD reachable
 ```
+
+## Decision gate after a dispatcher hit
+
+Before running the ✏️ quick wins, read the dispatcher's evidence first:
+
+- **JetDirect (9100)** — inspect `$OUT/<ip>/jetdirect_<port>.txt`. The dispatcher saves the
+  response to `@PJL INFO ID` / `PRODINFO` / `STATUS`; grep it for a real model string, not
+  just the UEL framing. `PRODINFO` typically names the firmware revision an operator uses
+  to scope follow-up CVE lookups (the dispatcher does not do this lookup for you).
+- **LPD (515)** — inspect `$OUT/<ip>/lpd_<port>.txt`. A `Rank`/`Owner`/`Job` block is a real
+  queue dump; `no entries`, `Permission denied`, or `queue does not exist` are all treated as
+  "LPD reachable" by the dispatcher (two-evidence guard) but reveal **no queue data**.
+  Operators sometimes see one hit for every queue-name probe — only the Rank/Owner lines are
+  job disclosure.
 
 ## Quick wins
 
@@ -45,20 +63,57 @@ unauthenticated device.
 
 ### LPD queue enumeration
 ```sh
-{ printf '\x03default\n'; sleep 2; } | nc -w5 H 515     # send-queue-state (short)
+# Long-form (RFC 1179 \x03) — `lp` is the RFC-default queue, matches the dispatcher's probe
+# except the dispatcher sends the short-form \x04. Try both when manually enumerating:
+{ printf '\x03lp\n';     sleep 2; } | nc -w5 H 515     # long-form queue dump
+{ printf '\x04lp\n';     sleep 2; } | nc -w5 H 515     # short-form status
+{ printf '\x03default\n'; sleep 2; } | nc -w5 H 515    # some devices alias `default`
 ```
-*Why:* the LPD protocol answers queue-state requests, revealing queued jobs and the print
-server's job handling — recon on what's being printed and by whom.
+*Why:* the LPD protocol answers queue-state requests. The dispatcher only probes `lp` with
+short-form `\x04`; manual enumeration against known queue names (`PASSTHRU`, `print`,
+`raw`, vendor-specific) is what actually reveals a queued-job inventory and the users
+submitting it. A `queue does not exist` answer confirms LPD is reachable but doesn't
+disclose job data.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-print.sh` — dispatcher (JetDirect/PJL 9100 + LPD 515, two-evidence-guarded; device model + PJL filesystem follow-up hints).
+- `aranumtoolkit/network/enum-print.sh` — dispatcher. Two protocol branches by port:
+  - **9100 (JetDirect)**: sends UEL + `@PJL INFO ID` + `@PJL INFO PRODINFO` + `@PJL INFO
+    STATUS` + UEL and saves the raw response to `jetdirect_<port>.txt`. Also extracts a
+    `PAGE COUNT` as an INFO log (not a hit). It never issues filesystem, NVRAM, or job-capture
+    commands — those require manual PJL or PRET.
+  - **515 (LPD)**: sends short-form `\x04lp\n` (RFC 1179 "show queue state (short)") and
+    saves `lpd_<port>.txt`. The `--help` note in the dispatcher comments mentions `\x03`
+    (long-form) but the actual probe uses `\x04`.
+  - Fires a hit when **both** framing evidence AND a content-pattern match. For JetDirect
+    both signals come from the same PJL response (UEL + `@PJL INFO …` keyword); for LPD it's
+    non-empty response AND a Rank/Owner/`no entries`/`Permission denied`/`queue (does not
+    exist|is disabled)` match. These are validation predicates on one response, not two
+    independent evidence sources.
+  - Dispatcher timeouts are hard-coded (`timeout 8` + `nc -w 5` for JetDirect, `timeout 6` +
+    `nc -w 5` for LPD). The capability block's `--timeout` flag is parsed by the common arg
+    parser but has no effect on either probe.
 - See `wiki/ipp.md` for IPP/CUPS (631) on the same device.
 
 ## Gotchas
-- The dispatcher requires two independent evidence signals before emitting a hit — printers share 9100 with other raw-socket services, so single-signal matches are suppressed.
-- PJL `FSINIT` / NVRAM writes can factory-reset or brick a printer — stay on `FSDIRLIST`/`FSUPLOAD` (read) unless sign-off covers destructive commands.
-- Many printers rate-limit or drop idle 9100 connections fast — send the PJL UEL (`\x1b%-12345X`) wrapper and read promptly.
-- Scan-to-folder / LDAP creds in NVRAM often reuse a domain service account — a strong AD pivot.
+- A dispatcher hit on 9100 proves the device answered a PJL info query — nothing more. "PJL
+  exposes a filesystem" is a known PJL capability; the dispatcher does not test it. Run
+  `PRET … pjl` or raw `@PJL FSDIRLIST NAME="0:\\"` to confirm before claiming filesystem
+  access in a finding.
+- The dispatcher requires two independent evidence signals before emitting a hit — printers
+  share 9100 with other raw-socket services, so single-signal matches are suppressed. Those
+  signals are not independent sources; they come from the same response.
+- Every `\x04lp\n` probe that reaches a reachable LPD will produce a hit, including
+  `Permission denied` / `queue does not exist` responses. Treat those as "LPD reachable", not
+  "job inventory disclosed". A real Rank/Owner header is logged separately as MEDIUM.
+- LPD `\x02 Receive job` with no auth is a documented print-flood vector (see dispatcher
+  `_hints.txt`). Do NOT exercise without explicit authorization — the dispatcher never sends
+  `\x02`, but operators moving from reachability to intrusive follow-up might.
+- PJL `FSINIT` / NVRAM writes can factory-reset or brick a printer — stay on `FSDIRLIST` /
+  `FSUPLOAD` (read) unless sign-off covers destructive commands.
+- Many printers rate-limit or drop idle 9100 connections fast — send the PJL UEL
+  (`\x1b%-12345X`) wrapper and read promptly.
+- Scan-to-folder / LDAP creds in NVRAM often reuse a domain service account — a strong AD
+  pivot, but only after a real `nvram dump` succeeds.
 
 ## Sources
 - PRET (Printer Exploitation Toolkit, RUB-SysSec); HP PJL Technical Reference; HackTricks `9100-pjl` / printer hacking; aranum ROADMAP-001 I-K.

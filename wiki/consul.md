@@ -7,20 +7,43 @@ aliases: consul-http, consul-rpc
 
 # Consul — quick wins
 
-**When you see it:** 8500/tcp open and `/v1/agent/self` answers without an ACL token → ACLs
-are disabled (the default). That means full KV read, service catalog access, and — if script
-checks are enabled — command execution on the agent host.
+**When you see it:** 8500/tcp (plaintext HTTP) or 8501/tcp (HTTPS, dispatcher
+auto-switches by port). An unauthenticated `/v1/agent/self` proves *anonymous
+agent read* only — it does **not** on its own mean ACLs are globally
+disabled. The dispatcher deliberately probes `agent/self`, `kv/?recurse`,
+`catalog/services`, and `acl/list` as four independent endpoints. Read all
+four artifacts before deciding reach: the KV may be wide open while the
+catalog is ACL-gated, or vice versa.
 
 > Authorized testing only. Triage is read-only. Steps marked ✏️ register services / health
 > checks on the target (which can execute commands) — get sign-off and de-register afterwards.
 
 ## Triage (read-only)
 ```sh
-curl -s http://H:8500/v1/agent/self | python3 -m json.tool   # version, config, ACL state
-curl -s http://H:8500/v1/acl/list                            # "ACL support disabled" = open
-curl -s "http://H:8500/v1/kv/?recurse"                       # full KV dump (base64 values)
-curl -s http://H:8500/v1/catalog/services                    # registered services
+curl -ks http://H:8500/v1/agent/self | python3 -m json.tool  # version, config — scheme auto-switches to https on 8501
+curl -ks http://H:8500/v1/acl/list                           # "ACL support disabled" OR 403 — the real ACL verdict
+curl -ks "http://H:8500/v1/kv/?recurse"                      # full KV dump (base64 values) — "[" prefix = unauth hit
+curl -ks http://H:8500/v1/catalog/services                   # registered services (dispatcher captures but does NOT classify)
 ```
+
+**Decision gate — four independent endpoints.** The dispatcher only fires a
+HIT for `agent/self` (contains `"Config"`) and for a KV response whose
+first byte is `[`. It writes `catalog_services_<port>.txt` and
+`acl_list_<port>.txt` unconditionally but does not inspect them. Read each
+artifact yourself:
+
+1. `acl_list_<port>.txt` — if it reads `ACL support disabled` the whole
+   datacenter is open; if 403 the ACL system is live and the next steps
+   need a token.
+2. `kv_dump_<port>.txt` — if it starts with `[` decode the base64 values
+   and grep the plaintext for `bootstrap`, `management`, `token`,
+   `AccessorID`. Those are management/bootstrap ACL tokens, and resending
+   them as `X-Consul-Token: <t>` re-opens whatever the token holder could
+   reach — this is the explicit dispatcher-named follow-up.
+3. `catalog_services_<port>.txt` — gives you the next pivot set once a
+   usable token is in hand.
+4. Only then consider the ✏️ RCE step below, and **only after** confirming
+   `EnableScriptChecks` is **true** in `agent_self_<port>.txt`.
 
 ## Quick wins
 
@@ -39,9 +62,12 @@ curl -s -XPUT http://H:8500/v1/agent/service/register -d '{
 # cleanup:
 curl -s -XPUT http://H:8500/v1/agent/service/deregister/pwn
 ```
-*Why:* if the agent runs with `enable_script_checks`/`enable_local_script_checks true`, a
-registered health check executes your command as the Consul user — the classic Consul RCE.
-Verify the setting in `/v1/agent/self` (`EnableScriptChecks`) first.
+*Why:* an HTTP-API-registered script check only fires when the agent was
+started with `enable_script_checks = true` (the globally permissive form).
+`enable_local_script_checks = true` is **not** enough — that one allows
+script checks only when they come from a local config file, and the agent
+rejects API-registered ones. Confirm `EnableScriptChecks` (not the `Local`
+variant) in `/v1/agent/self` is `true` before running this step.
 
 ### Enumerate nodes and service topology
 ```sh
@@ -52,13 +78,32 @@ curl -s http://H:8500/v1/catalog/service/SERVICENAME
 handing you the next set of internal targets.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-consul.sh` — dispatcher (`agent/self`, unauth KV dump, service catalog, ACL state).
+- `aranumtoolkit/network/enum-consul.sh` — HTTP probe only; the dispatcher
+  runs `curl` against four endpoints and classifies two of them. Per-port
+  artifacts (one set per target):
+  - `agent_self_<port>.txt`     — `/v1/agent/self`; HIT if body contains `"Config"`
+  - `kv_dump_<port>.txt`        — `/v1/kv/?recurse`; HIT if first byte is `[`
+  - `catalog_services_<port>.txt` — `/v1/catalog/services`; written raw, not classified
+  - `acl_list_<port>.txt`       — `/v1/acl/list`; written raw, not classified
+  Scheme auto-switches to `https://` on port 8501 (otherwise plaintext);
+  everything is `curl -ks` (TLS not verified) with 8 s max per endpoint.
+  The dispatcher takes its targets via `--targets FILE --output DIR` from
+  the common arg parser — it has no `--port` flag of its own, and the port
+  comes from each line of the targets file.
 
 ## Gotchas
 - ACLs enabled → calls return 403 `Permission denied`; a leaked `X-Consul-Token` (in KV, env, or Vault) re-opens everything.
-- Script checks are disabled by default since Consul 0.9 — the RCE only fires where they were explicitly re-enabled.
-- 8501 is the HTTPS variant (`curl -k`); 8300/8301 are Serf/RPC and not directly probeable with curl.
+- Script checks are disabled by default since Consul 0.9. The HTTP-API step
+  above needs `EnableScriptChecks=true`; `EnableLocalScriptChecks=true`
+  alone rejects API-registered checks.
+- 8501 is the HTTPS variant (dispatcher handles the scheme switch
+  automatically); 8300/8301 are Serf/RPC and not directly probeable with curl.
 - Consul often fronts Vault/Nomad — KV secrets here frequently unlock those too.
+- The dispatcher **invokes only `curl`** — the `consul` binary and `python3`
+  are mentioned in `_hints.txt` for post-processing but the dispatcher
+  itself does not call them.
+- Only `agent/self` and KV produce aranum findings; `catalog/services` and
+  `acl/list` responses have to be read by hand.
 
 ## Sources
 - HackTricks `8500-pentesting-consul`; HashiCorp Consul HTTP API docs; Consul script-check RCE writeups.

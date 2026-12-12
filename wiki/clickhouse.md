@@ -7,20 +7,36 @@ aliases: clickhouse-http, clickhouse-native
 
 # ClickHouse — quick wins
 
-**When you see it:** 8123/tcp open (HTTP) and `/?query=SHOW+DATABASES` returns data with no
-password → the `default` user has no password set. That gives full read across all databases
-plus `file()`/`url()` table functions for local file read and SSRF.
+**When you see it:** 8123/tcp (HTTP) or 8443/9440 (HTTPS) open. The `default` user
+is shipped password-less, so the HTTP interface commonly answers arbitrary SQL
+unauthenticated. The aranum dispatcher probes *both* `http://` and `https://`
+schemes on every supplied port (IPv4 and IPv6) and writes per-scheme artifacts
+— if the plain-HTTP probe comes up empty, check the HTTPS artifacts on the same
+port before writing it off as not-ClickHouse.
 
 > Authorized testing only. Triage is read-only (SELECT/SHOW). Steps marked ✏️ reach beyond
 > the database (SSRF, local file read) — get sign-off before using `url()`/`file()`.
 
 ## Triage (read-only)
 ```sh
-curl -s "http://H:8123/ping"                                  # "Ok." liveness
-curl -s "http://H:8123/?query=SELECT+version()"               # server version
-curl -s "http://H:8123/?query=SHOW+DATABASES"                 # unauth = CRITICAL
-curl -s "http://H:8123/?query=SELECT+name+FROM+system.users"  # account list
+curl -ks "http://H:8123/ping"                                  # "Ok." liveness
+curl -ks "https://H:8443/ping"                                 # TLS fallback — same box
+curl -ks "http://H:8123/?query=SELECT+version()"               # server version
+curl -ks "http://H:8123/?query=SHOW+DATABASES"                 # unauth candidate — see decision below
+curl -ks "http://H:8123/?query=SELECT+name+FROM+system.users"  # account list
 ```
+
+**Decision gate — don't trust CRITICAL at face value.** The dispatcher flags
+any non-empty `SHOW DATABASES` response that doesn't match
+`Authentication failed`, `Code: 516`, or `DB::Exception.*password` — so an
+unrelated server exception (parser error, resource limit, settings fault)
+can still flip the alert to CRITICAL. Open
+`databases_<scheme>.txt` in the output dir and confirm the body lists actual
+database names (`default`, `system`, `<appdb>` …) before escalating. Then
+read `system.grants` and `system.settings` for the default user, especially
+`allow_introspection_functions` (gives memory-read primitives) and
+`readonly` — those decide whether the `url()` / `file()` steps are actually
+reachable.
 
 ## Quick wins
 
@@ -54,13 +70,29 @@ curl -s "http://H:8123/?query=SELECT+name+FROM+system.columns+WHERE+name+ILIKE+'
 faster on wide analytics tables.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-clickhouse.sh` — dispatcher (`/ping`, `version()`, unauth `SHOW DATABASES`, `system.users`).
+- `aranumtoolkit/network/enum-clickhouse.sh` — dispatches both `http://` and
+  `https://` on every supplied port. Per-scheme artifacts:
+  - `version_<scheme>.txt`  — raw `SELECT version()` body
+  - `databases_<scheme>.txt` — raw `SHOW DATABASES` body (always written)
+  - `users_<scheme>.txt`    — raw `SELECT name FROM system.users` body,
+    **only** written after the dispatcher's unauth heuristic passes on the
+    corresponding `databases_<scheme>.txt`
 
 ## Gotchas
 - Native protocol (9000, 9440 TLS) needs `clickhouse-client --host H` — the HTTP interface (8123) is easier for quick wins.
 - Non-default users may have passwords even when `default` does not — enumerate `system.users` and try each.
 - `readonly` profile users can still `SELECT` (and often `url()`), so read-only ≠ safe from SSRF/file-read.
 - `SHOW DATABASES` returning `system` + `default` only usually means no app data yet — check `system.tables` for real datasets.
+- The dispatcher hard-codes 5 s connect / 10–15 s per-request timeouts; the
+  `--timeout` flag in the advertised CLI set is a `_lib.sh` common-arg wrapper
+  and currently does not reach the inner `curl` calls here.
+- The dispatcher does **not** map `SELECT version()` output to CVEs — the
+  version string is captured raw and operator must look up the branch
+  themselves (e.g. CVE-2021-25263 / CVE-2021-43304 for older 20.x–21.x; the
+  2024 UDF sandbox-escapes announced via the Yandex security bulletins).
+- `s3()` is a third high-impact table function alongside `file()`/`url()`
+  — it issues outbound S3 requests and will leak IMDS creds in cloud-hosted
+  installs that forgot to disable it.
 
 ## Sources
 - HackTricks `pentesting-clickhouse`; ClickHouse docs (table functions `file`/`url`, `system` tables);

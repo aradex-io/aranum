@@ -1,7 +1,7 @@
 ---
 service: jabber
 title: XMPP / Jabber
-ports: 5222, 5223, 5269, 5280, 5281, 7070, 7443, 9090, 9091
+ports: 5222, 5223, 5269, 5280, 5281, 7070, 7443, 7777, 9090, 9091
 aliases: xmpp, xmpp-client, xmpp-server
 ---
 
@@ -20,8 +20,15 @@ path-traversal→RCE (CVE-2023-32315).
 ```sh
 nmap -sV --script xmpp-info -p 5222,5269 H            # version, stream features, TLS
 standalones/jabber/jabber-admin-api-probe.sh --target H   # ejabberd /api/ + Openfire console exposure
-curl -sI http://H:9090/ http://H:9091/                # Openfire admin console (HTTP/HTTPS)
+curl -skI http://H:9090/ https://H:9091/              # Openfire admin console — 9091 is HTTPS, use -k for self-signed
 ```
+
+**Decision gate before trusting SASL / IBR / disco negatives:** inspect
+`$OUT/<ip>_<port>/derived_domain.txt` after the dispatcher runs. If the file holds an IP
+address or a hostname unrelated to the real deployment (the dispatcher falls back to
+SAN → CN → IP in that order), the `to=` attribute on the stream open is wrong and the
+server likely refused the whole stream. Re-run with `ENUM_XMPP_DOMAIN=<real-domain>` set —
+its value wins over any cert-derived domain.
 
 ## Quick wins
 
@@ -29,9 +36,12 @@ curl -sI http://H:9090/ http://H:9091/                # Openfire admin console (
 ```sh
 nmap -p 5222 --script xmpp-info H | grep -i register
 ```
-*Why:* if `<register/>` is in the stream features, anyone can self-register an account
-(`jabber-admin-api-probe.sh` reports it) — an instant authenticated foothold for MUC/roster
-enumeration and internal messaging.
+*Why:* if `<register/>` is in the stream features, the server **advertises** XEP-0077 —
+which is a necessary-but-not-sufficient signal. The dispatcher only string-matches the
+advertisement in `stream_features.xml`; it does **not** attempt a registration IQ to prove
+the surface is usable. Rate limits, captcha walls, and admin-only policies routinely
+block real sign-up even when the feature is advertised. Confirm by hand before claiming
+an "instant foothold".
 
 ### SASL username enumeration (read-only)
 ```sh
@@ -53,20 +63,50 @@ python3 standalones/jabber/openfire-cve-2023-32315.py detect --target H     # re
 # exploit path (typed-FQDN confirm + operator-supplied JSP plugin + cleanup):
 python3 standalones/jabber/openfire-cve-2023-32315.py exploit --target H
 ```
-*Why:* Openfire 3.10.0–4.7.4 admin console path traversal reaches setup pages without auth →
-create an admin, upload a JSP plugin, get RCE. `detect` is read-only; `exploit`/`cleanup` are
-gated per ADR-001.
+*Why:* Openfire admin console path traversal reaches setup pages without auth → create an
+admin, upload a JSP plugin, get RCE. Vulnerable branches per the igniterealtime advisory
+are `>=3.10.0,<4.6.8` and `>=4.7.0,<4.7.5`; 4.6.8 and 4.7.5 are fixed — do not treat
+4.6.8 or 4.7.5 as in-scope on the strength of the broader "≤ 4.7.4" range cited in older
+write-ups. `detect` is read-only; `exploit`/`cleanup` are gated per ADR-001.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-jabber.sh` — dispatcher (banner, cert+SANs, SASL mechs, XEP-0077, disco, MUC, BOSH/WS, admin-API exposure).
+- `aranumtoolkit/network/enum-jabber.sh` — dispatcher. Phase-by-phase and **port-scoped**:
+  - **Banner (phase 1)** + **cert / SANs (phase 2)** run on every listed port. Phase 2 is
+    the only phase that negotiates STARTTLS (`-starttls xmpp` on 5222/5269; plain
+    `s_client` on 5223 and 9091; plain `s_client` on 5280/5281/7777 where TLS lands).
+  - **Stream features (phase 3)** — SASL mechs, IBR-advertised, STARTTLS-advertised — uses
+    a raw `nc` stream-open. It does **not** upgrade to STARTTLS before reading the
+    features element. On servers that mandate STARTTLS before publishing SASL mechs,
+    `sasl_mechs.txt` may read empty for a benign reason. Treat negatives as inconclusive
+    and re-probe with a STARTTLS-aware client (e.g. `openssl s_client -starttls xmpp`).
+  - **disco#info / disco#items (phase 4)** and **MUC on `conference.<domain>` (phase 5)**
+    run **only when the target port is 5222**; a target list with just 5223 / 5269 / 5280
+    will produce no `disco.xml` or `muc_items.xml`. Add 5222 explicitly when you need them.
+  - **BOSH / WebSocket (phase 6)** fires **only when the port in the target line is 5280
+    or 5281** — a scan of 5222 alone will not probe `/http-bind/` etc. Add 5280/5281 to
+    the target file to exercise this phase.
+  - **admin-API probe (phase 7)** runs once per host via `jabber-admin-api-probe.sh`.
 - `standalones/jabber/jabber-user-enum.py`, `jabber-validate.py` — read-only enum / single-cred validation.
 - `standalones/jabber/jabber-admin-api-probe.sh` — ejabberd/Prosody/Openfire admin-surface detection.
 - `standalones/jabber/openfire-cve-2023-32315.py` — Openfire RCE (`detect`/`exploit`/`cleanup`, gated). Read `standalones/jabber/README.md` + ADR-001 first.
 
 ## Gotchas
-- STARTTLS is usually mandatory on 5222 before SASL — the enum tools handle it; raw `nc` won't get past the stream negotiation.
+- STARTTLS is usually mandatory on 5222 before SASL — the **standalone** enum tools
+  (`jabber-user-enum.py` / `jabber-validate.py`) handle it, but `enum-jabber.sh`'s SASL,
+  IBR, disco and MUC probes use raw `nc` and will silently see empty results if the
+  server refuses pre-TLS queries.
+- The dispatcher writes the effective XMPP domain to `derived_domain.txt` (priority:
+  `ENUM_XMPP_DOMAIN` env → cert SAN → cert CN → the raw IP). Validate that file before
+  trusting any negative — an IP-derived domain in the `to=` attribute makes many servers
+  refuse the stream outright.
 - 5223 (legacy SSL) and 5269 (s2s) speak the same XML but different roles; user-enum targets the client port.
 - Openfire admin console is 9090 (HTTP) / 9091 (HTTPS); ejabberd/Prosody expose 5280/5281 (BOSH/HTTP) + their own admin APIs.
+- Ports 7070 (HTTP-BOSH) and 7443 (HTTPS-BOSH) are listed in the metadata but the
+  dispatcher has no dedicated endpoint handler for them today — expect only phase-1
+  banner output on those ports and drive the BOSH probe by hand (`curl -ks
+  https://H:7443/http-bind/`) if the engagement requires it.
+- 7777 is Openfire's file-transfer proxy — the dispatcher pulls its cert but does no
+  further probing; note the exposure and move on unless file-transfer abuse is in scope.
 - XEP-0077 registration is often rate-limited or captcha-gated — advertised ≠ always usable.
 
 ## Sources

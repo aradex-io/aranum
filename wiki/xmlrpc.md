@@ -12,18 +12,38 @@ or a bespoke path that accepts a `<methodCall>` document and replies with a
 `<methodResponse>`. Most XML-RPC endpoints expose `system.listMethods`, giving you a free
 inventory of the live attack surface.
 
-> Authorized testing only. Triage is pure read: one `system.listMethods` call per path.
-> Do not invoke discovered methods during triage.
+> Authorized testing only. Triage is NOT one call per path — the dispatcher
+> probes paths until the first `<methodResponse>`, then issues two further
+> introspection calls (`system.methodSignature`, `system.methodHelp`) **for
+> every parsed method**. Later paths are skipped once an endpoint has
+> answered. Application methods are not invoked by default; see the
+> "Opt-in invocation" section below for the one case that is.
 
 ## Triage (read-only)
 ```sh
-# Common XML-RPC paths (dispatcher iterates these):
+# Common XML-RPC paths (dispatcher iterates these — the sample loop below is
+# APPROXIMATE, not dispatcher-equivalent). The real dispatcher only picks
+# https:// when the target port is one of 443 / 4443 / 8443 / 9443 / 10443;
+# everything else is http. It does not pass `-L` (no redirect follow). Expect
+# the dispatcher's path list to grow faster than this docblock — the source
+# of truth is the `_XMLRPC_PATHS` array near the top of enum-xmlrpc.sh.
 for p in /xmlrpc.php /xmlrpc /RPC2 /api/xmlrpc /openserver/xml-rpc.cgi /; do
-    curl -skL --data-binary \
+    curl -sk --data-binary \
       '<?xml version="1.0"?><methodCall><methodName>system.listMethods</methodName><params/></methodCall>' \
-      -H 'Content-Type: text/xml' "https://H$p"
+      -H 'Content-Type: text/xml' "http://H$p"
 done
 ```
+
+### Decide before you escalate
+
+After a hit, read the exact classified TSV and the raw response before
+sending anything else. The dispatcher's parser emits **every** `<string>`
+element in the reply, not just the method array — a server that returns an
+authentication-required fault as `<string>...</string>` will be classified
+as a "method" and land in `_methods.txt`. Open
+`xmlrpc_<port>_<slug>_methods-classified.tsv` plus the raw
+`xmlrpc_<port>_<slug>.xml` and confirm each entry is a real method name
+(and, where possible, an authorized one) before picking a follow-up.
 
 ## Quick wins
 
@@ -35,9 +55,13 @@ curl -sk --data-binary \
    <param><value><string>https://H/post-id</string></value></param></params></methodCall>' \
   -H 'Content-Type: text/xml' "https://H/xmlrpc.php"
 ```
-*Why:* `pingback.ping` makes WordPress fetch the first URL server-side — trivial SSRF
-primitive on any internet-exposed WordPress install with xmlrpc enabled. The dispatcher
-flags the method name but does not send the payload; escalate only under engagement scope.
+*Why:* `pingback.ping` makes WordPress fetch the first URL server-side — a
+classic CVE-2013-0235-class SSRF **primitive**. The dispatcher only labels
+the method name; it does not test SSRF reachability and does not inspect
+WordPress version. Exposure of `pingback.ping` is NOT, on its own, proof
+the install is vulnerable (hardening plugins, the `xmlrpc_methods` filter,
+and upstream commits have narrowed the primitive on many WP versions).
+Escalate only under engagement scope and verify version context first.
 
 ### WordPress wp.getUsersBlogs — credential-brute oracle
 ```sh
@@ -46,18 +70,27 @@ flags the method name but does not send the payload; escalate only under engagem
 # explicit sign-off (and usually `--write` style flag discipline).
 ```
 
-### Supervisor — supervisor.readProcessStderrLog unauth read
+### Supervisor — `supervisor.*` methods exposed
 ```sh
-# A supervisord HTTP interface with unauth XML-RPC lets an attacker read any
-# configured process's stderr log — frequently a credentials-in-traceback oracle.
+# supervisord's XML-RPC interface, if unauthenticated, exposes process
+# management plus log reads. Classification: the dispatcher labels every
+# `supervisor.*` method as CRITICAL by name alone — it does NOT confirm the
+# interface is unauthenticated, and `getAllProcessInfo` and
+# `readProcessStderrLog` are only two of the methods in that namespace.
+# Run the call below manually against the hit and read the response: a 401
+# or an HTTP-level auth prompt means Supervisor is behind an auth wrapper;
+# a successful `<methodResponse>` means the interface is open.
 curl -sk --data-binary \
   '<?xml version="1.0"?><methodCall><methodName>supervisor.getAllProcessInfo</methodName><params/></methodCall>' \
   -H 'Content-Type: text/xml' "http://H:9001/RPC2"
 ```
 
 ### Nessus-xmlrpc (port 8834) — authenticated management
-Nessus professional's XML-RPC endpoint always requires auth. Record the service presence
-and move on — bruteforce only under engagement scope.
+Nessus's XML-RPC endpoint always requires auth. When auth prevents a usable
+method list, the dispatcher still probes 8834 but may record `no_match`
+rather than a reliable service tag — don't rely on the Nessus presence line
+if the method file for the port is empty or absent. Bruteforce only under
+engagement scope.
 
 ## Avoid (don't do during triage)
 - No actual `pingback.ping` call with a controlled host — that leaves an SSRF probe entry.
@@ -72,9 +105,17 @@ argument shapes) and `system.methodHelp` (returns the docstring). Every method i
 classified via the shared regex (`aranumtoolkit/network/_rpc_classify.sh`) into
 `SAFE / UNSAFE / CRITICAL / UNKNOWN`. The output lives in:
 
-- `<ip>/<path>_methods.txt` — plain method list
-- `<ip>/<path>_methods-classified.tsv` — one row per method: verdict + sig + help
-- `<ip>/<path>_fuzz/<method>.xml` — a ready-to-POST `<methodCall>` body per method
+Artifacts use the `xmlrpc_<port>_<slug>` filename prefix (one slug per
+probed path). Three outputs per hit:
+
+- `xmlrpc_<port>_<slug>_methods.txt` — plain method list
+- `xmlrpc_<port>_<slug>_methods-classified.tsv` — one row per method:
+  verdict + sig + help
+- `xmlrpc_<port>_<slug>_fuzz/<method>.xml` — **only exists when SAFE
+  invocation is opted in** (see below). These files contain the
+  responses from the SAFE methods that were actually invoked, NOT
+  ready-to-POST request bodies. Treat them as captured evidence; do
+  not replay them as payloads without re-reading the content.
 
 CRITICAL methods flagged by name (regardless of invocation):
 `pingback.ping`, `wp.getUsersBlogs`, `supervisor.*`, `system.multicall`,
@@ -92,9 +133,23 @@ ARANUM_RPC_INVOKE_SAFE=1 ./enum-xmlrpc.sh --targets ./targets --output ./out
 #   ARANUM_RPC_FUZZ_TIMEOUT=6   # per-invoke seconds
 ```
 
-When `ARANUM_RPC_INVOKE_SAFE=1` is set, zero-argument SAFE methods are invoked and the
-responses captured in `_fuzz/`. **`UNSAFE`, `CRITICAL`, and `UNKNOWN` are never invoked,
-flag or no flag** — per aranum OPSEC §9 invariant #1 (no writes without explicit opt-in).
+When `ARANUM_RPC_INVOKE_SAFE=1` is set, zero-argument SAFE methods are
+invoked and the responses captured in `_fuzz/`. The dispatcher ALSO
+attempts a zero-argument invocation whenever a SAFE method's
+`system.methodSignature` response is missing or unparseable — the
+"zero-argument" surface is therefore broader than the literal set of
+explicitly-zero-arg methods. **`UNSAFE`, `CRITICAL`, and `UNKNOWN` are
+never invoked, flag or no flag** — per aranum OPSEC §9 invariant #1
+(no writes without explicit opt-in).
+
+### Port 602 — not XML-RPC-over-BEEP
+
+The service-list header mentions `xmlrpc-beep` on 602 for IANA
+consistency, but `enum-xmlrpc.sh` does not speak BEEP: it sends an
+ordinary HTTP POST with an `<methodCall>` body to port 602 just like
+every other port. If a 602 hit actually requires BEEP framing, the
+dispatcher will see it as a non-response; trust the port header, not
+the result.
 
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-xmlrpc.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->

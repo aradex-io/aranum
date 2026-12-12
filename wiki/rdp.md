@@ -40,8 +40,8 @@ rdpscan H                          # github.com/robertdavidgraham/rdpscan
 *Why:* BlueKeep is a pre-auth RCE in Windows 7 / Server 2008 R2 via the RDP channel
 `MS_T120`. `rdpscan` reports `VULNERABLE`, `SAFE`, or `UNKNOWN`. No reliable nmap NSE
 exists for this — use rdpscan or the Metasploit auxiliary (detection only; exploitation
-is a separate scope decision). Note: `smb-vuln-ms12-020` (in enum-rdp.sh) checks a
-different CVE.
+is a separate scope decision). The aranum dispatcher does **not** check BlueKeep — it
+checks a different RDP bug family (MS12-020, see Gotchas), so BlueKeep triage is manual.
 
 ### Credential validation ✏️
 ```sh
@@ -50,7 +50,12 @@ nxc rdp H -u users.txt -p passwords.txt --no-bruteforce --continue-on-success
 ```
 *Why:* nxc validates credentials against RDP's NTLMv2 challenge without opening a full
 session — faster and less noisy than a full xfreerdp login. `--no-bruteforce` pairs
-each user with one password (spray, not brute), keeping lockout risk low.
+each user with one password (spray, not brute), keeping lockout risk low. **Scope
+warning**: `enum-rdp.sh` couples validation to `--screenshot` — any time `ENUM_USER` is
+set and nxc/netexec is available, the dispatcher runs a `nxc rdp … --screenshot` pass
+right after the cred check. If screenshotting is out of scope for the engagement, run the
+`nxc rdp -u U -p P` cred check manually and leave `ENUM_USER` unset in the dispatcher
+environment.
 
 ### GUI session ✏️
 ```sh
@@ -69,8 +74,17 @@ nxc rdp H -u U -p P --screenshot --screentime 5
 Useful for quickly identifying who is logged in and what is running.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-rdp.sh` — runs nmap rdp-enum-encryption / rdp-ntlm-info /
-  rdp-vuln-ms12-020, nxc rdp cred check + screenshot, and rdp-sec-check.pl.
+- `aranumtoolkit/network/enum-rdp.sh` — three independently-gated phases, each silent when
+  its tool / env var is missing:
+  - **nmap** (if `have nmap`): `rdp-enum-encryption,rdp-ntlm-info,rdp-vuln-ms12-020` on
+    port 3389, output to `$OUT/nmap-rdp.{nmap,gnmap,xml}`.
+  - **nxc / netexec** (only when `have nxc || have netexec` AND `ENUM_USER` is set): a
+    cred check at `$OUT/nxc_rdp.txt`, immediately followed by a `--screenshot
+    --screentime 5` pass at `$OUT/nxc_rdp_screenshot.txt` — the screenshot is **not**
+    independently flag-gated.
+  - **rdp-sec-check.pl** (only when `have rdp-sec-check.pl`): a per-IP cipher/NLA audit
+    at `$OUT/rdpseccheck_<ip>.txt`.
+  BlueKeep (CVE-2019-0708) is **not** checked by this dispatcher — use `rdpscan` manually.
 
 ## Gotchas
 - RDP lockout policy is typically the same as the domain policy — check `--pass-pol` via
@@ -80,9 +94,14 @@ Useful for quickly identifying who is logged in and what is running.
   targets.
 - PTH via xfreerdp requires the `Restricted Admin Mode` registry key to be enabled
   (`DisableRestrictedAdmin = 0`); it was disabled by default after MS16-072 / Server 2016+.
-- `rdp-vuln-ms12-020` (DoS — CVE-2012-0002) run by enum-rdp.sh is a different bug from
-  BlueKeep; do NOT send it against production without explicit approval — it can crash
-  the target.
+- `rdp-vuln-ms12-020` is run **automatically** by `enum-rdp.sh` whenever `nmap` is
+  present — there is no opt-out flag or env gate. MS12-020 covers two separate CVEs:
+  **CVE-2012-0152** (the DoS trigger — a pre-auth packet that crashes the service) and
+  **CVE-2012-0002** (the underlying pre-auth RCE). The NSE tests the CVE-2012-0152
+  condition and reports patch status as a proxy for the RCE; it is designed to avoid
+  actually firing the DoS, but the probe is still intrusive, so get explicit approval
+  before running the dispatcher against production. This is a different bug family from
+  BlueKeep (CVE-2019-0708), which the dispatcher does not check at all.
 - RDP over 5987 or non-standard ports (common in hardened deployments) won't be caught
   by default nmap; re-scan with `-p-` if you suspect a redirect.
 

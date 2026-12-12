@@ -7,15 +7,19 @@ aliases: vault
 
 # HashiCorp Vault — quick wins
 
-**When you see it:** 8200/tcp open and `/v1/sys/seal-status` returns JSON → a Vault server.
-There's no default-credential class here, but the unauthenticated `seal-status`/`health`
-endpoints leak the exact version and cluster topology (map to CVEs), and an **uninitialized**
-Vault is a land-grab: the first caller to `POST /v1/sys/init` owns the root token and unseal
-keys.
+**When you see it:** 8200/tcp open and `/v1/sys/seal-status` returns JSON. JSON alone is not
+enough — aranum (and you) should confirm Vault only when the response carries all of
+`"sealed":true|false`, numeric `"t":<int>` and `"n":<int>` (Shamir threshold/shares), and an
+empty or semver-shaped `"version"` (`1.18.3`, `1.18.3+ent`, `1.18.3+ent.hsm`, `1.15.4-rc1`).
+Random keyword-stuffed JSON mimics the shape otherwise. Once confirmed, the unauthenticated
+`seal-status`/`health` endpoints leak the exact version and cluster topology, and an
+**uninitialized** Vault is a land-grab: the first caller to `POST /v1/sys/init` would own the
+root token and unseal keys.
 
-> Authorized testing only. Triage is read-only (GET on `sys/*`). Initializing an uninitialized
-> Vault (marked ✏️) creates root credentials and changes state — only with explicit sign-off,
-> and record/return the keys per the engagement's handling rules.
+> Authorized testing only. Triage is read-only (GET on `sys/*`). If you find an uninitialized
+> Vault during an engagement, **stop, report immediately, and require explicit written
+> authorization before any `POST /v1/sys/init`** — the write (marked ✏️) creates root
+> credentials and changes state, and the dispatcher's `_hints.txt` says the same.
 
 ## Triage (read-only)
 ```sh
@@ -32,8 +36,11 @@ curl -sk https://H:8200/v1/sys/leader                              # HA leader /
 curl -sk https://H:8200/v1/sys/seal-status | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("version"),d.get("cluster_name"),"sealed=",d.get("sealed"))'
 ```
 *Why:* `seal-status` is unauthenticated and returns the exact Vault version and cluster name
-even on a fully sealed vault — map the version to CVEs (e.g. CVE-2020-16250/16251 AWS-auth
-bypass on old builds, CVE-2021-27668 policy bypass) and scope the cluster.
+even on a fully sealed vault — compare the version string against vendor advisories (e.g.
+CVE-2020-16250 / CVE-2020-16251 AWS IAM/AppRole auth bypass, affected Vault 1.5.0–1.5.3 and
+1.4.0–1.4.4 and earlier; CVE-2021-27668 policy bypass, affected 1.0.0 and later up to 1.6.4
+and 1.7.1) and scope the cluster. aranum reports the raw version string but does **not**
+perform CVE matching — the comparison is yours.
 
 ### Uninitialized Vault — seize root ✏️
 ```sh
@@ -47,15 +54,36 @@ catastrophic; the read-side `init` check tells you if it applies.
 
 ### Authenticated enumeration (if you have a token)
 ```sh
+# find a token first
+echo "$VAULT_TOKEN"                                                     # env from a shell
+cat ~/.vault-token 2>/dev/null                                          # Vault CLI default
+cat /var/run/secrets/kubernetes.io/serviceaccount/token 2>/dev/null     # k8s pod JWT
+
 curl -sk -H "X-Vault-Token: TOKEN" https://H:8200/v1/sys/mounts        # secret engines
 curl -sk -H "X-Vault-Token: TOKEN" https://H:8200/v1/sys/auth          # auth methods
+# list each discovered KV prefix before reading a specific key:
+curl -sk -H "X-Vault-Token: TOKEN" "https://H:8200/v1/secret/metadata?list=true"
 curl -sk -H "X-Vault-Token: TOKEN" "https://H:8200/v1/secret/data/PATH"
 ```
-*Why:* a token leaked from KV/env/CI unlocks the mounted secret engines — `sys/mounts` lists
-them, then read the KV paths directly. Tokens are the whole game with Vault.
+*Why:* a token leaked from KV/env/CI/pod volumes unlocks the mounted secret engines — enumerate
+each mount with `?list=true` to build the key tree, **then** descend to concrete keys. The
+`VAULT_TOKEN` env, `~/.vault-token`, and Kubernetes service-account JWTs are the token sources
+aranum's hint file calls out. Tokens are the whole game with Vault.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-vault.sh` — dispatcher (`sys/seal-status` version/cluster/sealed, `sys/health`, `sys/init` state; tries http + https, two-evidence discipline).
+- `aranumtoolkit/network/enum-vault.sh` — dispatcher. For each target:
+  1. Try both `http://` and `https://`.
+  2. GET `/v1/sys/seal-status`; confirm Vault only when the response contains `"sealed":`,
+     numeric `"t"` and `"n"`, and either an empty or semver-shaped `"version"` (to defeat
+     keyword-stuffed JSON mimicry — anchored on the v0.22.1 "specifically-crafted evil
+     servers" note).
+  3. GET `/v1/sys/health` for the init/sealed/standby flags.
+  4. Only when Vault is confirmed: GET `/v1/sys/init`. `"initialized":false` raises the
+     "claim-init opportunity" HIT. Absence of an init artefact means Vault was not
+     confirmed on that scheme, not that initialization is unknown.
+  5. Writes `seal_<scheme>_<port>.txt`, `health_<scheme>_<port>.txt`, and (when confirmed)
+     `init_<scheme>_<port>.txt`. The capabilities sync block lists `vault` as an external
+     tool, but the dispatcher never invokes it — every request is via `curl`.
 
 ## Gotchas
 - A **sealed** vault leaks version/topology but won't serve secrets until unsealed with the key shares — note the version and move on.

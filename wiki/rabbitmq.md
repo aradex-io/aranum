@@ -1,27 +1,39 @@
 ---
 service: rabbitmq
 title: RabbitMQ
-ports: 5672, 5671, 15672, 25672
+ports: 5672, 5671, 15672, 15671, 25672
 aliases: amqp, rabbit
 ---
 
 # RabbitMQ — quick wins
 
-**When you see it:** 5672/tcp open (AMQP) and/or 15672/tcp open (management HTTP) — try
-`guest:guest` against the management UI immediately. The `guest` account is localhost-only
-by default but Docker images, IoT firmware, and misconfigured deployments routinely disable
-that restriction.
+**When you see it:** 15672/tcp open (management HTTP) or 15671/tcp open (management
+HTTPS) — try `guest:guest` against the management API immediately. `enum-rabbitmq.sh`
+is management-API only; it does not touch 5672 AMQP, 5671 AMQPS, or 25672 Erlang
+clustering, so those are separate workflows the operator drives by hand. The `guest`
+account is restricted to `127.0.0.1` on RabbitMQ ~3.6 and later via `loopback_users`,
+but Docker images, IoT firmware, and misconfigured deployments routinely disable that
+restriction.
 
 > Authorized testing only. Triage is read-only; steps marked ✏️ write to the target — get
 > sign-off before publishing messages or modifying broker topology.
 
 ## Triage (read-only)
 ```sh
-nmap -sV --script amqp-info -p 5672 H        # version, mechanisms, capabilities
-curl -s http://H:15672                        # management UI present?
-curl -s -u guest:guest http://H:15672/api/overview   # auth check + broker info
+# AMQP banner (optional, separate from the dispatcher)
+nmap -sV --script amqp-info -p 5672 H
+
+# Management-API probe — scheme is HTTPS iff port is 15671, else HTTP
+curl -ksI -u guest:guest http://H:15672/api/overview    # 200 = guest/guest works
+curl -ksI -u guest:guest https://H:15671/api/overview   # TLS management variant
+
+# If guest is blocked but you have operator-supplied creds, export them and
+# rerun the dispatcher — ENUM_USER/ENUM_PASS drive the authenticated phase:
+ENUM_USER=admin ENUM_PASS='…' aranum enum --service rabbitmq --targets targets.txt
+
+# Manual follow-ups once guest is confirmed
 curl -s -u guest:guest http://H:15672/api/nodes      # cluster nodes, memory, disk
-curl -s -u guest:guest http://H:15672/api/users      # all user accounts
+curl -s -u guest:guest http://H:15672/api/users      # user accounts + password hashes
 ```
 
 ## Quick wins
@@ -38,8 +50,14 @@ curl -s -u USER:PASS http://H:15672/api/vhosts
 curl -s -u USER:PASS "http://H:15672/api/queues" | \
   python3 -c "import sys,json; [print(q['vhost'],q['name'],q['messages']) for q in json.load(sys.stdin)]"
 ```
-*Why:* the management REST API exposes the full broker topology (vhosts, exchanges, queues,
-bindings, consumers) with a single authenticated HTTP call.
+*Why:* the management REST API exposes broker state one endpoint at a time —
+`api/overview`, `api/users`, `api/vhosts`, `api/exchanges`, `api/queues`,
+`api/connections`, `api/channels`, `api/permissions` — so a full picture requires
+several authenticated calls, not one. The dispatcher collects the first eight on a
+guest hit and the first five on an operator-cred hit; **bindings, consumers, policies,
+and `api/nodes`** are not collected automatically, so pull them by hand with
+`curl -s -u USER:PASS "http://H:15672/api/bindings"` and friends once you decide you
+need them.
 
 ### Read messages from a queue ✏️
 ```sh
@@ -80,22 +98,44 @@ EOF
 and capability metadata on successful authentication.
 
 ## aranum helpers
-- `enum-rabbitmq.sh` — the dispatcher that produced the finding (port scan, management API
-  auth check, queue list).
+- `aranumtoolkit/network/enum-rabbitmq.sh` — two-phase management-API probe over
+  `curl`: (1) unauthenticated `guest:guest` HEAD against `/api/overview`, and on
+  HTTP 200 it pulls `api/overview,users,vhosts,exchanges,queues,connections,channels,permissions`
+  into `guest_*.json`; (2) if `ENUM_USER` **and** `ENUM_PASS` are both set in the
+  environment, it reruns the HEAD with those creds and on 200 pulls the five
+  endpoints `api/overview,users,vhosts,exchanges,queues` into `auth_*.json`. Scheme
+  is HTTPS iff port is exactly `15671`, otherwise HTTP — the per-target port comes
+  from the parsed targets list, not from a port scan. The dispatcher does not touch
+  5672 AMQP, 5671 AMQPS, 25672 Erlang, or the management UI (`/`); it has no port
+  scanner and no AMQP client.
 
 ## Gotchas
-- `guest:guest` is restricted to `127.0.0.1` by the `loopback_users` config key;
-  remote exposure almost always means a custom image or explicit `loopback_users = none`.
-  Always test remotely before assuming it is blocked.
+- **`ENUM_USER`/`ENUM_PASS` drive the authenticated phase.** If guest is blocked,
+  export these into the environment before invoking the dispatcher and the
+  authenticated phase will run; review `auth_*.json` under the per-target output
+  directory. No CLI flag exposes these — only the environment.
+- **A connection-failure response (HTTP 000) on the guest probe skips the target
+  entirely.** The `guest:guest` HEAD runs unconditionally first; if it fails to
+  connect (firewall, wrong port, TLS mismatch on 15671), the dispatcher `continue`s
+  past this target and operator-supplied creds are **never tried** against it.
+  Confirm reachability with a manual `curl -ksI` before assuming the target is
+  clean, especially on hosts where you expect the management plugin to be off.
+- **Guest and auth phases collect different endpoint sets.** Guest hits capture
+  `connections`, `channels`, and `permissions`; the operator-cred hit does not. If
+  you need per-vhost permissions or live connection state from an authenticated
+  session, fetch them by hand after the dispatcher lands.
+- `guest:guest` is restricted to `127.0.0.1` by the `loopback_users` config key on
+  RabbitMQ ~3.6 and later; remote exposure almost always means a custom image or
+  explicit `loopback_users = none`. Always test remotely before assuming it is blocked.
 - The management plugin must be enabled (`rabbitmq-plugins enable rabbitmq_management`);
-  15672 will be absent if it is not loaded.
+  15672 / 15671 will be absent if it is not loaded.
 - Port 25672 is the Erlang distribution / clustering port — if the Erlang cookie is
   guessable (default `rabbit` or leaked from `/proc`), you can join the cluster as a node
   (separate Erlang cookie RCE technique, out of scope here).
 - AMQP 1.0 (RabbitMQ 4.x) may share port 5672 with AMQP 0-9-1; use a 1.0-capable client
   if 0-9-1 connections are refused.
-- Quick wins here are genuinely thin without management API access — if 15672 is absent and
-  5672 requires non-default creds, move to brute-force before investing further.
+- Quick wins here are genuinely thin without management API access — if 15672/15671 is
+  absent and 5672 requires non-default creds, move to brute-force before investing further.
 
 ## Sources
 - HackTricks `5671-5672-pentesting-amqp` and `15672-pentesting-rabbitmq-management`

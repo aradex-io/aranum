@@ -25,16 +25,25 @@ nmap -sV --script pop3-capabilities,pop3-ntlm-info -p 110,995 H
 
 ## Quick wins
 
-### Capability / plaintext-auth check
+### Capability / plaintext-auth check → TLS decision
 ```sh
 printf 'CAPA\r\n' | nc -w3 H 110
+# If STLS is advertised, upgrade before sending credentials:
+openssl s_client -starttls pop3 -connect H:110
+# ...then repeat CAPA and the authentication steps inside the TLS session.
 ```
 *Why:* `CAPA` lists supported auth (`USER`, `SASL PLAIN/LOGIN`) and whether `STLS` is offered.
-A server accepting `USER`/`PASS` with no `STLS` requirement transmits creds in cleartext —
-sniffable on-path and safe to spray. `pop3-ntlm-info` leaks the AD domain/host.
+`USER` advertised **without** `STLS` on port 110 is a credential-exposure finding to validate —
+it does **not** by itself prove that `USER`/`PASS` is accepted pre-TLS or that spraying is safe
+from lockouts. If `STLS` *is* advertised, upgrade with `openssl s_client -starttls pop3` and
+repeat CAPA inside the TLS session before any `USER`/`PASS` exchange; sending credentials to the
+raw `nc` socket in that case puts them on the wire in cleartext. `pop3-ntlm-info` leaks the AD
+domain/host.
 
 ### Authenticated mailbox read ✏️
 ```sh
+# Only use raw nc if no STLS is advertised AND engagement scope accepts cleartext auth.
+# Otherwise wrap the exchange inside openssl s_client -starttls pop3 -connect H:110.
 { printf 'USER %s\r\nPASS %s\r\nLIST\r\nRETR 1\r\nQUIT\r\n' "$U" "$P"; sleep 2; } | nc -w5 H 110
 ```
 *Why:* `LIST` shows the message count and `RETR n` pulls a full message — mailboxes carry
@@ -49,13 +58,28 @@ nxc pop3 H -u users.txt -p passwords.txt        # or the dispatcher's ENUM_USER/
 harvested usernames frequently lands.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-pop3.sh` — dispatcher (CAPA banner, plaintext-auth flag, optional `ENUM_USER`/`ENUM_PASS` probe).
-- `standalones/creds/spray-scheduler.py` — lockout-aware spray wrapper.
+- `aranumtoolkit/network/enum-pop3.sh` — dispatcher. Runs a CAPA/reachability probe
+  (`timeout` + `nc`/`openssl s_client`), **heuristically** flags `USER` without `STLS` on port 110
+  (banner-only; it does not verify that `USER`/`PASS` is actually accepted before TLS), then,
+  whenever `nmap` is available, **automatically runs both `pop3-capabilities` *and*
+  `pop3-brute`** — i.e. active brute-force login attempts, regardless of whether reachability
+  succeeded — followed by an optional single `ENUM_USER`/`ENUM_PASS` pair test (one
+  `USER`/`PASS`/`STAT` exchange per target, not a list-based spray). Expect account lockouts on
+  any host with a lockout policy. Runtime deps: `nc`, `nmap`, `openssl`, **and `timeout`**.
+- `standalones/creds/spray-scheduler.py` — lockout-aware spray wrapper (the dispatcher itself
+  is **not** lockout-aware — use this scheduler whenever you actually intend a spray).
 
 ## Gotchas
+- `pop3-brute` is active — the dispatcher kicks it off whenever `nmap` is installed, including
+  after a failed reachability check, so expect lockouts and account-trail noise even on an
+  apparently "read-only" run. Set `ENUM_RUN_POP3_BRUTE=0`-style gates at the call-site if you
+  need a quieter probe.
 - POP3 downloads and (by default) deletes-on-read only if the client issues `DELE` — read-only `RETR` leaves mail in place, but some servers auto-expunge; avoid `DELE`.
-- `STLS` on 110 upgrades to TLS; a server offering only `STLS` (not enforcing it) is downgrade-MITM-able.
+- `STLS` on 110 upgrades to TLS; a server offering only `STLS` (not enforcing it) is downgrade-MITM-able. The dispatcher's plaintext-auth flag is a banner heuristic — it does not prove the server actually accepts `USER`/`PASS` outside TLS, so treat it as a lead to confirm by hand (inside TLS where available).
 - 995 is implicit TLS from byte one — use `openssl s_client`, not raw `nc`.
+- Older Dovecot and Courier releases may expose username validity through `APOP` timing;
+  identify the exact product/version from the banner and obtain explicit authorization before
+  running any timing probe.
 - POP3 only sees the INBOX (no folders) — for full mailbox access prefer IMAP (`wiki/imap.md`) when both are open.
 
 ## Sources

@@ -42,13 +42,29 @@ field tells you the domain — feeds host classification and the rogue-host chec
 
 ### Rogue-host / workgroup-mismatch sweep
 ```sh
+# Before the dispatcher run, decide the baseline:
+export ENUM_DOMAIN=CORP
 nbtscan -r 10.10.10.0/24 | awk '{print $NF, $1}' | sort
 ```
 *Why:* a host whose workgroup differs from the rest of the subnet (e.g. `WORKGROUP` amid a
 `CORP` domain) is often an unmanaged/rogue device or an attacker box — a lead worth chasing.
+**The mismatch alert only fires when you set `ENUM_DOMAIN` to the expected baseline** — the
+dispatcher does not derive it from neighbouring hosts. Treat any mismatch as a lead, not a
+verdict: confirm by cross-referencing SMB dispatcher results and the host's domain-join state
+before labeling anything "rogue".
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-netbios-ns.sh` — dispatcher (name table via nbtscan/nmblookup; workgroup-mismatch / rogue-host signal).
+- `aranumtoolkit/network/enum-netbios-ns.sh` — dispatcher. Prefers `nbtscan` (eight-second
+  per-target timeout); falls back to `nmblookup -A` and never invokes `host` despite the
+  auto-generated external-tool line below. The advertised `--port` and `--timeout` flags are
+  cosmetic — the probe commands hard-code their own eight-second timeout and the parsed port
+  is used only to shape output filenames, so re-running against a non-default port does not
+  change what the probe does. Workgroup-mismatch detection fires only when `ENUM_DOMAIN` is
+  set; without it, the dispatcher still records the name table but cannot flag rogue hosts.
+- The `nmblookup` fallback also has a known field-slot mismatch: the layout comment names
+  columns 1/4 for name/workgroup but the parser reads columns 2/3, which can surface `<00>`
+  as the name and `-` as the workgroup. Treat an nmblookup-sourced "mismatch" with extra
+  skepticism and verify by re-running `nmblookup -A H` by hand.
 
 ## Gotchas
 - UDP 137 is often filtered across VLANs even when SMB (445) is reachable — absence here doesn't mean the host is down.

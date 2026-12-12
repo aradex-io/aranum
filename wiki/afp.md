@@ -11,6 +11,12 @@ aliases: afpovertcp, appleshare
 server leaks its Mac model, OS, and supported auth methods with no login. If the **Guest UAM** is
 listed, you can mount shares anonymously.
 
+**Dispatcher hits are heuristic.** `enum-afp.sh` fires a "hit" when either the `AFP`, `afp-serverinfo`,
+or `afp-showmount` string appears anywhere in the nmap output — a banner match, not a confirmed read
+of machine fields or volume names. Timeouts, filtered responses, and failed NSE scripts are silent
+(stderr suppressed, exit code ignored). Always open `$OUT/$ip/afp_${port}.txt` and verify before you
+act on the hit.
+
 > Authorized testing only. Commands assume you have written authorization for the
 > target. Read-only triage first; anything that writes/changes state is marked ✏️.
 
@@ -37,8 +43,24 @@ nmap -Pn -p548 --script afp-showmount H        # list exported volumes
 *Why:* `afp-showmount` lists volumes without auth; if guest UAM is enabled you can mount and read share
 contents. Treat mounted data as sensitive — scope which volumes you touch.
 
+### Decision gate before you mount
+Before invoking `mount_afp`, open `afp_${port}.txt` and confirm **both**:
+1. The UAM list includes `No User Authent` / `Guest`, **and**
+2. `afp-showmount` returned at least one named volume.
+
+If only one of those is present, the hit is not actionable: guest UAM without a listed volume means no
+share is actually exported to guest (per-volume ACLs can disable guest even when the server advertises
+it), and a volume list without a guest UAM means you still need credentials. Pivot to authenticated
+AFP (`mount_afp afp://user@H/VOL`) or try SMB — Macs usually run both — before chasing dead shares.
+
 ## aranum helpers
-- `aranumtoolkit/network/enum-afp.sh` — dispatcher (nmap `afp-serverinfo` + `afp-showmount`; flags on machine type / AFP banner and enumerated shares).
+- `aranumtoolkit/network/enum-afp.sh` — dispatcher. nmap `afp-serverinfo,afp-showmount`
+  (NSE script-timeout 20 s, outer timeout 30 s per target). Hits are **heuristic text
+  matches** on the saved output, not a verified parse. Evidence lands at
+  `$OUT/$ip/afp_${port}.txt`; follow-up prose goes to `$OUT/_hints.txt`.
+  **Takes `--targets <file>` and `--output <dir>`**; port is parsed per-line from
+  `IP:port` in the targets file, so the Capabilities block's `--port`/`--timeout`
+  entries are the auto-synced common-arg shape, not an afp-specific control.
 
 ## Gotchas
 - Macs almost always run SMB (445) alongside AFP — pair the two; creds/shares often overlap.

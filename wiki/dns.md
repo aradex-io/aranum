@@ -9,9 +9,19 @@ aliases: named, bind, unbound, powerdns
 
 **When you see it:** 53/tcp or 53/udp open → zone transfer is the first move; a
 permissive server hands you the complete hostname inventory in one query.
+AXFR requires reachable **TCP/53** specifically (UDP/53 alone is not
+enough).
 
-> Authorized testing only. DNS recon is entirely read-only — no writes are issued to
-> the target. All techniques here are passive enumeration.
+> Authorized testing only. These queries are read-only but **active**:
+> AXFR attempts, record queries, and dictionary brute forcing are issued
+> against the target and may be noisy and logged. "Read-only" is not
+> "passive".
+
+**Operator step first:** establish the in-scope zone apex, export
+`ENUM_DOMAIN=<zone>`, resolve every authoritative NS, then test AXFR
+against each NS with TCP/53 reachable. Without `ENUM_DOMAIN` the aranum
+dispatcher only probes `version.bind` — the AXFR, SOA/NS/MX/TXT, and
+dnsrecon steps are **all skipped**.
 
 ## Triage (read-only)
 ```sh
@@ -87,10 +97,41 @@ hashing but is still brute-forceable offline with hashcat if the iteration count
 
 ## aranum helpers
 - `aranumtoolkit/network/enum-dns.sh` — `version.bind` probe, AXFR attempt
-  (`$ENUM_DOMAIN`), SOA/NS/MX/TXT lookups, dnsrecon `std,axfr,brt` sweep with
-  SecLists wordlist when `ENUM_DOMAIN` is set.
+  (`$ENUM_DOMAIN`), SOA/NS/MX/TXT lookups, dnsrecon `std,axfr,brt` sweep.
+  Target IPs are taken from the targets file with any `:port` **stripped**
+  — the dispatcher always queries DNS's default port (53) and offers no
+  `--port` surface.
+  - Without `ENUM_DOMAIN` only `version.bind` runs; AXFR, record queries,
+    and dnsrecon are skipped.
+  - The dnsrecon sweep ALSO requires the `dnsrecon` binary AND a
+    reachable wordlist. If `dnsrecon` is missing, dnsrecon is skipped. If
+    the wordlist is missing the dispatcher logs a miss and skips the
+    entire `std,axfr,brt` invocation (not just the brute-force stage).
+  - Operational tuning knobs (all optional):
+    - `ENUM_DNS_DIG_TIMEOUT=2` / `ENUM_DNS_DIG_RETRY=1` per-dig
+      `+time=`/`+retry=`
+    - `ENUM_DNS_PARALLEL=32` host fan-out for `dig` (1–128)
+    - `ENUM_DNS_RECON_PARALLEL=8` host fan-out for `dnsrecon` (1–32)
+    - `ENUM_DNS_RECON_TIMEOUT=300` wall-clock cap on `dnsrecon` per IP;
+      `timeout` is invoked with `--kill-after=10` and a hit on the cap
+      writes a partial-output banner into `dnsrecon_<ip>.txt`.
+    - `ENUM_DNS_BRUTE_LIST=<path>` override the default wordlist
+      (default: `/usr/share/seclists/Discovery/DNS/subdomains-top1million-110000.txt`;
+      the dispatcher silently falls back to the 5k / 20k SecLists files or
+      `/usr/share/dnsrecon/subdomains-top1mil-5000.txt` if the 110k list
+      is absent, so coverage may be smaller than you asked for).
+  - Runtime tools actually invoked: `dig`, `xargs`, `bash`, optional
+    `dnsrecon`, `timeout`. `host` is **not** called by this dispatcher.
 
 ## Gotchas
+- The auto-generated **Capabilities** block below advertises
+  `--kill-after`, `--port`, and `--timeout` and lists `host` as an
+  external tool; these are artifacts of the wiki-sync-capabilities
+  scanner — `--kill-after` is an internal arg passed to `timeout`,
+  `--port` and `--timeout` are not dispatcher CLI options, and the
+  dispatcher never invokes `host`. Trust the prose above over the
+  sync block until the sync script learns to ignore internal-use
+  tokens.
 - `dig ANY` is increasingly answered with an empty `ANSWER` section on modern resolvers
   (RFC 8482); query individual record types instead.
 - AXFR over UDP is not supported — TCP only. If `dig axfr @H DOMAIN` times out, confirm

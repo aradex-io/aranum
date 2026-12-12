@@ -23,6 +23,15 @@ nmap -Pn -p23 --script telnet-encryption,telnet-ntlm-info,banner H
 
 ## Quick wins
 
+> **Decision step first.** Before any spray or credential test, inspect the
+> dispatcher's per-IP outputs: `banner_<port>.txt` (raw `nc` capture) and
+> `telnet_<port>.txt` (nmap NSE output) confirm a real telnetd (via an nmap
+> `telnet` fingerprint or raw `0xFF 0xFB/FC/FD/FE` IAC bytes in the banner),
+> and the `Telnet device:` hit lines plus `_hints.txt` name the matching
+> default-credential pair. The dispatcher **does not** spray credentials or
+> auth to the target — it enumerates. Any login attempt below is operator-run
+> and must be authorized.
+
 ### Cleartext credential capture (on-path)
 ```sh
 tcpdump -i ETH -A -nn 'tcp port 23 and host H'
@@ -31,20 +40,34 @@ tcpdump -i ETH -A -nn 'tcp port 23 and host H'
 after ARP spoofing, a single `tcpdump` captures the username and password typed by any
 user logging into H. No interaction with the target required.
 
-### Default credentials — network gear and IoT
-```sh
-# Interactive test — try vendor defaults manually from banner recon:
-telnet H          # Cisco: cisco/cisco, enable/enable; Juniper: root/''; Ubiquiti: ubnt/ubnt
+### Default credentials — manual, one pair at a time
+Vendor shortlist written by the dispatcher into `_hints.txt` (confirm authorization
+before each attempt, and lock out risk is real on IOS/JunOS):
 
-# Automated sweep:
-hydra -L USERS_FILE -P WORDLIST -f telnet://H
-# or Metasploit:
-msf> use auxiliary/scanner/telnet/telnet_login
-msf> set RHOSTS H; set USER_FILE USERS_FILE; set PASS_FILE WORDLIST; run
+| Device family (banner) | Default pair(s) |
+|---|---|
+| Cisco IOS | `cisco/cisco`, `admin/admin`, `admin/<blank>`, `enable/<blank>` — **not** `enable/enable` |
+| HP iLO / Integrated Lights-Out | `Administrator/<8-char random printed on rear label>` |
+| Brother printers | `admin/<blank>` (no password required by default) |
+| Dell iDRAC | `root/calvin` |
+| Juniper (JunOS) | `root/<blank>` on initial setup; `admin/admin` on some appliances |
+| Ubiquiti (AirOS / EdgeOS / UniFi) | `ubnt/ubnt` |
+| DD-WRT / OpenWRT / Tomato | `root/admin`, `admin/admin` |
+
+```sh
+telnet H           # try one credential pair manually from the hit above
 ```
-*Why:* the banner tells you the device family; vendor-default credential lists
-(`standalones/creds/default-creds.json`) narrow the pairs to try. Most embedded Telnet
-exposure is root:root, admin:admin, or the device's serial number as password.
+
+Hydra / Metasploit sweeps are **not** part of aranum enum — if engagement scope permits a
+Telnet credential sweep, treat it as a separate, authorized step and use rate limiting:
+
+```sh
+hydra -L USERS_FILE -P WORDLIST -t 1 -W 3 -f telnet://H   # sweep is NOT aranum-driven
+```
+
+*Why:* the dispatcher's device-family hits narrow the credential matrix to one or two
+authorized attempts per host, which almost always succeed on cleartext embedded Telnet.
+Automated spray is a separate, operator-owned activity.
 
 ### NTLM banner — Windows telnet service
 ```sh
@@ -54,11 +77,26 @@ nmap -Pn -p23 --script telnet-ntlm-info H
 negotiation banner — useful for AD scoping without authenticating.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-telnet.sh` — banner grab via nc, nmap
-  `telnet-encryption/telnet-ntlm-info/banner` NSE scripts, service-fingerprint guard to
-  avoid false positives on non-telnet TCP 23.
-- `standalones/creds/default-creds.json` — vendor default credential pairs; feed into
-  hydra `-C` for structured sweeps.
+- `aranumtoolkit/network/enum-telnet.sh` — `nc` banner grab (**mandatory**;
+  dispatcher aborts the whole run if `nc` is not installed) and an optional
+  nmap pass that runs the `telnet-encryption`, `telnet-ntlm-info` and `banner`
+  NSE scripts. Port comes from each target entry (`ip:port`); probe
+  timeouts are hard-coded (`nc -w 4` with `timeout 6` wrapper; nmap
+  `--script-timeout 30`). `--port` and `--timeout` are **not** consumed; the
+  common `--targets` and `--output` flags are required by the shared arg
+  parser.
+
+  The acceptance rule it describes as a "service-fingerprint guard" is a
+  two-arm check: the probe is accepted if either (a) the nmap output has an
+  `^[0-9]+/tcp open telnet` line, **or** (b) the raw `nc` capture contains an
+  IAC byte sequence `0xFF` followed by `0xFB..0xFE`. Because the dispatcher
+  invokes nmap **without** `-sV`, the `telnet` token on the nmap line is a
+  port-name lookup (from `/usr/share/nmap/nmap-services`) rather than a
+  service fingerprint — anything bound on 23 that is not detected by nmap
+  version-scan can still clear arm (a). Arm (b) is the stronger signal, and
+  a hit with only arm (a) deserves manual banner inspection.
+- `standalones/creds/default-creds.json` — vendor default credential pairs;
+  operator-owned; aranum does not feed them into any dispatcher.
 
 ## Gotchas
 - Telnet on port 23 is frequently a honeypot on modern internet-facing infrastructure;
@@ -66,9 +104,18 @@ negotiation banner — useful for AD scoping without authenticating.
 - `telnet-encryption` NSE returning "Telnet encryption NOT supported" is the expected
   finding — it confirms cleartext; it does not indicate a bypass.
 - Some embedded firmware uses a proprietary banner with Telnet only as a transport;
-  IAC option-negotiation bytes at session start confirm it is real telnetd.
-- No write-gate flags here: Telnet enumeration (banner grab, cred spray) aligns with
-  standard service access — it is the protocol that is the risk, not a separate exploit.
+  IAC option-negotiation bytes at session start confirm it is real telnetd. The
+  dispatcher's (a)-only acceptance (nmap `open telnet` line with no IAC bytes
+  captured by `nc`) does not rule out a non-Telnet service — read `banner_<port>.txt`
+  before trusting the hit.
+- No write-gate flags here: the dispatcher never writes to the target. Any Telnet
+  credential test is an operator-initiated step — treat it as ✏️ under the engagement
+  rules, not as part of aranum enumeration.
+- The capabilities block lists `--port` and `--timeout`, but the dispatcher does not read
+  either — port comes from the target entry and timeouts are hard-coded. `--output` is
+  required even though the block does not list it.
+- Windows Telnet Server (IIS 6+ era) exposes NTLM domain/hostname/OS data via the
+  `telnet-ntlm-info` NSE script — useful AD recon even on an authenticated Telnet.
 
 ## Sources
 - HackTricks `23-pentesting-telnet`; Hackviser Telnet; Hacking Articles "Penetration

@@ -7,9 +7,12 @@ aliases: ajp13, tomcat-ajp
 
 # AJP — quick wins
 
-**When you see it:** 8009/tcp open on a Tomcat host → Ghostcat (CVE-2020-1938) is almost
-certainly exploitable if the version is ≤ Tomcat 9.0.30 / 8.5.50 / 7.0.99. Unauthenticated
-arbitrary file read from the webapp root; becomes RCE if the app allows file upload.
+**When you see it:** 8009/tcp open is only a lead. Before you treat Ghostcat (CVE-2020-1938) as
+testable you need three independent confirmations: (1) nmap fingerprints the port as `ajp13`, (2) at
+least one `ajp-*` NSE script actually returned data, (3) you've independently banner-checked the
+Tomcat version (≤ 9.0.30 / 8.5.50 / 7.0.99 is in scope; 9.0.31+/8.5.51+/7.0.100+ ship with the
+`requireSecret` attribute and reject connections without a shared secret). Unauth AJP = file read
+from the webapp root; RCE only if the target app lets you drop a `.jsp` under `appBase`.
 
 > Authorized testing only. Triage is read-only; steps marked ✏️ write to or execute on
 > the target — confirm scope first.
@@ -30,12 +33,14 @@ python3 ajpShooter.py http://H 8009 /WEB-INF/web.xml read
 ```sh
 # Read deployment descriptor — reveals app paths, servlets, auth configuration:
 python3 ajpShooter.py http://H 8009 /WEB-INF/web.xml read
-# Dump Tomcat user credentials:
-python3 ajpShooter.py http://H 8009 /WEB-INF/../conf/tomcat-users.xml read
 ```
 *Why:* the AJP connector treats the `javax.servlet.include.request_uri` attribute as a
 local file path, allowing any file under the webapp root (including `WEB-INF/`) to be
-read without authentication. `tomcat-users.xml` frequently contains manager credentials.
+read without authentication. Use `web.xml` to identify which configuration files the
+deployed app itself keeps under `/WEB-INF` — do **not** assume `/WEB-INF/../conf/tomcat-users.xml`
+reaches Tomcat's global `$CATALINA_BASE/conf`; Ghostcat is scoped to the webapp directory
+(`appBase`), and the `..` segment is normalised inside the servlet root, not against the
+filesystem.
 
 *Affected:* Tomcat 6.x, 7.x < 7.0.100, 8.x < 8.5.51, 9.x < 9.0.31.
 
@@ -66,9 +71,30 @@ python3 ajpShooter.py http://H 8009 /uploads/shell.jsp eval
 server-side JSP include of any file in the webroot. If an attacker can upload a `.jsp`
 (or rename a file to `.jsp`), the include executes it on the server.
 
+## Decision gate after the dispatcher fires
+
+Before you launch ajpShooter or the Metasploit module:
+1. **Confirm the Tomcat version independently.** `enum-ajp.sh` runs no `-sV` sweep and
+   never extracts a version banner — pull it from the HTTP connector (`curl -sI http://H:8080/`)
+   or from `enum-http.sh`'s saved output. "UNAUTH" in the dispatcher's finding only means
+   the `ajp-auth` NSE script did **not** return the exact string `Authentication: Required`;
+   that happens whenever ajp-auth parses cleanly AND when it fails to parse the connector at
+   all, so it is not proof the connector is actually open.
+2. **Check connector-secret state.** 9.0.31+/8.5.51+/7.0.100+ require a shared secret; without
+   it the AJP exchange fails and Ghostcat is not viable regardless of the port status.
+3. **Branch to the manager path.** If the dispatcher confirmed Tomcat and HTTP is also open,
+   check `/manager/html` — a WAR-upload RCE on a reachable manager app is often faster than
+   Ghostcat-then-upload-then-include.
+
 ## aranum helpers
-- `aranumtoolkit/network/enum-ajp.sh` — produced this finding; runs nmap AJP probes and
-  version detection.
+- `aranumtoolkit/network/enum-ajp.sh` — nmap `ajp-headers,ajp-methods,ajp-auth`
+  (NSE script-timeout 30 s, host-timeout 90 s). Does NOT run `-sV` or any Ghostcat
+  file-read — only broker enumeration. Hit conditions: nmap must fingerprint the port
+  as `ajp13` AND at least one `ajp-*` script must have printed `| ajp-<name>:` evidence,
+  both or no hit. Informational line "port X/tcp confirmed open — AJP13" fires even when
+  no finding is reported, so always open `$OUT/$ip/ajp_${port}.txt` after a "UNAUTH" hit —
+  the UNAUTH heuristic is triggered by the **absence** of `Authentication: Required`,
+  which is also the case when the auth script failed.
 
 ## Gotchas
 - AJP is typically bound to `0.0.0.0` by default on older Tomcat installs but may be

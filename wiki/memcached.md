@@ -7,19 +7,23 @@ aliases: memcache
 
 # Memcached — quick wins
 
-**When you see it:** 11211/tcp open and `echo "version" | nc -w1 H 11211` returns a
-`VERSION` string with no auth challenge → unauthenticated, full key/value read. Memcached
-supports SASL but almost no production deployment enables it.
+**When you see it:** 11211/tcp open and `echo "stats" | nc -w1 H 11211` returns `STAT
+version ...` with no auth challenge → **stats access is unauthenticated**. That is what
+the aranum dispatcher proves; it does not prove you can actually `get` a key's value — ACLs,
+hardened builds, and SASL layers can still reject reads even when `stats` answers. Memcached
+supports SASL but almost no production deployment enables it, so most "stats" hits do read
+through to the cache, just confirm with a bounded `get` before scoping.
 
 > Authorized testing only. Triage is read-only; steps marked ✏️ write to the target — get
 > sign-off before touching cache contents.
 
 ## Triage (read-only)
 ```sh
-echo "version"    | nc -w1 H 11211   # confirm service + version
-echo "stats"      | nc -w1 H 11211   # uptime, connections, bytes in use
-echo "stats slabs"| nc -w1 H 11211   # slab classes with active items
-echo "stats items"| nc -w1 H 11211   # item counts per slab class (look for non-zero)
+echo "stats"         | nc -w1 H 11211   # STAT version X.Y.Z + uptime/connections/bytes (this is what the dispatcher gates on)
+echo "stats slabs"   | nc -w1 H 11211   # slab classes with active items
+echo "stats items"   | nc -w1 H 11211   # item counts per slab class (look for non-zero)
+echo "stats sizes"   | nc -w1 H 11211   # histogram of value sizes — hints at what's cached
+echo "stats settings"| nc -w1 H 11211   # runtime config: UDP enabled?, max item size, SASL on?
 ```
 
 ## Quick wins
@@ -60,17 +64,33 @@ roles), overwriting the key can escalate privilege without touching the database
 knowing the key name from the dump step above.
 
 ## aranum helpers
-- `enum-memcached.sh` — the dispatcher that produced the finding (version, stats, key
-  sample).
+- `enum-memcached.sh` — dispatcher. Sends four `stats` variants (`stats`, `stats slabs`,
+  `stats items`, `stats sizes`, `stats settings`) over TCP via `nc`, then **samples up to 50
+  key names from each of the first five slab IDs** using `stats cachedump`. **No key values
+  are retrieved** — the helper only captures names into `keys_slab<id>_<port>.txt`. If "Dump
+  all keys and values" below sounds like work the helper already did, it did not: the list is
+  your starting point for the follow-up `get <KEY>` commands.
+- After an aranum run, decide next from `keys_slab<N>_<port>.txt`: prioritise key names
+  containing `session`, `token`, `auth`, `user`, `cookie`, `csrf`, or app-specific prefixes;
+  issue a bounded `get` on one or two of them; then enumerate the *remaining* slabs (6+) by
+  hand if the top-five sample was inconclusive.
 
 ## Gotchas
 - Data is volatile — keys appear and disappear between requests; run dumps quickly after
   confirming activity in `stats items`.
-- UDP port 11211 is often open even when TCP is firewalled; `nc -u` works for stats but
-  is unreliable for multi-packet responses.
-- `stats cachedump` is disabled on some hardened builds (returns `CLIENT_ERROR`); use
-  `memcdump` from libmemcached-tools as a fallback.
-- SASL auth (rare) shows up as `ERROR` on raw commands — move on if you see it.
+- The dispatcher probes **TCP only**. UDP 11211 is a separate attack surface (Memcrashed /
+  **CVE-2018-1000115** amplification) that requires its own authorized check — `nc -u` works
+  for stats but is unreliable for multi-packet responses. UDP was enabled by default up through
+  Memcached 1.5.5 and **disabled by default from 1.5.6 onward**, so the version string in
+  `stats_<port>.txt` tells you whether UDP exposure is a plausible default or a config choice.
+- `stats cachedump` is disabled on some hardened builds (returns `CLIENT_ERROR`); the
+  dispatcher's `keys_slab*.txt` files will contain the error text — use `memcdump` from
+  `libmemcached-tools` as a fallback and check `stats settings` for `maxconns_fast`,
+  `disable_cas`, or policy-related keys that explain the refusal.
+- SASL auth (rare, 1.5.6+) shows up as `ERROR` on raw commands. If `stats settings` reports
+  `auth_enabled_sasl: yes`, raw-command silence is intended and stats-only hits are legitimate.
+- The dispatcher hard-codes `timeout 5` on the outer command and `nc -w 3` on the inner read —
+  the parsed `--timeout` flag is accepted but not actually passed down.
 - Default max item size is 1 MB; values silently truncate if the stored object is larger.
 
 ## Sources

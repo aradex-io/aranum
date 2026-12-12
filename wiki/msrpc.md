@@ -34,6 +34,19 @@ impacket-rpcdump H
 management interfaces the host exposes (EFSRPC, spoolss, DFS, task scheduler) and where they
 bind, guiding both coercion and lateral movement.
 
+### Classify the interface → choose the next step
+After the dispatcher writes `rpcdump_<port>.txt`, map each interface group to the right
+follow-up before running anything else:
+- **MS-EFSR / MS-RPRN / MS-DFSNM / MS-FSRVP** → authorized coercion testing (relay chain
+  prepared, see below).
+- **MS-SAMR / MS-LSAD** → identity + domain enumeration via `rpcclient` (`enumdomusers`,
+  `querydominfo`, `lsaquery`, `lookupsids`) — null session first, then any creds you have.
+- **MS-DCOM** → credentialed lateral-movement review (`impacket-wmiexec`, `impacket-dcomexec`)
+  only with written authorization.
+- **MS-RPRN** → correlate with SMB findings (`wiki/smb.md` signing state) before assessing
+  SpoolSample / PrintNightmare (**CVE-2021-34527**, related CVE-2021-1675). Signing enforced
+  + EPA on AD CS kills most relays; invest coercion effort accordingly.
+
 ### Coercion → NTLM relay front-end ✏️
 ```sh
 # force the machine account to auth to ATT (run a relay/Responder there):
@@ -52,14 +65,33 @@ rpcclient -U '' -N H -c 'srvinfo;enumdomusers;querydominfo'
 policy over the same RPC surface — no creds needed.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-msrpc.sh` — dispatcher (impacket-rpcdump → rpcdump.py → rpcclient → nmap `msrpc-enum`, read-only).
+- `aranumtoolkit/network/enum-msrpc.sh` — dispatcher. Picks one `rpcdump` implementation
+  (`impacket-rpcdump` if present, else `rpcdump.py`) and then runs any available `rpcclient`
+  and `nmap msrpc-enum` probes **independently** — not as a four-stage fallback chain.
+  Review every per-host artifact (`rpcdump_<port>.txt`, `rpcclient_<port>.txt`,
+  `msrpc_nmap_<port>.txt`) because only two narrow success conditions ever emit a finding
+  and the probe failures are suppressed on purpose.
+- Only `nmap` actually uses the target's `--port`; `rpcdump` and `rpcclient` are called with
+  the IP alone and use their default transports (endpoint mapper and SMB respectively).
+  The output filenames still embed the parsed port, which can create misleading evidence
+  provenance — don't assume `rpcdump_593.txt` was fetched from 593/tcp; the file is from
+  135 and the suffix is label-only.
 - See also `wiki/smb.md`, `wiki/ldap.md`, `wiki/kerberos.md` for the relay/AD side.
 
 ## Gotchas
 - The mapper (135) hands out *dynamic* high ports for each interface — the actual RPC call goes there, so firewalls that only allow 135 may still block the follow-up.
 - Coercion is loud and logged (machine-account auth to an unusual host) — coordinate with the blue team / engagement owner.
 - SMB signing enforced + EPA on AD CS neutralizes most relays — check `enum-smb.sh` signing status before investing in coercion.
-- 593/tcp is RPC-over-HTTP (the same mapper) — probe it too when 135 is filtered.
+- 593/tcp is RPC-over-HTTP (the same mapper), but note the dispatcher's provenance quirk
+  above: passing `--port 593` targets `nmap` at 593 but leaves `rpcdump`/`rpcclient` on
+  their defaults. Re-run those tools with explicit transport flags (`rpcdump.py H:593[/HTTP]`,
+  `rpcclient -p 593 H`) when 135 is filtered.
+- `rpcclient` evidence fires a finding only on the single pattern `Server Type:` — a successful
+  null session whose first command fails but later commands succeed can still produce a usable
+  `rpcclient_<port>.txt` with no finding. Read the file before declaring the host closed.
+- `nmap msrpc-enum` results are saved but never summarized into a finding — the dispatcher
+  does not parse them. Grep `msrpc_nmap_<port>.txt` by hand for `MSRPC: ERROR` vs. interface
+  listings when the primary rpcdump path emitted nothing.
 
 ## Sources
 - impacket `rpcdump.py`/`petitpotam.py`; Coercer (p0dalirius); PetitPotam / PrinterBug / DFSCoerce advisories; HackTricks `135-pentesting-msrpc`.

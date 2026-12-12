@@ -8,8 +8,15 @@ aliases: couch, apache-couchdb
 # CouchDB — quick wins
 
 **When you see it:** 5984/tcp open and `curl http://H:5984/` returns a `{"couchdb":"Welcome"...}`
-banner → admin party mode (pre-1.x default) or unauthenticated read. Admin party = any
-request is treated as admin. A `401` on `/` means auth IS enforced — pivot to CVE-2017-12635.
+banner → unauthenticated read of at least the root. The dispatcher probes
+**five endpoints independently** (`/`, `/_all_dbs`, `/_users/_all_docs`,
+`/_config`, `/_membership`, `/_node/_local/_config`) and will fire a HIT on
+any one of them that returns 200 without creds — do **not** call this "admin
+party" without checking an admin-only write. A `401` on `/` tells you auth
+is enforced for *that* endpoint; the others may still be reachable or not,
+read each saved artifact independently. If you have creds, rerun with
+`ENUM_USER=<u> ENUM_PASS=<p>` — the dispatcher attaches them to every
+request.
 
 > Authorized testing only. Triage is read-only; steps marked ✏️ write to the target — get
 > sign-off before creating users or triggering query servers.
@@ -43,9 +50,13 @@ curl -s http://H:5984/_users/_all_docs?include_docs=true | python3 -m json.tool
 that can be cracked offline.
 
 ### CVE-2017-12635 — create admin user without credentials ✏️
-*Affects CouchDB < 2.1.1. Erlang and JavaScript JSON parsers handle duplicate keys
-differently; the second `roles` array (which is empty) is what Erlang sees, but the
-JavaScript layer sees the first array containing `"_admin"`.*
+*Affects CouchDB 1.x before 1.7.0 and 2.x before 2.1.1 (i.e. 1.0–1.6.x, 2.0.x,
+and 2.1.0). Erlang and JavaScript JSON parsers handle duplicate keys
+differently; the second `roles` array (which is empty) is what Erlang sees,
+but the JavaScript layer sees the first array containing `"_admin"`. The
+dispatcher's own `_cve-2017-12635_signal.txt` is a **version-only** signal
+— it does not test that `/_users` is reachable, so confirm that endpoint
+independently before escalating.*
 ```sh
 curl -s -X PUT \
   -H 'Content-Type: application/json' \
@@ -86,12 +97,35 @@ curl -s http://pwn:pwn123@H:5984/rcedb/_design/rce/_view/run
 shell command runs as the `couchdb` OS user.
 
 ## aranum helpers
-- `enum-couchdb.sh` — the dispatcher that produced the finding (banner, DB list, admin
-  party check).
+- `aranumtoolkit/network/enum-couchdb.sh` — HTTP probe only; the dispatcher
+  is **unconditionally read-only** (the advertised `--write` flag is a
+  common-arg wrapper and reaches no PUT branch here). Per-target artifacts
+  in `${ip}_${port}/`:
+  - `welcome.json`                      — `/` banner (version parsed)
+  - `_all_dbs.json`                     — written only when the GET returns 200
+  - `_users_all_docs.json`              — written only when the GET returns 200
+  - `_config.json`                      — written only when the GET returns 200
+  - `_membership.json`                  — written only when the GET returns 200
+  - `_node_local_config.json`           — written only when the GET returns 200
+  - `_cve-2017-12635_signal.txt`        — written when the parsed version
+    matches 1.0–1.6.x, 2.0.x, or 2.1.0 (**version-only** — does not check
+    `/_users` reachability)
+  If `ENUM_USER` and `ENUM_PASS` are both set the dispatcher sends them as
+  basic auth with every request — use this to turn a 401 run into an
+  authenticated enumeration without re-launching.
 
 ## Gotchas
-- A `401` on `/` blocks all endpoints — auth IS enforced. CVE-2017-12635 still works
-  against the `/_users` endpoint even when the root returns 401.
+- A `401` on `/` establishes authentication only for that endpoint; review
+  every endpoint result independently, and rerun with
+  `ENUM_USER`/`ENUM_PASS` when credentials are available. CVE-2017-12635
+  still works against the `/_users` endpoint even when the root returns 401.
+- The dispatcher's UNAUTH hit (any 200 from the five probed endpoints)
+  proves **endpoint exposure**, not full administrative privilege — no
+  admin-only write is attempted. Treat it as a lead and confirm with a
+  targeted follow-up before claiming "admin party".
+- For CouchDB 3.x, separately assess **CVE-2022-24706** via TCP 4369/epmd
+  and the default Erlang cookie; `enum-couchdb.sh` names this in `_hints.txt`
+  but does **not** probe it.
 - CouchDB 2.x moved `_config` under `/_node/<node-name>/` — the legacy `/_config/` path
   returns 404 on 2.x targets; use `_membership` to get the node name first.
 - CVE-2017-12636 requires the `local.ini` to be writable by the couchdb process; if not,

@@ -9,13 +9,19 @@ aliases: unknown, tcpwrapped
 
 **When you see it:** nmap left a port as `unknown` / `tcpwrapped` — it matched no service
 signature. This page is methodology: identify the protocol first (banner, probe responses,
-byte patterns), then pivot to the right specialist page. aranum's `enum-unknown.sh` runs a
-version-detection baseline, then a targeted NSE second pass based on what the first response
-suggests.
+byte patterns), then pivot to the right specialist page. aranum's `enum-unknown.sh` actively
+probes every target (banner / newline / HTTP / `-sV`) and its default HTTP NSE expression
+includes **`intrusive` and `vuln`** classes, so it is **not** read-only. The dispatcher also
+automatically redirects any confirmed HTTP target into `enum-http.sh` (`--write` scope
+propagates), runs a generic nuclei pass (HTTP, HTTPS, raw TCP: `network,tcp,default-logins,
+exposure`), and runs `amap` when installed. The targeted NSE second pass is driven by the
+dispatcher's own banner/HTTP probe artefacts, **not** by the baseline `-sV`, so a protocol
+that only the baseline Nmap identified does not receive its specialist NSE set.
 
-> Authorized testing only. Triage is read-only. Sending crafted protocol probes (marked ✏️)
-> can interact with the service in unexpected ways on fragile/embedded/OT targets — go gently
-> and confirm scope before hammering an unidentified port.
+> Authorized testing only. On fragile / embedded / OT targets do **not** run the dispatcher
+> unchanged — disable the HTTP redispatch (`NO_HTTP_UPGRADE=1`), the nuclei pass (`NO_NUCLEI=1`),
+> and narrow `ENUM_UNKNOWN_HTTP_NSE` before invoking it. Sending crafted protocol probes (marked
+> ✏️) can interact with the service in unexpected ways.
 
 ## Triage (read-only)
 ```sh
@@ -26,6 +32,14 @@ curl -sk https://H:PORT/  ; curl -s http://H:PORT/    # is it HTTP/HTTPS on an o
 ```
 
 ## Quick wins
+
+### After aranum runs — read the artefacts first
+Decision gate before running more probes:
+1. Open `$OUT/_findings.txt` and `$OUT/_summary.txt` — the dispatcher already summarised what
+   it identified.
+2. Check `$OUT/_http_targets.txt` and `$OUT/_http_upgrade/` — any entry means the target was
+   redispatched into `enum-http.sh`; pivot to `wiki/http.md` rather than re-probing.
+3. Only then rerun manual probes from this page, and only on targets still unresolved.
 
 ### Aggressive protocol identification
 ```sh
@@ -53,17 +67,37 @@ CN/SAN or an HTTP `Server:` header names the product instantly → pivot to `wik
 the matching specialist page.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-unknown.sh` — catch-all dispatcher: banner + HTTP/HTTPS probe
-  (via `httpx` when the ProjectDiscovery binary is on PATH, with graceful fallback to
-  curl + nmap when it is not), `nmap -sV --version-all -sC` baseline, then targeted NSE
-  follow-ups (`http-*`, `ssl-*`, SSH/FTP/SMTP/Redis/VNC/RDP scripts) when the first pass
-  suggests a protocol. Tune with `ENUM_UNKNOWN_HTTP_NSE`, `ENUM_UNKNOWN_TLS_NSE`,
+- `aranumtoolkit/network/enum-unknown.sh` — catch-all dispatcher. Five phases, all enabled
+  by default:
+  1. **Banner + HTTP/HTTPS probe** — `httpx` when the ProjectDiscovery binary is on PATH,
+     otherwise curl + nmap. Classifier reads `banner.txt` and `http_*.txt` (**not** the
+     baseline `-sV` output).
+  2. **Baseline `nmap -sV --version-all -sC`** — writes `baseline_*.nmap` but the output is
+     not fed back into the classifier; a protocol only Nmap recognises will not get its
+     targeted NSE pass.
+  3. **Targeted NSE second pass** — `http-*`, `ssl-*`, and protocol-specific scripts for
+     SSH, FTP, SMTP, Redis, VNC, RDP. The default HTTP NSE expression includes
+     `intrusive` and `vuln`; the VNC branch explicitly runs `realvnc-auth-bypass`
+     (CVE-2006-2369, RealVNC 4.1.0–4.1.1 auth bypass).
+  4. **HTTP redispatch** — any target that passed the HTTP probe is automatically sent
+     into `enum-http.sh`, carrying `--write` scope forward when set. Disable with
+     `NO_HTTP_UPGRADE=1`.
+  5. **Generic nuclei pass** — HTTP, HTTPS, and raw TCP, templates
+     `network,tcp,default-logins,exposure`. Tune with `NO_NUCLEI=1`, `NUCLEI_TIMEOUT`,
+     `NUCLEI_RATE`.
+  6. **`amap` catch-all** — runs whenever the binary is installed (not a manual step).
+  Protocol NSE overrides: `ENUM_UNKNOWN_HTTP_NSE`, `ENUM_UNKNOWN_TLS_NSE`,
+  `ENUM_UNKNOWN_SSH_NSE`, `ENUM_UNKNOWN_FTP_NSE`, `ENUM_UNKNOWN_SMTP_NSE`,
+  `ENUM_UNKNOWN_REDIS_NSE`, `ENUM_UNKNOWN_VNC_NSE`, `ENUM_UNKNOWN_RDP_NSE`. Timing:
   `ENUM_NMAP_*_TIMEOUT`.
 - Once identified, pivot to the relevant page — `wiki/http.md`, `wiki/redis.md`, `wiki/ssh.md`, etc.
+- The sync'd "External tools" block undercounts the dispatcher's real surface:
+  `httpx`, `nuclei`, and `amap` are also invoked directly when installed.
 
 ## Gotchas
 - `tcpwrapped` means the TCP handshake completed but the service closed before responding — often a firewall/tarpit or an auth-gated service; not necessarily interesting.
-- Fragile/OT/embedded devices can misbehave on unexpected input — the OT rule (never auto-probe) exists for a reason; keep probes minimal on anything that looks industrial.
+- There is **no** OT detection or suppression gate in the dispatcher — the "never auto-probe fragile/OT" rule is operator policy, not code. If you're not sure, set `NO_HTTP_UPGRADE=1 NO_NUCLEI=1` and narrow `ENUM_UNKNOWN_HTTP_NSE` before you point it at an industrial range.
+- The classifier reads only `banner.txt` and `http_*.txt`; a service that only `-sV` recognised will **not** receive its targeted NSE pass. Rerun the specialist dispatcher directly for those hosts.
 - Non-response to one probe ≠ closed — try a few protocol nudges (`\r\n`, `\x00`, `HELP`) before giving up.
 - Slow NSE scripts can stall the run — aranum bounds them with `ENUM_NMAP_SCRIPT_TIMEOUT` / `ENUM_NMAP_HOST_TIMEOUT` / `ENUM_NMAP_WALL_TIMEOUT`.
 

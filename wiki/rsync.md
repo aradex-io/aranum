@@ -7,9 +7,13 @@ aliases: rsyncd
 
 # Rsync — quick wins
 
-**When you see it:** 873/tcp open and `rsync rsync://H/` returns a module list with no
-password prompt — unauthenticated modules give you read and potentially write access to
-whatever path each module maps to on disk.
+**When you see it:** 873/tcp open and `rsync rsync://H/` returns a module list — the dispatcher
+flags this as `UNAUTH rsync unauthenticated modules`, but a published module list only proves
+the daemon is **willing to list its modules anonymously**. The modules themselves may still
+require `auth users` / `secrets file` before a transfer succeeds. Confirm anonymous read access
+by actually listing a module's contents (`rsync rsync://H/MODULE/`) before scoring the service
+as compromised. A `@ERROR: auth failed on module MODULE` on the listing step is auth, not
+access.
 
 > Authorized testing only. Triage is read-only; steps marked ✏️ write to the target — clean
 > up any pushed files after the engagement.
@@ -24,7 +28,20 @@ nc -nv H 873                                      # banner grab; send "@RSYNCD: 
 
 ## Quick wins
 
-### Enumerate and pull an unauthenticated module
+### Confirm anonymous access to a module (do this before claiming compromise)
+```sh
+rsync rsync://H/MODULE/            # list the module's top-level contents
+# success → module is anonymously readable; the dispatcher UNAUTH hit is real.
+# @ERROR: auth failed on module MODULE → the module requires creds; the hit is a
+#         fingerprint only.
+# @ERROR: chroot ... / @ERROR: access denied → path/permission issue on the server;
+#         still requires creds elsewhere.
+```
+The dispatcher only lists modules and saves each listing to `${MODULE}_listing_<port>.txt`;
+it does **not** read those files or classify the per-module ACL. Open each listing (or
+re-run by hand) before escalating.
+
+### Enumerate and pull a confirmed-anonymous module
 ```sh
 rsync -av rsync://H/MODULE ./loot/
 ```
@@ -60,14 +77,43 @@ hydra -l admin -P /usr/share/wordlists/rockyou.txt rsync://H/MODULE
 natively.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-rsync.sh` — dispatcher that produced this finding (module
-  list, per-module content probe, auth check).
+- `aranumtoolkit/network/enum-rsync.sh` — dispatcher. Two phases per target:
+  - **Module list** — `rsync --port=<port> rsync://<host>/` with `timeout 10`. Separates
+    stdout (module lines) from stderr (`@RSYNCD:`/`@ERROR:` banners) and requires a tab
+    character in the line to accept a module name (rejects MOTD text like
+    `Authorized users only` that older parsers promoted to a fake `Authorized` module).
+    Parses modules regardless of rsync exit code — some daemons close with rc=5/10/23
+    after advertising the list, and the earlier `rc=0 only` gate dropped those silently.
+  - **Per-module listing** — walks the first **10** modules at most (`[ "$listed" -ge 10 ] && break`),
+    runs `rsync --port=<port> rsync://<host>/<mod>/` with `timeout 10`, saves the output
+    to `${mod}_listing_${port}.txt`, and does **not** inspect it. There is no auth check:
+    a module whose listing contains `@ERROR: auth failed` is still counted and the host
+    still flagged `UNAUTH`.
+  - **HIGH-VALUE flag** — fires on module **name** match against
+    `^(etc|home|root|backup|var|srv|www)$`. This is a name-only heuristic; a module
+    literally called `home` that chroots to an empty directory, and one called `public`
+    that maps `/root`, are both misclassified.
+  - Timeouts (`timeout 10`) are hard-coded in both phases; the `--timeout` flag parsed by
+    the common arg parser has no effect on either probe. IPv6 addresses are bracketed
+    before being placed in the URL so `::1` isn't parsed as a remote-shell syntax.
+  - External tools the dispatcher actually calls: `rsync` and `timeout`. The capability
+    block below lists `host` — that is a sync bug in the auto-generated block, not a
+    real dependency.
 
 ## Gotchas
 - `@ERROR: access denied to MODULE from ...` — your source IP is blocked by `hosts allow`
   in `rsyncd.conf`, not necessarily an auth failure; try from a different host.
 - Module list may be empty even on a live service if `list = false` is set for all modules;
   try guessing common names (`backup`, `data`, `home`, `www`).
+- 11th+ modules are never probed — the dispatcher stops at `listed=10`. Rerun by hand
+  (or raise the cap in the script) when the module list exceeds ten; a target with 15
+  modules has five unlisted after the dispatcher finishes.
+- `UNAUTH rsync unauthenticated modules` means "the daemon listed its modules
+  anonymously", not "the modules themselves accept anonymous transfers". Always open
+  `${MODULE}_listing_${port}.txt` (or re-list by hand) before escalating — modules with
+  `auth users` set are counted the same as fully open ones.
+- HIGH-VALUE is a name-only heuristic. A path on disk named `/etc` would raise the
+  flag; a `public` module backed by `/root/` would not. Read the listing, not the name.
 - `--checksum` mode: rsync by default skips files with matching size+mtime; use `-c` if
   you suspect truncated transfers.
 - Pushing files requires the daemon to run as a user with write permission on the path; many

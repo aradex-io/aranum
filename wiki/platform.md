@@ -31,32 +31,55 @@ curl -sk https://H:8080/api/version                    # Argo CD version
 ```sh
 curl -s http://H:4646/v1/status/leader
 curl -s http://H:4646/v1/jobs
-curl -s http://H:4646/v1/nodes                         # every client node + address
+curl -s http://H:4646/v1/nodes                         # every client node + address — manual, dispatcher does not fetch
 ```
-*Why:* Nomad with ACLs disabled (default) answers these unauthenticated. The same API's
-`PUT /v1/jobs` with a `raw_exec`/`docker` task is the well-known unauth RCE — confirming the
-read surface is open confirms the exploit surface is too (out of scope to fire here).
+*Why:* Nomad with ACLs disabled (default) answers these unauthenticated. **Unauthenticated job
+inventory proves read exposure only; separately verify the ACL write policy, proxy restrictions,
+and available task drivers (`raw_exec`/`docker`/`exec`/etc.) before treating job-submission RCE
+as reachable.** The dispatcher only requests `/v1/status/leader` and `/v1/jobs`; `/v1/nodes` is a
+manual follow-up.
 
 ### Portainer — uninitialized admin ✏️
 ```sh
-curl -sk https://H:9443/api/users/admin/check          # 404 = no admin yet (seizable)
+curl -sk https://H:9443/api/users/admin/check          # 404 = no admin yet (seizable) — manual, not run by dispatcher
 # if 404: POST /api/users/admin/init to set your own admin password
 ```
 *Why:* a freshly deployed Portainer with no admin lets the first caller to `/api/users/admin/init`
-set the admin password and take the whole Docker/Swarm/K8s environment it manages.
+set the admin password and take the whole Docker/Swarm/K8s environment it manages. The dispatcher
+only hits `/api/status` for the version fingerprint — the "seizable?" question above is a manual
+follow-up on every Portainer it finds.
 
 ### Rancher / Argo CD — default creds + version
 ```sh
 curl -sk https://H:443/v3/settings/server-version
-# Argo CD initial admin password = the argocd-server pod name (if not rotated)
+# Argo CD v1.8 and earlier: initial admin password = the argocd-server pod name
+# Argo CD v1.9+: random password in the argocd-initial-admin-secret Secret (requires Kubernetes access)
 curl -sk https://H:8080/api/version
 ```
-*Why:* the version endpoints are unauthenticated and map to known control-plane CVEs; Rancher
-historically shipped `admin:admin`, and Argo CD's initial admin password is the server pod
-name — both are frequent first-blood creds that grant fleet-wide control.
+*Why:* the version endpoints are unauthenticated; check the returned version against each
+vendor's advisory affected-range list before picking a credential or exposure test. Rancher
+historically shipped `admin:admin`; **Argo CD v1.8 and earlier used the server pod name as the
+initial admin password, while v1.9+ generates a random password stored in the
+`argocd-initial-admin-secret` Secret (reachable only through Kubernetes API access to the
+cluster hosting Argo CD).** The dispatcher fingerprints the version but does not try any
+credential on these — that remains a manual, versioned decision.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-platform.sh` — dispatcher (Nomad/Portainer/Rancher/Argo CD version + inventory, read-side only; no job submission or cluster mutation).
+- `aranumtoolkit/network/enum-platform.sh` — dispatcher. **HTTPS-only on ports 443, 8443, 9443;
+  both `http://` and `https://` on every other supplied port.** For each scheme it fetches Nomad
+  `/v1/status/leader` (and `/v1/jobs` on a leader hit), Portainer `/api/status`, Rancher
+  `/v3/settings/server-version`, and Argo CD `/api/version`. The capabilities block below lists
+  `host`/`nomad` as external tools — those names appear as variables and product strings; the
+  dispatcher actually only invokes `curl`. Probe failures are swallowed and detection requires
+  specific JSON markers in the response, so an absent hit does not exclude the product; re-probe
+  by hand (curl -ks, 4443/8443/custom ports, both schemes) before concluding negative.
+
+> **Automated coverage boundary.** The dispatcher automates Nomad leader/jobs, Portainer status,
+> Rancher version, and Argo CD version only. `/v1/nodes` enumeration, Portainer's
+> `/api/users/admin/check`, every credential test, and CVE-vs-version matching are manual
+> follow-ups — the dispatcher carries no CVE list of its own, so the "maps to known control-plane
+> CVEs" claim must be grounded by consulting the relevant vendor advisories per detected
+> version.
 
 ## Gotchas
 - Nomad ACLs, when enabled, return 403 with `Permission denied` — a leaked `X-Nomad-Token` re-opens the API.

@@ -7,22 +7,27 @@ aliases: oracle-db, oracledb, tns
 
 # Oracle — quick wins
 
-**When you see it:** 1521/tcp open with an Oracle TNS banner → enumerate SIDs
-first (you cannot connect without one), then try default credentials. Most quick
-wins here are gated behind a valid SID + working creds; ODAT automates the
-full post-auth escalation chain.
+**When you see it:** a TNS Listener on 1521, 1522, or 1526 — `enum-oracle.sh`
+runs on each advertised port, not just 1521. Listener detection, TNS version,
+CVE-2012-1675 (pre-12c TNS poisoning) assessment, and the intrusive
+`oracle-brute-stealth` check against Oracle 11g R1/R2's O5LOGIN
+(CVE-2012-3137) all land without a valid SID. SIDs only gate the
+authentication chain and post-auth escalation; triage all four pre-auth
+signals before ODAT'ing every discovered SID.
 
-> Authorized testing only. Triage is read-only; steps marked ✏️ write to or
-> execute on the target — get sign-off before running.
+> Authorized testing only. Triage is read-only, but `oracle-brute-stealth`
+> is an intrusive O5LOGIN probe (not a banner grab) — scope accordingly.
+> Steps marked ✏️ write to or execute on the target.
 
 ## Triage (read-only)
 ```sh
-# TNS version + SID brute-force
-nmap -sT -p1521 --script oracle-tns-version,oracle-sid-brute H
+# TNS version + SID brute-force + 11g O5LOGIN (CVE-2012-3137) stealth probe
+nmap -sT -p 1521 \
+  --script oracle-tns-version,oracle-sid-brute,oracle-brute-stealth H
 
 # Manual SID enumeration (tnscmd10g)
 tnscmd10g version -h H -p 1521
-tnscmd10g status  -h H -p 1521   # may expose SID in listener status
+tnscmd10g status  -h H -p 1521   # manual follow-up — not part of enum-oracle.sh
 
 # ODAT all-in-one SID discovery + default creds
 odat sidguesser -s H -p 1521
@@ -31,6 +36,13 @@ odat passwordguesser -s H -p 1521 -d SID --accounts-file /usr/share/odat/account
 # Connect (requires SID)
 sqlplus U/P@H:1521/SID
 ```
+
+**After triage — branch before brute-forcing every SID:** read
+`oracle_<port>.txt` (TNS banner + nmap results), `sids_<port>.txt`
+(discovered SIDs), and the optional `tnscmd_version_<port>.txt`. On an
+11g R1 or R2 banner, pursue CVE-2012-3137 from the `oracle-brute-stealth`
+output. On any pre-12c banner, treat CVE-2012-1675 TNS poisoning and an
+EXTPROC listener as higher-priority than a per-SID credential sweep.
 
 ## Quick wins
 
@@ -140,17 +152,35 @@ module and reports which privileges allow which action — the fastest way to ma
 what a given account can actually do.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-oracle.sh` — produced this finding (TNS version,
-  `oracle-sid-brute` NSE, `tnscmd10g` version/status, SID list extraction).
+- `aranumtoolkit/network/enum-oracle.sh` — runs three NSE scripts
+  (`oracle-tns-version`, `oracle-sid-brute`, `oracle-brute-stealth`) against
+  every target port supplied (1521/1522/1526 are all in scope), parses
+  discovered SIDs into `sids_<port>.txt`, and — when `tnscmd10g` is
+  installed — captures `tnscmd10g version` output. `tnscmd10g status` is
+  suggested in `_hints.txt` as a manual follow-up; the dispatcher does not
+  run it.
 - No standalone exploit helper exists; use `odat` and `sqlplus` manually per
   the steps above.
 
 ## Gotchas
-- Without a valid SID, nothing works — SID enumeration is step zero. The nmap
-  `oracle-sid-brute` NSE wordlist is short; supplement with `odat sidguesser`
-  which uses a larger list including common names (ORCL, XE, DB, PROD, TEST).
+- SIDs only gate authentication and post-auth escalation — not the pre-auth
+  signals the dispatcher already collects. Listener detection, TNS version,
+  CVE-2012-1675 (pre-12c) assessment, `tnscmd10g version`, and the
+  CVE-2012-3137 O5LOGIN probe all land without one. If SID enumeration comes
+  back empty, do not skip reading `oracle_<port>.txt` for those four.
+- The nmap `oracle-sid-brute` NSE wordlist is short; supplement with
+  `odat sidguesser` which uses a larger list (ORCL, XE, DB, PROD, TEST).
+- **CVE-2012-3137** (Oracle 11g R1/R2 O5LOGIN session-key disclosure) is
+  what `oracle-brute-stealth` targets. Confirm the dispatcher's NSE output
+  before claiming the server is vulnerable — the script also returns noise
+  on 12c+ where the scheme no longer applies.
 - Oracle 12c+ requires the TNS listener to be registered with a password for
   remote management (CVE-2012-1675 TNS poisoning is pre-12c only).
+- **EXTPROC listener** — the dispatcher's `_hints.txt` flags it as a
+  follow-up because an exposed EXTPROC allows OS command execution via
+  external procedures without needing DBMS_SCHEDULER or Java. Check for a
+  second listener process on 1521 (`lsnrctl status`) and `tnscmd10g
+  services` once you have a SID.
 - `sys as sysdba` requires the `SYSDBA` privilege and may need to connect
   via `/ as sysdba` locally or with `-sysdba` in ODAT.
 - Java VM is not installed in Express Edition (XE) — the Java RCE path is

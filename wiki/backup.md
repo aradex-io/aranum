@@ -1,16 +1,25 @@
 ---
 service: backup
 title: Backup Infrastructure
-ports: 9392, 8400, 1556, 7778, 8543
-aliases: veeam, commvault, netbackup, avamar, rubrik
+ports: 9392, 8400, 81, 1556, 7778, 7779, 8543, 9101, 9102, 9103, 6101, 6103, 6106, 10000, 13701, 13702, 13705, 13706, 13708, 13709, 13710, 13713, 13720, 13721, 13722, 13724, 13782, 13783, 2500, 6160, 6165, 9393, 9395, 9401, 10001, 10002, 10003, 10004, 10005, 10006
+aliases: veeam, commvault, netbackup, avamar, rubrik, cohesity, powerprotect, bacula, backupexec, ndmp
 ---
 
 # Backup infrastructure — quick wins
 
-**When you see it:** a Veeam B&R REST (9392), CommVault (8400/81), Veritas NetBackup (1556),
-Avamar/PowerProtect (7778/7779), or Rubrik/Cohesity (8543) endpoint — backup servers hold
-credentials to *every* system they protect, so a single pre-auth bug here is domain-wide.
-aranum is **detection-only**; pre-auth CVE links land in `_hints.txt`.
+**When you see it:** `enum-backup.sh` covers a wider port range than this frontmatter did in
+earlier revs — Veeam B&R REST (9392) **plus** twelve supplementary Veeam ports (2500, 6160,
+6165, 9393, 9395, 9401, 10001–10006), CommVault (8400 **HTTPS**, 81 **HTTP** — these schemes
+are NOT interchangeable), Veritas NetBackup PBX (1556) and fourteen data/control ports
+(13701/13702/13705/13706/13708/13709/13710/13713/13720/13721/13722/13724/13782/13783),
+Avamar/PowerProtect legacy (7778/7779), Rubrik + Cohesity + Dell PowerProtect Data Manager
+(8543), Bacula director/fd/sd (9101/9102/9103), Veritas BackupExec Agent (6101/6103/6106), and
+NDMP (10000). Backup servers hold credentials to *every* system they protect, so a single
+pre-auth bug here is domain-wide. aranum is **detection-only**; pre-auth CVE follow-ups are
+plain prose references in `_hints.txt` — not a curated per-CVE match, and the dispatcher only
+extracts a version for Veeam (`vbrVersion`/`patchLevel`) and sometimes Bacula. CommVault,
+NetBackup, Avamar, Rubrik, Cohesity, PowerProtect, BackupExec, and NDMP get **reachability +
+product fingerprint only**; version-vs-CVE is operator follow-up.
 
 > Authorized testing only. Triage is read-only. Exploitation of these products is high-impact
 > and destructive-adjacent (they can restore/delete data) — get explicit sign-off and stay at
@@ -18,11 +27,13 @@ aranum is **detection-only**; pre-auth CVE links land in `_hints.txt`.
 
 ## Triage (read-only)
 ```sh
-curl -sk https://H:9392/api/v1/serverInfo           # Veeam B&R REST — version banner
-curl -sk https://H:81/SearchSvc/CVWebService.svc/    # CommVault web service
-nmap -sV -p 1556,13724 H                             # Veritas NetBackup PBX/vnetd
-curl -sk https://H:8543/api/v1/cluster/me            # Rubrik cluster info
+curl -sk https://H:9392/api/v1/serverInfo                    # Veeam B&R REST — version banner
+curl -s http://H:81/SearchSvc/CVWebService.svc/              # CommVault legacy web svc (HTTP)
+curl -sk https://H:8400/SearchSvc/CVWebService.svc/          # CommVault REST (HTTPS, alt port)
+nmap -sV -p 1556,13724 H                                     # Veritas NetBackup PBX/vnetd
+curl -sk https://H:8543/api/v1/cluster/me                    # Rubrik cluster info
 curl -sk https://H:8543/irisservices/api/v1/public/cluster   # Cohesity cluster info
+curl -sk https://H:8543/api/v2/about                         # Dell PowerProtect Data Manager
 ```
 
 ## Quick wins
@@ -35,13 +46,20 @@ curl -sk https://H:9392/api/v1/serverInfo | python3 -m json.tool
 (credential decrypt via the backup service), CVE-2024-40711 (unauth deserialization RCE in
 12.1.2 and below), or CVE-2025-23120. Confirm version before touching anything else.
 
-### CommVault — CVE-2025-34028 / path traversal
+### CommVault — pre-auth SSRF→RCE (CVE-2025-34028) / webshell (CVE-2025-3928)
 ```sh
-curl -sk "https://H:81/SearchSvc/CVWebService.svc/GetCVSPInfo"
+curl -s  "http://H:81/SearchSvc/CVWebService.svc/GetCVSPInfo"      # legacy, HTTP only
+curl -sk "https://H:8400/SearchSvc/CVWebService.svc/GetCVSPInfo"   # modern, HTTPS
 ```
-*Why:* the CommVault Command Center exposes unauthenticated endpoints; recent CVEs
-(CVE-2025-34028 pre-auth SSRF→RCE, CVE-2025-3928 webshell) target this surface — the banner
-tells you if the build is in range.
+*Why:* the dispatcher's own scheme selection is NOT symmetric — port 81 is tried over
+plain HTTP and port 8400 over HTTPS, and a wrong-scheme probe reads as a silent miss, not
+an error. Both CVE-2025-34028 (pre-auth SSRF→RCE — the primitive is server-side request
+forgery escalated into code execution, not a path-traversal file read) and CVE-2025-3928
+(authenticated webshell) target the same `SearchSvc/CVWebService.svc` surface; `GetCVSPInfo`
+is the no-auth banner that tells you whether the build is in range. The dispatcher only
+confirms "CVWebService reachable" and does not extract a CommVault version, so patch-state
+is operator follow-up — compare the response build string against pre-11.32.x advisories
+before escalating.
 
 ### NetBackup / Avamar service fingerprint
 ```sh
@@ -51,16 +69,57 @@ nmap -sV --script banner -p 1556,13724,7778,7779 H
 banner + port profile confirms product and version for offline CVE lookup — no live exploit
 from the read side.
 
-### Rubrik / Cohesity API version leak
+### Rubrik / Cohesity / Dell PowerProtect — three products on 8543
 ```sh
-curl -sk https://H:8543/api/v2/about
-curl -sk https://H:8543/irisservices/api/v1/public/cluster
+curl -sk https://H:8543/api/v1/cluster/me                       # Rubrik
+curl -sk https://H:8543/irisservices/api/v1/public/cluster      # Cohesity
+curl -sk https://H:8543/api/v2/about                            # Dell PowerProtect Data Manager
 ```
-*Why:* both expose an unauthenticated `about`/`cluster` endpoint with the software version and
-node topology — enough to scope the appliance and check for known auth-bypass CVEs.
+*Why:* port 8543 hosts three distinct appliances and the dispatcher issues **all three**
+GETs per target, then classifies by response content: `rubrik|brik|cdm` → Rubrik,
+`cohesity|clusterIncarnationId|clusterSoftwareVersion` → Cohesity, and `PowerProtect|PPDM|Data
+Manager` → PPDM. `/api/v2/about` is PPDM's endpoint, **not** a shared Rubrik/Cohesity version
+page — do not read a PPDM response as if it were Rubrik. All three leak enough identity to
+scope the appliance; none reveal a software version unless the body carries it.
+
+## Decision gate after the dispatcher fires
+
+Before you lean on a CommVault/NetBackup/Rubrik/Cohesity/PowerProtect hit:
+1. **Confirm the product's actual version** — the dispatcher extracts a version only for
+   Veeam (and sometimes Bacula from its ASCII hello). Everything else is reachability +
+   product fingerprint, so re-pull the vendor banner yourself before picking a CVE.
+2. **Record user-VLAN reachability as a segmentation finding regardless of patch state** —
+   backup appliances should sit on a dedicated management VLAN; a hit from a user segment
+   is itself a report-worthy finding even if the patch level is current.
+3. **Confirm explicit backup-tier scope before any validation** — many engagement
+   statements explicitly exclude backup infrastructure even when the rest of the network
+   is in scope. Stay at the version-confirm level until scope is documented.
+
+Version families worth checking against the extracted/banner-grabbed build:
+- Veeam B&R: v9–v10 vs v11+ (CVE-2023-27532 pre-auth cred leak, CVE-2024-40711 pre-auth
+  RCE in 12.1.2 and below, CVE-2024-29849 auth-bypass chain, CVE-2025-23120).
+- CommVault: pre-11.32.x (CVE-2024-29156 auth bypass, CVE-2025-34028 SSRF→RCE,
+  CVE-2025-3928 webshell, CVE-2023-7028 priv-esc on specific builds).
+- Veritas NetBackup: pre-9.x master servers for legacy bpcd/vnetd chains.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-backup.sh` — dispatcher (Veeam/CommVault/NetBackup/Avamar/Rubrik/Cohesity detection + version, read-only; CVE links in `_hints.txt`).
+- `aranumtoolkit/network/enum-backup.sh` — dispatcher. Fires a per-port probe and writes
+  per-product evidence files under `$OUT/$ip/`: `veeam_${port}.txt{,.headers,.body}` (REST
+  + extended-port fallback, scheme=https then http for extended ports),
+  `commvault_${port}.txt` (scheme=https on 8400, scheme=http on 81),
+  `netbackup_${port}.txt` (nmap `--script banner` on 1556 and the 14 data/control ports —
+  nmap is the oracle, not the dispatcher), `avamar_${port}.txt` (nc banner on 7778/7779),
+  `backup_api_${port}.txt.{rubrik,cohesity,ppdm}.{headers,body}` for 8543,
+  `bacula_${port}.txt` (clear-text "Hello aranum calling" on 9101/9102/9103, role inferred
+  from port number plus any Bacula reply),
+  `backupexec_${port}.txt` (nmap banner on 6101/6103/6106; nc fallback if nmap missing),
+  and `ndmp_${port}.bin` (a 24-byte NDMP_CONNECT_OPEN body on 10000, classified by
+  reply header `0x00000020` or vendor strings via `strings`). Version extraction is
+  **Veeam-only** (`vbrVersion` / `patchLevel`) with partial Bacula from the greeting;
+  everything else is reachability + product fingerprint. `_hints.txt` is a hand-curated
+  prose follow-up list, not a dispatcher-generated CVE-per-finding mapping, and does
+  not currently cite CVE-2025-23120, CVE-2025-34028, or CVE-2025-3928 — compare against
+  vendor advisories directly.
 
 ## Gotchas
 - These are the crown jewels — coordinate tightly; a mistimed "restore test" can overwrite production data.

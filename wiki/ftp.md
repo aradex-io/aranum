@@ -7,18 +7,31 @@ aliases: vsftpd, proftpd, pure-ftpd
 
 # FTP — quick wins
 
-**When you see it:** 21/tcp open, banner shows vsftpd/ProFTPD/pure-ftpd or similar →
-check anonymous login first; any anonymous access or vsftpd 2.3.4 banner = immediate action.
+**When you see it:** any selected endpoint returning an FTP `220` greeting — *including
+implicit FTPS on port 990*. The dispatcher honours each endpoint's actual port, not a
+hardcoded 21. Inspect the endpoint's evidence file (`ftp_<port>.txt` or `ftp.txt` in
+constrained task mode) and the `ftp-syst` nmap output before choosing anonymous enumeration,
+credential testing, or a version-specific check. Any anonymous access, or a vsftpd 2.3.4
+banner, is immediate action.
 
-> Authorized testing only. Triage is read-only; steps marked ✏️ write to or interact
-> with the target. Clean up uploaded files afterwards.
+> Authorized testing only. The dispatcher's enumeration phase is **not** read-only: it
+> runs the intrusive `ftp-vsftpd-backdoor` NSE (which triggers the backdoor and executes a
+> command) and `ftp-bounce` against every selected endpoint — authorized active testing.
+> Steps marked ✏️ below are additional writes you perform by hand; clean up uploaded files
+> afterwards.
 
-## Triage (read-only)
+## Triage
 ```sh
-nc -nv H 21                                        # banner grab — note version
-nmap -Pn -p21 --script ftp-anon,ftp-syst,ftp-bounce,ftp-vsftpd-backdoor H
-curl -s --max-time 10 ftp://H/ --user "anonymous:anonymous@example.com"
-curl -s ftp://H/ --user "anonymous:anonymous@example.com" -l  # list only
+# Plain FTP (anything but 990). The backend command is bash /dev/tcp,
+# capturing just the first line — exactly what the dispatcher does.
+nc -nv H <PORT>                                    # banner grab — note version
+nmap -Pn -p<PORT> --script ftp-anon,ftp-syst,ftp-bounce,ftp-vsftpd-backdoor H
+curl -s --max-time 10 ftp://H:<PORT>/ --user "anonymous:anonymous@example.com"
+curl -s ftp://H:<PORT>/ --user "anonymous:anonymous@example.com" -l   # list only
+
+# Port 990 — implicit FTPS. TLS is mandatory; use ftps://, not ftp://.
+openssl s_client -quiet -connect H:990 </dev/null  # banner over TLS
+curl -ksS --ssl-reqd --max-time 10 ftps://H:990/ --user "anonymous:anonymous@example.com"
 ```
 
 ## Quick wins
@@ -91,19 +104,41 @@ tcpdump -i ETH -A -nn 'tcp port 21'
 spoofing you capture USER/PASS before writing a single packet to the server.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-ftp.sh` — banner grab, anonymous probe via curl, nmap
-  `ftp-anon/ftp-syst/ftp-bounce/ftp-vsftpd-backdoor`, optional nxc cred check.
+- `aranumtoolkit/network/enum-ftp.sh` — two-phase dispatcher.
+  - **Phase 1 (discovery):** per endpoint, collects the first banner line via
+    `bash /dev/tcp` (plain) or `openssl s_client` (port 990 implicit FTPS) into
+    `ftp_<port>.txt` (or `ftp.txt` in constrained task mode). Surfaces any `220`
+    greeting as `[i] FTP greeting reached`, capped at 200 chars.
+  - **Phase 2 (enumeration):** anonymous curl probe (`ftp://` or `ftps://` per port);
+    hit fires when the response contains a `drwx…`/`-rw-…` listing, **or** a `226`
+    without a `530`. Then (unconditionally if `nmap` is installed) runs
+    `ftp-anon,ftp-syst,ftp-bounce,ftp-vsftpd-backdoor` — the last is an **intrusive
+    exploit check**, not a read-only probe. Credential check runs only when both
+    `ENUM_USER` and `ENUM_PASS` are set *and* `nxc` or `netexec` is installed; it
+    groups endpoints by their actual port (not collapsed to 21).
+  - Capped listing captures 30 lines per endpoint; longer listings are truncated. A
+    220 greeting with no directory output does **not** mean "no anonymous access" —
+    it can mean USER accepted but LIST empty or unauthorized; re-check the evidence
+    file plus `nmap-ftp-<port>.*` before concluding denial.
+  - Runtime deps the capabilities block understates: `nxc`/`netexec` for the cred
+    check, `timeout` for every probe.
 
 ## Gotchas
-- `ftp-anon` NSE returning "Anonymous FTP login allowed" does not mean write access —
-  confirm with a PUT attempt or directory listing.
+- `ftp-anon` NSE returning "Anonymous FTP login allowed" **does not** confirm write
+  access, and neither does the dispatcher — the dispatcher performs no upload test.
+  Only an authorized `PUT` of a small marker file, followed by removal, establishes
+  writability.
 - Passive mode (`PASV`) may be blocked by intervening NAT/firewall; switch to active mode
   (`ftp -A` or `--no-passive`) if data-channel connections time out.
 - vsftpd 2.3.4 backdoor only exists in the compromised tarball; packages from distro repos
-  are clean. Confirm version and origin via banner before wasting time on port 6200.
+  are clean. Confirm version and origin via banner before wasting time on port 6200. The
+  dispatcher runs `ftp-vsftpd-backdoor` automatically against every selected endpoint —
+  this is active testing on every port, not read-only triage.
 - FTP bounce is blocked by default in modern FTP daemons (ProFTPD `AllowForeignAddress off`,
   vsftpd `pasv_promiscuous=NO`). Try anyway — network gear and embedded systems often ship
   old defaults.
+- Port 990 is a separate implicit-FTPS code path in the dispatcher; the banner and listing
+  commands both switch to TLS-only invocations. Don't try `ftp://` against 990.
 
 ## Sources
 - HackTricks `pentesting-ftp`; Hackviser FTP; Rapid7 `exploit/unix/ftp/vsftpd_234_backdoor`;

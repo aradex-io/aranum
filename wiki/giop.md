@@ -7,16 +7,25 @@ aliases: iiop, corba, corba-iiop, nsiiops
 
 # CORBA / GIOP — quick wins
 
-**When you see it:** a port replying to a CDR-aligned GIOP 1.0 `Request` with any valid
-GIOP frame (`Reply` / `LocateReply` / `MessageError` / `UserException`). That handshake
-confirms an ORB — TAO, omniORB, JacORB, and the legacy Sun ORB all have known pre-auth
-surface, including the anonymous naming service. The former zero-body-length magic probe
-is silently dropped by modern ORBs (Payara, newer TAO, recent OmniORB); since v0.36.3
-the dispatcher (`aranumtoolkit/network/enum-giop.sh`) uses the decodable
+**When you see it:** a port whose first four reply bytes are the ASCII magic `GIOP`
+(`47494f50`). The dispatcher (`aranumtoolkit/network/enum-giop.sh`) accepts *any*
+message type past that magic — Request (0x00), Reply (0x01), LocateReply (0x04),
+MessageError (0x06), Fragment (0x07), and so on. There is no distinct `UserException`
+frame type in GIOP; a user exception travels inside a Reply body. TAO, omniORB, JacORB,
+and the legacy Sun ORB all have known pre-auth surface, including the anonymous naming
+service. The former zero-body-length magic probe is silently dropped by modern ORBs
+(Payara, newer TAO, recent OmniORB); since v0.36.3 the dispatcher uses the decodable
 `_non_existent` probe (via `_giop_probe.py`) which every compliant ORB has to answer.
+For ports **684** (corba-iiop-ssl) and **2810** (corbaloc TLS), the dispatcher wraps
+the probe in TLS automatically — the manual probe command in this page's Triage block
+must pass `--tls` on those ports.
 
 > Authorized testing only. Triage is the `_non_existent` probe only — no further method
 > invocation, no object-reference enumeration without engagement sign-off.
+>
+> First evidence to inspect: `OUT/<ip>/giop_<port>.txt` (printable-strings dump of the
+> reply) and the hit line. The GIOP header version is the protocol version, **not** the
+> ORB product release — do not treat `GIOP v0100` as a vendor version number.
 
 ## Triage (read-only)
 ```sh
@@ -25,17 +34,35 @@ the dispatcher (`aranumtoolkit/network/enum-giop.sh`) uses the decodable
 # --out and emits a one-line verdict on stderr:
 #   ok giop reply bytes=N   /  no-reply  /  not-giop  /  tcp-error
 python3 -I aranumtoolkit/network/_giop_probe.py H 2809 \
-    --timeout 3 --out giop-reply.bin
-xxd giop-reply.bin | head                         # first 4 bytes == 47494f50 (ASCII "GIOP")
+    --timeout 3 --out giop_2809.bin
+# For TLS-wrapped ports (684, 2810) you MUST pass --tls, matching what the dispatcher
+# does automatically:
+python3 -I aranumtoolkit/network/_giop_probe.py H 684 --tls \
+    --timeout 3 --out giop_684.bin
+xxd giop_2809.bin | head                          # first 4 bytes == 47494f50 (ASCII "GIOP")
                                                   # byte 6 = GIOP minor; byte 7 = msgtype
                                                   #   0 Request / 1 Reply / 4 MessageError / …
 
 # Legacy fallback (only when python3 is unavailable; modern ORBs may drop it silently):
 printf 'GIOP\x01\x00\x00\x00\x00\x00\x00\x00' | nc -w 3 H 2809 | xxd -p | head
 
-# Nmap coverage for the common ORB ports
-nmap -sV --script "iiop-info,giop-info" -p 2809,2810,1049,1050,3528,3529,10500 H
+# Nmap coverage for the common ORB ports (matches the dispatcher's covered set):
+nmap -sV --script "iiop-info,giop-info" \
+    -p 535,683,684,1049,1050,2809,2810,3528,3529,10500,11111 H
+# 11211 is also probed when nmap already labelled the service CORBA/IIOP; otherwise
+# it belongs to memcached and SERVICE_MAP sends it to that dispatcher instead.
 ```
+
+The dispatcher writes three artifacts per endpoint:
+
+- `OUT/<ip>/giop_<port>.bin` — raw reply bytes (first 256 B).
+- `OUT/<ip>/giop_<port>.txt` — printable strings from the reply body (from `strings -n 6`).
+- `OUT/<ip>/giop_<port>.probelog` — one-line verdict from `_giop_probe.py`
+  (`ok` / `no-reply` / `not-giop` / `tcp-error`).
+
+Inspect `giop_<port>.txt` and the hit line for a concrete product release string before
+mapping to any CVE; an "unidentified ORB" hit is a protocol confirmation, not a product
+identification.
 
 ## Quick wins
 
@@ -49,23 +76,48 @@ jacorb-nameclt -ORBInitRef NameService=corbaloc:iiop:1.2@H:2809/NameService list
 ```
 *Why:* a stock-config naming service answers anonymously and discloses every registered
 object, module, and interface — this is the "directory listing" of the ORB and feeds the
-next step (IDL recovery / method enumeration). Stop here unless the engagement authorizes
-method calls.
+next step (IDL recovery / method enumeration). The dispatcher does not probe or enumerate
+the naming service itself — these commands run only if a naming service is reachable.
+Stop here unless the engagement authorizes method calls.
 
-### TAO / omniORB version → known CVEs
-The dispatcher parses the ORB product and GIOP version. TAO ≤ 2.5a is vulnerable to
-CVE-2019-18213 (pre-auth deserialization). omniORB ≤ 4.1.6 drops IORs with
-`corbaloc:iiop:` scheme accepting arbitrary endpoints — a gadget chain for SSRF-via-ORB.
+### Dispatcher-aligned ORB → CVE map
 
-### JacORB JNDI deserialization (CVE-2016-5002 family)
-If version banner shows JacORB 3.6.x or earlier and an IIOP listener is reachable,
-JNDI payload injection via a crafted IOR can cause arbitrary class load. Do NOT send
-the payload during triage — record the version and escalate.
+The dispatcher searches the reply body for a product release string (TAO, omniORB,
+JacORB, or Sun ORB / JavaORB) via `strings -n 6` and four fixed signatures. If no
+signature matches, the hit reads *"CORBA ORB (unidentified)"* — do **not** map a CVE
+from GIOP version alone.
+
+Once a release *is* identified, cross-check against the dispatcher's follow-up list in
+`_hints.txt`:
+
+- **TAO ≤ 3.1.2** → CVE-2020-11888 (buffer overflow in IOR parsing).
+- **omniORB ≤ 4.2.4** → CVE-2014-1909 (TLS downgrade on corbaloc).
+- **JacORB ≤ 3.9** → auth-bypass family across the 3.x line.
+- **JBoss CORBA on 3528 / 3529** → multi-vendor serialization RCEs in the broader
+  JBoss family; correlate with `enum-jmx.sh` and the `standalones/jmx` tooling.
+
+### JacORB JNDI deserialization — escalation only
+If a JacORB release lands in the JacORB-3.x auth-bypass window and an IIOP listener is
+reachable, JNDI payload injection via a crafted IOR is a documented post-triage path.
+Do NOT send the payload during triage — record the version and escalate.
 
 ## Avoid (don't do during triage)
 - No `_narrow` / `bind` against discovered references — that's a method call, not a probe.
 - No IOR submission with a remote `corbaloc` — ORBs will fetch the IOR and parse it.
-- No IIOP-over-SSL session negotiation unless the engagement covers it.
+- The dispatcher automatically performs its minimal TLS-wrapped probe on 684 and 2810;
+  do **not** perform additional SSL/IIOP session negotiation unless the engagement covers it.
+
+## Gotchas
+- The capabilities block's external-tools list omits runtime dependencies the dispatcher
+  needs: `xxd` (hex peek of the reply magic + msgtype / version extraction), `strings`
+  (product-signature search), and `timeout` (all legacy fallback probes). `python3` is
+  listed but is the preferred, not fallback, path.
+- Port 11211 doubles as memcached. `enum-giop.sh` only probes it when nmap already
+  labelled the service CORBA/IIOP; otherwise SERVICE_MAP routes it to the memcached
+  dispatcher. If you see no GIOP output on 11211, check the memcached evidence file.
+- Product identification is signature-matching against four printable-string patterns
+  — any ORB that strips exception detail from the reply will show as "unidentified"
+  even when the vendor is known from banner-adjacent evidence.
 
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-giop.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->

@@ -24,12 +24,15 @@ tftp H -c get running-config -                # DATA reply = file exists (no aut
 
 ### Blind config grab
 ```sh
-for f in running-config startup-config config.text network-confg pxelinux.cfg/default; do
+for f in running-config startup-config config.text network-confg cisco.cfg system.cfg pxelinux.cfg/default bootstrap.cfg; do
   tftp H -c get "$f" "loot_${f//\//_}" && echo "GOT $f"
 done
 ```
 *Why:* TFTP has no directory listing, so you guess canonical names. Network-gear configs are the
 jackpot — they hold SNMP RW communities, enable secrets (often reversible type-7), and tunnel PSKs.
+This list mirrors what the aranum dispatcher probes (`running-config`, `startup-config`, `config.text`,
+`network-confg`, `cisco.cfg`, `pxelinux.cfg/default`, `bootstrap.cfg`, `system.cfg`); extend with
+device-specific names (`<hostname>-confg`, `<hostname>.cfg`) before giving up.
 
 ### PXE / boot artifacts
 ```sh
@@ -39,13 +42,37 @@ tftp H -c get bootstrap.cfg
 *Why:* PXE configs point at kernel/initrd/preseed images and sometimes embed install-time creds or
 kickstart URLs — a foothold into the provisioning chain.
 
+### After aranum runs — read the artefacts, then fetch
+Decision gate before guessing more filenames:
+1. Check `$OUT/<ip>/tftp_readable.txt` — the dispatcher records **names only**, not file contents,
+   so you still need `tftp <ip> -c get <name>` to pull each one.
+2. If that file is absent, open `$OUT/<ip>/tftp_nmap_<port>.txt` — `nmap --script tftp-enum` only
+   runs when the Python probe records neither DATA nor ERROR, so its presence tells you the
+   service never answered Python at all (vs a sleepy ERROR responder).
+3. Only then expand to device-specific guesses.
+
 ## aranum helpers
-- `aranumtoolkit/network/enum-tftp.sh` — dispatcher (blind RRQ for a canonical config/PXE filename list — `running-config`, `startup-config`, `network-confg`, `pxelinux.cfg/default`, etc.; DATA vs ERROR distinguishes readable files; nmap `tftp-enum` fallback).
+- `aranumtoolkit/network/enum-tftp.sh` — dispatcher. Python RRQ for `running-config`,
+  `startup-config`, `config.text`, `network-confg`, `cisco.cfg`, `pxelinux.cfg/default`,
+  `bootstrap.cfg`, `system.cfg` with a fixed 3-second receive timeout. DATA (`0x0003`) writes the
+  filename to `tftp_readable.txt` and raises a CRITICAL. ANY response (DATA or ERROR) writes
+  `tftp_${port}.txt` so the Nmap fallback is suppressed — `nmap --script tftp-enum` runs only when
+  Python saw nothing at all, and its output lands in `tftp_nmap_${port}.txt` without being parsed
+  back into findings. The wiki's "External tools used" block lists `tftp`, but the dispatcher
+  never invokes it; `tftp` is for the operator's follow-up fetch.
 
 ## Gotchas
-- Read-only guessing game: no listing, so coverage depends on the filename list. Add device-specific names (`<hostname>-confg`, `<hostname>.cfg`).
-- UDP + no auth means an ERROR reply (`0x0005`) still proves the server is alive — just that *that* file isn't present.
-- Firewalls often let the RRQ out but block the server's ephemeral-port DATA reply back — a get can hang; confirm return path.
+- Read-only guessing game: no listing, so coverage depends on the filename list. Add device-specific
+  names (`<hostname>-confg`, `<hostname>.cfg`).
+- An ERROR reply (`0x0005`) proves a TFTP responder answered, but the dispatcher checks only the
+  opcode — not the TFTP error code — so it does **not** prove the file is absent. The response could
+  be "access denied", "unknown transfer ID", or another condition; verify with your own `tftp <ip>
+  -c get <name>` before writing the host off.
+- Firewalls often let the RRQ out but block the server's ephemeral-port DATA reply back — a get can
+  hang; confirm return path.
+- `tftp_readable.txt` is a name list only — fetching the files is a follow-up step, and the Nmap
+  fallback's output in `tftp_nmap_<port>.txt` is not parsed into `tftp_readable.txt` or promoted as
+  a finding, so skim it by hand when it exists.
 
 ## Sources
 - HackTricks `69-udp-pentesting-tftp`; nmap `tftp-enum` docs; Cisco type-7 secret notes; aranum `enum-tftp.sh` header.

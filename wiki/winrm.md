@@ -14,6 +14,24 @@ and an interactive PowerShell session is one command away.
 > Authorized testing only. This is a thin attack surface — without credentials or a hash,
 > WinRM yields nothing. Steps marked ✏️ execute commands on the target.
 
+> **Dispatcher does not prove success.** `enum-winrm.sh` runs `nxc winrm` with `|| true`
+> and writes an unconditional "dispatcher done" line at the end, so completion is **not**
+> evidence that any host authenticated. Likewise, the `Hint: evil-winrm -i <ip>…` line in
+> `_hints.txt` is appended for **every** target the moment `evil-winrm` is on PATH and
+> `ENUM_USER` is set — it is not filtered by `nxc`'s results. Treat `_hints.txt` as a
+> reminder, not a success signal; drive follow-up strictly from `$OUT/nxc_winrm.txt`.
+
+### After aranum runs — read the artefacts first
+Decision gate before launching evil-winrm:
+1. Open `$OUT/nxc_winrm.txt`. Pick only hosts marked `[+]` with a `(Pwn3d!)` or valid
+   auth line — that is the dispatcher's one source of truth for "authenticated".
+2. If `$OUT/nxc_winrm_whoami.txt` exists (dispatcher wrote it only when `ENUM_USER` was
+   set), read the `whoami /priv` and `whoami /groups` output to decide whether you need
+   local escalation first or can drop straight into a shell.
+3. Match your auth material to the right command below — password → `-p`, hash → `-H`.
+   The dispatcher's generic `_hints.txt` line is `-p`-only and will not work for the
+   hash-only path.
+
 ## Triage (read-only)
 ```sh
 nxc winrm H -u '' -p ''           # check if port responds; no anon auth
@@ -56,7 +74,14 @@ nxc winrm H -u U -H NTLMHASH
 captured from SAM dump, secretsdump, or Mimikatz. Only the NT portion of the full hash is
 needed.
 
-### HTTPS / certificate-based (5986) ✏️
+> **Note:** the dispatcher's `_hints.txt` line is built as
+> `evil-winrm -i <ip> -u $ENUM_USER -p $ENUM_PASS` — it is **not** the right command for
+> the hash-only path. Rebuild the line with `-H NTLMHASH` yourself, and if `ENUM_PASS` is
+> set during a hash-based run, be aware the dispatcher wrote a cleartext placeholder into
+> the evidence directory (`$OUT/_hints.txt`); scrub or ignore that file before handing
+> the artefact tree to anyone else.
+
+### HTTPS / certificate-based (5986) — manual, dispatcher does NOT cover ✏️
 ```sh
 evil-winrm -i H -u U -p P -S              # ignore self-signed cert
 evil-winrm -i H -u U -c cert.pem -k key.pem -S   # client cert auth
@@ -64,9 +89,26 @@ evil-winrm -i H -u U -c cert.pem -k key.pem -S   # client cert auth
 *Why:* 5986 uses TLS — useful when the HTTP endpoint is firewalled. Client certificate
 auth is rare but sometimes configured on hardened management hosts.
 
+> **Dispatcher gap.** `enum-winrm.sh` reduces its input to bare IPs
+> (`IPS=$(ips_only "$TARGETS")`) and invokes `nxc winrm` with no port and no `--ssl`,
+> so it tests whatever default WinRM port NetExec picks (5985). There is **no**
+> override to target 5986 from the dispatcher itself. If HTTPS WinRM is the only path
+> on your target, run `nxc winrm H --ssl` (or `-p 5986 --ssl`) manually and feed
+> any successful hits straight into the evil-winrm commands above.
+
 ## aranum helpers
-- `aranumtoolkit/network/enum-winrm.sh` — runs nxc winrm cred check and privilege
-  snapshot; emits evil-winrm hint to `_hints.txt` for hosts that pass.
+- `aranumtoolkit/network/enum-winrm.sh` — dispatcher. Uses nxc/NetExec's
+  file-of-targets interface (requires **nxc 1.5.1+** — earlier builds accept `-` for
+  stdin, which nxc 1.5.1+ reads as "no target"; the dispatcher stages the IP list to a
+  temp file instead). Writes:
+  - `$OUT/nxc_winrm.txt` — the credential-validation pass output (always written).
+  - `$OUT/nxc_winrm_whoami.txt` — `whoami /priv && whoami /groups && hostname`
+    output. **Only written when `ENUM_USER` is set.** Absent means the dispatcher
+    didn't try, not that the host refused.
+  - `$OUT/_hints.txt` — a single generic `evil-winrm -i <ip> -u $ENUM_USER
+    -p $ENUM_PASS` line, appended whenever `evil-winrm` is on PATH and `ENUM_USER` is
+    set. **Not filtered by nxc's results** and **always `-p`-based** — see the caveat
+    under the hash-only workflow.
 - `aranumtoolkit/network/bulk-enum-windows.py` — mass WinRM check across a target list,
   correlating results from SMB/Kerberos/RDP dispatchers into a single findings file.
 - `standalones/creds/hash-format.py` — format captured hashes for PTH input.

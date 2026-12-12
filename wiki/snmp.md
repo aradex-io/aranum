@@ -12,8 +12,11 @@ aliases: snmp-trap
 network interfaces, routes, ARP, and sometimes plaintext credentials, all unauthenticated
 beyond a guessable string.
 
-> Authorized testing only. Reads are passive; a write-community change (✏️) alters device
-> config — get explicit sign-off and revert.
+> Authorized testing only. Reads are **non-mutating but active and noisy** — the dispatcher
+> brute-forces community strings against every host, then walks MIBs on each accepted
+> string, then runs `snmp-info` / `snmp-sysdescr` / `snmp-interfaces` NSE against UDP/161
+> on every target. Expect one authentication-failure syslog per tried community per host.
+> A write-community change (✏️) alters device config — get explicit sign-off and revert.
 
 ## Triage (read-only)
 ```sh
@@ -21,6 +24,26 @@ snmp-check -c public H                 # one-shot human-readable dump (best firs
 onesixtyone -c /usr/share/seclists/Discovery/SNMP/snmp.txt H   # brute the community string
 snmpwalk -v2c -c public H 1.3.6.1.2.1.1 # sysDescr/sysName — confirm + OS fingerprint
 ```
+
+## Decision gate after dispatcher evidence
+
+Before running any manual walk, open what the dispatcher saved:
+- **`$OUT/onesixtyone.txt`** — accepted-community lines in the form
+  `<ip> [<community>] <sysDescr>`. The community in brackets, not `public` by default,
+  is what you reuse for further walks. Every accepted-community line is also emitted as
+  an INFO hit ("default/common string, info-disclosure") — count them, don't just scan.
+- **`$OUT/<ip>/walk_<community>.txt`** — full v2c walk on that community.
+- **`$OUT/<ip>/users_<community>.txt`** + **`procs_<community>.txt`** +
+  **`shares_<community>.txt`** — targeted pulls for Windows local users
+  (`1.3.6.1.4.1.77.1.2.25`), host-resources running processes
+  (`1.3.6.1.2.1.25.4.2.1.2`), and Windows shares (`1.3.6.1.4.1.77.1.2.27`).
+- **`$OUT/nmap-snmp.{nmap,gnmap,xml}`** — `snmp-info`, `snmp-sysdescr`, and
+  `snmp-interfaces` on UDP/161. The dispatcher does NOT run `snmp-brute`; community brute
+  force is `onesixtyone`'s job above.
+
+Then branch: Windows device → users/processes/shares walks already pulled;
+network-gear sysDescr → Cisco config-exfil path below; no v1/v2c response at all →
+manual SNMPv3 enumeration.
 
 ## Quick wins
 
@@ -66,13 +89,42 @@ snmpwalk -v3 -l noAuthNoPriv -u OPERATOR H 1.3.6.1.2.1.1  # valid user = differe
 *Why:* even v3 leaks valid usernames via differing error responses → targeted password attack.
 
 ## aranum helpers
-- `enum-snmp.sh` — produced this finding (community check + key MIB pulls).
+- `aranumtoolkit/network/enum-snmp.sh` — dispatcher. Per campaign, four stages:
+  1. **Community list** — writes 16 built-in defaults (`public`, `private`, `community`,
+     `manager`, `admin`, `cisco`, `router`, `default`, `read`, `write`, `snmp`, `secret`,
+     `network`, `guest`, `ilmi`, `root`) to `_communities.txt`, then appends
+     `/usr/share/seclists/Discovery/SNMP/common-snmp-community-strings.txt` if present
+     and sorts-unique the result.
+  2. **onesixtyone sweep** — brute-forces every IP in the campaign with that list
+     (`-w 100`), parses each `^<ip> [<community>] <sysDescr>` line, and emits one
+     "SNMP accepted community" INFO hit per accepted response.
+  3. **Targeted walks** — for every accepted (ip, community), runs four snmpwalks with
+     v2c: full walk (`walk_<community>.txt`), Windows local users
+     (`1.3.6.1.4.1.77.1.2.25` → `users_<community>.txt`), running processes
+     (`1.3.6.1.2.1.25.4.2.1.2` → `procs_<community>.txt`), and Windows shares
+     (`1.3.6.1.4.1.77.1.2.27` → `shares_<community>.txt`). All v2c, `-t 2 -r 1` timeouts.
+  4. **nmap NSE** — one fixed pass per campaign on UDP/161 against every host:
+     `snmp-info,snmp-sysdescr,snmp-interfaces`. It does **not** run `snmp-brute`,
+     `snmp-processes`, `snmp-win32-shares`, or any `snmp-vuln-*` scripts.
+  - UDP **161 only** — the dispatcher never probes 162/UDP (traps) despite the frontmatter
+    advertising it. Trap enumeration / listening is the operator's job (`snmp-check` or
+    a trap receiver).
+  - `--write` is parsed by the common arg parser but has **no effect** on the dispatcher;
+    nothing in this script calls `snmpset`. The write example in quick wins above runs
+    `snmpset` manually.
+  - External tools the dispatcher actually calls: `onesixtyone`, `snmpwalk`, `nmap`
+    (plus `host` via `ips_only`). The capability block below is accurate for this
+    dispatcher.
 
 ## Gotchas
 - UDP — no handshake; "open|filtered" is common. Confirm with an actual `snmpwalk`, not just the port state.
 - Wrong community / v3-only → timeouts; try `public`, `private`, `community`, vendor defaults, then `onesixtyone` a wordlist.
 - Read-only community blocks `snmpset`; the read MIBs are still the high-value loot.
 - Rate-limit walks on flaky/IoT gear — a full `.1` walk can be slow or wedge cheap devices.
+- `--write` on the aranum CLI is a no-op for this dispatcher — it never writes. Use a
+  manual `snmpset` under explicit sign-off; do not assume the flag performed the write.
+- 162/UDP traps are **not probed** — if a trap listener is in scope you need a separate
+  tool (e.g. `snmptrap`, `snmptrapd`, or a dedicated receiver).
 
 ## Sources
 - HackTricks `161-162-pentesting-snmp` + "SNMP RCE"; Hackviser SNMP; common MIB OID cheat sheets.

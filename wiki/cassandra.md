@@ -7,19 +7,40 @@ aliases: cql, cassandra-native
 
 # Cassandra — quick wins
 
-**When you see it:** 9042/tcp open (CQL native) or 9160/tcp (Thrift, deprecated) and
-`cqlsh H` connects without a password → unauthenticated, full read across all keyspaces.
-Default install ships with `authenticator: AllowAllAuthenticator` — no creds needed.
+**When you see it:** 9042/tcp open (CQL native, Cassandra 2.1+) or 9160/tcp (Thrift,
+deprecated, disabled by default in 4.x). `enum-cassandra.sh` says "Cassandra UNAUTH CQL"
+**only** when an anonymous `SELECT cluster_name, release_version FROM system.local;` succeeds
+via `cqlsh` on the discovered port — that is a read on *one* system table, not an authorization
+check against application keyspaces. Default install may ship with
+`authenticator: AllowAllAuthenticator` (no creds), or `PasswordAuthenticator` with
+`cassandra:cassandra` as the shipped default. Cassandra 4+ now defaults to
+`PasswordAuthenticator` in many distributions — version-check before assuming no-auth.
 
 > Authorized testing only. Triage is read-only; steps marked ✏️ write to the target — get
 > sign-off before modifying data or schema.
 
 ## Triage (read-only)
 ```sh
-nmap -sV --script cassandra-info -p 9042,9160 H    # version, cluster name, data center
-cqlsh H                                             # no-auth connect (AllowAllAuthenticator)
-cqlsh H -u cassandra -p cassandra                  # default creds (PasswordAuthenticator)
+# Nmap's cassandra-info / cassandra-brute are scoped to Thrift (9160) only — they are
+# no-ops against native-transport 9042 because nmap sees `tcpwrapped`.
+nmap -sV --script cassandra-info,cassandra-brute -p 9160 H   # Thrift fingerprint + brute
+# For native CQL on 9042 (and any other native-transport port), the dispatcher's own
+# CQL OPTIONS wire probe is the authoritative fingerprint; re-run it with cqlsh:
+cqlsh H 9042                                        # no-auth connect (AllowAllAuthenticator)
+cqlsh H 9042 -u cassandra -p cassandra              # default creds (PasswordAuthenticator)
 ```
+
+## Decision gate after the dispatcher fires
+
+Start from the port the dispatcher reported, not from `9042` by default:
+1. Try `cqlsh H PORT` anonymously — the same probe the dispatcher used. If the `|`-delimited
+   `system.local` row prints, UNAUTH CQL is confirmed for **system tables only**; application
+   keyspace reads still need an authz check.
+2. If authentication is required, retry `cqlsh H PORT -u cassandra -p cassandra` and inspect
+   `$OUT/<ip>/cassandra_<port>.txt` for any `cassandra-brute` result the dispatcher's nmap
+   pass already produced on 9160.
+3. On 9160, treat the port as Thrift — use `cassandra-py` or another Thrift client, **not**
+   `cqlsh` (which speaks only CQL binary).
 
 ## Quick wins
 
@@ -72,8 +93,19 @@ SELECT * FROM <TABLE> WHERE <COLUMN>='admin' ALLOW FILTERING LIMIT 10;
 — slow on large tables but fine for targeted searches on a pentest.
 
 ## aranum helpers
-- `enum-cassandra.sh` — the dispatcher that produced the finding (version, auth mode,
-  keyspace list).
+- `enum-cassandra.sh` — nmap `cassandra-info,cassandra-brute` (Thrift/9160 only — a no-op
+  on 9042 where nmap sees `tcpwrapped`), followed by an in-dispatcher CQL binary-protocol
+  OPTIONS probe (opcode 0x05 → 0x06 SUPPORTED frame) that tries protocol versions 5, 4, 3
+  in order (v5 ↔ Cassandra 4.0+, v4 ↔ 2.2+, v3 ↔ 2.1+) and extracts `CQL_VERSION` from the
+  reply, then — if `cqlsh` is installed — an anonymous `SELECT … FROM system.local`
+  probe on the reported port. The dispatcher does **not** enumerate keyspaces or tables;
+  `DESCRIBE KEYSPACES` is only suggested prose inside `_hints.txt`. It does **not** parse
+  the authenticator in use — "UNAUTH CQL" is purely "the anonymous `system.local` query
+  returned data", which does not establish authorization against any application keyspace.
+  Nmap is mandatory (early-exit if absent); Python and `cqlsh` are optional (each path
+  silently no-ops if missing). The capabilities block below lists only `nmap` and
+  `python3` under "External tools used"; `cqlsh` is used when present but is not in that
+  list because it is optional.
 
 ## Gotchas
 - `PasswordAuthenticator` + default `cassandra:cassandra` is the other common state —

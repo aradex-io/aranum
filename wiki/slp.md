@@ -7,11 +7,13 @@ aliases: slp, svrloc
 
 # SLP — quick wins
 
-**When you see it:** UDP/TCP 427 answering an SLP query → Service Location Protocol, common on
-VMware ESXi, printers, and SAN/NAS appliances. Two angles: it **enumerates registered
-services** (a map of the appliance's exposed protocols), and CVE-2023-29552 makes an
-internet-reachable SLP responder a **massive reflection/amplification DDoS source (up to
-2200x)**. This is an **opt-in / aggressive** surface in aranum (`--slp`).
+**When you see it:** UDP 427 answering an SLP query → Service Location Protocol, common on
+VMware ESXi, printers, and SAN/NAS appliances. The aranum dispatcher is UDP-only (a stdlib
+`SOCK_DGRAM` SrvRqst plus `nmap -sU`); SLP's registered TCP listener is not probed. Two
+angles: it **enumerates registered services** (a map of the appliance's exposed protocols),
+and CVE-2023-29552 makes an internet-reachable SLP responder a **massive
+reflection/amplification DDoS source (up to 2200x)**. This is an **opt-in / aggressive**
+surface in aranum — the dispatcher refuses to run unless `ENUM_RUN_SLP=1` is set.
 
 > Authorized testing only. Do **not** probe internet-facing or arbitrary SLP hosts — a crafted
 > query can make the target reflect amplified traffic at a victim, turning you into a DDoS
@@ -21,8 +23,11 @@ internet-reachable SLP responder a **massive reflection/amplification DDoS sourc
 ```sh
 nmap -sU -p 427 --script slp-discovery H            # enumerate registered services
 nmap -sU -p 427 --script slp-info H                  # attributes per service
-# aranum's gated dispatcher wraps these:
-bash aranumtoolkit/network/enum-slp.sh --slp --targets t.txt --output /tmp/slp
+# aranum's gated dispatcher wraps these. The dispatcher refuses to run
+# unless ENUM_RUN_SLP=1 is in the environment, and each row of t.txt
+# must carry an explicit port (IP:427 or [IPv6]:427) — the dispatcher
+# does not default a bare address to 427.
+ENUM_RUN_SLP=1 bash aranumtoolkit/network/enum-slp.sh --targets t.txt --output /tmp/slp
 ```
 
 ## Quick wins
@@ -42,20 +47,37 @@ nmap -sU -p 427 --script slp-info H
 *Why:* `slp-info` pulls the attributes for each advertised service — versions, management URLs,
 and identifiers that pivot to appliance-specific CVEs (ESXi, printer firmware, storage controllers).
 
+### Operator decision after a hit
+```sh
+# Dispatcher output lands at:
+cat /tmp/slp/<ip>/slp_nmap_<port>.txt
+```
+*Why:* map each advertised service URL in that file to its endpoint (ESXi UI on 443, printer
+IPP on 631, storage SMI-S on 5988/5989, etc.) and pivot to the matching service-specific
+triage. The dispatcher pre-labels any host advertising **five or more service types** as
+`HIGH-VALUE` — those are the ones most likely to reveal a credential-harvesting target or a
+dense internal-service map.
+
 ### CVE-2023-29552 amplification-surface flag
 ```sh
 # aranum enum-slp reports whether the host is an amplification candidate.
 ```
 *Why:* CVE-2023-29552 lets an attacker register services then send a spoofed-source query,
 making the SLP host blast a huge response at the victim (2200x amplification). aranum only
-**flags** the surface — it never sends spoofed/amplifying traffic.
+**flags** the surface via a rough response-size proxy — it emits the indicator when the
+nmap NSE output contains **≥20 pipe-prefixed lines** of service data, treating that as a
+large-reply signal. It does not measure an amplification factor, register services, or send
+spoofed traffic — treat the label as "worth testing against a patched host", not confirmation.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-slp.sh` — **opt-in** dispatcher (`--slp`/`--aggressive`); nmap
-  `slp-discovery`/`slp-info` + CVE-2023-29552 amplification-surface flag. When nmap is
-  unavailable or we are non-root, the dispatcher runs a `python3` stdlib SLPv2
-  Service-Request probe (RFC 2608 §8.1) that reaches the socket without privileged raw
-  packets.
+- `aranumtoolkit/network/enum-slp.sh` — **opt-in** dispatcher; the env gate
+  `ENUM_RUN_SLP=1` is required (passing `--slp`/`--aggressive` to the shared parser is
+  rejected — those are wrapper options on `auto-enum.sh`, not dispatcher flags). When
+  `python3` is installed the dispatcher always runs a stdlib SLPv2 Service-Request probe
+  (RFC 2608 §8.1) on the target's UDP port; when `nmap` is also installed it runs
+  `slp-discovery`/`slp-info` NSE in parallel (with `--unprivileged` as non-root, so the
+  Python probe stays the authoritative signal there). A hit from either path triggers the
+  CVE-2023-29552 amplification-surface line-count flag.
 
 ## Gotchas
 - **Amplification risk is the whole reason this is gated** — never point it at addresses you don't own; a spoofed query reflects at a third party.
