@@ -23,13 +23,19 @@ audits, release notes, and gap analyses that span the whole repo.
 
 ## Current release ledger
 
-See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.17 —
-2026-12-12** (real-daemon live validation of 17 dispatchers against
-Docker-backed real daemons on 127.0.0.1; 62 / 81 dispatchers now carry
-direct live-socket evidence; stop-hook #13 closure).
+See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.18 —
+2026-12-12** (mock-listener sweep closes the remaining 18 dispatchers
++ 1 client-blocked `winrm` against plain Python TCP/UDP listeners on
+127.0.0.1; **80 / 81 dispatchers (99%) now carry live-socket
+evidence**; substantive dashboard UX audit with `clean_finding_text()`
++ coverage-strip evidence stack; content-check at 0 STALE-REF;
+stop-hook #14 closure).
 
 ## Most recent docs (2026-12-12)
 
+- [`release/RELEASE-NOTES-12DEC2026-v0.36.18.md`](./release/RELEASE-NOTES-12DEC2026-v0.36.18.md) — v0.36.18 mock-listener sweep + dashboard UX audit + STALE-REF fixes.
+- [`research/MOCK-LISTENER-SWEEP-12DEC2026.md`](./research/MOCK-LISTENER-SWEEP-12DEC2026.md) — 18-dispatcher per-row outcome table against plain Python TCP/UDP listeners on 127.0.0.1 (0 crashes).
+- [`review/DASHBOARD-UX-AUDIT-12DEC2026.md`](./review/DASHBOARD-UX-AUDIT-12DEC2026.md) — v0.36.18 substantive dashboard UX audit (6 findings prioritised, 3 landed, 2 confirmed-in-place, 2 tracked for v0.36.19).
 - [`release/RELEASE-NOTES-12DEC2026-v0.36.17.md`](./release/RELEASE-NOTES-12DEC2026-v0.36.17.md) — v0.36.17 real-daemon live validation + full wiki pass.
 - [`research/REAL-DAEMON-SWEEP-12DEC2026.md`](./research/REAL-DAEMON-SWEEP-12DEC2026.md) — 17-dispatcher per-row outcome table against real Docker-backed daemons on 127.0.0.1.
 

@@ -61,9 +61,9 @@ operator nicks. Combine with password spraying only under written engagement sco
 - No PRIVMSG to live users. Treat the whole handshake as a probe.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-irc.sh @ aranum v0.36.17 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-irc.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.17)
+## Capabilities (aranum v0.36.18)
 
 ### CLI flags
 

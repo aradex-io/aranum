@@ -91,9 +91,9 @@ capture the desktop of every no-auth VNC on the segment for a quick recon summar
   HackingArticles VNC penetration testing.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-vnc.sh @ aranum v0.36.17 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-vnc.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.17)
+## Capabilities (aranum v0.36.18)
 
 ### CLI flags
 

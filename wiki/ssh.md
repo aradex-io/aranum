@@ -125,9 +125,9 @@ key-based access. **Clean up during debrief**: remove the added line.
   CVE-2023-48795 (Terrapin, Pentest Partners); GTFOBins ssh (port forward abuse).
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-ssh.sh @ aranum v0.36.17 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-ssh.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.17)
+## Capabilities (aranum v0.36.18)
 
 ### CLI flags
 

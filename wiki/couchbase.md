@@ -57,9 +57,9 @@ curl -s -u Administrator:password http://H:8091/pools/default/buckets
 - HackTricks Couchbase notes; Couchbase REST API (`/pools`) docs; aranum `enum-couchbase.sh` header.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-couchbase.sh @ aranum v0.36.17 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-couchbase.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.17)
+## Capabilities (aranum v0.36.18)
 
 ### CLI flags
 

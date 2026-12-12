@@ -103,9 +103,9 @@ alone gives RCE, no `CONFIG` needed. Try this first on Debian-family targets.
   Knownsec404 "RCE via master-slave replication"; CVE-2022-0543 advisories.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-redis.sh @ aranum v0.36.17 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-redis.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.17)
+## Capabilities (aranum v0.36.18)
 
 ### CLI flags
 

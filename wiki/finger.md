@@ -50,9 +50,9 @@ says "no such user" — a clean oracle. Feed confirmed names into SSH/SMTP/RDP s
 - HackTricks `79-pentesting-finger`; finger(1) / fingerd docs; aranum `enum-finger.sh` header.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-finger.sh @ aranum v0.36.17 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-finger.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.17)
+## Capabilities (aranum v0.36.18)
 
 ### CLI flags
 

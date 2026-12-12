@@ -165,9 +165,9 @@ what a given account can actually do.
   Hackviser Oracle DB enumeration guide; CVE-2012-1675 advisory.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-oracle.sh @ aranum v0.36.17 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-oracle.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.17)
+## Capabilities (aranum v0.36.18)
 
 ### CLI flags
 

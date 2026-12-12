@@ -62,9 +62,9 @@ harvested usernames frequently lands.
 - HackTricks `110-995-pentesting-pop`; nmap `pop3-*` NSE; netexec POP3 module.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-pop3.sh @ aranum v0.36.17 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-pop3.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.17)
+## Capabilities (aranum v0.36.18)
 
 ### CLI flags
 
