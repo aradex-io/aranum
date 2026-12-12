@@ -9,7 +9,24 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.8] — 2026-12-11
+
 ### Added
+- `aranumtoolkit/network/_content_sniff.py` (PLAN-006 Feature A step 1):
+  new stdlib-only content sniffer. Takes a URL + body + headers from any
+  HTTP response and returns a list of `Hit(kind, confidence, hint)`
+  records describing what the server is really serving. Catalogue
+  covers `jsonrpc-2.0` body, `jsonrpc-1.0` body, JSON-RPC
+  shape-without-version, `<methodCall>` / `<methodResponse>` /
+  `<fault>` XML-RPC tags, Werkzeug + RPC body shape, `jsonrpcserver` /
+  `Flask-JSONRPC` / `aiohttp-json-rpc` / Pyro banners, ASTi Voisus
+  title, `X-JSONRPC-*` headers, `application/xml-rpc` /
+  `application/json-rpc` Content-Type, HTML/JS form-action and
+  rpc.discover references, plus adjacent surfaces (GraphQL `__schema`,
+  Swagger `openapi:`, Prometheus `# HELP`/`# TYPE`, admin-surface
+  titles). Detect-only — never fires a request, never synthesizes a
+  payload. 25/25 regression tests pin each signature to its expected
+  `(kind, confidence)` outcome.
 - `scripts/rev10-sweep.sh`: new real-service retry sweep. Fixes rev9's
   critical bug — rev9 passed the literal `127.0.0.1:<port>` string as
   `--targets`, but aranum dispatchers accept `--targets` as a **file
@@ -32,6 +49,17 @@ See `CLAUDE.md` §6 for the entry style guide.
   the markers are preserved.
 
 ### Enhanced
+- `aranumtoolkit/network/enum-unknown.sh` (PLAN-006 Feature B): the
+  unknown-port probe now prefers `httpx` (ProjectDiscovery) when
+  installed — handles HTTP/2, SNI, redirects, weird ports correctly —
+  and falls back to `curl -ksI` only for httpx-less hosts. Once the
+  `_upgraded_http_targets.txt` set is non-empty, `enum-unknown.sh`
+  shells into `enum-http.sh` with the confirmed-HTTP target list using
+  the same `--output`, `--timeout`, and `--write` scope (never
+  escalated); the full product-fingerprint phase C.13 (nuclei, ffuf,
+  40+ product detectors, cert+SAN pivot) now runs on unknown-port web
+  servers that previously only got nmap's `http-*` NSE set. Opt-out via
+  `NO_HTTP_UPGRADE=1`.
 - `network/report-dashboard.py` (v0.36.8 UX reconfiguration): vim-style
   chord nav (`g i` Inbox, `g h` Hosts, `g s` Services, `g v` Severity,
   `g k` Wiki, `g d` Dashboard, plus `a`/`c`/`t`/`g`/`p`/`y`/`o`/`x` for

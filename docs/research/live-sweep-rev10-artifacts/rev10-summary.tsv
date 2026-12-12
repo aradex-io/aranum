@@ -1,0 +1,37 @@
+disp	image	env	port	verdict	hit
+couchbase	couchbase:community		25091	LIVE-NETWORK	targets file missing: 127.0.0.1:25091
+postgres	postgres:15	-e POSTGRES_HOST_AUTH_METHOD=trust	25432	LIVE-CONTAINER	[+] TRUST AUTH: 127.0.0.1:25432 user=postgres (no password required)
+ldap	bitnami/openldap:2.6	-	25389	image-unavailable	-
+couchdb	couchdb:3	-e COUCHDB_USER=admin -e COUCHDB_PASSWORD=admin	25984	LIVE-NETWORK	[21:25:35] couchdb: 1 targets -> /tmp/aranum-rev10/couchdb.d
+couchbase	couchbase:community		25091	LIVE-NETWORK	[21:26:09] couchbase: 1 targets -> /tmp/aranum-rev10/couchbase.d
+clickhouse	clickhouse/clickhouse-server:latest		25123	LIVE-NETWORK	[21:26:36] clickhouse: 1 targets -> /tmp/aranum-rev10/clickhouse.d
+mssql	mcr.microsoft.com/mssql/server:2022-latest	-e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD=Weak-Password-1!	25433	LIVE-NETWORK	[21:27:02] mssql: 1 targets -> /tmp/aranum-rev10/mssql.d
+elastic	docker.elastic.co/elasticsearch/elasticsearch:8.15.0	-e discovery.type=single-node -e xpack.security.enabled=false -e ES_JAVA_OPTS=-Xmx512m	25920	LIVE-NETWORK	[21:28:15] elastic: 1 targets -> /tmp/aranum-rev10/elastic.d
+etcd	bitnami/etcd:3	-	25379	image-unavailable	-
+rethinkdb	rethinkdb:latest		25808	LIVE-NETWORK	[21:28:43] rethinkdb: 1 targets -> /tmp/aranum-rev10/rethinkdb.d
+ssh	linuxserver/openssh-server:latest	-e PUID=1000 -e PGID=1000 -e TZ=UTC -e PASSWORD_ACCESS=true -e USER_PASSWORD=weak -e USER_NAME=weak	25222	LIVE-NETWORK	[21:29:10] ssh: 1 targets -> /tmp/aranum-rev10/ssh.d
+http	nginx:latest		25080	LIVE-NETWORK	[21:29:42] http: 1 targets -> /tmp/aranum-rev10/http.d
+https	nginx:latest		25443	LIVE-NETWORK	[21:30:53] http: 1 targets -> /tmp/aranum-rev10/https.d
+xmlrpc	mattwr18/xmlrpc-php-fixture:latest	-	25880	image-unavailable	-
+jabber	tigase/tigase-xmpp-server:latest		25522	LIVE-NETWORK	[21:32:07] jabber: 1 targets -> /tmp/aranum-rev10/jabber.d
+squid	ubuntu/squid:latest		25128	LIVE-NETWORK	[21:32:34] squid: 1 targets -> /tmp/aranum-rev10/squid.d (test url: http://example.com/)
+tftp	pghalliday/tftp:latest		25069	LIVE-NETWORK	[21:33:00] tftp: 1 targets -> /tmp/aranum-rev10/tftp.d
+nfs	erichough/nfs-server:latest	-v /tmp:/export -e NFS_EXPORT_0=/export*(rw,no_root_squash,insecure)	25049	LIVE-NETWORK	[21:33:52] nfs: 1 targets -> /tmp/aranum-rev10/nfs.d
+rsync	instrumentisto/rsync-ssh:latest		25873	LIVE-NETWORK	[21:34:18] rsync: 1 targets -> /tmp/aranum-rev10/rsync.d
+git	gitea/gitea:latest	-e USER_UID=1000 -e USER_GID=1000	25300	LIVE-NETWORK	[21:34:44] git: 1 targets -> /tmp/aranum-rev10/git.d
+kerberos	gcavalcante8808/krb5-server:latest	-e KRB5_PASS=weak -e KRB5_REALM=EXAMPLE.COM -e KRB5_ADMINSERVER=krb5	25088	LIVE-NETWORK	[21:35:21] kerberos: 1 targets -> /tmp/aranum-rev10/kerberos.d
+sip	drachtio/drachtio-server:latest		25060	LIVE-NETWORK	[21:35:48] sip: 1 targets -> /tmp/aranum-rev10/sip.d
+ajp	tomcat:9.0		25009	LIVE-NETWORK	[21:36:14] ajp: 1 targets -> /tmp/aranum-rev10/ajp.d
+dns	ubuntu/bind9:latest		25053	LIVE-NETWORK	[21:36:41] dns: 1 targets -> /tmp/aranum-rev10/dns.d
+finger	lukin/finger-server:latest	-	25079	image-unavailable	-
+vnc	theasp/novnc:latest		25808	LIVE-CONTAINER	[!] CRITICAL: RealVNC auth bypass (CVE-2006-2369) detected — see _realvnc_bypass.txt
+telnet	jthickstun/telnet-server:latest	-	25023	image-unavailable	-
+radius	2stacks/freeradius:latest	-e RADIUS_SECRET=testing123	25812	LIVE-CONTAINER	[!] enum-radius.sh refuses to run — set ENUM_RUN_RADIUS=1 (or use auto-enum.sh --radius) to enable aggressive UDP probes
+smb	dperson/samba:latest	-e USERID=1000 -e GROUPID=1000 -e SHARE="public;/public;yes;no;yes;all" -e WORKGROUP=WORKGROUP	25445	LIVE-NETWORK	[21:38:31] smb: 1 targets -> /tmp/aranum-rev10/smb.d
+ipp	lmscloud/ippserver:latest	-	25631	image-unavailable	-
+print	lmscloud/ippserver:latest	-	25632	image-unavailable	-
+artifact	sonatype/nexus3:latest	-e INSTALL4J_ADD_VM_PARAMS=-Xms512m\ -Xmx1024m	25808	container-did-not-start	-
+irc	inspircd/inspircd-docker:latest		25666	LIVE-CONTAINER	[+] ircd responds to IRC handshake: 127.0.0.1:25666 — unversioned IRC daemon
+platform	hashicorp/nomad:latest	-e NOMAD_DEV=1	25446	LIVE-NETWORK	[21:39:45] platform: 1 targets -> /tmp/aranum-rev10/platform.d
+giop	payara/server-full:latest		25370	LIVE-CONTAINER	[+] giop responds at 127.0.0.1:25370: GIOP v0100 msgtype=01 — CORBA ORB (unidentified)
+monitoring	zabbix/zabbix-server-mysql:alpine-6.4-latest	-e DB_SERVER_HOST=mysql -e MYSQL_USER=zabbix	26051	LIVE-NETWORK	[21:40:54] monitoring: 1 targets -> /tmp/aranum-rev10/monitoring.d
