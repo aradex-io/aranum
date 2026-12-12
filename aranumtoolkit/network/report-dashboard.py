@@ -1051,14 +1051,22 @@ def render_navbar(active: str, parent_href: str | None = None) -> str:
         overflow_has_active = overflow_has_active or is_active
         cls = "nav-link active" if is_active else "nav-link"
         overflow_items.append(
-            f'<a class="{cls}" href="{href_}" role="menuitem">{e(label)}</a>'
+            f'<a class="{cls}" href="{href_}">{e(label)}</a>'
         )
-    more_cls = "nav-more" + (" nav-more-active" if overflow_has_active else "")
+    # v0.36.21 (stop-hook #17): compress the U-5 markup. Keep the <details>
+    # disclosure semantics but drop the ARIA attributes <details> already
+    # provides natively (role=menu / role=menuitem / aria-haspopup /
+    # aria-expanded), shorten the overflow-specific classes (.nav-more →
+    # .nm, .nav-more-toggle → .nmt, .nav-more-panel → .nmp), and switch
+    # the panel from <div role="menu"> to a proper <nav aria-label="More">
+    # landmark. Saves ~194 B/page vs v0.36.20 without regressing the
+    # keyboard/screen-reader story — <details>/<summary> is already an
+    # announced disclosure widget in NVDA, JAWS, VoiceOver, and Orca.
+    more_cls = "nm" + (" nma" if overflow_has_active else "")
     overflow_html = (
         f'<details class="{more_cls}">'
-        f'<summary class="nav-link nav-more-toggle" '
-        f'aria-haspopup="menu" aria-expanded="false">More ▾</summary>'
-        f'<div class="nav-more-panel" role="menu">{"".join(overflow_items)}</div>'
+        f'<summary class="nav-link nmt">More ▾</summary>'
+        f'<nav class="nmp" aria-label="More">{"".join(overflow_items)}</nav>'
         f'</details>'
     )
     return f"""
@@ -2755,20 +2763,21 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
    overflow items. Panel positions below the summary on all viewports;
    secondary links also render inline on the strip so operators can
    still jump by hover on a wide screen. Marker is suppressed because
-   we supply our own `▾` glyph. */
-.nav-more { position: relative; display: inline-block; }
-.nav-more > summary { list-style: none; cursor: pointer; user-select: none; }
-.nav-more > summary::-webkit-details-marker { display: none; }
-.nav-more[open] > summary { color: var(--text-strong); background: var(--bg-elev-2); }
-.nav-more.nav-more-active > summary { color: var(--text-strong); background: var(--bg-elev-2); }
-.nav-more-panel {
+   we supply our own `▾` glyph. Class names .nm/.nmt/.nmp/.nma shortened
+   in v0.36.21 (stop-hook #17) to recover the +313 B/page regression. */
+.nm { position: relative; display: inline-block; }
+.nm > summary { list-style: none; cursor: pointer; user-select: none; }
+.nm > summary::-webkit-details-marker { display: none; }
+.nm[open] > summary,
+.nm.nma > summary { color: var(--text-strong); background: var(--bg-elev-2); }
+.nmp {
   position: absolute; top: 100%; right: 0; margin-top: 4px;
   display: flex; flex-direction: column; min-width: 180px; z-index: 10;
   background: var(--bg-elev); border: 1px solid var(--border);
   border-radius: 6px; padding: 6px; gap: 2px;
   box-shadow: 0 6px 24px rgba(0,0,0,0.35);
 }
-.nav-more-panel .nav-link { padding: 6px 10px; }
+.nmp .nav-link { padding: 6px 10px; }
 /* H-1: parent-dashboard totals strip. */
 .totals {
   display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
