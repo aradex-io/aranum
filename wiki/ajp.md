@@ -89,9 +89,9 @@ server-side JSP include of any file in the webroot. If an attacker can upload a 
   Pentesting; Tenable CVE-2020-1938 advisory; NVD CVE-2020-1938.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-ajp.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-ajp.sh @ aranum v0.36.15 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.7)
+## Capabilities (aranum v0.36.15)
 
 ### CLI flags
 

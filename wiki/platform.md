@@ -68,9 +68,9 @@ name — both are frequent first-blood creds that grant fleet-wide control.
 - HashiCorp Nomad API docs (ACL/`raw_exec`); Portainer `admin/init` writeups; Rancher/Argo CD default-credential notes; aranum `enum-platform.sh`.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-platform.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-platform.sh @ aranum v0.36.15 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.7)
+## Capabilities (aranum v0.36.15)
 
 ### CLI flags
 

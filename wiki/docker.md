@@ -124,9 +124,9 @@ curl -sk https://H:2376/version
   Docker Port 2375/2376; SecureFlag Docker Privilege Escalation.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-docker.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-docker.sh @ aranum v0.36.15 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.7)
+## Capabilities (aranum v0.36.15)
 
 ### CLI flags
 

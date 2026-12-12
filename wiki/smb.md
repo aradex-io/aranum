@@ -122,9 +122,9 @@ explicit scope approval** (resetting breaks domain replication).
   PetitPotam — NTLM Relay to AD CS (pentestlab.blog); CVE-2020-1472 dirkjanm.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-smb.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-smb.sh @ aranum v0.36.15 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.7)
+## Capabilities (aranum v0.36.15)
 
 ### CLI flags
 

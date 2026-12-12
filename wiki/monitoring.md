@@ -64,9 +64,9 @@ at minimum leaks version for CVE mapping.
 - Zabbix agent item/`system.run` docs; NRPE `dont_blame_nrpe` advisories; Splunk REST API reference; HackTricks Zabbix/Splunk notes; aranum iteration I-G.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-monitoring.sh @ aranum v0.36.7 on 11DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-monitoring.sh @ aranum v0.36.15 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.7)
+## Capabilities (aranum v0.36.15)
 
 ### CLI flags
 
