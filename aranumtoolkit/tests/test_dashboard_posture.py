@@ -161,7 +161,15 @@ class TestDashboardWithoutPosture(unittest.TestCase):
             r = subprocess.run([PY, str(NET / "report-dashboard.py"), str(Path(tmp) / "scan"),
                                 "--output", str(out)], capture_output=True, text=True, timeout=120)
             self.assertEqual(r.returncode, 0, r.stderr)
-            self.assertIn("No host posture collected", (out / "posture.html").read_text())
+            # F11 (stop-hook #18): the one-sentence empty state was replaced
+            # with a two-pane layout — an example posture card next to a
+            # runnable one-liner block. The page still has to tell the
+            # operator what populates it and how, so check for the new
+            # anchor strings instead of the retired copy.
+            posture_html = (out / "posture.html").read_text()
+            self.assertIn("Populate this page", posture_html)
+            self.assertIn("--with-posture", posture_html)
+            self.assertIn("example posture", posture_html)
             ad = (out / "ad.html").read_text()
             self.assertIn("Uncorrelated signals", ad)
             self.assertNotIn("Confirmed domain context", ad)

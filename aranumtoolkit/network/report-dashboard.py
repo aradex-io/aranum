@@ -143,6 +143,16 @@ NAV_ITEMS = NAV_ITEMS_PRIMARY + NAV_ITEMS_OVERFLOW
 # DASHBOARD-UX-AUDIT-11DEC2026.md): parent dashboard must be reachable from
 # every child page.
 _PARENT_INDEX_HREF: str | None = None
+# F14 (stop-hook #18): engagement source identifier carried in the page
+# chrome so every page (not just the Dashboard index) tells the operator
+# which run they are inside. Set from the model's out_dir basename at
+# build time via set_engagement_name().
+_ENGAGEMENT_NAME: str | None = None
+
+
+def set_engagement_name(name: str | None) -> None:
+    global _ENGAGEMENT_NAME
+    _ENGAGEMENT_NAME = (name.strip() or None) if isinstance(name, str) else None
 
 # Default ports for services where the dispatcher doesn't encode the port in
 # its filenames AND the finding text doesn't always carry a port. Best-effort —
@@ -1101,6 +1111,12 @@ def render_page(title: str, body: str, active: str, breadcrumbs: list[tuple[str,
             else:
                 parts.append(f'<span>{e(label)}</span>')
         crumb_html = f'<div class="breadcrumbs">{" / ".join(parts)}</div>'
+    eng_chip = ""
+    if _ENGAGEMENT_NAME:
+        eng_chip = (
+            f'<div class="engline"><span class="engchip" title="Engagement source — the campaign output directory this dashboard was generated from">'
+            f'engagement: <code class="mono">{e(_ENGAGEMENT_NAME)}</code></span></div>'
+        )
     return f"""<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
@@ -1116,10 +1132,11 @@ def render_page(title: str, body: str, active: str, breadcrumbs: list[tuple[str,
 <main class="container" id="maincontent" tabindex="-1">
 {crumb_html}
 <h1 class="pagetitle">{e(title)}</h1>
+{eng_chip}
 {body}
 </main>
 <footer class="footer">
-  <span>aranum <code>{_dashboard_version()}</code> · report-dashboard · generated <code>{_generated_at()}</code> · <span id="perfbadge" class="muted" title="Page render time">loading…</span></span>
+  <span>aranum <code>{_dashboard_version()}</code> · report-dashboard · <details class="genmeta"><summary class="muted">generator diagnostics</summary>generated <code>{_generated_at()}</code> · <span id="perfbadge" class="muted" title="Page render time">loading…</span></details></span>
   <span class="footer-legend muted">81-dispatcher catalogue · multi-source validation (live socket, gated refusal, pytest coverage, fixture coverage, SERVICE_MAP route) · semantic capability check — see <code>docs/research/</code>.</span>
 </footer>
 <dialog id="helpdlg" class="helpdlg" aria-label="Keyboard shortcuts">
@@ -1186,16 +1203,18 @@ def render_index(model: dict) -> str:
     by_service = model["by_service"]
     services_per_host = model["services_per_host"]
 
-    # Severity tiles — skip zero-count tiles on the index landing so the
-    # scoreboard shows what the operator actually has, not a row of zeros.
-    # Severity landing page still renders every bucket for completeness.
+    # F5/F-04 (stop-hook #18): render ALL five severity tiles on the index
+    # landing, muting the zero-count ones. Operators previously could not
+    # tell "no HIGH findings in this run" from "the HIGH tile failed to
+    # render" because the scoreboard silently dropped zero buckets. Muted
+    # zero tiles keep the five-slot layout stable across pages (matches
+    # the Severity landing).
     tiles = []
     for sev in SEVERITY_ORDER:
         n = counts.get(sev, 0)
-        if n == 0:
-            continue
+        zero_cls = " tile-zero" if n == 0 else ""
         tiles.append(f"""
-        <a class="tile tile-{e(sev)}" href="severity_{e(sev)}.html">
+        <a class="tile tile-{e(sev)}{zero_cls}" href="severity_{e(sev)}.html">
           <div class="tile-count">{n}</div>
           <div class="tile-label">{e(sev.upper())}</div>
         </a>""")
@@ -1304,6 +1323,37 @@ def render_index(model: dict) -> str:
           <td>{severity_chip(s['max_severity'])}</td>
           <td class="num">{s['n_findings']}</td>
         </tr>""")
+    # F-08 (stop-hook #18): the "Top (host, service) groups ..." explainer
+    # is a two-line paragraph. When the table holds fewer than 4 rows, the
+    # explainer outweighs the data it introduces. Swap in a compact row-
+    # count caption below the threshold and keep the full card off the
+    # page entirely on zero.
+    if noisy_rows:
+        if len(noisy_rows) >= 4:
+            _noisy_sub = (
+                '<p class="card-sub">Top (host, service) groups by finding count — '
+                'ports with the same host·service·severity·count collapse into one row. '
+                '<a href="inventory.html">→ full inventory</a>.</p>'
+            )
+        else:
+            _rc = len(noisy_rows)
+            _noisy_sub = (
+                f'<p class="card-sub muted">({_rc} row{"s" if _rc != 1 else ""} shown — '
+                '<a href="inventory.html">full inventory</a>)</p>'
+            )
+        noisy_card_html = (
+            '<div class="card">'
+            '<h2 class="card-title">Noisiest ports</h2>'
+            f'{_noisy_sub}'
+            '<table class="data">'
+            '<thead><tr><th>Host</th><th class="num">Port</th><th>Service</th>'
+            '<th>Max sev</th><th class="num">Findings</th></tr></thead>'
+            f'<tbody>{"".join(noisy_rows)}</tbody>'
+            '</table></div>'
+        )
+    else:
+        noisy_card_html = ""
+
     # Credentialed runs (winrm/ssh-key) populate no port inventory — the
     # "0 ports probed" chip reads as a scan failure to the operator. Detect
     # the pattern and swap in a neutral message.
@@ -1324,7 +1374,11 @@ def render_index(model: dict) -> str:
     # visible gap on the landing page.  Suppress the wrapper and, on a
     # truly zero-findings run, surface a context-aware zero-state card
     # so the operator knows whether the run was clean or bare.
-    if tiles:
+    # F5/F-04 follow-up: `tiles` now always contains five entries (muted
+    # zeros included). On a bare / clean run (n_findings == 0) the zero-
+    # state card is more useful than a row of five zero-count tiles, so
+    # fall through to the zero-state path in that case.
+    if tiles and n_findings > 0:
         tiles_html = (
             f'<section class="tiles">\n{"".join(tiles)}\n</section>'
         )
@@ -1486,14 +1540,7 @@ def render_index(model: dict) -> str:
 </section>
 
 <section class="grid2">
-  {'''<div class="card">
-    <h2 class="card-title">Noisiest ports</h2>
-    <p class="card-sub">Top (host, service) groups by finding count — ports with the same host·service·severity·count collapse into one row. <a href="inventory.html">→ full inventory</a>.</p>
-    <table class="data">
-      <thead><tr><th>Host</th><th class="num">Port</th><th>Service</th><th>Max sev</th><th class="num">Findings</th></tr></thead>
-      <tbody>''' + ''.join(noisy_rows) + '''</tbody>
-    </table>
-  </div>''' if noisy_rows else ''}
+  {noisy_card_html}
 
   <div class="card">
     <h2 class="card-title">Recent findings</h2>
@@ -1912,23 +1959,39 @@ def render_service_detail(model: dict, svc: str) -> str:
     )
 
 
+# --------------------------------------------------------------- consistent severity pill row
+def _severity_pill_row(counts) -> str:
+    """F13 (stop-hook #18): the severity-pill row as a single component.
+
+    Renders all five SEVERITY_ORDER buckets every time, in the same order,
+    with zero counts shown in a muted pill style. Used on Inventory and
+    any other findings-bearing page so the operator sees a consistent
+    5-slot scoreboard instead of a different partial row per page.
+
+    `counts` may be a Counter or dict keyed on severity name.
+    """
+    parts = []
+    for s in SEVERITY_ORDER:
+        n = int(counts.get(s, 0) or 0)
+        cls = f"chip chip-{e(s)}" + (" chip-zero" if n == 0 else "")
+        parts.append(f'<span class="{cls}">{e(s.upper())}: {n}</span>')
+    return '<span class="sev-pill-row">' + " ".join(parts) + '</span>'
+
+
 # --------------------------------------------------------------- inventory (master port table)
-def render_inventory(model: dict) -> str:
-    inv = model["inventory"]
-    rows = []
-    for r in inv:
-        # Top-finding preview (first finding line, truncated)
-        preview = ""
-        if r["findings"]:
-            preview = f'<code class="mono small">{e(truncate(clean_line(r["findings"][0]["line"]), 120))}</code>'
-        else:
-            preview = '<span class="muted">no severity-tagged findings — probe artifacts only</span>'
-        state_chip = (
-            f'<span class="chip chip-{e(r["max_severity"])}">{e(r["max_severity"].upper() if r["max_severity"] != "none" else "PROBED")}</span>'
-            if r["state"] == "findings"
-            else '<span class="chip chip-info">PROBED</span>'
-        )
-        rows.append(f"""
+def _inventory_row(r: dict) -> str:
+    """Render a single inventory row — shared between the findings table and
+    the probed-only disclosure. F8/F-05 (stop-hook #18)."""
+    if r["findings"]:
+        preview = f'<code class="mono small">{e(truncate(clean_line(r["findings"][0]["line"]), 120))}</code>'
+    else:
+        preview = '<span class="muted">probe artifacts only</span>'
+    if r["state"] == "findings":
+        chip_label = r["max_severity"].upper() if r["max_severity"] != "none" else "PROBED"
+        state_chip = f'<span class="chip chip-{e(r["max_severity"])}">{e(chip_label)}</span>'
+    else:
+        state_chip = '<span class="chip chip-info">PROBED</span>'
+    return f"""
         <tr data-host="{e(r['host'])}" data-port="{r['port']}" data-service="{e(r['service'])}" data-severity="{e(r['max_severity'])}" data-findings="{r['n_findings']}">
           <td><a href="host_{e(safe_name(r['host']))}.html">{e(r['host'])}</a></td>
           <td class="num">{r['port']}</td>
@@ -1936,29 +1999,62 @@ def render_inventory(model: dict) -> str:
           <td>{state_chip}</td>
           <td class="num">{r['n_findings']}</td>
           <td>{preview}</td>
-        </tr>""")
-    # Severity counts in the inventory
+        </tr>"""
+
+
+def render_inventory(model: dict) -> str:
+    inv = model["inventory"]
+    # F8/F-05 (stop-hook #18): split inventory rows into finding-bearing
+    # and probe-only. The probe-only tail routinely dominates the page
+    # (e.g. 25 of 28 rows on a goad smb run) and buries the row that
+    # matters. Render findings rows in the primary table and move the
+    # probe-only tail into a `<details>` disclosure so the operator sees
+    # the signal first and has to opt in to the noise.
+    findings_rows_data = [r for r in inv if r["state"] == "findings"]
+    probed_rows_data   = [r for r in inv if r["state"] != "findings"]
+    rows_findings = "".join(_inventory_row(r) for r in findings_rows_data)
+    rows_probed   = "".join(_inventory_row(r) for r in probed_rows_data)
+
+    # F13 (stop-hook #18): consistent severity-pill row — all 5 pills,
+    # zero counts rendered in the muted style, same order on every page.
     sev_counts: Counter = Counter(r["max_severity"] for r in inv if r["state"] == "findings")
-    sev_summary = " ".join(
-        f'<span class="chip chip-{e(s)}">{e(s.upper())}: {n}</span>'
-        for s in SEVERITY_ORDER if (n := sev_counts.get(s, 0))
-    )
-    probed_only = sum(1 for r in inv if r["state"] == "probed")
+    sev_pill_row = _severity_pill_row(sev_counts)
+
+    probed_only = len(probed_rows_data)
+    with_findings = len(findings_rows_data)
+    probed_disclosure = ""
+    if probed_rows_data:
+        probed_disclosure = f"""
+<details class="probed-roll">
+  <summary><span class="chip chip-info">PROBED</span> <strong>{probed_only}</strong> probed-only port{'s' if probed_only != 1 else ''} — expand to inspect</summary>
+  <table class="data sortable filterable" id="inventory-probed-table">
+    <thead><tr>
+      <th data-sort="text">Host</th>
+      <th class="num" data-sort="num">Port</th>
+      <th data-sort="text">Service</th>
+      <th data-sort="severity">State</th>
+      <th class="num" data-sort="num">Findings</th>
+      <th>Top finding</th>
+    </tr></thead>
+    <tbody>{rows_probed}</tbody>
+  </table>
+</details>"""
+
     body = f"""
 <section class="hero">
   <p class="hero-sub">
     <strong>{len(inv)}</strong> open port{'s' if len(inv) != 1 else ''} across
     <strong>{len({r['host'] for r in inv})}</strong> host{'s' if len({r['host'] for r in inv}) != 1 else ''}.
-    {sum(1 for r in inv if r['state'] == 'findings')} with findings · {probed_only} probed only.
+    {with_findings} with findings · {probed_only} probed only.
   </p>
-  <p>{sev_summary or '<span class="muted">no severity-tagged findings yet</span>'}</p>
+  <p>{sev_pill_row}</p>
 </section>
 
 <div class="card">
   <p class="card-sub">
     Click a column header to sort. Use the global search to filter — try
     typing a port number, an IP, or a service name. Each row links to the
-    relevant host/service detail page.
+    relevant host/service detail page. Probe-only rows are collapsed below.
   </p>
   <table class="data sortable filterable" id="inventory-table">
     <thead><tr>
@@ -1969,8 +2065,9 @@ def render_inventory(model: dict) -> str:
       <th class="num" data-sort="num">Findings</th>
       <th>Top finding</th>
     </tr></thead>
-    <tbody>{''.join(rows) if rows else '<tr><td colspan="6" class="muted">no inventory entries — no _targets_*.txt files, no per-host artifacts, and no port-bearing finding text were detected</td></tr>'}</tbody>
+    <tbody>{rows_findings or '<tr><td colspan="6" class="muted">no finding-bearing ports yet — open the probed-only disclosure below to inspect the sweep surface</td></tr>'}</tbody>
   </table>
+  {probed_disclosure}
 </div>
 """
     return render_page("Inventory", body, "Inventory")
@@ -2811,12 +2908,29 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
 
 /* layout */
 .container { max-width: var(--maxw); margin: 0 auto; padding: 24px 24px 60px; }
-.pagetitle { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 8px 0 20px; color: var(--text-strong); }
+.pagetitle { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 8px 0 8px; color: var(--text-strong); }
+/* F14 (stop-hook #18): engagement-source line between the page title and
+   the first content section so every page identifies which engagement
+   produted it. */
+.engline { margin: 0 0 16px; }
+.engchip {
+  display: inline-block; font-size: 12.5px; color: var(--text-muted);
+  background: var(--bg-elev); border: 1px solid var(--border-soft);
+  border-radius: 999px; padding: 2px 10px;
+}
+.engchip code { color: var(--text); font-weight: 600; }
 .breadcrumbs { color: var(--text-muted); font-size: 12.5px; margin-bottom: 8px; }
 .breadcrumbs a { color: var(--text-muted); }
 .breadcrumbs a:hover { color: var(--link); }
 .muted { color: var(--text-muted); }
 .footer { padding: 18px 24px; color: var(--text-muted); font-size: 12px; border-top: 1px solid var(--border-soft); text-align: center; }
+/* F15 (stop-hook #18): per-page render-time + generated timestamp collapsed
+   behind a disclosure so the operator-facing footer is just version + legend. */
+.genmeta { display: inline; }
+.genmeta > summary { display: inline; cursor: pointer; list-style: none; }
+.genmeta > summary::-webkit-details-marker { display: none; }
+.genmeta[open] > summary::after { content: " ▾"; }
+.genmeta:not([open]) > summary::after { content: " ▸"; }
 
 /* hero */
 .hero { margin-bottom: 20px; }
@@ -2844,6 +2958,13 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
 .tile-high     { border-left: 3px solid var(--sev-high); }
 .tile-medium   { border-left: 3px solid var(--sev-medium); }
 .tile-low      { border-left: 3px solid var(--sev-low); }
+/* F5/F-04 (stop-hook #18): zero-count tiles stay in the five-slot grid
+   so the operator always sees the full severity range, in muted form so
+   the eye immediately parses "nothing in this bucket" and the eye stays
+   on the non-zero tiles. */
+.tile-zero { opacity: 0.55; }
+.tile-zero .tile-count { color: var(--text-muted); font-weight: 600; }
+.tile-zero:hover { opacity: 0.85; transform: none; }
 /* UX-26 (v0.36.12 stop-hook #8): zero-state card for runs with no
    severity tiles — replaces the previously-empty <section class="tiles">
    wrapper so the index doesn't render a visible gap on zero-findings
@@ -2948,6 +3069,39 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
 .chip-info     { background: color-mix(in srgb, var(--sev-info) 22%, transparent);     color: var(--sev-info);     border: 1px solid color-mix(in srgb, var(--sev-info) 40%, transparent); }
 .chip-warn     { background: color-mix(in srgb, var(--sev-high) 22%, transparent);     color: var(--sev-high);     border: 1px solid color-mix(in srgb, var(--sev-high) 40%, transparent); }
 .chip-auth     { background: color-mix(in srgb, #a371f7 22%, transparent);              color: #a371f7;              border: 1px solid color-mix(in srgb, #a371f7 40%, transparent); font-weight: 600; letter-spacing: 0.04em; }
+/* F13 (stop-hook #18): zero-count variant of the severity chip. Keeps
+   the five-slot pill row stable across pages without each zero pill
+   screaming for attention in its native severity colour. */
+.chip-zero { background: transparent !important; color: var(--text-muted) !important;
+  border: 1px dashed color-mix(in srgb, var(--text-muted) 55%, transparent) !important;
+  font-weight: 600; }
+.sev-pill-row { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+/* F11 (stop-hook #18): posture empty-state two-pane layout. Operators who
+   land on Posture before running `--with-posture` saw ~700 px of blank
+   space; the new empty state shows an example card next to a copyable
+   runnable one-liner. */
+.empty-pair { display: grid; gap: var(--gap); grid-template-columns: 1fr 1fr; }
+@media (max-width: 800px) { .empty-pair { grid-template-columns: 1fr; } }
+.empty-sample, .empty-howto {
+  background: var(--bg-elev); border: 1px solid var(--border-soft);
+  border-radius: var(--radius); padding: 18px;
+}
+.empty-sample-title { font-weight: 600; margin-bottom: 10px; color: var(--text-strong); }
+.empty-sample-table { margin-bottom: 10px; }
+.empty-sample { opacity: 0.85; }
+.empty-howto pre.copy-cmd {
+  background: var(--bg); border: 1px solid var(--border-soft); padding: 8px 10px;
+  border-radius: 6px; overflow-x: auto; font-size: 12.5px;
+}
+/* F8/F-05 (stop-hook #18): probed-only inventory rows disclosure. The
+   wall-of-identical-prose rows get collapsed behind this summary and
+   the finding-bearing rows stay above it. */
+.probed-roll { margin-top: 16px; }
+.probed-roll > summary { cursor: pointer; padding: 8px 12px; border-top: 1px dashed var(--border-soft); color: var(--text-muted); font-size: 13px; list-style: none; }
+.probed-roll > summary::-webkit-details-marker { display: none; }
+.probed-roll > summary::before { content: "▸ "; display: inline-block; }
+.probed-roll[open] > summary::before { content: "▾ "; }
+.probed-roll[open] > summary { color: var(--text); background: var(--bg-elev); }
 /* H-2 — cross-page search dropdown */
 .search-dropdown {
   position: absolute; z-index: 60;
@@ -4604,9 +4758,37 @@ def render_posture(model: dict) -> str:
     every check across hosts with test/fix guidance."""
     hosts: dict = model.get("posture", {})
     if not hosts:
+        # F11 (stop-hook #18): the one-sentence empty state left ~700 px
+        # of blank space on desktop and read as a render error on mobile.
+        # Replace it with a two-pane layout: "what will populate here"
+        # (an example posture card) on the left and "how to populate it"
+        # (the one-liner the operator runs, plus a wiki link) on the
+        # right. Clicking the one-liner copies it via JS fallback (the
+        # `.copy-cmd` class triggers the same path as other copyable
+        # blocks). Readers now see the shape of a populated page even on
+        # a run with no posture data yet.
         body = """
-<section class="card"><p class="muted">No host posture collected. Run the bulk enumerators with
-<code class="mono">--with-posture</code> (or the standalone collectors) to populate this page.</p></section>"""
+<section class="empty-pair">
+  <div class="empty-sample" aria-label="Example posture card — what populates this page">
+    <div class="empty-sample-title">example posture · 10.0.1.42 <span class="muted small">(windows-10)</span></div>
+    <table class="data data-kv empty-sample-table">
+      <tbody>
+        <tr><td>SeImpersonatePrivilege</td><td class="pm pm-fail" title="FAIL — token holds the privilege">FAIL</td></tr>
+        <tr><td>SeBackupPrivilege</td><td class="pm pm-warn" title="WARN — disabled but present">WARN</td></tr>
+        <tr><td>LAPS admin password rotation</td><td class="pm pm-pass" title="PASS — rotation current">PASS</td></tr>
+      </tbody>
+    </table>
+    <p class="muted small">Each row is one host-level check. A real posture run shows every check for every host, grouped by category.</p>
+  </div>
+  <div class="empty-howto">
+    <h2 class="card-title">Populate this page</h2>
+    <p class="card-sub">Posture data is produced by the <code class="mono">--with-posture</code> flag on the bulk enumerators, or by the standalone collectors under <code class="mono">windows/</code> and <code class="mono">linux/</code>.</p>
+    <pre class="copy-cmd"><code class="mono">./aranumtoolkit/network/auto-enum.sh --with-posture &lt;targets.txt&gt; &lt;outdir&gt;</code></pre>
+    <p class="muted small">Re-generate this dashboard after the enumerator completes:</p>
+    <pre class="copy-cmd"><code class="mono">./aranumtoolkit/network/report-dashboard.py --outdir &lt;outdir&gt; --output &lt;outdir&gt;/reports/dashboard</code></pre>
+    <p><a class="wiki-cta" href="wiki/windows_privesc.html">📖 Posture collectors wiki page →</a></p>
+  </div>
+</section>"""
         return render_page("Posture", body, "Posture")
     total: Counter = Counter()
     groups: "set[str]" = set()
@@ -5006,6 +5188,13 @@ def main() -> int:
     (out / "assets").mkdir(exist_ok=True)
 
     model = build_index(args.outdir, args.bulk, args.rules)
+
+    # F14 (stop-hook #18): engagement-source name — the campaign directory
+    # basename — carried into every page's chrome via set_engagement_name.
+    try:
+        set_engagement_name(Path(model.get("out_dir", "")).name or None)
+    except Exception:
+        set_engagement_name(None)
 
     # Write all pages
     pages: list[tuple[str, str]] = []
