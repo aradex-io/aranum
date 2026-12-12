@@ -13,14 +13,23 @@ if have nxc || have netexec; then
     NXC_ARGS=()
     nxc_creds_array NXC_ARGS
 
+    # nxc 1.5.1+ no longer accepts `-` for stdin — it reads a file-of-targets
+    # as a positional arg, and a `-` literal is treated as "no target given".
+    # Stage IPS to a temp targets file and pass that.
+    nxc_ips_file="$(mktemp)"
+    printf '%s\n' "$IPS" > "$nxc_ips_file"
+
     log "nxc winrm (cred check)"
-    echo "$IPS" | "$NXC" winrm - "${NXC_ARGS[@]}" > "$OUT/nxc_winrm.txt" 2>&1 || true
+    "$NXC" winrm "$nxc_ips_file" "${NXC_ARGS[@]}" > "$OUT/nxc_winrm.txt" 2>&1 || true
 
     if [ -n "${ENUM_USER:-}" ]; then
         log "nxc winrm -x 'whoami /priv' (priv enumeration on accepting hosts)"
-        echo "$IPS" | "$NXC" winrm - "${NXC_ARGS[@]}" -x 'whoami /priv && whoami /groups && hostname' \
+        "$NXC" winrm "$nxc_ips_file" "${NXC_ARGS[@]}" \
+            -x 'whoami /priv && whoami /groups && hostname' \
             > "$OUT/nxc_winrm_whoami.txt" 2>&1 || true
     fi
+
+    rm -f "$nxc_ips_file"
 else
     miss "nxc/netexec not installed"
 fi
