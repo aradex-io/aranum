@@ -1031,5 +1031,69 @@ class TestKbCatalogLazyLoad(unittest.TestCase):
         self.assertIn('Loading', html)
 
 
+class TestEvidenceBaseM14(unittest.TestCase):
+    """DASHBOARD-UX-AUDIT-11DEC2026 M-14: --evidence-base makes evidence
+    paths clickable without changing default plain-text behaviour."""
+
+    def tearDown(self):
+        # Reset module-level evidence base between tests so one case does
+        # not bleed into the next.
+        mod = _load_dashboard()
+        mod.set_evidence_base(None)
+
+    def test_default_is_plain_code(self):
+        mod = _load_dashboard()
+        html = mod.render_evidence_cell("artifacts/http/80/banner.txt")
+        self.assertEqual(
+            html,
+            '<code class="mono small">artifacts/http/80/banner.txt</code>',
+        )
+        self.assertNotIn("<a ", html)
+
+    def test_base_set_wraps_in_anchor(self):
+        mod = _load_dashboard()
+        mod.set_evidence_base("../artifacts")
+        html = mod.render_evidence_cell("http/80/banner.txt")
+        self.assertIn('<a href="../artifacts/http/80/banner.txt"', html)
+        self.assertIn('class="mono small evidence-link"', html)
+        self.assertIn('rel="noopener"', html)
+        # The inner <code> is still present for operator copy-paste
+        self.assertIn('<code class="mono small">http/80/banner.txt</code>', html)
+
+    def test_empty_evidence_path_returns_empty_string(self):
+        mod = _load_dashboard()
+        mod.set_evidence_base("../artifacts")
+        self.assertEqual(mod.render_evidence_cell(""), "")
+        mod.set_evidence_base(None)
+        self.assertEqual(mod.render_evidence_cell(""), "")
+
+    def test_base_rstrips_trailing_slash(self):
+        mod = _load_dashboard()
+        mod.set_evidence_base("https://artifacts.example.com/run42/")
+        html = mod.render_evidence_cell("http/80/banner.txt")
+        # Exactly one slash between base and path, not two
+        self.assertIn(
+            '<a href="https://artifacts.example.com/run42/http/80/banner.txt"',
+            html,
+        )
+
+    def test_absolute_evidence_path_still_joins_cleanly(self):
+        mod = _load_dashboard()
+        mod.set_evidence_base("https://artifacts.example.com/run42")
+        html = mod.render_evidence_cell("/http/80/banner.txt")
+        # Leading slash on the path is stripped before join
+        self.assertIn(
+            '<a href="https://artifacts.example.com/run42/http/80/banner.txt"',
+            html,
+        )
+
+    def test_renders_escape_xss_in_path_and_href(self):
+        mod = _load_dashboard()
+        mod.set_evidence_base("../artifacts")
+        html = mod.render_evidence_cell("<script>alert(1)</script>")
+        self.assertIn("&lt;script&gt;", html)
+        self.assertNotIn("<script>", html)
+
+
 if __name__ == "__main__":
     unittest.main()

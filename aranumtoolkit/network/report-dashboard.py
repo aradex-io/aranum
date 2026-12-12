@@ -180,6 +180,48 @@ DEFAULT_PORTS: dict[str, list[int]] = {
 _AUTH_EVIDENCE_HINTS = ("winrm", "ssh-key", "ssh_key", "winenum", "linenum")
 
 
+# M-14 — evidence-base plumbing. The CLI `--evidence-base URL` wraps every
+# rendered evidence_path in a clickable <a href="<base>/<path>">; default is
+# None, which leaves the plain-text behaviour unchanged. The setter is a
+# module-level hook so no API signature needs to change for the render sites.
+_EVIDENCE_BASE: str | None = None
+
+
+def set_evidence_base(base: str | None) -> None:
+    """Set the dashboard-wide evidence-path hyperlink base (M-14).
+
+    Called once by `main()` from the `--evidence-base` CLI arg. `None` keeps
+    the pre-v0.36.4 behaviour (plain `<code>` rendering).
+    """
+    global _EVIDENCE_BASE
+    _EVIDENCE_BASE = base.rstrip("/") if base else None
+
+
+def render_evidence_cell(evidence_path: str) -> str:
+    """Render an evidence_path for a dashboard cell (M-14).
+
+    With no `--evidence-base` set (default), returns the pre-v0.36.4
+    `<code class="mono small">…</code>` markup. With a base configured,
+    wraps the code in an `<a href="<base>/<path>">` so operators can
+    one-click the raw artifact. Empty paths return an empty string
+    (not a dangling link). Escapes both the path and the href.
+    """
+    if not evidence_path:
+        return ""
+    import html as _html
+    safe_path = _html.escape(evidence_path)
+    if _EVIDENCE_BASE is None:
+        return f'<code class="mono small">{safe_path}</code>'
+    # Strip any leading slash so the base is consistently joined
+    # whether the path is absolute or relative to an artifacts root.
+    rel = evidence_path.lstrip("/")
+    href = _html.escape(f"{_EVIDENCE_BASE}/{rel}")
+    return (
+        f'<a href="{href}" class="mono small evidence-link" '
+        f'rel="noopener"><code class="mono small">{safe_path}</code></a>'
+    )
+
+
 def _is_credentialed_host(fs: list[dict]) -> bool:
     """Return True when at least one finding on this host came from a
     credentialed enum (evidence_path carries winrm/ssh-key/winenum/linenum).
@@ -1287,7 +1329,7 @@ def _render_host_port_rows(model: dict, host: str, details_open: bool = True) ->
                 <tr>
                   <td>{severity_chip(f['severity'])}</td>
                   <td><code class="mono">{e(truncate(clean_line(f['line']), 320))}</code>{guide}</td>
-                  <td><code class="mono small">{e(f['evidence_path'])}</code></td>
+                  <td>{render_evidence_cell(f['evidence_path'])}</td>
                 </tr>""")
             finding_rows_html = f"""
             <table class="data data-inner">
@@ -1496,7 +1538,7 @@ def render_service_detail(model: dict, svc: str) -> str:
           <td>{severity_chip(f['severity'])}</td>
           <td><code class="mono">{e(truncate(f['line'], 280))}</code></td>
           <td>{target_link(f)}</td>
-          <td><code class="mono small">{e(f['evidence_path'])}</code></td>
+          <td>{render_evidence_cell(f['evidence_path'])}</td>
         </tr>""")
 
     host_chips = " ".join(
@@ -1635,7 +1677,7 @@ def render_inbox(model: dict) -> str:
           <td><a href="service_{e(safe_name(svc))}.html">{e(svc)}</a></td>
           <td><strong>{e(f.get('title', 'Finding'))}</strong><br><code class="mono small">{e(truncate(f.get('line', ''), 180))}</code></td>
           <td>{e(f.get('next_action', 'Review evidence and validate impact'))}</td>
-          <td><code class="mono small">{e(f.get('evidence_path', ''))}</code></td>
+          <td>{render_evidence_cell(f.get('evidence_path', ''))}</td>
         </tr>""")
     body = f"""
 <section class="hero">
@@ -1860,7 +1902,7 @@ def render_severity_detail(model: dict, sev: str) -> str:
           <td class="mono small">{e(truncate(f['line'], 360))}</td>
           <td>{target_link(f)}</td>
           <td><a href="service_{e(safe_name(f['service']))}.html">{e(f['service'])}</a></td>
-          <td><code class="mono small">{e(f['evidence_path'])}</code></td>
+          <td>{render_evidence_cell(f['evidence_path'])}</td>
         </tr>"""
 
     # Sort groups: largest first, then by title
@@ -3989,7 +4031,16 @@ def main() -> int:
                     help="H-1: parent-dashboard mode. Scan this directory for sibling child "
                          "dashboards and emit `<dir>/index.html` cross-linking them. Reuses "
                          "the shared CSS/topnav/footer so the parent matches the children.")
+    ap.add_argument("--evidence-base", type=str, default=None,
+                    help="M-14: when set, wrap each rendered evidence_path in an "
+                         "<a href='<base>/<path>'> so operators can one-click open the raw "
+                         "artifact. Default behaviour (no base) leaves evidence_path as plain "
+                         "<code>, matching pre-v0.36.4 output. Pass `.` to link paths relative "
+                         "to the dashboard dir when artifacts are mirrored next to it.")
     args = ap.parse_args()
+    # M-14: expose the evidence-base to the render pipeline through a module-level
+    # setter so every evidence-rendering site can read it without an API change.
+    set_evidence_base(args.evidence_base)
 
     # H-1: parent-dashboard mode. Scans sibling subdirs for generated child
     # dashboards and emits one parent index that cross-links them.
