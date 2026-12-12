@@ -7,12 +7,22 @@ aliases: mongo
 
 # MongoDB — quick wins
 
-**When you see it:** 27017/tcp open and `mongo --host H` drops you to a `>` prompt without
-a password → unauthenticated, full read/write across all databases. Pre-2.6 deployments and
-mis-configured cloud instances expose this constantly.
+**When you see it:** 27017/tcp open and `mongo --host H` drops you to a `>` prompt. A
+shell prompt alone does **not** prove full authorization — the aranum dispatcher
+only treats a credential-free `listDatabases` response as evidence of anonymous
+access, and it never tests writes or universal read. Confirm with
+`db.adminCommand('listDatabases')`; the common exposure families are legacy
+pre-3.6 `bindIp` defaults and modern leaked `--noauth` deployments.
 
 > Authorized testing only. Triage is read-only; steps marked ✏️ write to the target — get
 > sign-off before modifying documents or config.
+
+**Decision gate immediately after triage:** if anonymous `listDatabases` succeeds,
+prioritise the first 10 non-system DBs and sample their collections (the
+dispatcher also caps itself at 10 DBs × 50 collections and skips `admin`,
+`local`, `config`). If it is refused, supply `ENUM_USER`/`ENUM_PASS` and rerun
+for authenticated users/roles recon; without creds, no users/roles enumeration
+happens at all.
 
 ## Triage (read-only)
 ```sh
@@ -82,11 +92,31 @@ Works against the web layer, not the Mongo port directly.
 enabled` (restore backup before leaving).
 
 ## aranum helpers
-- `enum-mongo.sh` — the dispatcher that produced the finding (version, auth check, db list).
+- `aranumtoolkit/network/enum-mongo.sh` — runs `nmap -sV --script "mongodb-info,mongodb-databases"`
+  on **port 27017 only** (regardless of what port was given via `--port`), then — if a
+  `mongosh`/`mongo` client is installed — attempts a credential-free
+  `listDatabases` and emits an anonymous-access finding on success. On the client
+  path it uses the operator-supplied port, examines only the first 10 returned
+  databases (skipping `admin`/`local`/`config`), and lists at most 50 collections
+  per database. Users/roles enumeration happens only when both `ENUM_USER` and
+  `ENUM_PASS` are supplied; without a client installed, the dispatcher reports
+  only the Nmap service finding. The dispatcher prefers `mongosh` and falls
+  back to legacy `mongo`.
 
 ## Gotchas
+- MongoDB 4.4+ emits a wire-format warning for the legacy OP_QUERY used by the
+  default NSE script, and MongoDB 5.0+ removed that wire format entirely —
+  **a failed NSE run does not rule out MongoDB** on those versions, check with a
+  client.
+- Post-4.4 server-side JavaScript / `$where` is disabled by default on new
+  deployments; the dispatcher includes an audit hint for ops that enable it.
 - MongoDB 3.6+ binds to `127.0.0.1` by default; remote exposure means `bindIpAll: true` or
   an explicit `bindIp` was set — confirm with nmap before assuming it's reachable.
+- Port labelling: because the Nmap phase is hardcoded to 27017 but the finding is
+  stamped with the operator-supplied port, a service detected on 27017 while
+  targeting 27018 will appear mislabelled on the dashboard until the client phase
+  re-emits the correct port. Prefer passing the actual port to the dispatcher
+  rather than relying on `--port` default 27017.
 - `db.auth()` error on `admin` = authentication required; try blank password and common
   defaults (`admin:admin`, `root:root`, `mongo:mongo`) before giving up.
 - `--authenticationDatabase admin` required for admin-level commands when creds are known.
@@ -115,21 +145,3 @@ enabled` (restore backup before leaving).
 `host`, `mongo`, `mongosh`, `nmap`, `python3`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-mongo.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-mongo.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- MongoDB service detected: — … (nmap -sV)
-- UNAUTH: allows listDatabases without credentials
-
-### Documented non-findings (`miss` calls)
-
-- neither mongosh nor mongo client installed — skipping unauth probe
-
-<!-- aranum:dispatcher-findings:end -->

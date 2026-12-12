@@ -1,15 +1,30 @@
 ---
 service: kubernetes
 title: Kubernetes
-ports: 6443, 8080, 10250, 10255, 2379, 2380
-aliases: k8s, kube, kubectl, kube-apiserver, kubelet, etcd
+ports: 6443, 8080, 10250, 10255, 10256, 2379, 2380
+aliases: k8s, kube, kubectl, kube-apiserver, kubelet, kube-proxy, etcd
 ---
 
 # Kubernetes — quick wins
 
-**When you see it:** 6443/tcp open (kube-apiserver, TLS) or 8080/tcp open (legacy
-insecure apiserver, pre-1.20) or 10250/tcp (kubelet) — probe each independently.
+**When you see it:** 6443/tcp open (kube-apiserver, TLS), 8080/tcp open (legacy
+insecure apiserver, pre-1.20), 10250/tcp (kubelet HTTPS), 10255/tcp (kubelet
+read-only, removed in 1.22+), or 10256/tcp (kube-proxy) — probe each independently.
 Anonymous access to any of these ports is a critical misconfiguration.
+
+**Classify the exact 200 endpoint before escalating:** the aranum dispatcher reports
+service-detected on a 200 from `/version` or `/healthz` (which are only
+fingerprints — they do not prove exec, read, or write), but will also emit the
+"pod listing / exec endpoint exposed" kubelet finding on a 200 from `/metrics` or
+`/healthz` despite never probing `/run` or `/exec`. Treat a hit on
+`/pods`, `/nodes`, `/services`, `/secrets`, or `/stats/summary` as materially
+different from a hit on `/version` alone — and if authentication is required and a
+token is available, the correct next step is to re-run the dispatcher with
+`K8S_TOKEN=…` set (see "aranum helpers" below), which it will send as a bearer
+token on every subsequent request and which will suppress the 6443 "anonymous"
+finding when enumeration succeeds under that identity. A 403 is silently discarded
+by the dispatcher; only a 401 containing a Kubernetes `Status` JSON body is
+treated as a confirmed service.
 
 > Authorized testing only. Triage is read-only; steps marked ✏️ create pods, extract
 > secrets, or execute code — confirm scope and clean up created resources afterwards.
@@ -24,14 +39,23 @@ curl -s http://H:8080/api/v1/namespaces
 
 # kubelet — list all pods on the node
 curl -sk https://H:10250/pods | python3 -m json.tool | grep '"name"'
-# kubelet read-only (10255, no auth, metrics/pods only):
+# kubelet read-only (10255, no auth, pods/metrics/healthz/stats):
 curl -s http://H:10255/pods
+curl -s http://H:10255/stats/summary
+curl -s http://H:10255/metrics
+curl -s http://H:10255/healthz
+
+# kube-proxy (10256, no auth, health only — host identification):
+curl -s http://H:10256/healthz
 
 # etcd — check if TLS is required
 curl -sk https://H:2379/version
 curl -s http://H:2379/version                      # plaintext etcd (misconfigured)
+# (The aranum kubernetes dispatcher does NOT probe etcd — 2379/2380 fall through
+# to the generic HTTPS /version check. Use `enum-etcd.sh` for real etcd triage.)
 
-# Run kube-hunter for broad surface map (passive unless --active):
+# Optional: run kube-hunter for broad surface map (NOT invoked by the aranum
+# kubernetes dispatcher — curl is the only external tool it calls):
 docker run -it --rm aquasec/kube-hunter --remote H
 ```
 
@@ -142,8 +166,15 @@ kubectl --server=https://H:6443 -k exec -it hostmount -- chroot /host sh
 the host mount namespace — equivalent to root on the underlying node.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-kubernetes.sh` — produced this finding; probes apiserver,
-  kubelet, etcd, and runs kube-hunter passive mode.
+- `aranumtoolkit/network/enum-kubernetes.sh` — probes the kube-apiserver
+  (`/version`, `/api/v1/nodes`, `/api/v1/pods`, `/api/v1/namespaces`,
+  `/api/v1/secrets`, `/api/v1/services`, plus `/api/v1/configmaps` on 8080),
+  kubelet on 10250/10255 (`/pods`, `/stats/summary`, `/metrics`, `/healthz`), and
+  kube-proxy on 10256 (`/healthz`). Supports `K8S_TOKEN=<bearer>` to attach an
+  Authorization header on every request — re-run with that set when a 401 response
+  carries a `Status` body. The dispatcher does **not** probe etcd (2379/2380 fall
+  through to generic HTTPS `/version`) and does **not** invoke kube-hunter; `curl`
+  is the only external tool it calls.
 - `aranumtoolkit/network/enum-etcd.sh` — dedicated etcd enumeration (key dump,
   membership, version).
 
@@ -187,23 +218,3 @@ the host mount namespace — equivalent to root on the underlying node.
 - [CVE-2018-1002105](https://nvd.nist.gov/vuln/detail/CVE-2018-1002105)
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-kubernetes.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-kubernetes.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- UNAUTH on TLS apiserver …/… — anonymous RBAC grants access
-- kubelet …/… returned 200 — pod listing / exec endpoint exposed
-- deprecated read-only kubelet …/… returned 200
-- Kubernetes apiserver detected: … — auth required (HTTP 401 Status body)
-
-### Documented non-findings (`miss` calls)
-
-- curl not installed — kubernetes dispatcher cannot probe
-
-<!-- aranum:dispatcher-findings:end -->

@@ -33,6 +33,12 @@ curl -sI http://H:631/ | grep -i "^Server:"           # e.g. "CUPS/2.4.2 IPP/2.1
 `cups-browsed` listening on UDP 631 is the CVE-2024-47176/47076/47175/47177 chain — a crafted
 IPP `Get-Printer-Attributes` adds a malicious PPD, then a print job runs `foomatic-rip` code.
 
+> **Treat aranum's version flag as a lead only.** The dispatcher compares the TCP CUPS
+> header against `2.4.10` — it does **not** test UDP 631, identify `cups-browsed`, verify
+> that the target can reach a callback listener, or establish exploitability. A low TCP
+> CUPS version is a reason to probe UDP 631 (`nmap -sU -p 631` / `ipptool` against ipp://)
+> and confirm `cups-browsed` before escalating the host as exposed to the chain.
+
 ### Printer attribute enumeration
 ```sh
 ipptool -tv ipp://H:631/printers/PRINTERNAME get-printer-attributes.test
@@ -49,7 +55,15 @@ curl -s http://H:631/jobs/                            # queued jobs (may leak do
 admin) and the job queue, which exposes document titles and submitting users.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-ipp.sh` — dispatcher (printer list, admin UI, CUPS version; flags the CVE-2024-47176 chain for CUPS < 2.4.10).
+- `aranumtoolkit/network/enum-ipp.sh` — fetches HTTP `/`, `/printers`, `/admin`, and
+  `/printers/<name>?which-jobs=completed` from TCP 631 and parses the root CUPS version;
+  it does **not** validate authentication (the `unauthenticated` label is inferred from
+  the `Server: CUPS/...` header, not from an `/admin/` HTTP status check), probe HTTPS /
+  TLS-only IPP endpoints (every request uses `http://`), test UDP 631, or invoke `nmap`
+  (the only external tool actually executed is `curl`; `nmap` appears as guidance text
+  in `_hints.txt`). The dispatcher saves the raw `/printers` and `/admin` response bodies
+  with no validation or interpretation — read them yourself before describing a target
+  as an unauthenticated admin UI.
 - See also `wiki/print.md` for raw JetDirect/PJL (9100) and LPD (515) on the same host.
 
 ## Gotchas
@@ -83,22 +97,3 @@ admin) and the job queue, which exposes document titles and submitting users.
 - [CVE-2024-47177](https://nvd.nist.gov/vuln/detail/CVE-2024-47177)
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-ipp.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-ipp.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- CUPS UNAUTH and POTENTIALLY VULN (CVE-2024-47176 chain): — …
-- CUPS UNAUTH: — …
-- CUPS UNAUTH: — version unknown
-
-### Documented non-findings (`miss` calls)
-
-- curl not installed — ipp dispatcher cannot probe
-
-<!-- aranum:dispatcher-findings:end -->

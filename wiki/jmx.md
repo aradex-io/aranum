@@ -1,7 +1,7 @@
 ---
 service: jmx
 title: Java Management Extensions (JMX / RMI)
-ports: 1099, 1100, 9010, 9999, 7199
+ports: 1099, 7199, 9010, 9999, 11099
 aliases: rmi, java-rmi, jmx-rmi
 ---
 
@@ -16,8 +16,8 @@ access to MBeans gives direct OS command execution via MLet or deserialization.
 
 ## Triage (read-only)
 ```sh
-# Version + RMI registry probe
-nmap -sV --script "rmi-dumpregistry,rmi-vuln-classloader" -p 1099,9010,9999 H -Pn
+# Version + RMI registry probe (the dispatcher's own port set)
+nmap -sV --script "rmi-dumpregistry,rmi-vuln-classloader" -p 1099,7199,9010,9999,11099 H -Pn
 
 # Enumerate with beanshooter (preferred modern tool):
 beanshooter enum H PORT
@@ -29,6 +29,15 @@ rmg enum H PORT
 ```
 
 ## Quick wins
+
+> **Classify the aranum result before escalating.** `classloader finding` →
+> inspect `_jmx_vuln.txt` (the dispatcher raises `CRITICAL` on an exposed RMI
+> classloader and saves the artifact there); `JRMI handshake OK` → enumerate
+> authentication and MBeans on that same port (a JRMI handshake proves only
+> that the port speaks RMI, **not** that authentication is off or that MLet
+> is exposed); `Exporter reachable` → this is an HTTP(S) **Prometheus JMX
+> Exporter** metrics bridge on the supplied port, not a JMX endpoint — pivot
+> to finding the real JMX/RMI connector (often an adjacent port).
 
 ### Unauthenticated RCE via MLet ✏️
 ```sh
@@ -80,8 +89,14 @@ chain (CommonsCollections, Spring, etc.) you can deserialize a payload over the 
 transport without needing MLet.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-jmx.sh` — produced this finding; runs nmap RMI scripts and
-  basic beanshooter enum.
+- `aranumtoolkit/network/enum-jmx.sh` — runs the fixed-port RMI NSE checks
+  (`rmi-dumpregistry`, `rmi-vuln-classloader`; scanning `1099,7199,9010,9999,11099`),
+  a raw JRMI handshake probe, and an HTTP(S) **Prometheus JMX Exporter** `/metrics`
+  probe on each supplied target port (scheme-detected, exporter build version
+  extracted when present). Does **not** invoke `beanshooter`. RMI classloader hits
+  are raised as `CRITICAL` and dumped to `_jmx_vuln.txt` — inspect that file for
+  the authoritative vulnerability evidence. External tools actually required:
+  `nmap`, `curl`, `nc`, `java`, plus `timeout` and `xxd` for the raw JRMI check.
 
 ## Gotchas
 - JMX ports are dynamic: the RMI registry is on 1099, but the actual JMX service binds to
@@ -123,31 +138,3 @@ transport without needing MLet.
 - [CVE-2011-3556](https://nvd.nist.gov/vuln/detail/CVE-2011-3556)
 
 <!-- rev10:capabilities:end -->
-
-<!-- capability-vocab:start -->
-
-## Capability emit vocabulary
-
-Tokens this dispatcher emits that the wiki didn't name
-before.  Kept close to the dispatcher's own wording so a
-future semantic check sees the coverage.
-
-- `Exporter` — emitted via `Prometheus JMX Exporter reachable: ${scheme}://${ip}:${port}/metrics${version:+ — version=${version}}`
-- `JRMI` — emitted via `RMI registry: $ip:$port speaks JRMI`
-- `Prometheus` — emitted via `Prometheus JMX Exporter reachable: ${scheme}://${ip}:${port}/metrics${version:+ — version=${version}}`
-
-<!-- capability-vocab:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-jmx.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-jmx.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- RMI registry: speaks JRMI
-- Prometheus JMX Exporter reachable: …://…:…/metrics…}
-
-<!-- aranum:dispatcher-findings:end -->

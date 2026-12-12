@@ -39,6 +39,19 @@ ffuf -u http://H/ -H "Host: FUZZ.H" -w /usr/share/seclists/Discovery/DNS/subdoma
 
 ## Quick wins
 
+> **Read aranum's `_hints.txt` and saved evidence first.** Prioritize `CRITICAL`, `UNAUTH`,
+> `EXPOSED`, ESC8 / AD CS web-enrollment, and Exchange ProxyShell/ProxyLogon/ADFS findings
+> before falling back to generic directory, LFI, or SSRF testing. Only reach for broad
+> discovery when no product-specific branch exists.
+
+> **Detection ≠ vulnerability.** The dispatcher fingerprints Fortinet SSL VPN, Palo Alto
+> GlobalProtect, Ivanti/Pulse Connect Secure, Citrix NetScaler Gateway, SonicWall SMA, and
+> many web products; reaching the login page proves only reachability. Capture the exact
+> appliance version from the saved evidence and validate it against the specific CVE
+> advisory before concluding exposure: Fortinet → CVE-2022-42475 / CVE-2023-27997,
+> GlobalProtect → CVE-2024-3400, Ivanti/Pulse → CVE-2023-46805 / CVE-2024-21887, Citrix →
+> CVE-2023-3519 / CVE-2023-4966, SonicWall → CVE-2024-40766.
+
 ### Tech fingerprint → CVE pivot
 ```sh
 whatweb -a 3 http://H/ | grep -Ei "version|cms|framework"
@@ -137,8 +150,23 @@ curl "http://H/proxy?target=http://169.254.169.254/latest/meta-data/"  # AWS IMD
 credentials; internal SSRF reaches services not exposed externally.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-http.sh` — the dispatcher that fingerprints and produces
-  this finding (also spawns `enum-https.sh` for TLS targets).
+- `aranumtoolkit/network/enum-http.sh` — handles HTTP and HTTPS itself; downstream checks
+  (nuclei, ffuf, product-specific probes) run only against URLs confirmed by its
+  header-response gate. A server that rejects `HEAD` can therefore be omitted from the
+  downstream pipeline despite answering `GET` — rerun with `curl -sI -X GET` if a target
+  reports HEAD-405. Coverage is bounded: nuclei runs only `high`/`critical` fixed tags
+  (no `-as`), fuzzes the first 30 live URLs, requires cached templates, and disables
+  nikto by default. Product detection is capped at 200 URLs; several stages have
+  wall-clock limits. Explicit dispatcher scheme mappings exist for 80/443/8080/8443/8000/8888
+  and 81/4443/5000/7001/7002/8008/8081/9000/9090/9443/10443; unknown ports are tried over
+  both schemes. The dispatcher also fingerprints and tests unauthenticated surfaces for
+  Jenkins, GitLab, SonarQube, Grafana, Prometheus, Hadoop, Spark, hypervisors, BMCs, VPNs,
+  Atlassian products, registries, platforms, storage, backups, and CI systems; ESC8/AD CS
+  web enrollment, Exchange ProxyShell/ProxyLogon, and ADFS are also detected — read
+  `_hints.txt` and the saved evidence to pivot. Operator controls include `RUN_NIKTO=1`
+  (default off), nuclei rate / wall-time envs, curl timeouts, `NO_PRODUCT_DETECT=1`, and
+  `NO_SOURCE_FINGERPRINT=1`. External tools directly executed: `httpx`, `whatweb`,
+  `nuclei`, plus `curl`, `ffuf`, and (when enabled) `nikto`.
 - `standalones/graphql/gql.py` — use for GraphQL endpoints discovered during HTTP enum
   (`--introspect`, `--dump`, `--query`).
 - `standalones/creds/default-creds-sweep.py` — credential spray against discovered panels.
@@ -198,198 +226,3 @@ credentials; internal SSRF reaches services not exposed externally.
 - [CVE-2024-40766](https://nvd.nist.gov/vuln/detail/CVE-2024-40766)
 
 <!-- rev10:capabilities:end -->
-
-<!-- capability-vocab:start -->
-
-## Capability emit vocabulary
-
-Tokens this dispatcher emits that the wiki didn't name
-before.  Kept close to the dispatcher's own wording so a
-future semantic check sees the coverage.
-
-- `ACAC` — emitted via `CRITICAL CORS: $url reflects attacker Origin + ACAC=true`
-- `ADFS` — emitted via `ADFS sign-on page detected: ${url}/adfs/ls/ (password-spray + coercion surface)`
-- `ASA` — emitted via `VPN Cisco AnyConnect/ASA SSL VPN detected: ${url}`
-- `Alto` — emitted via `VPN Palo Alto GlobalProtect detected: ${url}`
-- `AnyConnect` — emitted via `VPN Cisco AnyConnect/ASA SSL VPN detected: ${url}`
-- `Argo` — emitted via `Platform Argo CD detected: ${url} — version=${argo_ver:-?}`
-- `Artifact` — emitted via `Artifact Docker Registry UNAUTH catalog surface: ${url}`
-- `Artifactory` — emitted via `Artifact JFrog Artifactory detected: ${url} — version=${art_ver:-?}`
-- `Atlassian` — emitted via `Source/CI Atlassian Jira detected: ${url} — version=${jira_ver:-?}`
-- `Azure` — emitted via `Source/CI Azure DevOps Server detected: ${url}`
-- `BMC` — emitted via `BMC Dell iDRAC detected: ${url}`
-- `Bamboo` — emitted via `Source/CI Atlassian Bamboo detected: ${url} — version=${bam_ver:-?}`
-- `CIMC` — emitted via `BMC Cisco CIMC detected: ${url}`
-- `CORS` — emitted via `CRITICAL CORS: $url reflects attacker Origin + ACAC=true`
-- `Ceph` — emitted via `Storage Ceph/RADOSGW object gateway detected: ${url}`
-- `Cisco` — emitted via `BMC Cisco CIMC detected: ${url}`
-- `Citrix` — emitted via `VPN Citrix NetScaler Gateway detected: ${url}`
-- `Cohesity` — emitted via `Backup Cohesity API detected: ${url}`
-- `Confluence` — emitted via `Source/CI Atlassian Confluence detected: ${url} — version=${conf_ver:-?}`
-- `Connect` — emitted via `VPN Pulse/Ivanti Connect Secure detected: ${url}`
-- `Dell` — emitted via `BMC Dell iDRAC detected: ${url}`
-- `DevOps` — emitted via `Source/CI Azure DevOps Server detected: ${url}`
-- `ENUM_HTTP_FALLBACK_WALL` — emitted via `curl fallback hit the ${HTTPX_WALL}s wall clock — alive-list is partial (raise ENUM_HTTP_FALLBACK_WALL)`
-- `ENUM_HTTP_HEADERS_WALL` — emitted via `curl -I pass hit the ${HDR_WALL}s wall clock — some header files are missing (raise ENUM_HTTP_HEADERS_WALL)`
-- `ESC8` — emitted via `ESC8 relay target: AD CS web enrollment at ${url}/certsrv/ (relay coerced NTLM here — see enum-smb.sh _relay_candidates.txt)`
-- `ESXi` — emitted via `Hypervisor VMware ESXi host detected: ${url}`
-- `Enterprise` — emitted via `Source/CI GitHub Enterprise detected: ${url}`
-- `Exchange` — emitted via `Exchange endpoint ${xpath} detected: ${url} (ProxyShell/ProxyLogon pre-auth surface — check version)`
-- `Fortinet` — emitted via `VPN Fortinet SSL VPN detected: ${url}`
-- `Gateway` — emitted via `VPN Citrix NetScaler Gateway detected: ${url}`
-- `Gerrit` — emitted via `Source/CI Gerrit detected: ${url} — version=${ger_ver:-?}`
-- `GitHub` — emitted via `Source/CI GitHub Enterprise detected: ${url}`
-- `GitLab` — emitted via `UNAUTH: GitLab API exposed: ${url}`
-- `GlobalProtect` — emitted via `VPN Palo Alto GlobalProtect detected: ${url}`
-- `Grafana` — emitted via `Grafana detected: ${url} — ${gf_version}`
-- `Groovy` — emitted via `CRITICAL: Jenkins Groovy script console reachable: ${url}`
-- `HMAC` — emitted via `JWT $alg in $url — HMAC; brute the secret with hashcat -m 16500`
-- `HPE` — emitted via `BMC HPE iLO detected: ${url} — version=${ilo_version:-?}`
-- `Hadoop` — emitted via `Hadoop NameNode UI exposed: ${url}`
-- `Harbor` — emitted via `Artifact Harbor registry detected: ${url} — version=${harbor_ver:-?}`
-- `HashiCorp` — emitted via `Platform HashiCorp Nomad detected: ${url}`
-- `Hypervisor` — emitted via `Hypervisor Nutanix Prism detected: ${url}`
-- `IMM` — emitted via `BMC Lenovo XCC/IMM detected: ${url}`
-- `IPMI` — emitted via `BMC Supermicro IPMI detected: ${url}`
-- `Ivanti` — emitted via `VPN Pulse/Ivanti Connect Secure detected: ${url}`
-- `JFrog` — emitted via `Artifact JFrog Artifactory detected: ${url} — version=${art_ver:-?}`
-- `Jira` — emitted via `UNAUTH: Jira serverInfo exposed: ${url}`
-- `Keystone` — emitted via `OpenStack Keystone detected: ${url} — id=${kid:-?}`
-- `Lenovo` — emitted via `BMC Lenovo XCC/IMM detected: ${url}`
-- `MinIO` — emitted via `Storage MinIO detected: ${url}`
-- `NTLM` — emitted via `ESC8 relay target: AD CS web enrollment at ${url}/certsrv/ (relay coerced NTLM here — see enum-smb.sh _relay_candidates.txt)`
-- `NameNode` — emitted via `Hadoop NameNode UI exposed: ${url}`
-- `NetExtender` — emitted via `VPN SonicWall SMA/NetExtender detected: ${url}`
-- `NetScaler` — emitted via `VPN Citrix NetScaler Gateway detected: ${url}`
-- `Nexus` — emitted via `Artifact Sonatype Nexus detected: ${url} — version=${nexus_ver:-?}`
-- `Nomad` — emitted via `Platform HashiCorp Nomad detected: ${url}`
-- `Nutanix` — emitted via `Hypervisor Nutanix Prism detected: ${url}`
-- `OpenStack` — emitted via `OpenStack Keystone detected: ${url} — id=${kid:-?}`
-- `Origin` — emitted via `CRITICAL CORS: $url reflects attacker Origin + ACAC=true`
-- `Palo` — emitted via `VPN Palo Alto GlobalProtect detected: ${url}`
-- `Platform` — emitted via `Platform Argo CD detected: ${url} — version=${argo_ver:-?}`
-- `Portainer` — emitted via `Platform Portainer detected: ${url} — version=${portainer_ver:-?}`
-- `PowerProtect` — emitted via `Backup Dell PowerProtect Data Manager API detected: ${url}`
-- `Prism` — emitted via `Hypervisor Nutanix Prism detected: ${url}`
-- `Prometheus` — emitted via `Prometheus detected: ${url}`
-- `Proxmox` — emitted via `UNAUTH: Proxmox version API exposed: ${url}`
-- `ProxyLogon` — emitted via `Exchange endpoint ${xpath} detected: ${url} (ProxyShell/ProxyLogon pre-auth surface — check version)`
-- `ProxyShell` — emitted via `Exchange endpoint ${xpath} detected: ${url} (ProxyShell/ProxyLogon pre-auth surface — check version)`
-- `Pulse` — emitted via `VPN Pulse/Ivanti Connect Secure detected: ${url}`
-- `RADOSGW` — emitted via `Storage Ceph/RADOSGW object gateway detected: ${url}`
-- `Rancher` — emitted via `Platform Rancher detected: ${url} — version=${rancher_ver:-?}`
-- `Registry` — emitted via `Artifact Docker Registry UNAUTH catalog surface: ${url}`
-- `Rubrik` — emitted via `Backup Rubrik API detected: ${url}`
-- `SDK` — emitted via `VMware vCenter SDK reachable: ${url}`
-- `SMA` — emitted via `VPN SonicWall SMA/NetExtender detected: ${url}`
-- `SSL` — emitted via `VPN Fortinet SSL VPN detected: ${url}`
-- `Secure` — emitted via `VPN Pulse/Ivanti Connect Secure detected: ${url}`
-- `SonarQube` — emitted via `SonarQube detected: ${url} — ${sq_ver}`
-- `Sonatype` — emitted via `Artifact Sonatype Nexus detected: ${url} — version=${nexus_ver:-?}`
-- `SonicWall` — emitted via `VPN SonicWall SMA/NetExtender detected: ${url}`
-- `Spark` — emitted via `Spark UI applications API exposed: ${url}`
-- `Storage` — emitted via `Storage MinIO detected: ${url}`
-- `Supermicro` — emitted via `BMC Supermicro IPMI detected: ${url}`
-- `TeamCity` — emitted via `Source/CI TeamCity detected: ${url} — version=${teamcity_ver:-?}`
-- `VMware` — emitted via `VMware vCenter UI: ${url}`
-- `VPN` — emitted via `VPN Fortinet SSL VPN detected: ${url}`
-- `XCC` — emitted via `BMC Lenovo XCC/IMM detected: ${url}`
-- `alive-check` — emitted via `projectdiscovery httpx not found — using curl fallback for alive-check (parallel)`
-- `alive-list` — emitted via `curl fallback hit the ${HTTPX_WALL}s wall clock — alive-list is partial (raise ENUM_HTTP_FALLBACK_WALL)`
-- `enum-smb` — emitted via `ESC8 relay target: AD CS web enrollment at ${url}/certsrv/ (relay coerced NTLM here — see enum-smb.sh _relay_candidates.txt)`
-- `host-manager` — emitted via `UNAUTH: Tomcat host-manager exposed: ${url}`
-- `non-fatal` — emitted via `nuclei exited $rc (non-fatal)`
-- `password-spray` — emitted via `ADFS sign-on page detected: ${url}/adfs/ls/ (password-spray + coercion surface)`
-- `pre-auth` — emitted via `Exchange endpoint ${xpath} detected: ${url} (ProxyShell/ProxyLogon pre-auth surface — check version)`
-- `sign-on` — emitted via `ADFS sign-on page detected: ${url}/adfs/ls/ (password-spray + coercion surface)`
-- `wall-clock` — emitted via `nuclei wall-clock timeout (${NUC_TO}s) — partial results in $OUT/nuclei.txt`
-
-<!-- capability-vocab:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-http.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-http.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- HTTP source fingerprint: … at … (…)
-- EXPOSED: …… (HTTP 200, marker=…)
-- CORS: … reflects attacker Origin (no credentials flag)
-- JWT … in … — HMAC; brute the secret with hashcat -m 16500
-- Tomcat Manager auth required: …/manager/html
-- UNAUTH: Tomcat Manager exposed: …
-- UNAUTH: Tomcat host-manager exposed: …
-- Jenkins detected: … — …
-- UNAUTH: Jenkins API exposed: …
-- Jenkins user enumeration exposed: …
-- CRITICAL: Jenkins Groovy script console reachable: …
-- GitLab detected: … — …
-- UNAUTH: GitLab API exposed: …
-- SonarQube detected: … — …
-- UNAUTH: SonarQube system info exposed: …
-- Grafana detected: … — …
-- UNAUTH: Grafana datasources exposed: …
-- Prometheus detected: …
-- Prometheus version: … — …
-- UNAUTH: Prometheus config exposed: …
-- Hadoop NameNode UI exposed: …
-- Hadoop JMX endpoint exposed: …
-- Spark UI applications API exposed: …
-- VMware vCenter SDK reachable: …
-- VMware vCenter UI: …
-- BMC HPE iLO detected: … — version=…
-- BMC Dell iDRAC detected: …
-- BMC Supermicro IPMI detected: …
-- BMC Lenovo XCC/IMM detected: …
-- BMC Cisco CIMC detected: …
-- VPN Cisco AnyConnect/ASA SSL VPN detected: …
-- VPN Fortinet SSL VPN detected: …
-- VPN Palo Alto GlobalProtect detected: …
-- VPN Pulse/Ivanti Connect Secure detected: …
-- VPN Citrix NetScaler Gateway detected: …
-- VPN SonicWall SMA/NetExtender detected: …
-- Hypervisor VMware ESXi host detected: …
-- Hypervisor Proxmox VE detected: … — version=…
-- UNAUTH: Proxmox version API exposed: …
-- Hypervisor Nutanix Prism detected: …
-- OpenStack Keystone detected: … — id=…
-- Source/CI Gerrit detected: … — version=…
-- Source/CI Atlassian Confluence detected: … — version=…
-- Source/CI Atlassian Jira detected: … — version=…
-- UNAUTH: Jira serverInfo exposed: …
-- Source/CI Atlassian Bamboo detected: … — version=…
-- Artifact Docker Registry UNAUTH catalog surface: …
-- Artifact Docker Registry detected: … — status=…
-- Artifact Sonatype Nexus detected: … — version=…
-- Artifact JFrog Artifactory detected: … — version=…
-- Artifact Harbor registry detected: … — version=…
-- Platform Argo CD detected: … — version=…
-- Platform Rancher detected: … — version=…
-- Platform Portainer detected: … — version=…
-- Platform HashiCorp Nomad detected: …
-- Platform Nomad UNAUTH job inventory: …
-- Storage MinIO detected: …
-- Storage Ceph/RADOSGW object gateway detected: …
-- Backup Rubrik API detected: …
-- Backup Cohesity API detected: …
-- Backup Dell PowerProtect Data Manager API detected: …
-- Source/CI TeamCity detected: … — version=…
-- Source/CI GitHub Enterprise detected: …
-- Source/CI Azure DevOps Server detected: …
-- ESC8 relay target: AD CS web enrollment at …/certsrv/ (relay coerced NTLM here — see enum-smb.sh _relay_candidates.txt)
-- Exchange endpoint … detected: … (ProxyShell/ProxyLogon pre-auth surface — check version)
-- ADFS sign-on page detected: …/adfs/ls/ (password-spray + coercion surface)
-
-### Documented non-findings (`miss` calls)
-
-- projectdiscovery httpx not found — using curl fallback for alive-check (parallel)
-- curl fallback hit the …s wall clock — alive-list is partial (raise ENUM_HTTP_FALLBACK_WALL)
-- curl -I pass hit the …s wall clock — some header files are missing (raise ENUM_HTTP_HEADERS_WALL)
-- nuclei templates not found (…) — skipping. Run 'nuclei -update-templates' once, or pass NO_NUCLEI=1 to silence
-- nuclei exited … (non-fatal)
-- no … — skipping ffuf
-
-<!-- aranum:dispatcher-findings:end -->

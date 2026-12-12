@@ -12,7 +12,17 @@ without credentials, or a domain user exists and SPNs are set → Kerberoast has
 available for offline cracking with no additional privileges.
 
 > Authorized testing only. Triage is read-only; steps marked ✏️ write to the target or
-> cause authentication noise.
+> cause authentication noise. **Note:** the aranum helper's bulk `GetUserSPNs.py`
+> Kerberoast step issues ticket requests whenever `ENUM_USER`/`ENUM_PASS` are set — it
+> does **not** also gate on `--write`. Treat the authenticated-credential path as noisy
+> even if the section below isn't marked ✏️.
+
+**Dispatcher prerequisite:** the helper expects `--domain` (and benefits from
+`ENUM_DC_IP`). Run SMB/LDAP enumeration first — the AS-REP branch is built from
+`smb/nxc_smb_full.txt`, LDAP `*/users.txt`, then optionally a plain sibling
+`_users.lst`; the dispatcher does not reuse the kerbrute output file. Kerbrute's
+UDP-88 probe differs from the dispatcher's Nmap-88-TCP path — plan reachability
+testing on both transports.
 
 ## Triage (read-only)
 ```sh
@@ -101,8 +111,13 @@ for 10 years by default (20 minutes golden-ticket detection window is bypassed b
 setting ticket lifetime to ≤10h). This is a persistence/post-DA technique.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-kerberos.sh` — runs kerbrute, nmap krb5-enum-users, bulk
-  GetUserSPNs.py, and AS-REP cross-link from smb/ldap `_users.lst`.
+- `aranumtoolkit/network/enum-kerberos.sh` — needs `--domain`; runs kerbrute userenum
+  and nmap krb5-enum-users, then performs **bulk Kerberoasting only when
+  `ENUM_USER`/`ENUM_PASS` are set and `GetUserSPNs.py` is installed**, and runs the
+  AS-REP branch by harvesting usernames from `smb/nxc_smb_full.txt`, LDAP user files,
+  and an optional legacy sibling `_users.lst`. External tools actually invoked:
+  `nmap`, `kerbrute`, `GetUserSPNs.py`, `GetNPUsers.py` (`hashcat` and `host` are
+  **not** called by the dispatcher — offline cracking is left to the operator).
 - `standalones/creds/spray-scheduler.py` — rate-limited spray with lockout awareness.
 - `standalones/creds/hash-format.py` — normalize Kerberoast / AS-REP hashes to hashcat
   mode format.
@@ -141,18 +156,3 @@ setting ticket lifetime to ≤10h). This is a persistence/post-DA technique.
 `hashcat`, `host`, `nmap`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-kerberos.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-kerberos.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Documented non-findings (`miss` calls)
-
-- kerberos enum needs --domain
-- no userlist (place at …/../_users.lst or install seclists)
-- kerbrute not installed (https://github.com/ropnop/kerbrute)
-
-<!-- aranum:dispatcher-findings:end -->

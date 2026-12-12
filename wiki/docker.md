@@ -7,9 +7,12 @@ aliases: docker-api, docker-daemon
 
 # Docker Remote API — quick wins
 
-**When you see it:** 2375/tcp open and `docker -H tcp://H:2375 version` returns without
-a TLS error → unauthenticated API, full daemon control. One command away from a privileged
-container with the host root filesystem mounted = host root.
+**When you see it:** 2375/tcp open and `curl -s http://H:2375/version` returns a daemon
+version document unauthenticated → **CRITICAL** exposure that warrants escalation. Do **not**
+assume full daemon control from `/version` alone — some deployments independently whitelist
+that endpoint. Confirm a privileged endpoint actually accepts the request first:
+`curl -s http://H:2375/containers/json?all=1` (or `/images/json`, `/networks`, `/volumes`)
+and validate the response is real JSON before describing the host as compromised.
 
 > Authorized testing only. Triage is read-only; steps marked ✏️ create containers or
 > modify host state — clean up (`docker -H tcp://H:2375 rm -f <id>`) afterwards.
@@ -34,6 +37,12 @@ docker -H tcp://H:2375 inspect $(docker -H tcp://H:2375 ps -q) \
 ```
 
 ## Quick wins
+
+> **Before any ✏️ write action**, validate the raw endpoint JSON yourself, not just the
+> aranum `_summary.txt` counter. An error object (e.g. `{"message":"..."}`) can read as
+> zero resources instead of a failed request, and the dispatcher logs only 401/403 for
+> non-200 responses — "no finding" can mean auth-gated Docker, an unlisted HTTP status,
+> or network unreachable, not "not Docker."
 
 ### Host root via privileged container ✏️
 ```sh
@@ -90,17 +99,27 @@ into any running service task to read them directly.
 
 ### TLS-enabled API (port 2376) ✏️
 ```sh
-# If the API requires client certs but accepts self-signed:
-docker -H tcp://H:2376 --tlsverify=false version
-# Or skip TLS entirely with curl:
+# server-cert validation only (self-signed-tolerant): still HTTPS, not "no TLS"
 curl -sk https://H:2376/version
 ```
-*Why:* 2376 is the TLS port — if TLS is configured without client cert enforcement
-(`--tlsverify`), the `--tlsverify=false` flag bypasses mutual auth.
+*Why:* 2376 is mutual TLS. `curl -sk` and `docker --tlsverify=false` only skip
+server-certificate validation — neither supplies a client certificate, so a
+properly-configured mTLS daemon will still refuse the request. If 2376 returns 401/403,
+obtain an authorized client certificate/key from the engagement scope rather than trying
+to bypass with `-k`.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-docker.sh` — produced this finding; checks version,
-  container list, and image exposure.
+- `aranumtoolkit/network/enum-docker.sh` — strictly read-only; never calls `docker run`.
+  Pulls `/_ping`, `/version`, `/info`, `/containers/json?all=1`, `/images/json`,
+  `/networks`, and `/volumes` with `curl` only (not the Docker CLI), writes per-target
+  JSON artifacts plus `version.json` and `_summary.txt` under the output directory.
+  `/images/json` is a metadata inventory — it does **not** inspect image layers or
+  extract embedded secrets; use the image-layer `Extract secrets` recipe below for
+  that. The dispatcher emits CRITICAL from `/version` alone and warns the operator to
+  confirm a privileged endpoint before claiming daemon control. On any non-200 response
+  it deletes `version.json` and stops for that target, logging only 401/403 explicitly.
+  External tools actually executed: `curl`, `python3`, `grep`, `sed` — `docker` and
+  `host` appear only in emitted guidance, not in the probe path.
 
 ## Gotchas
 - Port 2375 is plaintext HTTP; 2376 uses TLS. The daemon must be explicitly started with
@@ -140,32 +159,3 @@ curl -sk https://H:2376/version
 `curl`, `docker`, `host`, `python3`
 
 <!-- rev10:capabilities:end -->
-
-<!-- capability-vocab:start -->
-
-## Capability emit vocabulary
-
-Tokens this dispatcher emits that the wiki didn't name
-before.  Kept close to the dispatcher's own wording so a
-future semantic check sees the coverage.
-
-- `host-equivalent` — emitted via `CRITICAL: UNAUTH Docker daemon at $base — host-equivalent RCE via `
-
-<!-- capability-vocab:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-docker.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-docker.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- Docker daemon reachable at … (TLS port — may require client cert)
-
-### Documented non-findings (`miss` calls)
-
-- curl not installed — docker dispatcher cannot probe
-
-<!-- aranum:dispatcher-findings:end -->

@@ -8,8 +8,11 @@ aliases: elastic, es
 # Elasticsearch — quick wins
 
 **When you see it:** 9200/tcp open and `curl -s http://H:9200/` returns a JSON banner with
-`cluster_name` and no `401` → unauthenticated, full read (and often write) access to all
-indices. Security (`xpack.security.enabled`) was off by default through ES 7.x.
+`cluster_name` → confirms Elasticsearch, but **does not** by itself prove index or write
+access. Confirm anonymous read authorization with `_cluster/state` or `_cat/indices?v`
+(HTTP 200 and real JSON), and assess write permission separately. Security
+(`xpack.security.enabled`) was off by default through ES 7.x, so an unprotected cluster is
+still common; ES 8.0+ ships with TLS + auth enabled.
 
 > Authorized testing only. Triage is read-only; steps marked ✏️ write to the target — get
 > sign-off before creating or modifying indices.
@@ -24,6 +27,15 @@ curl -s http://H:9200/_cluster/health           # cluster status + shard count
 ```
 
 ## Quick wins
+
+> **Branch off the dispatcher outcome first.** Accessible cluster/index metadata → pick a
+> high-value index and read it; credential-prefix matches (`password`, `passwd`, `secret`,
+> `token`, `api_key`) → inspect the matching saved documents; Kibana-only response → stop
+> here and continue on 5601; authorization failure → retry HTTPS (the dispatcher uses
+> `curl -k` on every port, including 9200/9300/5601/non-standard) or authenticated with
+> **both** `ENUM_USER` and `ENUM_PASS` set. Setting `ENUM_USER` alone suppresses
+> anonymous-access findings even without a password, so empty-password runs read as
+> auth-gated by accident — set both or neither.
 
 ### Dump an entire index
 ```sh
@@ -83,6 +95,12 @@ curl -s "http://H:9200/_search" -H 'Content-Type: application/json' -d '{
 `java.lang.Runtime.exec`; no auth required. Old ELK stacks on legacy SIEM/logging boxes
 are still common.
 
+> **Legacy-cluster RCE lead**: the dispatcher flags a repository/register-and-restore
+> primitive from the CVE-2014-3120 era. Verify the exact Engine version and the scripting
+> / repository prerequisites (`script.disable_dynamic: false`, writable snapshot repo) in
+> `_cluster/settings` and `_cluster/stats` **before** any write action; X-Pack-era
+> clusters block the write side of this.
+
 ### _snapshot exfiltration ✏️
 ```sh
 # list configured snapshot repositories:
@@ -95,8 +113,18 @@ curl -s -X PUT "http://H:9200/_snapshot/<REPO>/<SNAP>?wait_for_completion=true"
 indices and exfiltrate the data as files from the repo path.
 
 ## aranum helpers
-- `enum-elastic.sh` — the dispatcher that produced the finding (banner, node list, index
-  enumeration).
+- `enum-elastic.sh` — tries both HTTP and HTTPS on every supplied port (9200, 9300, 5601,
+  non-standard) with `curl -k` so self-signed certs don't block collection; manual
+  reproduction may need `-k` too. Pulls cluster health/state, `_cat/indices`,
+  `_cluster/stats`, `_security/user` and `_xpack/security`, Kibana `/api/status`, and
+  runs five credential-prefix searches (`password`, `passwd`, `secret`, `token`,
+  `api_key`) — retaining only HTTP 200 responses. Only reports anonymous exposure after
+  a privileged endpoint (`_cluster/state` or `_cat/indices`) returns 200; never writes
+  to the cluster. Authenticated runs: export `ENUM_USER` and `ENUM_PASS` for Basic auth
+  on every request (setting `ENUM_USER` alone suppresses anonymous findings even without
+  a password). The dispatcher does **not** validate that the root response is Elasticsearch
+  before probing — a catch-all HTTP route can produce misleading evidence; confirm
+  `cluster_name` + `tagline` in the saved JSON before acting on a finding.
 
 ## Gotchas
 - ES 8.0+ enables TLS and auth by default; you'll get a `401` or TLS handshake failure
@@ -133,22 +161,3 @@ indices and exfiltrate the data as files from the repo path.
 - [CVE-2014-3120](https://nvd.nist.gov/vuln/detail/CVE-2014-3120)
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-elastic.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-elastic.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- UNAUTH … -> …
-- POTENTIAL CRED LEAK at …/_search?q=…* -> … hits
-- KIBANA API responds at …/api/status
-
-### Documented non-findings (`miss` calls)
-
-- curl not installed — elastic dispatcher cannot probe
-
-<!-- aranum:dispatcher-findings:end -->

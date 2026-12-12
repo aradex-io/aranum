@@ -1,19 +1,32 @@
 ---
 service: mssql
 title: Microsoft SQL Server
-ports: 1433
-aliases: sql-server, sqlserver, mssql
+ports: 1433, 1434
+aliases: sql-server, sqlserver, mssql, sql-browser
 ---
 
 # MSSQL — quick wins
 
-**When you see it:** 1433/tcp open and login succeeds as `sa` or a Windows
-account with `sysadmin` role → `xp_cmdshell` is one `sp_configure` call away
-from OS-level command execution.
+**When you see it:** 1433/tcp open **or** 1434/udp (SQL Browser) answering with
+named-instance advertisements. A dispatcher "TDS banner reached" result means
+the service responded to the connection test — it does **not** by itself
+establish a successful login or sysadmin membership. The one-line escalation
+story holds only after login as `sa` or a Windows account with the `sysadmin`
+role is actually confirmed; then `xp_cmdshell` is one `sp_configure` call away.
 
-> Authorized testing only. Triage is read-only; steps marked ✏️ write to or
-> execute on the target — get sign-off before running and clean up
-> (`sp_configure 'xp_cmdshell',0`) afterwards.
+> Authorized testing only. Triage below is read-only, but the aranum dispatcher
+> **is not** — when `ENUM_USER` is set and NetExec is installed it runs
+> `nxc mssql -x 'whoami'` automatically (no separate `--write`/`--exec` gate).
+> Obtain execution authorization before dispatching with credentials. Steps
+> marked ✏️ write to or execute on the target — clean up (`sp_configure
+> 'xp_cmdshell',0`) afterwards.
+
+**Dynamic-port follow-through.** The dispatcher queries SQL Browser on UDP
+1434, extracts named-instance TCP ports into `<OUT>/<IP>/_sqlbrowser_1434.txt`
+and `_hints.txt`, then scans those dynamic ports with `ms-sql-info` and
+`ms-sql-brute` — but the subsequent authentication, role query, and command
+stages hit **IP only** (no dynamic port), so operators must rerun login and the
+sysadmin role check manually against every advertised `H:PORT`.
 
 ## Triage (read-only)
 ```sh

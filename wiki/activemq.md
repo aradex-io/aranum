@@ -7,20 +7,28 @@ aliases: openwire, stomp, amqp
 
 # ActiveMQ — quick wins
 
-**When you see it:** 61616/tcp open (OpenWire) → a pre-auth RCE candidate (CVE-2023-46604);
-8161/tcp open (web console / Jolokia) → try `admin:admin` for a management-plane RCE. Either
-port on an unpatched broker is a straight path to code execution.
+**When you see it:** 8161/tcp exposes a management surface — distinguish three states
+before you talk about RCE: `NO-AUTH` (console open to the world), `admin:admin WORKS` (default
+credentials confirmed by the unauthenticated→authenticated `/admin/` status transition), and
+rejected credentials (needs a cred spray). Only after that, verify that the required Jolokia
+MBean operation is actually exposed by inspecting `/api/jolokia/list` — a successful
+`/admin/` login proves credentials, not code execution. 61616/tcp (OpenWire) remains a
+pre-auth RCE candidate for CVE-2023-46604 on unpatched ActiveMQ 5.x brokers.
 
 > Authorized testing only. Triage is read-only; steps marked ✏️ write to / execute on the
 > target — get sign-off, and use the repo helpers which stage cleanup.
 
 ## Triage (read-only)
 ```sh
-nmap -sV -p 61616,8161,5672,61613 H            # confirm OpenWire/console/AMQP/STOMP + version
-curl -sI http://H:8161/admin/                  # web console present? (realm prompt)
-curl -s http://H:8161/api/jolokia/version      # Jolokia agent + ActiveMQ version
-curl -s -u admin:admin http://H:8161/api/jolokia/read/org.apache.activemq:type=Broker,brokerName=localhost/BrokerVersion
+nmap -sV -p 61616,8161,5672,61613 H            # confirm OpenWire/console/AMQP/STOMP presence
+curl -sI http://H:8161/admin/                  # unauth /admin/ response (expect 401 if gated)
+curl -sI -u admin:admin http://H:8161/admin/   # auth transition: 401→2xx/3xx = valid creds
+curl -s -u admin:admin http://H:8161/api/jolokia/list | head -c 4000  # MBean operation surface
 ```
+
+> `BrokerVersion` may return 403 on Jolokia ≥ 1.5 even with valid console credentials; do
+> not read that 403 as "creds rejected". The dispatcher classifies credentials from the
+> unauthenticated-vs-authenticated `/admin/` status change — mirror that logic manually.
 
 ## Quick wins
 
@@ -56,7 +64,12 @@ nmap -sV --script amqp-info -p 5672 H
 second read/write path into the same queues.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-activemq.sh` — dispatcher (OpenWire/console/AMQP/STOMP banner + version).
+- `aranumtoolkit/network/enum-activemq.sh` — checks the HTTP auth gate and Jolokia surface
+  on 8161, heuristically confirms OpenWire on 61616, and saves unclassified raw responses
+  for 5672/61613; only the Jolokia response may disclose a version. AMQP/STOMP receive only
+  a generic `QUIT` banner grab — no protocol validation or version extraction. Only the
+  four literal ports are handled; a non-standard ActiveMQ port is skipped. External tools
+  required: `curl`, `nc`, `timeout`, and `xxd` (OpenWire).
 - `standalones/activemq/activemq-cve-2023-46604.py` — OpenWire RCE (`--exploit`).
 - `standalones/activemq/activemq-jolokia-rce.sh` — Jolokia/console RCE (`--exploit`).
 - `standalones/activemq/activemq-quickwin.sh`, `activemq-queues.sh` — fast checks / queue browse.
@@ -91,23 +104,3 @@ second read/write path into the same queues.
 - [CVE-2023-46604](https://nvd.nist.gov/vuln/detail/CVE-2023-46604)
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-activemq.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-activemq.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- admin:admin WORKS (auth …->…)… -> standalones/activemq/activemq-jolokia-rce.sh
-- web console OPEN — no auth required (unauth …)…
-- OpenWire confirmed — CVE-2023-46604 candidate -> standalones/activemq/activemq-cve-2023-46604.py
-
-### Documented non-findings (`miss` calls)
-
-- web console up but default creds rejected (admin:admin -> …) — try cred spray
-- web console probe inconclusive (unauth=… auth=…)
-
-<!-- aranum:dispatcher-findings:end -->

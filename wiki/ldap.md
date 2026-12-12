@@ -8,10 +8,20 @@ aliases: ldaps, globalcatalog, gc
 # LDAP — quick wins
 
 **When you see it:** 389/tcp open and `ldapsearch -x -H ldap://H -s base namingcontexts`
-returns a `DC=` naming context → anonymous bind works; every AD object in that base
-is potentially readable without credentials.
+returns a `DC=` naming context → the base DN is identified but anonymous subtree
+access is **not** proven by RootDSE alone. Confirm with one `(objectClass=user)`
+query against the base DN; only on success does anonymous enumeration pay off.
+On LDAPS ports (636, 3269) swap `ldap://` for `ldaps://` in every example on this
+page — the aranum dispatcher does this automatically per port.
 
 > Authorized testing only. Triage is read-only; steps marked ✏️ write to the target.
+
+**Decision gate after RootDSE:** run one anonymous subtree read. If it succeeds,
+proceed with the anonymous-bind commands below. If it is refused, supply domain
+credentials (`ENUM_USER`/`ENUM_PASS` in the dispatcher's env) and — for full
+BloodHound/Certipy collection — also set `ENUM_DC_IP`. Without a DC IP most of
+the dispatcher's authenticated checks are recorded in `_skipped-checks.json`
+and do not run.
 
 ## Triage (read-only)
 ```sh
@@ -87,19 +97,52 @@ enrollee-supplied SAN → arbitrary cert; ESC4 = write permissions). A single ES
 template with default configuration is often a direct path to domain admin.
 `standalones/windows/Get-ADCSMisconfig.ps1` provides a host-local variant.
 
-### Unconstrained delegation accounts
+### Unconstrained / constrained / RBCD delegation accounts
 ```sh
+# Unconstrained (UAC bit 524288)
 ldapsearch -x -H ldap://H -D "U@DOMAIN" -w P -b 'DC=DOMAIN,DC=LOCAL' \
     '(userAccountControl:1.2.840.113556.1.4.803:=524288)' \
     sAMAccountName dNSHostName
+# Constrained (msDS-AllowedToDelegateTo set)
+ldapsearch -x -H ldap://H -D "U@DOMAIN" -w P -b 'DC=DOMAIN,DC=LOCAL' \
+    '(msDS-AllowedToDelegateTo=*)' sAMAccountName msDS-AllowedToDelegateTo
+# RBCD (msDS-AllowedToActOnBehalfOfOtherIdentity set)
+ldapsearch -x -H ldap://H -D "U@DOMAIN" -w P -b 'DC=DOMAIN,DC=LOCAL' \
+    '(msDS-AllowedToActOnBehalfOfOtherIdentity=*)' sAMAccountName
 ```
-*Why:* Accounts with unconstrained delegation cache any TGT that authenticates to them;
-coerce a DC to authenticate (PetitPotam, DFSCoerce) and harvest the DC's TGT for DCSync.
+*Why:* The three delegation modes require different follow-up — unconstrained
+needs coerced DC authentication (PetitPotam/DFSCoerce); constrained can be
+chained via S4U2Self→S4U2Proxy; RBCD lets an attacker-controlled computer act
+*as* the target. The aranum ldap dispatcher enumerates all three.
+
+### Pre-Windows 2000 computer-account candidates
+```sh
+# UAC bit 4096 = WORKSTATION_TRUST_ACCOUNT; combined with description=pre-Windows 2000
+# marker indicates accounts whose password historically defaulted to the hostname.
+ldapsearch -x -H ldap://H -D "U@DOMAIN" -w P -b 'DC=DOMAIN,DC=LOCAL' \
+    '(&(objectClass=computer)(userAccountControl:1.2.840.113556.1.4.803:=4096))' \
+    sAMAccountName description
+```
+*Why:* **Candidate signal only.** The filter returns machines whose password *may*
+still be the hostname (pre-Win2k provisioning). The aranum dispatcher lists these
+and emits an operator-gated validation command — it does not itself try to log
+in with that guess.
 
 ## aranum helpers
-- `aranumtoolkit/network/enum-ldap.sh` — runs ldapsearch, nxc ldap, bloodhound-python,
-  certipy, delegation queries, and an impacket `GetNPUsers.py` AS-REP-roast sweep when
-  credentials look likely.
+- `aranumtoolkit/network/enum-ldap.sh` — runs ldapsearch RootDSE (anonymous),
+  `nxc ldap`/`netexec`, authenticated ldapsearch, `GetUserSPNs.py` and
+  `GetNPUsers.py` (no-password sweep only when a domain plus a pre-existing
+  `$OUT/_users.lst` are both present), `bloodhound-python`/`bloodhound.py`,
+  `certipy`/`certipy-ad`, the three delegation queries, and the pre-Windows-2000
+  candidate query. Full BloodHound collection and Certipy both additionally
+  require `ENUM_DC_IP`; local/no-domain scope skips most checks and records
+  them in `_skipped-checks.json`. nxc's BloodHound mode is labelled
+  LDAP-only; the dedicated Python collection uses the `Default` set
+  (excluding `Session`), so SMB-session edges are not populated. External
+  tools actually invoked: `ldapsearch`, `python3`, `nxc`/`netexec`,
+  `GetUserSPNs.py`, `GetNPUsers.py`, `bloodhound-python`/`bloodhound.py`,
+  `certipy`/`certipy-ad` (`hashcat` and `host` are **not** called by the
+  dispatcher).
 - `standalones/windows/Get-ADCSMisconfig.ps1` — host-local ADCS template auditor.
 
 ## Gotchas
@@ -133,20 +176,3 @@ coerce a DC to authenticate (PetitPotam, DFSCoerce) and harvest the DC's TGT for
 `hashcat`, `host`, `impacket`, `ldapsearch`, `python3`
 
 <!-- rev10:capabilities:end -->
-
-<!-- aranum:dispatcher-findings:start -->
-## Dispatcher findings (emitted by `enum-ldap.sh`)
-
-This list is auto-generated from the dispatcher source
-(`aranumtoolkit/network/enum-ldap.sh`) — every `hit`
-and `miss` category the dispatcher can write to `_findings.txt`.
-
-### Finding categories (`hit` calls)
-
-- BloodHound collection: …
-
-### Documented non-findings (`miss` calls)
-
-- nxc/netexec not installed
-
-<!-- aranum:dispatcher-findings:end -->
