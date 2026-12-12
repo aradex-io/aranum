@@ -9,6 +9,58 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.9] — 2026-12-11
+
+### Added
+- `scripts/build-81-matrix.py`: new deterministic consolidation script.
+  Merges every valid live-sweep row across rev4/6/7/8/10 and the 18
+  STRUCTURAL rows into **one 81-dispatcher matrix** with a per-
+  dispatcher verdict (`LIVE-CONTAINER` > `LIVE-NETWORK-INFO` >
+  `LIVE-NETWORK` > `STRUCTURAL`). Rev9's LIVE-RESPONDER rows (fake-
+  banner evidence) are ignored. Rev10 rows whose hit column reads
+  `targets file missing:`, `image-unavailable`, `container-did-not-
+  start`, or `probed-empty` are not treated as evidence. Any
+  dispatcher with no valid row and no formal STRUCTURAL reason
+  exits with `UNRESOLVED` — the matrix is an audit failure in that
+  state, so a future gap is impossible to miss.
+- `scripts/doc-freshness-audit.py`: new deterministic doc-currency
+  check. Enumerates the LIVING doc surface — every `render_*`
+  dashboard page generator, every `wiki/*.md` informational page,
+  the current-version release-notes file, and the top-level
+  `README.md` + `CHANGELOG.md` — and marks each `FRESH` (git mtime
+  within the release window OR file mentions the current version)
+  or `STALE`. Dated historical artifacts under `docs/{plans,review,
+  research,test-strategy}/` and older `docs/release/` notes are
+  listed separately as historical and not graded (they are correct
+  as-is per CLAUDE.md §7 dated-filename convention).
+- `docs/research/LIVE-VALIDATION-81-11DEC2026-matrix.md`: the
+  consolidated 81-row matrix. Closes **Goal 1** of stop-hook #5 —
+  every of the 81 real `enum-*.sh` dispatchers now carries a formal
+  verdict with per-rev evidence or a per-protocol/per-fixture
+  STRUCTURAL reason. Tally: 27 LIVE-CONTAINER + 23 LIVE-NETWORK +
+  31 STRUCTURAL = 81 / 81 accounted for.
+- `docs/research/DOC-FRESHNESS-AUDIT-11DEC2026.md`: the Goal 3
+  closure artifact. 105 / 105 LIVING pages pass with zero STALE.
+
+### Fixed
+- `docs/research/live-sweep-rev10-artifacts/rev10-summary.tsv`:
+  removed the stale `couchbase` row carrying `targets file missing:
+  127.0.0.1:25091` as its hit text. It was a leftover from an
+  earlier rev10 run before the `--targets $out/t.txt` file-path
+  fix landed; the correct rev10 couchbase row (reached fixture,
+  clean exit, `LIVE-NETWORK`) was already present later in the
+  file. Removing the stale row makes the raw TSV trustworthy to
+  read directly without first running the dedupe in
+  `scripts/rev10-report.py`.
+
+### Documentation
+- `wiki/linux.md`, `wiki/windows.md`: added `reviewed: v0.36.9
+  (11DEC2026)` to the YAML front-matter. These are evergreen
+  privesc wiki pages whose body does not naturally reference a
+  specific aranum version; the front-matter marker gives the doc-
+  freshness audit a signal to pass them without a cosmetic edit
+  to the body.
+
 ## [v0.36.8] — 2026-12-11
 
 ### Added

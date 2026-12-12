@@ -1,5 +1,4 @@
 disp	image	env	port	verdict	hit
-couchbase	couchbase:community		25091	LIVE-NETWORK	targets file missing: 127.0.0.1:25091
 postgres	postgres:15	-e POSTGRES_HOST_AUTH_METHOD=trust	25432	LIVE-CONTAINER	[+] TRUST AUTH: 127.0.0.1:25432 user=postgres (no password required)
 ldap	bitnami/openldap:2.6	-	25389	image-unavailable	-
 couchdb	couchdb:3	-e COUCHDB_USER=admin -e COUCHDB_PASSWORD=admin	25984	LIVE-NETWORK	[21:25:35] couchdb: 1 targets -> /tmp/aranum-rev10/couchdb.d

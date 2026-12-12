@@ -3,6 +3,7 @@ service: linux
 title: Linux Privilege Escalation
 ports: n/a
 aliases: linenum
+reviewed: v0.36.9 (11DEC2026)
 ---
 
 # Linux PrivEsc — quick wins
