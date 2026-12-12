@@ -287,3 +287,27 @@ dashboard sprint:
 Of the original 24 findings, **13 are now LANDED** (H-7, H-8 partial, H-9, M-11, M-12, L-19, L-21, severity split, H-1, H-6, M-10, L-23, L-24), **8 remain open** across two tiers, and **3 are explicit scope deferrals** (M-16, M-18, H-8 full).
 
 The highest-ROI UX work (parent/children chrome unification and severity-page roll-up) is done. What remains is export plumbing (H-2 / H-3), credentialed-run state (H-5), and performance work (M-13 / M-15 / M-18).
+
+---
+
+## 7. Status after v0.36.2 and the Unreleased v0.36.3 block — 2026-12-11 (third pass)
+
+### Landed in v0.36.2 + Unreleased v0.36.3
+
+| ID | Landed as | Note |
+|---|---|---|
+| H-2 | commit `3047d3b` (v0.36.2) | `data.json` ships `findings[]` with sev/host/svc/title/line/page; `#search-dropdown` renders hosts/services/findings sections under the global search box on `q.length >= 3`. |
+| H-3 | commit `d41a480` (Unreleased v0.36.3) | Export dropdown in `.navtools` offers Structured (findings.json / findings.sarif / posture.json / data.json) with HEAD-probed sibling-file rows, and Spreadsheet (all-findings CSV + inbox CSV) via a client-side Blob + `URL.createObjectURL` flow. Row counts prefilled from `data.json.findings[]`. |
+| H-5 | commit `36cdc36` (v0.36.2) | AUTH chip on host-detail pages; DEFAULT_PORTS-driven inventory synth for credentialed probes (WinRM / SSH-key / LinEnum / etc.); hero + empty-cell copy switch to "credentialed enum" when no scanned ports are present. |
+| M-13 | commit `69eb234` (v0.36.2) | KB guidance bodies moved to `assets/kb.js` as `window.ARANUM_KB = {kb_id: {title, body}}`; rows carry only `data-kb-id`; lazy-populated on first expand. |
+| L-20 | commit `25bc7c0` (Unreleased v0.36.3) | Host-detail "Quick service jump" card now suppressed only when the Port × Service inventory already links every service in `svcs`; preserved for the degenerate inventory-empty case where the card is the only service link. |
+| L-22 | commit `25bc7c0` (Unreleased v0.36.3) | Host-posture table gains `class="filterable"` with a group-aware carve-out: `posture-group` header rows don't count toward `matched / total` and hide only when every data row beneath them is hidden (so matched rows never orphan). |
+
+### Still "Later"
+
+Unchanged from §6: **M-15** (virtualized inbox), **M-16** (real ATT&CK rollup page),
+**M-18** (print stylesheet), **H-8 full** (path-tooltip on every page).
+
+### Summary — 11DEC2026 third pass
+
+Of the original 24 findings, **19 are now LANDED** (prior 13 + H-2 + H-3 + H-5 + M-13 + L-20 + L-22) — leaving **4 explicit "Later" scope deferrals** (M-15, M-16, M-18, H-8 full) and **1 half-open** (M-14 clickable evidence paths, which needs a `--evidence-base` CLI flag). The parent/children sprint is effectively closed; the next pass is either (a) M-14 plumbing or (b) a new audit against the v0.36.3 generator.
