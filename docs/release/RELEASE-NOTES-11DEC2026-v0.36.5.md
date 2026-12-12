@@ -50,7 +50,7 @@ could not score because the fixture catalog did not include them:
 | `enum-zookeeper.sh` | `zookeeper:3.8` + `ZOO_CFG_EXTRA="4lw.commands.whitelist=*"` on 2181/tcp | `[+] Zookeeper reachable (ruok=imok)`, `[+] 4LW exposed`, `[+] config exposed (HIGH-VALUE)` |
 | `enum-nats.sh`      | `nats:latest` on 4222/tcp | `[+] NATS INFO banner on 127.0.0.1:4222` |
 
-Live-validated dispatcher count is **now 24/37** at v0.36.5:
+Live-validated dispatcher count was 24/37 at v0.36.5:
 
 - Rev4 (18AUG-era, rebuilt 11DEC2026): 20 live rows
 - Rev6 (11DEC2026): 4 rev5-gap closures (giop, mqtt, snmp, ftp)
