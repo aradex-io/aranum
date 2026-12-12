@@ -1261,18 +1261,17 @@ class TestPathTooltipH8Full(unittest.TestCase):
         # The four truncated-line cells (recent-findings at 120,
         # severity-split at 320, host-detail at 280, service-severity
         # at 180) should all expose their full f['line'] via title=.
+        # v0.36.18 introduced clean_finding_text(): the DISPLAY uses
+        # the cleaned line, the TOOLTIP uses the raw line — so the
+        # H-8 contract (full raw line on title=) still holds.
         src = inspect.getsource(_load_dashboard())
-        # Recent findings (parent index)
-        self.assertIn('<code class="mono" title="{e(f[\'line\'])}">{e(truncate(f[\'line\'], 120))}', src)
+        # Recent findings (parent index) — raw on tooltip, cleaned on display
+        self.assertIn('<code class="mono" title="{e(_raw)}">{e(truncate(_display, 120))}', src)
         # Severity-split cell
-        self.assertIn(
-            '<code class="mono" title="{e(clean_line(f[\'line\']))}">'
-            '{e(truncate(clean_line(f[\'line\']), 320))}',
-            src,
-        )
+        self.assertIn('<code class="mono" title="{e(_raw)}">{e(truncate(_display, 320))}', src)
         # Host-detail cell
-        self.assertIn('<code class="mono" title="{e(f[\'line\'])}">{e(truncate(f[\'line\'], 280))}', src)
-        # Service-severity cell
+        self.assertIn('<code class="mono" title="{e(_raw)}">{e(truncate(_display, 280))}', src)
+        # Service-severity cell (title still carries the raw f['line'])
         self.assertIn(
             '<code class="mono small" title="{e(f.get(\'line\', \'\'))}">'
             '{e(truncate(f.get(\'line\', \'\'), 180))}',

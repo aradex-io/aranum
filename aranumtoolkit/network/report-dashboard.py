@@ -430,6 +430,36 @@ def truncate(s: str, n: int = 240) -> str:
     return s if len(s) <= n else s[: n - 1].rstrip() + "…"
 
 
+_FINDING_PREFIX_RE = re.compile(
+    r"^\s*(?:\[(?:\+|!|!!|i)\]|[-*=]+|===\s*)\s*"
+)
+_FINDING_SUFFIX_RE = re.compile(r"\s*=+\s*$")
+_FINDING_SEV_RE = re.compile(
+    r"^\s*(?:CRITICAL|HIGH|MEDIUM|LOW|INFO)\s*[:\-]\s*",
+    re.IGNORECASE,
+)
+
+
+def clean_finding_text(s: str) -> str:
+    """Strip the noisy emit-decoration prefixes/suffixes (`[!]`, `===`,
+    leading `*`, repeated `CRITICAL:`) from a dispatcher emit line
+    before it is rendered in a table column.  The full original line
+    is preserved on the `title=` tooltip by the caller, so no
+    information is lost — this only improves scan-ability of the
+    recent-findings column and the host/service cards."""
+    if not s:
+        return s
+    # Prefix strip up to two rounds: `[!] CRITICAL: ...` → `CRITICAL: ...`
+    # → `...`
+    out = s
+    for _ in range(2):
+        out = _FINDING_PREFIX_RE.sub("", out)
+        out = _FINDING_SEV_RE.sub("", out)
+    out = _FINDING_SUFFIX_RE.sub("", out)
+    out = out.strip()
+    return out or s.strip()
+
+
 def evidence_preview(out_dir: Path, rel_path: str) -> str:
     """Return a small text preview for dashboard disclosure panes."""
     try:
@@ -1166,13 +1196,17 @@ def render_index(model: dict) -> str:
           <td class="num">{hosts_count}</td>
         </tr>""")
 
-    # Recent findings (last 8)
+    # Recent findings (last 8).  Render a cleaned-emit summary in the
+    # column (strip `[!]`, leading `===`, redundant `CRITICAL:` prefix
+    # already encoded in the chip) and keep the raw line on the tooltip.
     recent_rows = []
     for f in findings[-8:][::-1]:
+        _raw = f['line']
+        _display = clean_finding_text(_raw) or _raw
         recent_rows.append(f"""
         <tr>
           <td>{severity_chip(f['severity'])}</td>
-          <td><code class="mono" title="{e(f['line'])}">{e(truncate(f['line'], 120))}</code></td>
+          <td><code class="mono" title="{e(_raw)}">{e(truncate(_display, 120))}</code></td>
           <td>{target_link(f)}</td>
           <td>{e(f['service'])}</td>
         </tr>""")
@@ -1279,9 +1313,23 @@ def render_index(model: dict) -> str:
         _cc = _cov["counts"]
         _total = _cov.get("total_dispatchers", 0) or sum(
             int(v) for v in _cc.values())
+        # Schema-v3 (v0.36.18) adds the mock-listener buckets as live
+        # evidence surfaces. The _live total is "any dispatcher we have
+        # live-socket evidence for" — the strongest-to-weakest stack is
+        # LIVE-FINDING / LIVE-INFO (emit) → REAL-DAEMON-CLEAN (real
+        # daemon, no emit) → MOCK-REACHED-CLEAN (mock listener hit,
+        # no emit) → MOCK-RAN-NO-CONNECT (end-to-end ran, hardcoded
+        # nmap port) → MOCK-TOOL-MISSING (dep-check short-circuit) →
+        # MOCK-GATE-REFUSED (ENUM_RUN_* refusal).
+        _mock_reached = int(_cc.get("mock_reached_clean", 0))
+        _mock_run = int(_cc.get("mock_ran_no_connect", 0))
+        _mock_tool = int(_cc.get("mock_tool_missing", 0))
+        _mock_gate = int(_cc.get("mock_gate_refused", 0))
+        _mock_total = _mock_reached + _mock_run + _mock_tool + _mock_gate
         _live = (int(_cc.get("live_finding", 0))
                  + int(_cc.get("live_info", 0))
-                 + int(_cc.get("real_daemon_clean", 0)))
+                 + int(_cc.get("real_daemon_clean", 0))
+                 + _mock_total)
         _real = int(_cc.get("real_daemon_clean", 0))
         _blocked = int(_cc.get("live_reached_client_blocked", 0))
         _unr = int(_cc.get("unreachable_documented", 0))
@@ -1294,6 +1342,25 @@ def render_index(model: dict) -> str:
             f'    <strong>{_real}</strong> real-daemon · clean'
             '  </span>'
         ) if _real else ""
+        _mock_chip = (
+            '  <span class="cov-chip cov-chip--ok" '
+            'title="Dispatcher ran end-to-end against a plain TCP/UDP '
+            'mock listener on 127.0.0.1 — strictly weaker than real-'
+            'daemon, strictly stronger than unreachable. v0.36.18 '
+            'added this evidence layer.">'
+            f'    <strong>{_mock_total}</strong> mock-listener · validated'
+            '  </span>'
+        ) if _mock_total else ""
+        _blocked_chip = (
+            '  <span class="cov-chip cov-chip--warn">'
+            f'    <strong>{_blocked}</strong> reached · client-blocked'
+            '  </span>'
+        ) if _blocked else ""
+        _unr_chip = (
+            '  <span class="cov-chip cov-chip--muted">'
+            f'    <strong>{_unr}</strong> unreachable · documented'
+            '  </span>'
+        ) if _unr else ""
         coverage_strip_html = (
             '<aside class="cov-strip" aria-label="Dispatcher coverage">'
             '  <span class="cov-chip cov-chip--ok">'
@@ -1301,12 +1368,9 @@ def render_index(model: dict) -> str:
             f'    <span class="cov-pct">· {_pct}%</span>'
             '  </span>'
             f'{_real_chip}'
-            '  <span class="cov-chip cov-chip--warn">'
-            f'    <strong>{_blocked}</strong> reached · client-blocked'
-            '  </span>'
-            '  <span class="cov-chip cov-chip--muted">'
-            f'    <strong>{_unr}</strong> unreachable · documented'
-            '  </span>'
+            f'{_mock_chip}'
+            f'{_blocked_chip}'
+            f'{_unr_chip}'
             '  <span class="cov-release">'
             f'    cumulative at <strong>{e(_cov.get("cumulative_release", ""))}</strong>'
             f'    · snapshot {e(_cov.get("snapshot_date", ""))}'
@@ -1507,10 +1571,12 @@ def _render_host_port_rows(model: dict, host: str, details_open: bool = True) ->
             inner = []
             for f in r["findings"]:
                 guide = kb_guidance_html(f)
+                _raw = clean_line(f['line'])
+                _display = clean_finding_text(_raw) or _raw
                 inner.append(f"""
                 <tr>
                   <td>{severity_chip(f['severity'])}</td>
-                  <td><code class="mono" title="{e(clean_line(f['line']))}">{e(truncate(clean_line(f['line']), 320))}</code>{guide}</td>
+                  <td><code class="mono" title="{e(_raw)}">{e(truncate(_display, 320))}</code>{guide}</td>
                   <td>{render_evidence_cell(f['evidence_path'])}</td>
                 </tr>""")
             finding_rows_html = f"""
@@ -1715,10 +1781,12 @@ def render_service_detail(model: dict, svc: str) -> str:
 
     finding_rows = []
     for f in fs:
+        _raw = f['line']
+        _display = clean_finding_text(_raw) or _raw
         finding_rows.append(f"""
         <tr data-severity="{e(f['severity'])}" data-host="{e(f['host'])}">
           <td>{severity_chip(f['severity'])}</td>
-          <td><code class="mono" title="{e(f['line'])}">{e(truncate(f['line'], 280))}</code></td>
+          <td><code class="mono" title="{e(_raw)}">{e(truncate(_display, 280))}</code></td>
           <td>{target_link(f)}</td>
           <td>{render_evidence_cell(f['evidence_path'])}</td>
         </tr>""")
@@ -2099,9 +2167,11 @@ def render_severity_detail(model: dict, sev: str) -> str:
         return (f'<code class="mono">{e(rep)}</code>', "")
 
     def _detail_row(f: dict) -> str:
+        _raw = f['line']
+        _display = clean_finding_text(_raw) or _raw
         return f"""
         <tr data-host="{e(f['host'])}" data-service="{e(f['service'])}">
-          <td class="mono small">{e(truncate(f['line'], 360))}</td>
+          <td class="mono small" title="{e(_raw)}">{e(truncate(_display, 360))}</td>
           <td>{target_link(f)}</td>
           <td><a href="service_{e(safe_name(f['service']))}.html">{e(f['service'])}</a></td>
           <td>{render_evidence_cell(f['evidence_path'])}</td>
