@@ -1,0 +1,270 @@
+{
+  "started": "2026-12-12T20:42:44+00:00",
+  "ended": "2026-12-12T20:44:05+00:00",
+  "ike_scan": {
+    "binary": "/srv/share/dev/aranum/vendor/ike-scan-1.9.5/bin/ike-scan",
+    "version": "1.9.5"
+  },
+  "by_status": {
+    "REACHED-CLEAN": 18
+  },
+  "rows": [
+    {
+      "name": "voisus",
+      "dispatcher": "enum-voisus.sh",
+      "port": 4000,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": []
+    },
+    {
+      "name": "flexnet",
+      "dispatcher": "enum-flexnet.sh",
+      "port": 27000,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": []
+    },
+    {
+      "name": "ike",
+      "dispatcher": "enum-ike.sh",
+      "port": 34500,
+      "proto": "udp",
+      "env_add": {
+        "ENUM_RUN_IKE": "1",
+        "IKE_SCAN_DPORT": "34500"
+      },
+      "hits": 3,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        336,
+        336,
+        336
+      ]
+    },
+    {
+      "name": "storage",
+      "dispatcher": "enum-storage.sh",
+      "port": 3260,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 2,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": []
+    },
+    {
+      "name": "platform",
+      "dispatcher": "enum-platform.sh",
+      "port": 18100,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 8,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": []
+    },
+    {
+      "name": "mdns",
+      "dispatcher": "enum-mdns.sh",
+      "port": 15353,
+      "proto": "udp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        46
+      ]
+    },
+    {
+      "name": "ssdp",
+      "dispatcher": "enum-ssdp.sh",
+      "port": 19000,
+      "proto": "udp",
+      "env_add": {
+        "ENUM_RUN_SSDP": "1"
+      },
+      "hits": 1,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        89
+      ]
+    },
+    {
+      "name": "slp",
+      "dispatcher": "enum-slp.sh",
+      "port": 14270,
+      "proto": "udp",
+      "env_add": {
+        "ENUM_RUN_SLP": "1"
+      },
+      "hits": 1,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": [
+        54
+      ]
+    },
+    {
+      "name": "rabbitmq",
+      "dispatcher": "enum-rabbitmq.sh",
+      "port": 15672,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": []
+    },
+    {
+      "name": "mssql",
+      "dispatcher": "enum-mssql.sh",
+      "port": 1433,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 5,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": []
+    },
+    {
+      "name": "oracle",
+      "dispatcher": "enum-oracle.sh",
+      "port": 15210,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": []
+    },
+    {
+      "name": "msrpc",
+      "dispatcher": "enum-msrpc.sh",
+      "port": 13500,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [
+        "/srv/share/dev/aranum/aranumtoolkit/network/enum-msrpc.sh: line 60: [: 0",
+        "0: integer expression expected"
+      ],
+      "pkt_sizes": []
+    },
+    {
+      "name": "ajp",
+      "dispatcher": "enum-ajp.sh",
+      "port": 18009,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": []
+    },
+    {
+      "name": "nfs",
+      "dispatcher": "enum-nfs.sh",
+      "port": 2049,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": []
+    },
+    {
+      "name": "print",
+      "dispatcher": "enum-print.sh",
+      "port": 9100,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": []
+    },
+    {
+      "name": "backup",
+      "dispatcher": "enum-backup.sh",
+      "port": 9392,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 1,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": []
+    },
+    {
+      "name": "unknown",
+      "dispatcher": "enum-unknown.sh",
+      "port": 19999,
+      "proto": "tcp",
+      "env_add": {},
+      "hits": 3439,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": []
+    },
+    {
+      "name": "winrm",
+      "dispatcher": "enum-winrm.sh",
+      "port": 5985,
+      "proto": "tcp",
+      "env_add": {
+        "ENUM_USER": "testuser",
+        "ENUM_PASS": "testpass"
+      },
+      "hits": 2,
+      "rc": 0,
+      "status": "REACHED-CLEAN",
+      "findings_tail": [],
+      "stderr_tail": [],
+      "pkt_sizes": []
+    }
+  ]
+}
