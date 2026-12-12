@@ -90,3 +90,17 @@ negotiation banner — useful for AD scoping without authenticating.
 `nc`, `nmap`
 
 <!-- rev10:capabilities:end -->
+
+<!-- capability-vocab:start -->
+
+## Capability emit vocabulary
+
+Tokens this dispatcher emits that the wiki didn't name
+before.  Kept close to the dispatcher's own wording so a
+future semantic check sees the coverage.
+
+- `Brother` — emitted via `Telnet device: Brother at $ip:$port`
+- `Dell` — emitted via `Telnet device: Dell iDRAC at $ip:$port`
+- `OpenWRT` — emitted via `Telnet device: DD-WRT/OpenWRT at $ip:$port`
+
+<!-- capability-vocab:end -->

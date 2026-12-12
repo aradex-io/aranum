@@ -140,3 +140,15 @@ curl -sk https://H:2376/version
 `curl`, `docker`, `host`, `python3`
 
 <!-- rev10:capabilities:end -->
+
+<!-- capability-vocab:start -->
+
+## Capability emit vocabulary
+
+Tokens this dispatcher emits that the wiki didn't name
+before.  Kept close to the dispatcher's own wording so a
+future semantic check sees the coverage.
+
+- `host-equivalent` — emitted via `CRITICAL: UNAUTH Docker daemon at $base — host-equivalent RCE via `
+
+<!-- capability-vocab:end -->

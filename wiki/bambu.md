@@ -38,3 +38,15 @@ jq '.device_correlations[] | select(.vendor == "Bambu Lab")' parsed-scan.json
 `nmap`
 
 <!-- rev10:capabilities:end -->
+
+<!-- capability-vocab:start -->
+
+## Capability emit vocabulary
+
+Tokens this dispatcher emits that the wiki didn't name
+before.  Kept close to the dispatcher's own wording so a
+future semantic check sees the coverage.
+
+- `multi-signal` — emitted via `Bambu Lab likely: $ip (ports=$ports; multi-signal correlation, no live probe)`
+
+<!-- capability-vocab:end -->

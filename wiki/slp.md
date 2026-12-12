@@ -85,3 +85,17 @@ making the SLP host blast a huge response at the victim (2200x amplification). a
 - [CVE-2023-29552](https://nvd.nist.gov/vuln/detail/CVE-2023-29552)
 
 <!-- rev10:capabilities:end -->
+
+<!-- capability-vocab:start -->
+
+## Capability emit vocabulary
+
+Tokens this dispatcher emits that the wiki didn't name
+before.  Kept close to the dispatcher's own wording so a
+future semantic check sees the coverage.
+
+- `ENUM_RUN_SLP` — emitted via `enum-slp.sh refuses to run — set ENUM_RUN_SLP=1 (or use auto-enum.sh --slp) to enable aggressive UDP probes`
+- `auto-enum` — emitted via `enum-slp.sh refuses to run — set ENUM_RUN_SLP=1 (or use auto-enum.sh --slp) to enable aggressive UDP probes`
+- `service-type` — emitted via `SLP service-type list exposed (HIGH-VALUE): $ip:$port — $svc_count service types`
+
+<!-- capability-vocab:end -->

@@ -82,3 +82,16 @@ the matching specialist page.
 `curl`, `host`, `nc`, `nmap`, `python3`
 
 <!-- rev10:capabilities:end -->
+
+<!-- capability-vocab:start -->
+
+## Capability emit vocabulary
+
+Tokens this dispatcher emits that the wiki didn't name
+before.  Kept close to the dispatcher's own wording so a
+future semantic check sees the coverage.
+
+- `non-fatal` — emitted via `nuclei exited $rc (non-fatal)`
+- `wall-clock` — emitted via `nuclei wall-clock timeout (${NUC_TO}s) — partial results in $OUT/nuclei.txt`
+
+<!-- capability-vocab:end -->

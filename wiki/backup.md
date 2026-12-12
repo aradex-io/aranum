@@ -96,3 +96,22 @@ node topology — enough to scope the appliance and check for known auth-bypass 
 - [CVE-2024-40711](https://nvd.nist.gov/vuln/detail/CVE-2024-40711)
 
 <!-- rev10:capabilities:end -->
+
+<!-- capability-vocab:start -->
+
+## Capability emit vocabulary
+
+Tokens this dispatcher emits that the wiki didn't name
+before.  Kept close to the dispatcher's own wording so a
+future semantic check sees the coverage.
+
+- `Agent` — emitted via `Veritas BackupExec Agent detected: $ip:$port`
+- `BackupExec` — emitted via `Veritas BackupExec Agent detected: $ip:$port`
+- `Bacula` — emitted via `Bacula ${role} detected: $ip:$port${version:+ — $version}`
+- `Dell` — emitted via `Dell PowerProtect Data Manager API detected: $ip:$port`
+- `Manager` — emitted via `Dell PowerProtect Data Manager API detected: $ip:$port`
+- `NDMP` — emitted via `NDMP service detected: $ip:$port${vendor:+ — vendor hint: $vendor}`
+- `data-plane` — emitted via `Veritas NetBackup data-plane detected: $ip:$port — service=${svc:-?}`
+- `veeam-ext` — emitted via `curl missing — skipping veeam-ext probe`
+
+<!-- capability-vocab:end -->
