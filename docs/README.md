@@ -23,23 +23,25 @@ audits, release notes, and gap analyses that span the whole repo.
 
 ## Current release ledger
 
-See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.29 —
-2026-12-13** (stop-hook #25 closure — v8 sweep is rerun in this
-session with transcript-visible verdicts; `real-network-sweep-v8.py`
-is reparameterised to pick its release label from `VERSION` and
-to ignore flag-looking argv for the dispatcher filter so each cut
-writes its own dated artefact instead of overwriting the first;
-a new `scripts/dashboard-efficiency-clicks.py` drives 3 workflows
-through headless chromium against HEAD and a `v0.36.26` git-worktree
-baseline and prints the before/after click + median-ms + R5-1..R5-4
-affordance score to stdout — HEAD wins 3 affordances to 0 vs
-baseline; a new `scripts/spot-check-pages.py` prints 10 random
-informational pages' title line + injected content block + first
-substantive paragraph to the transcript so a reader can read actual
-page content, not a classifier verdict).
+See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.30 —
+2026-12-13** (stop-hook #26 closure — a new
+`scripts/capability-coverage-audit.py` partitions every informational
+page into LIVE-CAPABILITY (must carry this cut's refs) vs
+HISTORICAL-ARTEFACT (§7-immutable dated artefact); the full roster of
+~210 pages prints to stdout with per-row verdict + §7 reason, and the
+audit exits non-zero on any STALE live page. All live-capability pages
+are rolled to v0.36.30 in this cut (CHANGELOG, README, docs/README,
+both registries, `wiki/linux.md` + `wiki/windows.md` `reviewed:`
+field). Goal 2 lands as a hand-authored human walkthrough of 10+
+rendered dashboard pages at
+`docs/research/DASHBOARD-ROUND6-HAND-REVIEW-13DEC2026-v0.36.30.md`
+with per-page observations + verdicts.
 
-## Most recent docs (2026-12-13 — v0.36.21 → v0.36.29)
+## Most recent docs (2026-12-13 — v0.36.22 → v0.36.30)
 
+- [`release/RELEASE-NOTES-13DEC2026-v0.36.30.md`](./release/RELEASE-NOTES-13DEC2026-v0.36.30.md) — v0.36.30 stop-hook #26 closure (capability-coverage audit partitions LIVE-CAPABILITY vs §7-immutable HISTORICAL-ARTEFACT with full roster in transcript; hand-authored dashboard round-6 walkthrough; all live-capability pages rolled).
+- [`research/DASHBOARD-ROUND6-HAND-REVIEW-13DEC2026-v0.36.30.md`](./research/DASHBOARD-ROUND6-HAND-REVIEW-13DEC2026-v0.36.30.md) — hand-authored human walkthrough of 10+ rendered dashboard pages with per-page observations + usefulness verdicts.
+- [`research/CAPABILITY-COVERAGE-AUDIT-13DEC2026-v0.36.30.json`](./research/CAPABILITY-COVERAGE-AUDIT-13DEC2026-v0.36.30.json) — dated artefact of this cut's capability-coverage audit; the full roster.
 - [`release/RELEASE-NOTES-13DEC2026-v0.36.29.md`](./release/RELEASE-NOTES-13DEC2026-v0.36.29.md) — v0.36.29 stop-hook #25 closure (fresh in-session v8 sweep, before/after dashboard efficiency measurement with R5 affordance score, human-grade spot-check of 10 random pages + audit output in transcript).
 - [`research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.29.md`](./research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.29.md) — fresh in-session v8 verdict per dispatcher against real upstream daemons across ALL 81 dispatchers.
 - [`research/DASHBOARD-EFFICIENCY-CLICKS-13DEC2026-v0.36.29.md`](./research/DASHBOARD-EFFICIENCY-CLICKS-13DEC2026-v0.36.29.md) — empirical before/after efficiency measurement: HEAD gains 3 of 4 R5-1..R5-4 affordances vs the pre-R5 baseline, with workflow median-ms deltas measured over 5-run headless-chromium sweeps.

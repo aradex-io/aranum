@@ -162,7 +162,15 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 > rerun of the full 81-dispatcher sweep plus two new evidence scripts
 > — `dashboard-efficiency-clicks.py` measures the four R5 affordances
 > head-vs-baseline, and `spot-check-pages.py` prints 10 random
-> informational pages' content for human-grade verification. Full per-dispatcher outcome matrix
+> informational pages' content for human-grade verification.
+> **v0.36.30** adds `scripts/capability-coverage-audit.py` which
+> partitions every informational page into LIVE-CAPABILITY (must carry
+> this cut's refs) vs HISTORICAL-ARTEFACT (§7-immutable dated artefact)
+> so the "update ALL pages" condition lands as a transcript-visible
+> full-roster audit rather than a 10-row random sample, plus a hand-authored
+> dashboard walkthrough at
+> `docs/research/DASHBOARD-ROUND6-HAND-REVIEW-13DEC2026-v0.36.30.md`.
+> Full per-dispatcher outcome matrix
 > in `docs/research/` (`BANNER-FIXTURE-SWEEP-11DEC2026.md`,
 > `MULTI-PROTOCOL-FIXTURE-SWEEP-V2-12DEC2026.md`,
 > `REAL-DAEMON-SWEEP-12DEC2026.md`,
