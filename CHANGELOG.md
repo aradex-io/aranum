@@ -9,6 +9,74 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.28] — 2026-12-13
+
+Stop-hook #24 closure. v0.36.27 shipped the v8 sweep, R5-1..R5-4
+dashboard reconfigurations, and a 103-page freshness audit, but the
+owner stop-hook flagged three reproducibility / evidence gaps: Goal 1 —
+the v8 Dockerfiles lived only in `/tmp/aranum-v8-build/` so the sweep
+could not be rebuilt from a fresh clone; Goal 2 — R5-1..R5-4 were added
+to the dashboard code but no rebuilt sample dashboard, rendered check,
+or efficiency measurement was captured; Goal 3 — the freshness audit
+asserted "REFRESHED for 85 pages" without re-measuring, and the wiki
+injection touched 79 pages, not the full informational surface.
+
+v0.36.28 closes all three per the 16NOV2026 "design-problem-to-hack"
+directive. G1: the 6 real-daemon Dockerfiles (finger, telnet, x11, ssdp,
+mdns, jsonrpc) + jsonrpc's handler are checked in at `docker/v8/<svc>/`;
+`scripts/build-v8-images.sh` rebuilds every `aranum-v8-<svc>:lab` image
+with one command from a fresh checkout; `scripts/real-network-sweep-v8.py`
+falls back to a local `docker build` from the committed Dockerfile when
+an image is missing (new `BUILD-FAIL` verdict replaces an opaque
+`PULL-FAIL` for local-only tags). G2: a new rendered-evidence script
+spins up fixtures with a spread of severities, renders the dashboard at
+HEAD and at `v0.36.26` via `git worktree`, verifies all four R5 markers
+(`cov-legend` div, sticky coverage thead rule in `assets/dashboard.css`,
+`sev-jumpbar` HTML on severity_critical, Index severity link), measures
+per-page byte sizes + Playwright DCL/Load medians across 5 runs per
+page, and captures full-page screenshots of 4 key pages at
+`deviceScaleFactor: 2` into `docs/research/dashboard-round5-screenshots-v0.36.28/`.
+Efficiency framing: R5 is a UX efficiency change (fewer clicks to reach
+findings), not a byte-shaving one; the doc reports the honest byte cost
+(~+1.1 KiB shared CSS, ~+0.7 KiB per severity/coverage page) and the
+navigation steps saved (three workflows drop at least one modal action).
+G3: a new audit script walks every informational surface (82 wiki
+pages, README / CHANGELOG / docs index / CLAUDE.md, 28 release notes,
+83 research artefacts + sidecars, 2 registries, 1 code file — 200
+objects total) and classifies each from a content check, not assertion;
+the human-readable audit doc is written from the JSON output and the
+script exits non-zero if any STALE row remains. The 3 wiki pages that
+previously showed as "missing v8_validation" (linux.md, windows.md,
+TEMPLATE.md) are correctly classified `CURRENT` as structural
+non-dispatcher pages, with the reason surfaced in the audit output.
+
+### Added
+- `docker/v8/{finger,telnet,x11,ssdp,mdns,jsonrpc}/Dockerfile` +
+  `docker/v8/jsonrpc/server.py` + `docker/v8/README.md` — v8 real-daemon
+  images committed to the repo so the sweep rebuilds from any checkout.
+- `scripts/build-v8-images.sh` — one-shot builder for all 6
+  `aranum-v8-<svc>:lab` images; takes optional svc args to build a
+  subset.
+- `scripts/dashboard-round5-render-evidence.py` — closes stop-hook #24
+  Goal 2; renders sample dashboard at HEAD + `v0.36.26` baseline,
+  verifies R5-1..R5-4, measures bytes + DCL/Load, writes
+  `docs/research/DASHBOARD-ROUND5-RENDERED-EVIDENCE-13DEC2026-v0.36.28.md`
+  + full-page screenshots.
+- `scripts/audit-informational-pages.py` — closes stop-hook #24 Goal 3;
+  walks every informational surface, classifies each from a content
+  check, exits non-zero on any STALE row.
+- `docs/research/DASHBOARD-ROUND5-RENDERED-EVIDENCE-13DEC2026-v0.36.28.md`
+  + `docs/research/dashboard-round5-screenshots-v0.36.28/*.png` (8 PNGs).
+- `docs/research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.28.{md,json}`
+  — measured 200-page audit.
+- `docs/release/RELEASE-NOTES-13DEC2026-v0.36.28.md`.
+
+### Enhanced
+- `scripts/real-network-sweep-v8.py`: on a missing
+  `aranum-v8-<svc>:lab` image, auto-builds from `docker/v8/<svc>/`
+  instead of failing with a confusing `PULL-FAIL`. New `BUILD-FAIL`
+  Result verdict surfaces the specific build error.
+
 ## [v0.36.27] — 2026-12-13
 
 Stop-hook #23 closure. v0.36.26 was rejected on all three goals.
