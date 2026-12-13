@@ -15,6 +15,54 @@ minutes" before going deeper.
 > Authorized testing only. Triage is read-only; steps marked ✏️ interact with the
 > application beyond passive observation — confirm scope before running them.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-http.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-http.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `80, 443, 8080, 8443, 8000, 8888`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_HTTP_`
+  - `ENUM_HTTP_CONNECT_TIMEOUT`
+  - `ENUM_HTTP_FALLBACK_PARALLEL`
+  - `ENUM_HTTP_FALLBACK_WALL`
+  - `ENUM_HTTP_HEADERS_PARALLEL`
+  - `ENUM_HTTP_HEADERS_WALL`
+  - `ENUM_HTTP_MAX_TIME`
+  - `ENUM_HTTP_PRODUCT_MAX_URLS`
+  - `ENUM_HTTP_UA`
+  - `ENUM_PROXY`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `curl`
+- `http-enum`
+- `openssl`
+
+### Phase catalog
+
+- **1 / discovery** — Alive + basic header checks
+- **2 / enumeration** — Path and directory probing
+- **3 / product-check** — Optional product-fingerprint checks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- No real-daemon or mock-listener sweep row for this dispatcher in v17–v19 or v5/v6. See `aranumtoolkit/network/dispatcher_validation.json` for the cumulative registry snapshot.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 # Banner + tech fingerprint

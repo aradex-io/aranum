@@ -23,6 +23,58 @@ that only the baseline Nmap identified does not receive its specialist NSE set.
 > and narrow `ENUM_UNKNOWN_HTTP_NSE` before invoking it. Sending crafted protocol probes (marked
 > ✏️) can interact with the service in unexpected ways.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/None <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/None` (manual-only: true; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `any`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_NMAP_HOST_TIMEOUT`
+  - `ENUM_NMAP_MAX_RETRIES`
+  - `ENUM_NMAP_SCRIPT_TIMEOUT`
+  - `ENUM_NMAP_WALL_TIMEOUT`
+  - `ENUM_PARALLEL`
+  - `ENUM_UNKNOWN_FTP_NSE`
+  - `ENUM_UNKNOWN_HTTP_NSE`
+  - `ENUM_UNKNOWN_RDP_NSE`
+  - `ENUM_UNKNOWN_REDIS_NSE`
+  - `ENUM_UNKNOWN_SMTP_NSE`
+  - `ENUM_UNKNOWN_SSH_NSE`
+  - `ENUM_UNKNOWN_TLS_NSE`
+  - `ENUM_UNKNOWN_VNC_NSE`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `curl`
+- `database-client`
+- `http-enum`
+- `nmap`
+- `ssh`
+
+### Phase catalog
+
+- **1 / operator-handoff** — Service name was not matched; operator triage required.
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v18 mock-listener sweep (v0.36.18): MOCK-REACHED-CLEAN.
+- v19 mock-listener sweep v2 (v0.36.19): MOCK-REACHED-CLEAN.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 nmap -sV --version-all -sC -p PORT H                 # aggressive version detection + default NSE

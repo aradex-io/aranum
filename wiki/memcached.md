@@ -17,6 +17,40 @@ through to the cache, just confirm with a bounded `get` before scoping.
 > Authorized testing only. Triage is read-only; steps marked ✏️ write to the target — get
 > sign-off before touching cache contents.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-memcached.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-memcached.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `11211`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+`aranumtoolkit/network/dispatchers.json` records no external tool family for this dispatcher — it executes using only stdlib / kernel facilities (raw sockets, `/dev/tcp`, or a shelled builtin) and does not require a third-party binary on the operator's host.
+
+### Phase catalog
+
+- **1 / discovery** — Memcached reachability
+- **2 / enumeration** — Text dump + stats check
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v17 real-daemon sweep (v0.36.17): confirmed LIVE-REAL-FINDING.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 echo "stats"         | nc -w1 H 11211   # STAT version X.Y.Z + uptime/connections/bytes (this is what the dispatcher gates on)

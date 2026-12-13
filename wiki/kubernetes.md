@@ -29,6 +29,41 @@ treated as a confirmed service.
 > Authorized testing only. Triage is read-only; steps marked ✏️ create pods, extract
 > secrets, or execute code — confirm scope and clean up created resources afterwards.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-kubernetes.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-kubernetes.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `6443, 8080, 10250, 10255, 10256, 2379, 2380`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `curl`
+
+### Phase catalog
+
+- **1 / discovery** — Kubernetes API reachability
+- **2 / enumeration** — Cluster access checks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- No real-daemon or mock-listener sweep row for this dispatcher in v17–v19 or v5/v6. See `aranumtoolkit/network/dispatcher_validation.json` for the cumulative registry snapshot.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 # kube-apiserver — anonymous access check

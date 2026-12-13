@@ -13,6 +13,42 @@ least one export — any export reachable from your IP is worth mounting to chec
 > Authorized testing only. Triage is read-only; steps marked ✏️ write to the target — clean
 > up any dropped binaries after the engagement.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-nfs.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-nfs.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `2049, 111`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `nmap`
+
+### Phase catalog
+
+- **1 / discovery** — NFS exposure check
+- **2 / enumeration** — Mount/exports checks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v18 mock-listener sweep (v0.36.18): MOCK-RAN-NO-CONNECT.
+- v19 mock-listener sweep v2 (v0.36.19): MOCK-REACHED-CLEAN.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 nmap -sV -p 111,2049 H                                   # confirm portmapper + nfs

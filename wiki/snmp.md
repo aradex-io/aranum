@@ -18,6 +18,43 @@ beyond a guessable string.
 > on every target. Expect one authentication-failure syslog per tried community per host.
 > A write-community change (✏️) alters device config — get explicit sign-off and revert.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-snmp.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-snmp.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `161/udp, 162/udp`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `nmap`
+- `snmp`
+
+### Phase catalog
+
+- **1 / discovery** — Community-string probe
+- **2 / enumeration** — SNMP system check
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v17 real-daemon sweep (v0.36.17): LIVE-REAL-FINDING.
+- v5 real-network sweep (v0.36.23): **LIVE-REAL-FINDING** against `127.0.0.1:161` (rc=0) — net-snmpd, public community accepts GET
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 snmp-check -c public H                 # one-shot human-readable dump (best first look)

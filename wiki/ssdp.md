@@ -14,6 +14,49 @@ callback is the **CVE-2020-12695 (CallStranger)** data-exfil / reflected-amplifi
 > Authorized testing only. Commands assume you have written authorization for the
 > target. Read-only triage first; anything that writes/changes state is marked ✏️.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-ssdp.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-ssdp.sh` (manual-only: false; opt-in gate required: true).
+- Default ports (from wiki frontmatter): `1900/udp`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_RUN_SSDP`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `nmap`
+
+### Phase catalog
+
+- **1 / operator-gated** — SSDP M-SEARCH probe requires explicit opt-in
+
+### Risk & scope
+
+- Risk level: **aggressive-gated**.
+- Tags: `udp`, `gated`, `amplification`, `upnp`.
+- Priority base: `470`.
+- Next action: Enable --ssdp only inside approved non-internet scope
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v18 mock-listener sweep (v0.36.18): MOCK-REACHED-CLEAN.
+- v19 mock-listener sweep v2 (v0.36.19): MOCK-REACHED-CLEAN.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 nmap -sU -p1900 --script upnp-info H         # device/service inventory + LOCATION

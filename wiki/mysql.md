@@ -24,6 +24,45 @@ or `root`/`admin`/`mysql` no-password login, re-run the gate query manually
 (`SHOW GRANTS`, `@@secure_file_priv`, `@@local_infile`, `mysql.user`) before
 picking a file-read, OUTFILE, UDF, or connector-client path.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-mysql.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-mysql.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `3306`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_PASS`
+  - `ENUM_USER`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `database-client`
+- `nmap`
+- `nxc`
+
+### Phase catalog
+
+- **1 / discovery** — Connection/handshake probe
+- **2 / enumeration** — Database exposure checks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v17 real-daemon sweep (v0.36.17): confirmed LIVE-REAL-FINDING.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 # Banner + empty-password check via nmap

@@ -31,6 +31,42 @@ Decision gate before any follow-up probe:
 4. Branch: no-auth path → screenshot before any interaction; bypass confirmed → authorize
    then validate; password-protected → check lockout policy before credential testing.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-vnc.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-vnc.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `5900-5906, 5800-5806`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_PASS`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `nmap`
+
+### Phase catalog
+
+- **1 / discovery** — VNC handshake check
+- **2 / enumeration** — Authentication state checks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- No real-daemon or mock-listener sweep row for this dispatcher in v17–v19 or v5/v6. See `aranumtoolkit/network/dispatcher_validation.json` for the cumulative registry snapshot.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 nmap -sV --script vnc-info,realvnc-auth-bypass,vnc-title -p 5900-5906 H

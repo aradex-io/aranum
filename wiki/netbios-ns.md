@@ -15,6 +15,47 @@ signal.
 > Authorized testing only. Triage is read-only. Active NBNS spoofing/poisoning (Responder) is
 > an on-network MITM technique — out of scope for this read-only page; noted only for context.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-netbios-ns.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-netbios-ns.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `137`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_DOMAIN`
+
+### Tool chain
+
+`aranumtoolkit/network/dispatchers.json` records no external tool family for this dispatcher — it executes using only stdlib / kernel facilities (raw sockets, `/dev/tcp`, or a shelled builtin) and does not require a third-party binary on the operator's host.
+
+### Phase catalog
+
+- **1 / discovery** — NetBIOS name table discovery
+- **2 / enumeration** — Name/workgroup analysis
+
+### Risk & scope
+
+- Tags: `windows`, `netbios`.
+- Priority base: `500`.
+- Next action: Review workgroup mismatch and rogue host signals
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v5 real-network sweep (v0.36.23): **LIVE-REAL-FINDING** against `127.0.0.1:137` (rc=0) — shared with smb container; nmbd on UDP 137
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 nmblookup -A H                          # full name table (names, group flags)

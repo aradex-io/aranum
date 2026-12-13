@@ -31,6 +31,47 @@ as a fallback when `python3` is not on PATH.
 > target broker — injecting to command/control topics can cause physical actuators to
 > respond; get explicit sign-off before publishing.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-mqtt.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-mqtt.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `1883, 8883`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `openssl`
+
+### Phase catalog
+
+- **1 / discovery** — MQTT broker reachability
+- **2 / enumeration** — Anonymous topic checks
+
+### Risk & scope
+
+- Tags: `iot`, `message-bus`.
+- Priority base: `650`.
+- Next action: Review anonymous subscribe output and broker version
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- No real-daemon or mock-listener sweep row for this dispatcher in v17–v19 or v5/v6. See `aranumtoolkit/network/dispatcher_validation.json` for the cumulative registry snapshot.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 nmap -sV -p 1883,8883 H                           # confirm MQTT + version

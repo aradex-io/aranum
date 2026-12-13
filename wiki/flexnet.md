@@ -18,6 +18,47 @@ usernames/hostnames currently checked out.
 > Authorized testing only. Triage is read-only. This is an information-disclosure surface —
 > `lmstat` queries are read-only but noisy; no write path is documented here.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-flexnet.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-flexnet.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `27000-27009`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+`aranumtoolkit/network/dispatchers.json` records no external tool family for this dispatcher — it executes using only stdlib / kernel facilities (raw sockets, `/dev/tcp`, or a shelled builtin) and does not require a third-party binary on the operator's host.
+
+### Phase catalog
+
+- **1 / discovery** — FlexNet banner detection
+- **2 / enumeration** — License inventory checks
+
+### Risk & scope
+
+- Tags: `license`, `engineering`.
+- Priority base: `560`.
+- Next action: Review lmstat disclosure for users/products
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v18 mock-listener sweep (v0.36.18): MOCK-REACHED-CLEAN.
+- v19 mock-listener sweep v2 (v0.36.19): MOCK-REACHED-CLEAN.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 
 The dispatcher only probes the exact port passed in — it does not auto-scan 27000-27009, so

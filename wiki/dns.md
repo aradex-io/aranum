@@ -23,6 +23,50 @@ against each NS with TCP/53 reachable. Without `ENUM_DOMAIN` the aranum
 dispatcher only probes `version.bind` — the AXFR, SOA/NS/MX/TXT, and
 dnsrecon steps are **all skipped**.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-dns.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-dns.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `53`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_DNS_`
+  - `ENUM_DNS_BRUTE_LIST`
+  - `ENUM_DNS_DIG_RETRY`
+  - `ENUM_DNS_DIG_TIMEOUT`
+  - `ENUM_DNS_PARALLEL`
+  - `ENUM_DNS_RECON_PARALLEL`
+  - `ENUM_DNS_RECON_TIMEOUT`
+  - `ENUM_DOMAIN`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `dns`
+
+### Phase catalog
+
+- **1 / discovery** — DNS responder probe
+- **2 / enumeration** — Zone transfer and resolver checks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v17 real-daemon sweep (v0.36.17): REAL-DAEMON-CLEAN.
+- v5 real-network sweep (v0.36.23): **LIVE-REAL-CLEAN** against `127.0.0.1:1053` (rc=0) — real bind9 caching resolver; listener on high port to avoid host resolver conflict
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 dig @H version.bind chaos txt +short          # BIND version disclosure

@@ -19,6 +19,42 @@ signals before ODAT'ing every discovered SID.
 > is an intrusive O5LOGIN probe (not a banner grab) — scope accordingly.
 > Steps marked ✏️ write to or execute on the target.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-oracle.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-oracle.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `1521, 1522, 1526`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `nmap`
+
+### Phase catalog
+
+- **1 / discovery** — TNS/service reachability
+- **2 / enumeration** — Authentication posture checks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v18 mock-listener sweep (v0.36.18): MOCK-REACHED-CLEAN.
+- v19 mock-listener sweep v2 (v0.36.19): MOCK-REACHED-CLEAN.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 # TNS version + SID brute-force + 11g O5LOGIN (CVE-2012-3137) stealth probe

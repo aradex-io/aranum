@@ -18,6 +18,47 @@ with both schemes.
 > Authorized testing only. Triage is read-only; steps marked ✏️ pull/download or write to
 > the registry — get sign-off before pulling images or pushing layers.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-artifact.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-artifact.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `5000, 443, 8081, 8082, 8443, 9443`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `curl`
+
+### Phase catalog
+
+- **1 / discovery** — Artifact and registry endpoint detection
+- **2 / enumeration** — Read-side repository/catalog checks
+
+### Risk & scope
+
+- Tags: `artifact`, `registry`, `supply-chain`.
+- Priority base: `845`.
+- Next action: Review anonymous package/image metadata and writable repository risk
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- No real-daemon or mock-listener sweep row for this dispatcher in v17–v19 or v5/v6. See `aranumtoolkit/network/dispatcher_validation.json` for the cumulative registry snapshot.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 # Docker Registry v2: "present" = HTTP 200 **and** Docker-Distribution-API-Version

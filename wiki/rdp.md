@@ -14,6 +14,44 @@ are in scope → `xfreerdp` gives a GUI shell.
 > Authorized testing only. Spray attacks risk account lockout — always read the password
 > policy first. Steps marked ✏️ authenticate to or write state on the target.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-rdp.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-rdp.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `3389`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_USER`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `nmap`
+- `nxc`
+
+### Phase catalog
+
+- **1 / discovery** — RDP availability and service banner
+- **2 / enumeration** — Remote Desktop exposure checks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v5 real-network sweep (v0.36.23): **HONEST-SKIP**
+- v6 real-network sweep (v0.36.24): **LIVE-REAL-FINDING** against `danchitnis/xrdp:ubuntu-xfce` at `172.22.0.2` (rc=0) — danchitnis/xrdp:ubuntu-xfce serves real xrdp on 3389/tcp — a real RDP daemon. Dispatcher's banner + CredSSP + security-layer probes land on a real server, not a mock listener.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 nmap -Pn -p3389 --script rdp-enum-encryption,rdp-ntlm-info H

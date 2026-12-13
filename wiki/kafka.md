@@ -17,6 +17,47 @@ sometimes credentials in the payloads, so prove READ on a low-risk topic before 
 > Authorized testing only. Triage is read-only. Consuming (`kcat -C`) reads messages; steps
 > marked ✏️ produce to a topic — get sign-off before publishing.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-kafka.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-kafka.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `9092, 9093`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+`aranumtoolkit/network/dispatchers.json` records no external tool family for this dispatcher — it executes using only stdlib / kernel facilities (raw sockets, `/dev/tcp`, or a shelled builtin) and does not require a third-party binary on the operator's host.
+
+### Phase catalog
+
+- **1 / discovery** — Kafka broker reachability
+- **2 / enumeration** — Broker metadata checks
+
+### Risk & scope
+
+- Tags: `message-bus`, `data`.
+- Priority base: `730`.
+- Next action: Review broker metadata and topic exposure
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v17 real-daemon sweep (v0.36.17): REAL-DAEMON-CLEAN.
+- v5 real-network sweep (v0.36.23): **LIVE-REAL-CLEAN** against `127.0.0.1:9092` (rc=0) — real broker, KRaft, no auth
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 kcat -L -b H:9092                          # broker + topic/partition metadata (no auth = open)

@@ -24,6 +24,47 @@ drop silently. Pass auth ports explicitly in your targets file (`H:1812`, `H:164
 > confirm the probe username matches no real account. BlastRADIUS exploitation (marked ✏️)
 > needs an on-path position + nonce grinding and is well beyond the read-side check.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-radius.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-radius.sh` (manual-only: false; opt-in gate required: true).
+- Default ports (from wiki frontmatter): `1812, 1813, 1645, 1646`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_RUN_RADIUS`
+
+### Tool chain
+
+`aranumtoolkit/network/dispatchers.json` records no external tool family for this dispatcher — it executes using only stdlib / kernel facilities (raw sockets, `/dev/tcp`, or a shelled builtin) and does not require a third-party binary on the operator's host.
+
+### Phase catalog
+
+- **1 / operator-gated** — RADIUS probe requires explicit opt-in
+
+### Risk & scope
+
+- Risk level: **aggressive-gated**.
+- Tags: `auth`, `udp`, `gated`.
+- Priority base: `500`.
+- Next action: Enable --radius only after lockout policy review
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v17 real-daemon sweep (v0.36.17): REAL-DAEMON-CLEAN.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 # Sweep the modern + legacy auth/acct pairs:

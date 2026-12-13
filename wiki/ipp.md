@@ -15,6 +15,48 @@ the 2024 `cups-browsed` → `foomatic-rip` RCE chain (CVE-2024-47176 and friends
 > crafted printer + a print job — it is explicitly beyond aranum's read-side scope; only
 > pursue with written exploitation sign-off.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-ipp.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-ipp.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `631`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `curl`
+- `nmap`
+
+### Phase catalog
+
+- **1 / discovery** — IPP/CUPS reachability
+- **2 / enumeration** — Printer/admin metadata checks
+
+### Risk & scope
+
+- Tags: `print`.
+- Priority base: `540`.
+- Next action: Review CUPS version and admin exposure
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- No real-daemon or mock-listener sweep row for this dispatcher in v17–v19 or v5/v6. See `aranumtoolkit/network/dispatcher_validation.json` for the cumulative registry snapshot.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 curl -s http://H:631/                                 # CUPS web UI present?

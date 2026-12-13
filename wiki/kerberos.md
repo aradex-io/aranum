@@ -24,6 +24,49 @@ available for offline cracking with no additional privileges.
 UDP-88 probe differs from the dispatcher's Nmap-88-TCP path — plan reachability
 testing on both transports.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-kerberos.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-kerberos.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `88`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_DC_IP`
+  - `ENUM_DOMAIN`
+  - `ENUM_PASS`
+  - `ENUM_THROTTLE`
+  - `ENUM_THROTTLE_DELAY`
+  - `ENUM_USER`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `impacket`
+- `nmap`
+
+### Phase catalog
+
+- **1 / discovery** — Probe/handshake health check
+- **2 / enumeration** — Kerberos exposure checks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v17 real-daemon sweep (v0.36.17): REAL-DAEMON-CLEAN.
+- v5 real-network sweep (v0.36.23): **LIVE-REAL-CLEAN** against `127.0.0.1:88` (rc=0) — real krb5-kdc; ENUM_DOMAIN gate set
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 nmap -Pn -p88 --script krb5-enum-users \

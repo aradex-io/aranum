@@ -28,6 +28,45 @@ and `_hints.txt`, then scans those dynamic ports with `ms-sql-info` and
 stages hit **IP only** (no dynamic port), so operators must rerun login and the
 sysadmin role check manually against every advertised `H:PORT`.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-mssql.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-mssql.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `1433, 1434`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_DOMAIN`
+  - `ENUM_PASS`
+  - `ENUM_USER`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `nmap`
+- `nxc`
+
+### Phase catalog
+
+- **1 / discovery** — Port reachability and TLS checks
+- **2 / enumeration** — SQL Surface and auth checks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v18 mock-listener sweep (v0.36.18): MOCK-RAN-NO-CONNECT.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 # Banner + empty-password + NTLM info

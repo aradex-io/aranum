@@ -24,6 +24,46 @@ frequently including connection strings and credentials.
 > disrupt the dependent cluster (Kafka/HBase brokers rely on this data) — read only unless
 > sign-off explicitly covers znode mutation.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-zookeeper.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-zookeeper.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `2181, 2182, 2888, 3888`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+`aranumtoolkit/network/dispatchers.json` records no external tool family for this dispatcher — it executes using only stdlib / kernel facilities (raw sockets, `/dev/tcp`, or a shelled builtin) and does not require a third-party binary on the operator's host.
+
+### Phase catalog
+
+- **1 / discovery** — ZooKeeper reachability
+- **2 / enumeration** — 4LW/config checks
+
+### Risk & scope
+
+- Tags: `coordination`, `infra`.
+- Priority base: `760`.
+- Next action: Review 4LW exposure and config output
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- No real-daemon or mock-listener sweep row for this dispatcher in v17–v19 or v5/v6. See `aranumtoolkit/network/dispatcher_validation.json` for the cumulative registry snapshot.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 echo ruok | nc -w3 H 2181                 # "imok" = alive + 4LW enabled

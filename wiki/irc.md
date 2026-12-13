@@ -16,6 +16,47 @@ Charybdis all have known pre-auth bugs on specific builds.
 > login. The aranum dispatcher (`aranumtoolkit/network/enum-irc.sh`) completes the
 > handshake, captures MYINFO, then `QUIT`s.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-irc.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-irc.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `194, 529, 994, 6660-6669, 6697, 7000, 7001`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `openssl`
+
+### Phase catalog
+
+- **1 / discovery** — IRC daemon handshake and product fingerprint
+- **2 / enumeration** — Server banner and MYINFO parsing
+
+### Risk & scope
+
+- Tags: `chat`, `legacy`.
+- Priority base: `500`.
+- Next action: Review IRCd product/version and operator surface
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v17 real-daemon sweep (v0.36.17): confirmed LIVE-REAL-FINDING.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 # Plaintext IRC — send CAP block, pause so slow daemons (ngIRCd, hybrid)

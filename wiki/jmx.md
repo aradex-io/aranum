@@ -14,6 +14,42 @@ access to MBeans gives direct OS command execution via MLet or deserialization.
 > Authorized testing only. Triage is read-only; steps marked ✏️ execute OS commands on
 > the target.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-jmx.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-jmx.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `1099, 7199, 9010, 9999, 11099`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `curl`
+- `nmap`
+
+### Phase catalog
+
+- **1 / discovery** — JMX/RMI reachability
+- **2 / enumeration** — JMX endpoint and auth checks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- No real-daemon or mock-listener sweep row for this dispatcher in v17–v19 or v5/v6. See `aranumtoolkit/network/dispatcher_validation.json` for the cumulative registry snapshot.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 # Version + RMI registry probe (the dispatcher's own port set)

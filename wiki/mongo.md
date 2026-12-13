@@ -24,6 +24,44 @@ dispatcher also caps itself at 10 DBs × 50 collections and skips `admin`,
 for authenticated users/roles recon; without creds, no users/roles enumeration
 happens at all.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-mongo.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-mongo.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `27017, 27018`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_PASS`
+  - `ENUM_USER`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `database-client`
+- `nmap`
+
+### Phase catalog
+
+- **1 / discovery** — MongoDB reachability and version
+- **2 / enumeration** — Authentication and DB exposure
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v17 real-daemon sweep (v0.36.17): LIVE-REAL-FINDING.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 nmap -sV --script "mongo* and default" -p 27017 H   # version, databases, users

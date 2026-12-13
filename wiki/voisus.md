@@ -27,6 +27,48 @@ port + web-UI fingerprint. The dispatcher also looks for `ASTi`, `Voisus`,
 > against a live ASTi target. Treat findings as *presumptive* until a real lab run
 > confirms behavior.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-voisus.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-voisus.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `4000, 4040, 4443`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `curl`
+- `samba`
+
+### Phase catalog
+
+- **1 / discovery** — ASTi Voisus admin/API reachability (unauth probe)
+
+### Risk & scope
+
+- Tags: `simulation`, `proprietary`, `lab-untested`.
+- Priority base: `480`.
+- Next action: Validate against a real ASTi lab; current output is banner-grab only
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v18 mock-listener sweep (v0.36.18): MOCK-RAN-NO-CONNECT.
+- v19 mock-listener sweep v2 (v0.36.19): MOCK-REACHED-CLEAN.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 # Admin web UI — the dispatcher checks body AND Server/X-Powered-By headers for

@@ -23,6 +23,47 @@ TCP JSON streams; if a target speaks only cleartext line-framed JSON, use `nc` b
 > Authorized testing only. Triage is read-only method discovery — no `personal_*`,
 > no `miner_*`, no `admin_*` invocation.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-jsonrpc.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-jsonrpc.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `8332, 8333, 8545, 8546, 8899, 9933, 30303`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `curl`
+
+### Phase catalog
+
+- **1 / discovery** — JSON-RPC endpoint and identity probe
+- **2 / enumeration** — rpc.discover/listMethods surface mapping
+
+### Risk & scope
+
+- Tags: `web`, `chain`, `api`, `rpc`.
+- Priority base: `640`.
+- Next action: Review discovered methods, especially admin_*, personal_*, miner_start
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- No real-daemon or mock-listener sweep row for this dispatcher in v17–v19 or v5/v6. See `aranumtoolkit/network/dispatcher_validation.json` for the cumulative registry snapshot.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 # HTTP branch — rpc.discover then fallback to system.listMethods.

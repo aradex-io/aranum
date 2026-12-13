@@ -25,6 +25,49 @@ product fingerprint only**; version-vs-CVE is operator follow-up.
 > and destructive-adjacent (they can restore/delete data) — get explicit sign-off and stay at
 > the version-confirm level unless the engagement scopes exploitation.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-backup.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-backup.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `9392, 8400, 81, 1556, 7778, 7779, 8543, 9101, 9102, 9103, 6101, 6103, 6106, 10000, 13701, 13702, 13705, 13706, 13708, 13709, 13710, 13713, 13720, 13721, 13722, 13724, 13782, 13783, 2500, 6160, 6165, 9393, 9395, 9401, 10001, 10002, 10003, 10004, 10005, 10006`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `curl`
+- `nmap`
+
+### Phase catalog
+
+- **1 / discovery** — Backup product detection
+- **2 / enumeration** — Backup service metadata checks
+
+### Risk & scope
+
+- Tags: `backup`, `crown-jewel`.
+- Priority base: `850`.
+- Next action: Prioritize backup console review and credential exposure checks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v18 mock-listener sweep (v0.36.18): MOCK-RAN-NO-CONNECT.
+- v19 mock-listener sweep v2 (v0.36.19): MOCK-REACHED-CLEAN.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 curl -sk https://H:9392/api/v1/serverInfo                    # Veeam B&R REST — version banner

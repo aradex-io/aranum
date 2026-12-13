@@ -15,6 +15,44 @@ ssh-audit) narrows the attack surface.
 > Authorized testing only. Triage is read-only; steps marked ✏️ write to or change state
 > on the target. Password spraying risks account lockout — confirm lockout policy first.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-ssh.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-ssh.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `22`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_PASS`
+  - `ENUM_USER`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `nxc`
+- `ssh`
+
+### Phase catalog
+
+- **1 / discovery** — Banner and auth-method discovery
+- **2 / enumeration** — Key-only / auth posture checks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- No real-daemon or mock-listener sweep row for this dispatcher in v17–v19 or v5/v6. See `aranumtoolkit/network/dispatcher_validation.json` for the cumulative registry snapshot.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 nc -nv H 22                                        # raw banner (OpenSSH_X.Y)

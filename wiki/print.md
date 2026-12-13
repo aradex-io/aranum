@@ -20,6 +20,47 @@ path; the dispatcher only fingerprints.
 > brick or reset a printer, and LPD `\x02 Receive job` can be weaponized for unauthenticated
 > print floods.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-print.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-print.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `9100, 515`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+`aranumtoolkit/network/dispatchers.json` records no external tool family for this dispatcher — it executes using only stdlib / kernel facilities (raw sockets, `/dev/tcp`, or a shelled builtin) and does not require a third-party binary on the operator's host.
+
+### Phase catalog
+
+- **1 / discovery** — Print service detection
+- **2 / enumeration** — Read-side queue/device checks
+
+### Risk & scope
+
+- Tags: `print`.
+- Priority base: `580`.
+- Next action: Review JetDirect/PJL and queue exposure
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v18 mock-listener sweep (v0.36.18): MOCK-RAN-NO-CONNECT.
+- v19 mock-listener sweep v2 (v0.36.19): MOCK-REACHED-CLEAN.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 nc -nv -w 5 H 9100                                    # raw port reachable

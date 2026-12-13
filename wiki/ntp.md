@@ -14,6 +14,48 @@ reflection/amplification source — an integrity/DoS finding on its own.
 > Authorized testing only. Commands assume you have written authorization for the
 > target. Read-only triage first; anything that writes/changes state is marked ✏️.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-ntp.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-ntp.sh` (manual-only: false; opt-in gate required: true).
+- Default ports (from wiki frontmatter): `123/udp`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_RUN_NTP`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `nmap`
+
+### Phase catalog
+
+- **1 / operator-gated** — NTP mode-6/7 probe requires explicit opt-in
+
+### Risk & scope
+
+- Risk level: **aggressive-gated**.
+- Tags: `udp`, `gated`, `amplification`.
+- Priority base: `470`.
+- Next action: Enable --ntp only inside approved non-internet scope
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v17 real-daemon sweep (v0.36.17): REAL-DAEMON-CLEAN.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 ntpq -c rv H                         # mode-6 readvar: version, system, processor, OS

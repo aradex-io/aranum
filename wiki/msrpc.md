@@ -16,6 +16,50 @@ LDAP. This is a read-only mapper probe; coercion itself is a separate authorized
 > target authenticate outbound to a host you name — only run it with relay infrastructure and
 > written sign-off; it can be noisy and is a real auth event.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-msrpc.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-msrpc.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `135, 593`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `impacket`
+- `nmap`
+- `samba`
+
+### Phase catalog
+
+- **1 / discovery** — Endpoint mapper reachability
+- **2 / enumeration** — RPC endpoint inventory
+
+### Risk & scope
+
+- Tags: `windows`, `rpc`.
+- Priority base: `640`.
+- Next action: Review rpcdump endpoints for high-value interfaces
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v18 mock-listener sweep (v0.36.18): MOCK-REACHED-CLEAN.
+- v19 mock-listener sweep v2 (v0.36.19): MOCK-REACHED-CLEAN.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 impacket-rpcdump H                          # or rpcdump.py — full endpoint/interface list

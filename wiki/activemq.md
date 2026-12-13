@@ -18,6 +18,43 @@ pre-auth RCE candidate for CVE-2023-46604 on unpatched ActiveMQ 5.x brokers.
 > Authorized testing only. Triage is read-only; steps marked ✏️ write to / execute on the
 > target — get sign-off, and use the repo helpers which stage cleanup.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-activemq.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-activemq.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `61616, 8161, 5672, 61613`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_PARALLEL`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `curl`
+
+### Phase catalog
+
+- **1 / discovery** — AMQP/REST endpoint discovery
+- **2 / enumeration** — Queue and user-surface checks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v17 real-daemon sweep (v0.36.17): REAL-DAEMON-CLEAN.
+- v5 real-network sweep (v0.36.23): **LIVE-REAL-CLEAN** against `127.0.0.1:61616` (rc=0) — real broker; OpenWire + Jolokia/console on 8161
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 nmap -sV -p 61616,8161,5672,61613 H            # confirm OpenWire/console/AMQP/STOMP presence

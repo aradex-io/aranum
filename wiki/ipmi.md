@@ -19,6 +19,42 @@ access, and from there a host-power cycle or SoL console that bypasses the OS en
 > Steps marked ✏️ write to the target; BMC changes are persistent across reboots and
 > OS reinstalls; clean up (restore passwords, disable created accounts) thoroughly.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-ipmi.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-ipmi.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `623`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `nmap`
+
+### Phase catalog
+
+- **1 / discovery** — IPMI service discovery
+- **2 / enumeration** — Default-credential checks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v5 real-network sweep (v0.36.23): **HONEST-SKIP**
+- v6 real-network sweep (v0.36.24): **LIVE-REAL-FINDING** against `vaporio/ipmi-simulator` at `172.22.0.2` (rc=0) — vaporio/ipmi-simulator wraps OpenIPMI's ipmi_sim serving IPMI 2.0 (lanplus) on 623/udp — the exact probe target the dispatcher expects. Not a mock listener; ipmi_sim is the real OpenIPMI simulator that speaks the IPMI wire protocol.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 sudo nmap -sU -p 623 --script ipmi-version H      # confirm IPMI + version

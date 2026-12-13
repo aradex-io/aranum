@@ -20,6 +20,53 @@ destinations, it does not demonstrate that relay actually succeeds.
 > `enum-smb.sh`. Steps marked ✏️ write to or coerce from the target; get sign-off before
 > proceeding and document every action.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-smb.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-smb.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `445, 139`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_DC_IP`
+  - `ENUM_DOMAIN`
+  - `ENUM_PARALLEL`
+  - `ENUM_PASS`
+  - `ENUM_RID_BRUTE_MAX`
+  - `ENUM_USER`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `enum4linux`
+- `impacket`
+- `nmap`
+- `nxc`
+- `samba`
+- `smbmap`
+
+### Phase catalog
+
+- **1 / discovery** — Port probe, host/path reconnaissance
+- **2 / enumeration** — SMB surface enumeration
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v17 real-daemon sweep (v0.36.17): LIVE-REAL-FINDING.
+- v5 real-network sweep (v0.36.23): **LIVE-REAL-FINDING** against `127.0.0.1:445` (rc=0) — samba default public share; real SMB2 handshake
+
+<!-- v36_25_ref_end -->
+
 ## Triage — read the dispatcher's evidence first
 
 Before you re-run anything by hand, open the artifacts the dispatcher already

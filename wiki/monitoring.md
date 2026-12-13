@@ -15,6 +15,48 @@ support is direct RCE. aranum stays on read-side metric queries + version finger
 > Authorized testing only. Triage is read-only. Remote-command / command-injection paths
 > (marked ✏️) execute on the monitored host — get sign-off before triggering them.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-monitoring.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-monitoring.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `10050, 10051, 5666, 8089`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `curl`
+- `nmap`
+
+### Phase catalog
+
+- **1 / discovery** — Monitoring endpoint detection
+- **2 / enumeration** — Read-side metric/version checks
+
+### Risk & scope
+
+- Tags: `monitoring`, `infra`.
+- Priority base: `670`.
+- Next action: Review metric/API exposure for host inventory leaks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v5 real-network sweep (v0.36.23): **LIVE-REAL-CLEAN** against `127.0.0.1:10051` (rc=0) — Zabbix server trapper; 10050 agent side not in this image
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 nc -nv -w 4 H 10050                                    # Zabbix agent reachable?

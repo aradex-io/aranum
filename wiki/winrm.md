@@ -32,6 +32,44 @@ Decision gate before launching evil-winrm:
    The dispatcher's generic `_hints.txt` line is `-p`-only and will not work for the
    hash-only path.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-winrm.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-winrm.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `5985, 5986`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_PASS`
+  - `ENUM_USER`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `nxc`
+
+### Phase catalog
+
+- **1 / discovery** — WinRM protocol discovery
+- **2 / enumeration** — Auth/anonymous behavior checks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v18 mock-listener sweep (v0.36.18): MOCK-RAN-NO-CONNECT.
+- v19 mock-listener sweep v2 (v0.36.19): MOCK-REACHED-CLEAN.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 nxc winrm H -u '' -p ''           # check if port responds; no anon auth

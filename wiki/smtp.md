@@ -17,6 +17,43 @@ first, then VRFY/EXPN for user enum; open relay is the highest-impact finding.
 > `aranum helpers` below). Obtain explicit scope sign-off **before** the first run.
 > Everything marked ✏️ in the quick wins is a further manual action on top of that.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-smtp.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-smtp.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `25, 465, 587`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_PARALLEL`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `nmap`
+- `openssl`
+
+### Phase catalog
+
+- **1 / discovery** — SMTP banner and options
+- **2 / enumeration** — SMTP capability checks
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- No real-daemon or mock-listener sweep row for this dispatcher in v17–v19 or v5/v6. See `aranumtoolkit/network/dispatcher_validation.json` for the cumulative registry snapshot.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only — manual)
 ```sh
 nc -nv H 25                                              # banner — note MTA + version

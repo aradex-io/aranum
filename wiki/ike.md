@@ -19,6 +19,48 @@ follow-up, not a dispatcher capability.
 > the gateway's PSK hash — it is doubly gated (`ENUM_IKE_AGGRESSIVE_MODE=1`) for a reason.
 > Steps marked ✏️ actively negotiate with the gateway.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-ike.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-ike.sh` (manual-only: false; opt-in gate required: true).
+- Default ports (from wiki frontmatter): `500, 4500`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_IKE_AGGRESSIVE_MODE`
+  - `ENUM_RUN_IKE`
+
+### Tool chain
+
+`aranumtoolkit/network/dispatchers.json` records no external tool family for this dispatcher — it executes using only stdlib / kernel facilities (raw sockets, `/dev/tcp`, or a shelled builtin) and does not require a third-party binary on the operator's host.
+
+### Phase catalog
+
+- **1 / operator-gated** — IKE/IPsec probe requires explicit opt-in
+
+### Risk & scope
+
+- Risk level: **aggressive-gated**.
+- Tags: `vpn`, `udp`, `gated`.
+- Priority base: `500`.
+- Next action: Enable --ike only inside approved scope
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v19 mock-listener sweep v2 (v0.36.19): MOCK-LIVE-FINDING.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 ike-scan -M H                          # main-mode handshake — confirms IKEv1 + vendor IDs

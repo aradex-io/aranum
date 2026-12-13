@@ -16,6 +16,49 @@ path-traversal→RCE (CVE-2023-32315).
 > (creates nothing). Steps marked ✏️ modify target state (account creation, plugin upload) —
 > the Openfire helper requires typed-FQDN confirm + cleanup.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-jabber.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-jabber.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `5222, 5223, 5269, 5280, 5281, 7070, 7443, 7777, 9090, 9091`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_XMPP_DOMAIN`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `curl`
+- `openssl`
+
+### Phase catalog
+
+- **1 / discovery** — XMPP socket/banner check
+- **2 / enumeration** — TLS, mechanisms, features, MUC, and admin API checks
+
+### Risk & scope
+
+- Tags: `xmpp`, `chat`, `identity`.
+- Priority base: `620`.
+- Next action: Review XMPP discovery output and admin API exposure
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v17 real-daemon sweep (v0.36.17): REAL-DAEMON-CLEAN.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 nmap -sV --script xmpp-info -p 5222,5269 H            # version, stream features, TLS

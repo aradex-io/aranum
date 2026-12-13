@@ -22,6 +22,49 @@ verified controller or compute node.
 > Authorized testing only. Triage is read-only. Job submission = code execution on cluster
 > nodes; it is explicitly out of aranum scope — only run it with written exploitation sign-off.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-hpc.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-hpc.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `6817, 6818, 9618, 8088`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `curl`
+- `nmap`
+
+### Phase catalog
+
+- **1 / discovery** — Scheduler reachability
+- **2 / enumeration** — Scheduler read-side inventory
+
+### Risk & scope
+
+- Tags: `hpc`, `compute`.
+- Priority base: `680`.
+- Next action: Review scheduler role, queues, and app inventory
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v5 real-network sweep (v0.36.23): **HONEST-SKIP**
+- v6 real-network sweep (v0.36.24): **LIVE-REAL-FINDING** against `xenonmiddleware/slurm:17` at `172.22.0.2` (rc=0) — xenonmiddleware/slurm serves a real slurmctld / slurmd stack on 6817/6818. The HPC fabric is proprietary (Omni-Path / InfiniBand), but SLURM is the de-facto free HPC fabric manager and the dispatcher's generic HPC probes (TCP connect, banner grab) land on a real daemon.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 curl -s http://H:8088/ws/v1/cluster/info           # YARN RM — Hadoop version, HA state

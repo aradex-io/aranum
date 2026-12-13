@@ -19,6 +19,47 @@ inventory of the live attack surface.
 > answered. Application methods are not invoked by default; see the
 > "Opt-in invocation" section below for the one case that is.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-xmlrpc.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-xmlrpc.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `80, 443, 8080, 8443, 602, 8834`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `curl`
+
+### Phase catalog
+
+- **1 / discovery** — XML-RPC endpoint path discovery
+- **2 / enumeration** — system.listMethods and risky-method flagging
+
+### Risk & scope
+
+- Tags: `web`, `legacy-api`, `rpc`.
+- Priority base: `620`.
+- Next action: Review exposed methods, especially WordPress pingback/users and supervisor
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- No real-daemon or mock-listener sweep row for this dispatcher in v17–v19 or v5/v6. See `aranumtoolkit/network/dispatcher_validation.json` for the cumulative registry snapshot.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 # Common XML-RPC paths (dispatcher iterates these — the sample loop below is

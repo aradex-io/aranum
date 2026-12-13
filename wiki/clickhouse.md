@@ -17,6 +17,41 @@ port before writing it off as not-ClickHouse.
 > Authorized testing only. Triage is read-only (SELECT/SHOW). Steps marked ✏️ reach beyond
 > the database (SSRF, local file read) — get sign-off before using `url()`/`file()`.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-clickhouse.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-clickhouse.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `8123, 9000, 9440, 9009`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `curl`
+
+### Phase catalog
+
+- **1 / discovery** — ClickHouse HTTP /ping discovery
+- **2 / enumeration** — unauth SHOW DATABASES / system.users
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- No real-daemon or mock-listener sweep row for this dispatcher in v17–v19 or v5/v6. See `aranumtoolkit/network/dispatcher_validation.json` for the cumulative registry snapshot.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 curl -ks "http://H:8123/ping"                                  # "Ok." liveness

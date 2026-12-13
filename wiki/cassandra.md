@@ -19,6 +19,48 @@ check against application keyspaces. Default install may ship with
 > Authorized testing only. Triage is read-only; steps marked ✏️ write to the target — get
 > sign-off before modifying data or schema.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-cassandra.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-cassandra.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `9042, 9160`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `database-client`
+- `nmap`
+
+### Phase catalog
+
+- **1 / discovery** — Cassandra reachability
+- **2 / enumeration** — CQL/auth checks
+
+### Risk & scope
+
+- Tags: `database`, `nosql`.
+- Priority base: `700`.
+- Next action: Check unauth CQL and exposed keyspaces
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v17 real-daemon sweep (v0.36.17): REAL-DAEMON-CLEAN.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 # Nmap's cassandra-info / cassandra-brute are scoped to Thrift (9160) only — they are

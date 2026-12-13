@@ -14,6 +14,45 @@ communities, type-7 enable secrets, and VPN PSKs.
 > Authorized testing only. Commands assume you have written authorization for the
 > target. Read-only triage first; anything that writes/changes state is marked ✏️.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-tftp.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-tftp.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `69/udp`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `nmap`
+
+### Phase catalog
+
+- **1 / enumeration** — canonical config-name RRQ
+
+### Risk & scope
+
+- Tags: `udp`, `network-gear`.
+- Next action: Pull readable device configs (SNMP/enable secrets)
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v17 real-daemon sweep (v0.36.17): REAL-DAEMON-CLEAN.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 nmap -sU -p69 --script tftp-enum H            # brute a canonical filename wordlist

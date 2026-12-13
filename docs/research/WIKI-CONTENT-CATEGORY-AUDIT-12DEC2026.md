@@ -1,6 +1,6 @@
 # Wiki content category audit — 12DEC2026
 
-Generated: `2026-12-13T00:39:21+00:00`
+Generated: `2026-12-13T05:10:30+00:00`
 
 ## Why this audit, and how it differs from the vocab audit
 

@@ -21,6 +21,48 @@ inside the import directory.
 > files, make outbound requests, **or write files** — get sign-off before using `apoc.load.*`
 > or `apoc.export.*`.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-neo4j.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-neo4j.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `7474, 7473, 7687`.
+- Environment gates grepped from the dispatcher source:
+  - `ENUM_NEO4J_DEFAULT_CRED`
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `curl`
+
+### Phase catalog
+
+- **1 / discovery** — Neo4j HTTP/Bolt reachability
+- **2 / enumeration** — Auth and API checks
+
+### Risk & scope
+
+- Tags: `database`, `graph`.
+- Priority base: `700`.
+- Next action: Review unauth API and default credential results
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v5 real-network sweep (v0.36.23): **LIVE-REAL-FINDING** against `127.0.0.1:7474` (rc=0) — real neo4j; NEO4J_AUTH=none reproduces the common misconfig
+
+<!-- v36_25_ref_end -->
+
 ## Triage (read-only)
 ```sh
 curl -s http://H:7474/                                  # browser UI + "neo4j_version" JSON

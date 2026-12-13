@@ -18,6 +18,49 @@ guessing — a valid extension + weak secret lets you register a rogue endpoint 
 > (marked ✏️) generate real signalling against the PBX — confirm scope; brute-forcing can lock
 > extensions or flood CDRs.
 
+<!-- v36_25_ref_begin -->
+
+## Dispatcher reference
+
+Per-dispatcher operator reference, mechanically derived from the shipped registry at cut-time. Regenerate with `python3 scripts/_v36_25_wiki_reference.py`.
+
+### Invocation
+
+```sh
+OUT=./out ENUM_USER=... ENUM_PASS=... \
+  aranumtoolkit/network/enum-sip.sh <ip[:port]>
+```
+
+- Dispatcher script: `aranumtoolkit/network/enum-sip.sh` (manual-only: false; opt-in gate required: false).
+- Default ports (from wiki frontmatter): `5060, 5061`.
+- No `ENUM_*` environment gate variables in the dispatcher source — `OUT` and credential vars (`ENUM_USER`, `ENUM_PASS`, `ENUM_HASH`) are the only inputs.
+
+### Tool chain
+
+The dispatcher invokes the following external tool families (from `aranumtoolkit/network/dispatchers.json`):
+- `nmap`
+- `openssl`
+
+### Phase catalog
+
+- **1 / discovery** — SIP reachability
+- **2 / enumeration** — Methods/user-enum evidence checks
+
+### Risk & scope
+
+- Tags: `voice`, `telephony`.
+- Priority base: `560`.
+- Next action: Review SIP methods and vendor fingerprint
+
+### Validation history
+
+Verdicts carried forward from the cumulative sweeps shipped in `aranumtoolkit/network/dispatcher_validation.json` and the two real-network sweep JSONs under `docs/research/`:
+
+- v5 real-network sweep (v0.36.23): **HONEST-SKIP**
+- v6 real-network sweep (v0.36.24): **LIVE-REAL-FINDING** against `kamailio/kamailio-ci:5.5.2-alpine` at `172.22.0.2` (rc=0) — kamailio/kamailio-ci:5.5.2-alpine serves a real kamailio 5.5 SIP server on 5060/udp. The dispatcher's REGISTER / OPTIONS probes land on a live SIP registrar.
+
+<!-- v36_25_ref_end -->
+
 ## Triage (dispatcher — active, but minimum-noise)
 ```sh
 nmap -sU -sT -p 5060,5061 --script sip-methods H                 # methods + vendor (read-only)
