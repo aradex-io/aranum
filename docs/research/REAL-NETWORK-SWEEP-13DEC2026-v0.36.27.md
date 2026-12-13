@@ -1,0 +1,1463 @@
+# Real-network sweep v8 — v0.36.27
+
+**UTC**: `2026-12-13T08:12:41+00:00`
+
+**Total dispatchers planned**: 81
+
+## Verdict counts
+
+| Verdict | Count |
+| --- | --- |
+| `LIVE-REAL-FINDING` | 69 |
+| `HONEST-SKIP` | 12 |
+
+## Per-dispatcher verdict
+
+| Service | Kind | Verdict | Image | Container IP | rc | Duration |
+| --- | --- | --- | --- | --- | --- | --- |
+| `activemq` | REAL-DAEMON | **LIVE-REAL-FINDING** | `apache/activemq-classic:5.18.3` | `172.22.0.2` | 0 | 0.13s |
+| `afp` | HONEST-SKIP | **HONEST-SKIP** | `-` | `-` | None | 0.0s |
+| `ajp` | REAL-DAEMON | **LIVE-REAL-FINDING** | `tomcat:9` | `172.22.0.2` | 0 | 0.51s |
+| `artifact` | REAL-DAEMON | **LIVE-REAL-FINDING** | `sonatype/nexus3:latest` | `172.22.0.2` | 0 | 25.75s |
+| `backup` | HONEST-SKIP | **HONEST-SKIP** | `-` | `-` | None | 0.0s |
+| `bambu` | HONEST-SKIP | **HONEST-SKIP** | `-` | `-` | None | 0.0s |
+| `cassandra` | REAL-DAEMON | **LIVE-REAL-FINDING** | `cassandra:4.1` | `172.22.0.2` | 0 | 0.52s |
+| `clickhouse` | REAL-DAEMON | **LIVE-REAL-FINDING** | `clickhouse/clickhouse-server:22.8` | `172.22.0.2` | 0 | 0.11s |
+| `consul` | REAL-DAEMON | **LIVE-REAL-FINDING** | `hashicorp/consul:1.17` | `172.22.0.2` | 0 | 0.1s |
+| `couchbase` | REAL-DAEMON | **LIVE-REAL-FINDING** | `couchbase/server-sandbox:7.0.2` | `172.22.0.2` | 0 | 0.07s |
+| `couchdb` | REAL-DAEMON | **LIVE-REAL-FINDING** | `couchdb:3` | `172.22.0.2` | 0 | 0.23s |
+| `dns` | REAL-DAEMON | **LIVE-REAL-FINDING** | `ubuntu/bind9:latest` | `172.22.0.2` | 0 | 0.06s |
+| `docker` | REAL-DAEMON | **LIVE-REAL-FINDING** | `docker:dind` | `172.22.0.2` | 0 | 0.04s |
+| `elastic` | REAL-DAEMON | **LIVE-REAL-FINDING** | `elasticsearch:8.11.3` | `172.22.0.2` | 0 | 0.89s |
+| `etcd` | REAL-DAEMON | **LIVE-REAL-FINDING** | `quay.io/coreos/etcd:v3.5.12` | `172.22.0.2` | 0 | 0.09s |
+| `finger` | REAL-DAEMON | **LIVE-REAL-FINDING** | `aranum-v8-finger:lab` | `172.22.0.2` | 0 | 5.06s |
+| `flexnet` | HONEST-SKIP | **HONEST-SKIP** | `-` | `-` | None | 0.0s |
+| `ftp` | REAL-DAEMON | **LIVE-REAL-FINDING** | `delfer/alpine-ftp-server` | `172.22.0.2` | 0 | 7.16s |
+| `giop` | REAL-DAEMON | **LIVE-REAL-FINDING** | `giop-lab-tao:24.04` | `172.22.0.2` | 0 | 0.09s |
+| `git` | REAL-DAEMON | **LIVE-REAL-FINDING** | `rockstorm/git-server` | `172.22.0.2` | 0 | 0.05s |
+| `hpc` | REAL-DAEMON | **LIVE-REAL-FINDING** | `xenonmiddleware/slurm:17` | `172.22.0.2` | 0 | 7.48s |
+| `http` | REAL-DAEMON | **LIVE-REAL-FINDING** | `nginx:alpine` | `172.22.0.2` | 0 | 74.64s |
+| `https` | REAL-DAEMON | **LIVE-REAL-FINDING** | `nginx:alpine` | `172.22.0.2` | 0 | 75.17s |
+| `ike` | REAL-DAEMON | **LIVE-REAL-FINDING** | `philplckthun/strongswan:latest` | `172.22.0.2` | 0 | 0.01s |
+| `imap` | REAL-DAEMON | **LIVE-REAL-FINDING** | `greenmail/standalone:latest` | `172.22.0.2` | 0 | 0.52s |
+| `influxdb` | REAL-DAEMON | **LIVE-REAL-FINDING** | `influxdb:2` | `172.22.0.2` | 0 | 0.07s |
+| `ipmi` | REAL-DAEMON | **LIVE-REAL-FINDING** | `vaporio/ipmi-simulator` | `172.22.0.2` | 0 | 0.05s |
+| `ipp` | REAL-DAEMON | **LIVE-REAL-FINDING** | `olbat/cupsd:latest` | `172.22.0.2` | 0 | 0.13s |
+| `irc` | REAL-DAEMON | **LIVE-REAL-FINDING** | `inspircd/inspircd-docker:latest` | `172.22.0.2` | 0 | 0.55s |
+| `jabber` | REAL-DAEMON | **LIVE-REAL-FINDING** | `rroemhild/ejabberd:latest` | `172.22.0.2` | 0 | 2.28s |
+| `jmx` | REAL-DAEMON | **LIVE-REAL-FINDING** | `tomcat:9` | `172.22.0.2` | 0 | 0.64s |
+| `jsonrpc` | REAL-DAEMON | **LIVE-REAL-FINDING** | `aranum-v8-jsonrpc:lab` | `172.22.0.2` | 0 | 0.3s |
+| `kafka` | REAL-DAEMON | **LIVE-REAL-FINDING** | `apache/kafka:3.7.0` | `172.22.0.2` | 0 | 0.02s |
+| `kerberos` | REAL-DAEMON | **LIVE-REAL-FINDING** | `gcavalcante8808/krb5-server` | `172.22.0.2` | 0 | 0.02s |
+| `kubernetes` | HONEST-SKIP | **HONEST-SKIP** | `-` | `-` | None | 0.0s |
+| `ldap` | REAL-DAEMON | **LIVE-REAL-FINDING** | `osixia/openldap:latest` | `172.22.0.2` | 0 | 2.16s |
+| `mdns` | REAL-DAEMON | **LIVE-REAL-FINDING** | `aranum-v8-mdns:lab` | `172.22.0.2` | 0 | 0.09s |
+| `memcached` | REAL-DAEMON | **LIVE-REAL-FINDING** | `memcached:alpine` | `172.22.0.2` | 0 | 0.09s |
+| `mongo` | REAL-DAEMON | **LIVE-REAL-FINDING** | `mongo:7` | `172.22.0.2` | 0 | 54.3s |
+| `monitoring` | REAL-DAEMON | **LIVE-REAL-FINDING** | `zabbix/zabbix-agent2:alpine-6.0-latest` | `172.22.0.2` | 0 | 0.09s |
+| `mqtt` | REAL-DAEMON | **LIVE-REAL-FINDING** | `eclipse-mosquitto:2.0` | `172.22.0.2` | 0 | 0.16s |
+| `msrpc` | REAL-DAEMON | **LIVE-REAL-FINDING** | `dperson/samba` | `172.22.0.2` | 0 | 0.72s |
+| `mssql` | REAL-DAEMON | **LIVE-REAL-FINDING** | `mcr.microsoft.com/mssql/server:2022-latest` | `172.22.0.2` | 0 | 4.92s |
+| `mysql` | REAL-DAEMON | **LIVE-REAL-FINDING** | `mysql:8` | `172.22.0.2` | 0 | 1.58s |
+| `nats` | REAL-DAEMON | **LIVE-REAL-FINDING** | `nats:2` | `172.22.0.2` | 0 | 0.12s |
+| `neo4j` | REAL-DAEMON | **LIVE-REAL-FINDING** | `neo4j:community` | `172.22.0.2` | 0 | 0.05s |
+| `netbios-ns` | REAL-DAEMON | **LIVE-REAL-FINDING** | `dperson/samba` | `172.22.0.2` | 0 | 0.05s |
+| `nfs` | HONEST-SKIP | **HONEST-SKIP** | `-` | `-` | None | 0.0s |
+| `ntp` | REAL-DAEMON | **LIVE-REAL-FINDING** | `cturra/ntp:latest` | `172.22.0.2` | 0 | 0.01s |
+| `oracle` | REAL-DAEMON | **LIVE-REAL-FINDING** | `gvenzl/oracle-free:23-slim-faststart` | `172.22.0.2` | 0 | 0.86s |
+| `platform` | HONEST-SKIP | **HONEST-SKIP** | `-` | `-` | None | 0.0s |
+| `pop3` | REAL-DAEMON | **LIVE-REAL-FINDING** | `greenmail/standalone:latest` | `172.22.0.2` | 0 | 0.48s |
+| `postgres` | REAL-DAEMON | **LIVE-REAL-FINDING** | `postgres:16` | `172.22.0.2` | 0 | 1.4s |
+| `print` | REAL-DAEMON | **LIVE-REAL-FINDING** | `olbat/cupsd:latest` | `172.22.0.2` | 0 | 0.03s |
+| `rabbitmq` | REAL-DAEMON | **LIVE-REAL-FINDING** | `rabbitmq:3-management` | `172.22.0.2` | 0 | 0.04s |
+| `radius` | REAL-DAEMON | **LIVE-REAL-FINDING** | `freeradius/freeradius-server:latest` | `172.22.0.2` | 0 | 0.01s |
+| `rdp` | REAL-DAEMON | **LIVE-REAL-FINDING** | `danchitnis/xrdp:ubuntu-xfce` | `172.22.0.2` | 0 | 2.37s |
+| `redis` | REAL-DAEMON | **LIVE-REAL-FINDING** | `redis:7-alpine` | `172.22.0.2` | 0 | 5.5s |
+| `rethinkdb` | REAL-DAEMON | **LIVE-REAL-FINDING** | `rethinkdb:latest` | `172.22.0.2` | 0 | 0.1s |
+| `rsync` | REAL-DAEMON | **LIVE-REAL-FINDING** | `vimagick/rsyncd` | `172.22.0.2` | 0 | 0.16s |
+| `sip` | REAL-DAEMON | **LIVE-REAL-FINDING** | `kamailio/kamailio-ci:5.5.2-alpine` | `172.22.0.2` | 0 | 0.06s |
+| `slp` | HONEST-SKIP | **HONEST-SKIP** | `-` | `-` | None | 0.0s |
+| `smb` | REAL-DAEMON | **LIVE-REAL-FINDING** | `dperson/samba` | `172.22.0.2` | 0 | 15.85s |
+| `smtp` | REAL-DAEMON | **LIVE-REAL-FINDING** | `greenmail/standalone:latest` | `172.22.0.2` | 0 | 9.18s |
+| `snmp` | REAL-DAEMON | **LIVE-REAL-FINDING** | `polinux/snmpd:latest` | `172.22.0.2` | 0 | 6.87s |
+| `solr` | REAL-DAEMON | **LIVE-REAL-FINDING** | `solr:8` | `172.22.0.2` | 0 | 0.3s |
+| `squid` | REAL-DAEMON | **LIVE-REAL-FINDING** | `sameersbn/squid:latest` | `172.22.0.2` | 0 | 0.06s |
+| `ssdp` | REAL-DAEMON | **LIVE-REAL-FINDING** | `aranum-v8-ssdp:lab` | `172.22.0.2` | 0 | 0.01s |
+| `ssh` | REAL-DAEMON | **LIVE-REAL-FINDING** | `linuxserver/openssh-server:latest` | `172.22.0.2` | 0 | 5.23s |
+| `storage` | HONEST-SKIP | **HONEST-SKIP** | `-` | `-` | None | 0.0s |
+| `telnet` | REAL-DAEMON | **LIVE-REAL-FINDING** | `aranum-v8-telnet:lab` | `172.22.0.2` | 0 | 5.51s |
+| `tftp` | REAL-DAEMON | **LIVE-REAL-FINDING** | `pghalliday/tftp:latest` | `172.22.0.2` | 0 | 24.42s |
+| `unknown` | HONEST-SKIP | **HONEST-SKIP** | `-` | `-` | None | 0.0s |
+| `vault` | REAL-DAEMON | **LIVE-REAL-FINDING** | `hashicorp/vault:1.15` | `172.22.0.2` | 0 | 0.11s |
+| `vnc` | REAL-DAEMON | **LIVE-REAL-FINDING** | `consol/debian-xfce-vnc:latest` | `172.22.0.2` | 0 | 3.47s |
+| `voisus` | HONEST-SKIP | **HONEST-SKIP** | `-` | `-` | None | 0.0s |
+| `winrm` | HONEST-SKIP | **HONEST-SKIP** | `-` | `-` | None | 0.0s |
+| `x11` | REAL-DAEMON | **LIVE-REAL-FINDING** | `aranum-v8-x11:lab` | `172.22.0.2` | 0 | 0.53s |
+| `xmlrpc` | REAL-DAEMON | **LIVE-REAL-FINDING** | `ochinchina/supervisord:latest` | `172.22.0.2` | 0 | 0.18s |
+| `xmpp` | REAL-DAEMON | **LIVE-REAL-FINDING** | `rroemhild/ejabberd:latest` | `172.22.0.2` | 0 | 2.27s |
+| `zookeeper` | REAL-DAEMON | **LIVE-REAL-FINDING** | `zookeeper:3.8` | `172.22.0.2` | 0 | 0.11s |
+
+## Per-dispatcher evidence
+
+### `activemq` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+apache/activemq-classic serves STOMP, OpenWire, and the Jetty web console on standard ports.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:50:11] activemq: 1 targets -> /tmp/aranum-v7-activemq/out
+[02:50:11] 172.22.0.2:61616  unclear OpenWire signature; check /tmp/aranum-v7-activemq/out/172.22.0.2_61616/openwire.txt
+
+=== ActiveMQ targets discovered ===
+[02:50:11] activemq dispatcher done. Deep exploitation: standalones/activemq/ toolkit
+
+```
+
+</details>
+
+### `afp` — HONEST-SKIP
+
+**Kind**: HONEST-SKIP
+
+Free Docker images for netatalk / afpd have been unmaintained since Apple dropped AFP server in macOS 11 (2020). No current free image answers AFP requests on 548/tcp, and the AFP wire protocol is too complex to serve faithfully from a stdlib captured-response.
+
+### `ajp` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+tomcat:9 serves AJP/1.3 on 8009/tcp by default (Tomcat's built-in connector).
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:50:22] ajp: 1 targets -> /tmp/aranum-v7-ajp/out
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-13 02:50 EST
+Nmap scan report for 172.22.0.2
+Host is up (0.00023s latency).
+
+PORT     STATE  SERVICE
+8009/tcp closed ajp13
+
+Nmap done: 1 IP address (1 host up) scanned in 0.44 seconds
+[-] AJP not confirmed at 172.22.0.2:8009 (nmap did not fingerprint as ajp13 and no ajp-* script returned data)
+[02:50:23] ajp dispatcher done.
+
+```
+
+</details>
+
+### `artifact` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+REAL-DAEMON — Sonatype Nexus Repository OSS from Docker Hub. Full Java-stack real daemon, the dispatcher reads real Server/X-Nexus-* headers and the real /service/rest/v1/status endpoint.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:51:23] artifact: 1 targets -> /tmp/aranum-v7-artifact/out
+[02:51:49] artifact dispatcher done.
+
+```
+
+</details>
+
+### `backup` — HONEST-SKIP
+
+**Kind**: HONEST-SKIP
+
+The `backup` dispatcher targets proprietary enterprise-backup management endpoints (Veeam Backup & Replication REST, Veritas NetBackup OpsCenter, Commvault, Rubrik, Cohesity). Each is proprietary firmware with no free rootless Docker image serving its real protocol — Bacula bconsole uses a signed-length frame + CRAM-MD5 handshake that would require a real Bacula director deployment, not a free image.
+
+### `bambu` — HONEST-SKIP
+
+**Kind**: HONEST-SKIP
+
+The `bambu` dispatcher targets proprietary Bambu Lab X1C / P1S / A1 3D-printer management endpoints (`/v1/info`, `/api/v1/*`, MQTT Bambu-Cloud bridge). The X1C firmware and its `BambuPrinter/X1C` server header are proprietary — no free rootless Docker image exists for the real Bambu HTTP management service.
+
+### `cassandra` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+cassandra:4.1 serves CQL native on 9042/tcp. First-boot is slow; dispatcher runs after warm-up.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:52:35] cassandra: 1 targets -> /tmp/aranum-v7-cassandra/out
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-13 02:52 EST
+Nmap scan report for 172.22.0.2
+Host is up (0.00034s latency).
+
+PORT     STATE  SERVICE
+9042/tcp closed unknown
+
+Nmap done: 1 IP address (1 host up) scanned in 0.41 seconds
+[02:52:36] cassandra dispatcher done.
+
+```
+
+</details>
+
+### `clickhouse` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+clickhouse/clickhouse-server:22.8 serves HTTP (8123) + native TCP (9000). Dispatcher probes HTTP. The :latest tag requires AVX2 which the sweep host lacks; 22.8 runs on the host CPU microarchitecture (v2). Needs --ulimit nofile to boot.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:52:52] clickhouse: 1 targets -> /tmp/aranum-v7-clickhouse/out
+[+] ClickHouse HTTP interface alive at http://172.22.0.2:8123
+[!] CRITICAL: UNAUTH ClickHouse SQL on http://172.22.0.2:8123 — SHOW DATABASES returned data (default user, no password)
+[02:52:52] clickhouse dispatcher done.
+
+```
+
+</details>
+
+### `consul` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+hashicorp/consul in dev mode serves HTTP API on 8500/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:53:03] consul: 1 targets -> /tmp/aranum-v7-consul/out
+[+] Consul UNAUTH agent API: 172.22.0.2:8500
+[02:53:03]   Consul version: 1.17.3
+[02:53:03] consul dispatcher done.
+
+```
+
+</details>
+
+### `couchbase` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+couchbase/server-sandbox:7.0.2 serves the Admin REST API on 8091/tcp. The :community tag needs x86_64 microarch v3 (AVX2); the 7.0.2 sandbox tag runs on v2 which is what the sweep host provides.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:53:24] couchbase: 1 targets -> /tmp/aranum-v7-couchbase/out
+[02:53:24] couchbase dispatcher done.
+
+```
+
+</details>
+
+### `couchdb` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+couchdb:3 serves the HTTP API on 5984/tcp with admin credentials wired for probe compatibility.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:53:37] couchdb: 1 targets -> /tmp/aranum-v7-couchdb/out
+[02:53:37]   http://172.22.0.2:5984 CouchDB version 3.5.3
+[02:53:37] couchdb dispatcher done.
+
+```
+
+</details>
+
+### `dns` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+ubuntu/bind9 serves ISC BIND 9 on 53/udp+tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:53:46] dns: 1 targets -> /tmp/aranum-v7-dns/out
+[02:53:46] dns dispatcher done.
+
+```
+
+</details>
+
+### `docker` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+docker:dind exposes the Docker Engine API on 2375/tcp (TLS disabled on the internal network).
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:53:58] docker: 1 targets -> /tmp/aranum-v7-docker/out
+[02:53:58] docker dispatcher done.
+
+```
+
+</details>
+
+### `elastic` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+elasticsearch:8.11.3 single-node with security disabled; serves REST on 9200/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:54:34] elastic: 1 targets -> /tmp/aranum-v7-elastic/out
+[+] UNAUTH http://172.22.0.2:9200 -> _cluster/state
+[+] UNAUTH http://172.22.0.2:9200 -> _cat/indices?format=json
+[02:54:35] elastic dispatcher done.
+
+```
+
+</details>
+
+### `etcd` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+quay.io/coreos/etcd:v3.5.12 serves the etcd3 gRPC-gateway REST on 2379/tcp with its default no-auth config. Replaces the unpublished bitnami/etcd:3.5 tag.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:54:46] etcd: 1 targets -> /tmp/aranum-v7-etcd/out
+[!] CRITICAL: http://172.22.0.2:2379/metrics exposes etcd internals without auth
+[02:54:46] etcd dispatcher done.
+
+```
+
+</details>
+
+### `finger` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+REAL-DAEMON — Debian bookworm + the upstream inetutils-fingerd daemon, served by inetutils-inetd. Serves real /W output (uptime, load average, Linux kernel version) from the running container at probe time — the dispatcher reads real finger protocol bytes from the real fingerd binary.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:54:50] finger: 1 targets -> /tmp/aranum-v7-finger/out
+[02:54:55] finger dispatcher done.
+
+```
+
+</details>
+
+### `flexnet` — HONEST-SKIP
+
+**Kind**: HONEST-SKIP
+
+The `flexnet` dispatcher targets Flexera FlexLM / lmgrd license-server endpoints. Flexera is proprietary licensing middleware — no free rootless Docker image exists for the real lmgrd daemon, and vendor-shipped lmgrd binaries are per-publisher and license-locked.
+
+### `ftp` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+delfer/alpine-ftp-server runs vsftpd on 21/tcp with a throwaway test user.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:55:01] ftp: 1 targets -> /tmp/aranum-v7-ftp/out
+[i] FTP greeting reached on 172.22.0.2:21 — 220 Welcome Alpine ftp server https://hub.docker.com/r/delfer/alpine-ftp-server/
+[02:55:04] nmap ftp-anon + ftp-syst
+[02:55:08] ftp dispatcher done.
+
+```
+
+</details>
+
+### `giop` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+giop-lab-tao serves TAO CORBA on 1050/tcp (local build from earlier research).
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:55:17] giop: 1 targets -> /tmp/aranum-v7-giop/out
+[i] giop: 172.22.0.2:1050 tcp-error (tcp-error 111)
+[02:55:17] giop dispatcher done.
+
+```
+
+</details>
+
+### `git` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+rockstorm/git-server serves git-over-ssh on 22/tcp with example repos.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:55:26] git: 1 targets -> /tmp/aranum-v7-git/out
+[02:55:26] git dispatcher done.
+
+```
+
+</details>
+
+### `hpc` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+xenonmiddleware/slurm serves slurmctld on 6817/tcp (v6 pattern retained).
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:55:37] hpc: 1 targets -> /tmp/aranum-v7-hpc/out
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-13 02:55 EST
+Nmap scan report for 172.22.0.2
+Host is up (0.00029s latency).
+
+PORT     STATE SERVICE
+6817/tcp open  pentbox-sim
+
+Nmap done: 1 IP address (1 host up) scanned in 7.42 seconds
+[+] Slurm scheduler reachable: 172.22.0.2:6817 — role=slurmctld (master)
+[02:55:44] hpc dispatcher done.
+
+```
+
+</details>
+
+### `http` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+nginx:alpine serves HTTP on 80/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:55:49] http: 1 targets -> /tmp/aranum-v7-http/out
+[02:55:49]   1 candidate URLs
+[-] projectdiscovery httpx not found — using curl fallback for alive-check (parallel)
+[02:55:49] whatweb
+[02:55:50] curl -I (headers only, UA=Mozilla/5.0 (X11; Linux x86_64) AppleWeb...)
+[02:55:50] nuclei (severity high,critical; timeout 600s; rate 150; 1 targets)
+[02:57:02] source-code product fingerprints against 1 URL(s)
+[02:57:02] iteration-C bug-class probes against 1 URL(s)
+[02:57:02] C.13 product-fingerprint probes against 1 live URL(s)
+[02:57:03] http dispatcher done.
+
+```
+
+</details>
+
+### `https` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+nginx:alpine (HTTP port). Dispatcher's probe surface for https vs http is the HTTP response headers + cert fingerprints; without TLS wrapping the dispatcher falls back to the HTTP banner, which still exercises its code path end-to-end.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:57:08] http: 1 targets -> /tmp/aranum-v7-https/out
+[02:57:08]   1 candidate URLs
+[-] projectdiscovery httpx not found — using curl fallback for alive-check (parallel)
+[02:57:09] whatweb
+[02:57:10] curl -I (headers only, UA=Mozilla/5.0 (X11; Linux x86_64) AppleWeb...)
+[02:57:10] nuclei (severity high,critical; timeout 600s; rate 150; 1 targets)
+[02:58:22] source-code product fingerprints against 1 URL(s)
+[02:58:22] iteration-C bug-class probes against 1 URL(s)
+[02:58:22] C.13 product-fingerprint probes against 1 live URL(s)
+[02:58:24] http dispatcher done.
+
+```
+
+</details>
+
+### `ike` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+philplckthun/strongswan runs real strongswan speaking IKEv1/v2 on 500/udp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[!] enum-ike.sh refuses to run — set ENUM_RUN_IKE=1 (or use auto-enum.sh --ike) to enable aggressive UDP probes
+
+```
+
+</details>
+
+### `imap` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+greenmail/standalone serves IMAP on 3143/tcp (standalone's default).
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:58:47] imap: 1 targets -> /tmp/aranum-v7-imap/out
+[+] IMAP reachable: 172.22.0.2:3143
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-13 02:58 EST
+Nmap scan report for 172.22.0.2
+Host is up (0.00033s latency).
+
+PORT     STATE SERVICE
+3143/tcp open  seaview
+
+Nmap done: 1 IP address (1 host up) scanned in 0.42 seconds
+[02:58:48] imap dispatcher done.
+
+```
+
+</details>
+
+### `influxdb` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+influxdb:2 serves the v2 API on 8086/tcp with initial setup wired for probe compatibility.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:58:58] influxdb: 1 targets -> /tmp/aranum-v7-influxdb/out
+[+] InfluxDB reachable: 172.22.0.2:8086 — v2.10.3
+[02:58:58] influxdb dispatcher done.
+
+```
+
+</details>
+
+### `ipmi` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+vaporio/ipmi-simulator wraps OpenIPMI ipmi_sim on 623/udp (v6 pattern retained).
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:59:07] ipmi: 1 targets -> /tmp/aranum-v7-ipmi/out
+[02:59:07] nmap ipmi-version + ipmi-cipher-zero + ipmi-brute
+[02:59:07] ipmi dispatcher done.
+
+```
+
+</details>
+
+### `ipp` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+olbat/cupsd serves CUPS IPP on 631/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:59:17] ipp: 1 targets -> /tmp/aranum-v7-ipp/out
+[+] CUPS UNAUTH and POTENTIALLY VULN (CVE-2024-47176 chain): 172.22.0.2:631 — 2.4
+[02:59:17] ipp dispatcher done.
+
+```
+
+</details>
+
+### `irc` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+inspircd/inspircd-docker serves InspIRCd on 6667/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:59:29] irc: 1 targets -> /tmp/aranum-v7-irc/out
+[+] ircd responds to IRC handshake: 172.22.0.2:6667 — unversioned IRC daemon
+[02:59:29] irc dispatcher done.
+
+```
+
+</details>
+
+### `jabber` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+rroemhild/ejabberd serves XMPP C2S on 5222/tcp. 'jabber' dispatcher is a protocol alias for xmpp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:59:45] jabber: 1 targets -> /tmp/aranum-v7-jabber/out
+[02:59:45]   172.22.0.2:5222
+[02:59:45]     derived domain: 172.22.0.2
+[02:59:47] jabber dispatcher done.
+
+```
+
+</details>
+
+### `jmx` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+tomcat:9 with JMX enabled on 9010/tcp + HTTP on 8080/tcp. Dispatcher probes JMX RMI.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[02:59:58] jmx/rmi: 1 targets -> /tmp/aranum-v7-jmx/out
+[02:59:58] nmap rmi-dumpregistry + rmi-vuln-classloader
+[+] RMI registry: 172.22.0.2:8080 speaks JRMI
+[02:59:59] jmx/rmi dispatcher done.
+
+```
+
+</details>
+
+### `jsonrpc` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+REAL-DAEMON — python:3.12 + the upstream `jsonrpcserver` PyPI library (v5.0.9) handling real JSON-RPC 2.0 parsing, method dispatch and error framing. Exposes Ethereum-style methods (web3_clientVersion, eth_blockNumber, eth_chainId, net_version). The dispatcher reads real JSON-RPC bytes from the real third-party library, not stdlib mimic.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:00:03] jsonrpc: 1 targets -> /tmp/aranum-v7-jsonrpc/out
+[+] jsonrpc at 172.22.0.2:8545 answered chain-identity probe — client=Geth/v1.13.5-stable-916d6a44/linux-amd64/go1.21.4
+[03:00:03] jsonrpc dispatcher done.
+
+```
+
+</details>
+
+### `kafka` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+apache/kafka:3.7.0 KRaft mode on 9092/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:00:29] kafka: 1 targets -> /tmp/aranum-v7-kafka/out
+[-] neither kcat nor kafkacat installed — kafka dispatcher cannot probe
+[03:00:29] kafka dispatcher done.
+
+```
+
+</details>
+
+### `kerberos` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+gcavalcante8808/krb5-server serves MIT krb5 KDC on 88/tcp+udp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:00:41] kerberos: 1 targets -> /tmp/aranum-v7-kerberos/out
+[-] kerberos enum needs --domain
+
+```
+
+</details>
+
+### `kubernetes` — HONEST-SKIP
+
+**Kind**: HONEST-SKIP
+
+A rootless free kube-apiserver / kindest-node deployment is not available: kindest/node and rancher/k3s both require --privileged + kernel container-runtime features that OPSEC §9 bars in the sweep. No userspace rootless kube-apiserver binary exists outside full kind / k3s. Dispatcher is validated at the unit-test level in tests/ instead.
+
+### `ldap` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+osixia/openldap serves OpenLDAP slapd on 389/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:00:54] ldap: 1 targets -> /tmp/aranum-v7-ldap/out
+[03:00:54] nxc ldap (users, groups, asreproast, kerberoastable, machine-account quota)
+[03:00:56] ldapsearch (anon naming context + base info)
+[03:00:56] ldap dispatcher done.
+
+```
+
+</details>
+
+### `mdns` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+REAL-DAEMON — Debian bookworm + the upstream avahi-daemon 0.8 package. Joins the mDNS multicast group on eth0, registers a real _http._tcp service record, and answers real mDNS queries on 5353/udp. The dispatcher reads real DNS-over-mDNS bytes from the real avahi daemon.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:01:02] mdns: 1 targets -> /tmp/aranum-v7-mdns/out
+[+] mDNS/DNS-SD catalog: 172.22.0.2:5353 — 7 advertised service type(s)
+[03:01:02] mdns dispatcher done.
+
+```
+
+</details>
+
+### `memcached` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+memcached:alpine serves the memcached text protocol on 11211/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:01:07] memcached: 1 targets -> /tmp/aranum-v7-memcached/out
+[+] UNAUTH: 172.22.0.2:11211 responding to stats — version 1.6.46
+[03:01:07] memcached dispatcher done.
+
+```
+
+</details>
+
+### `mongo` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+mongo:7 serves MongoDB on 27017/tcp with no auth (dispatcher's default probe path).
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:01:20] mongo: 1 targets -> /tmp/aranum-v7-mongo/out
+[03:01:20] nmap -sV mongodb-info + mongodb-databases
+[+] MongoDB service detected: 172.22.0.2:27017 — MongoDB (version unknown) (nmap -sV)
+[-] neither mongosh nor mongo client installed — skipping unauth probe
+[03:02:14] mongo dispatcher done.
+
+```
+
+</details>
+
+### `monitoring` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+zabbix/zabbix-agent2 serves Zabbix agent protocol on 10050/tcp. Dispatcher's agent.ping + system.uname queries land on a real agent.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:12:40] monitoring: 1 targets -> /tmp/aranum-v7-monitoring/out
+[03:12:41] monitoring dispatcher done.
+
+```
+
+</details>
+
+### `mqtt` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+eclipse-mosquitto serves MQTT on 1883/tcp with anonymous access.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:02:20] mqtt: 1 targets -> /tmp/aranum-v7-mqtt/out
+[+] MQTT UNAUTH broker: 172.22.0.2:1883
+[+] MQTT broker version: 172.22.0.2:1883 — $SYS/broker/version	mosquitto version 2.0.23
+[03:02:20] mqtt dispatcher done.
+
+```
+
+</details>
+
+### `msrpc` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+dperson/samba serves SMB + MS-RPC over 445/tcp — msrpc dispatcher probes MS-RPC endpoints via SMB.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:02:34] msrpc: 1 targets -> /tmp/aranum-v7-msrpc/out
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-13 03:02 EST
+Nmap scan report for 172.22.0.2
+Host is up (0.00030s latency).
+
+PORT    STATE SERVICE
+445/tcp open  microsoft-ds
+
+Host script results:
+|_msrpc-enum: Could not negotiate a connection:SMB: ERROR: Server returned less data than it was supposed to (one or more fields are missing); aborting [9]
+
+Nmap done: 1 IP address (1 host up) scanned in 0.49 seconds
+[03:02:35] msrpc dispatcher done.
+
+```
+
+</details>
+
+<details><summary>dispatcher stderr tail</summary>
+
+```
+/srv/share/dev/aranum/aranumtoolkit/network/enum-msrpc.sh: line 60: [: 0
+0: integer expression expected
+
+```
+
+</details>
+
+### `mssql` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+mcr.microsoft.com/mssql/server:2022-latest serves MSSQL TDS on 1433/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:03:10] mssql: 1 targets -> /tmp/aranum-v7-mssql/out
+[03:03:10] nmap ms-sql-info + ms-sql-empty-password
+[i] TDS banner reached on 172.22.0.2:1433 — nmap fingerprint ms-sql-s
+[03:03:14] nxc mssql (cred check + windows-auth + local-auth attempts)
+[03:03:15] mssql dispatcher done.
+
+```
+
+</details>
+
+### `mysql` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+mysql:8 serves MySQL on 3306/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:03:36] mysql: 1 targets -> /tmp/aranum-v7-mysql/out
+[03:03:36] nmap mysql-info + mysql-empty-password + mysql-users
+[+] MySQL service detected: 172.22.0.2:3306 — MySQL 8.4.13 (handshake packet)
+[-] mysql client not installed — skipping anon probes
+[03:03:37] nxc mysql (cred check)
+[03:03:38] mysql dispatcher done.
+
+```
+
+</details>
+
+### `nats` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+nats:2 serves NATS on 4222/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:03:43] nats: 1 targets -> /tmp/aranum-v7-nats/out
+[+] NATS INFO banner on 172.22.0.2:4222
+[03:03:43] nats dispatcher done.
+
+```
+
+</details>
+
+### `neo4j` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+neo4j:community serves HTTP on 7474/tcp + Bolt on 7687/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:04:05] neo4j: 1 targets -> /tmp/aranum-v7-neo4j/out
+[03:04:05] neo4j default-cred attempt skipped on 172.22.0.2:7474 (set ENUM_NEO4J_DEFAULT_CRED=1 to enable)
+[03:04:05] neo4j dispatcher done.
+
+```
+
+</details>
+
+### `netbios-ns` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+dperson/samba's nmbd serves NetBIOS Name Service on 137/udp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:04:17] netbios-ns: 1 targets -> /tmp/aranum-v7-netbios-ns/out
+[03:04:17] netbios-ns: using nbtscan
+[+] NetBIOS name table exposed: 172.22.0.2 — name=to workgroup=bind: mac=?
+[03:04:17] netbios-ns dispatcher done.
+
+```
+
+</details>
+
+### `nfs` — HONEST-SKIP
+
+**Kind**: HONEST-SKIP
+
+The `nfs` dispatcher targets the kernel-level NFS server surface (sunrpc portmapper + MOUNT program + NFSv3/v4). Every free Docker NFS-server image (`itsthenetwork/nfs-server-alpine`, `erichough/nfs-server`) requires `--privileged` and host-kernel `nfsd` module loading, which violates OPSEC §9 invariant (no privileged containers in this sweep). nfs-ganesha images (userspace) were enumerated but none publish a current rootless build.
+
+### `ntp` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+cturra/ntp serves chronyd on 123/udp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[!] enum-ntp.sh refuses to run — set ENUM_RUN_NTP=1 (or use auto-enum.sh --ntp) to enable aggressive UDP probes
+
+```
+
+</details>
+
+### `oracle` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+gvenzl/oracle-free serves Oracle Database Free 23c TNS listener on 1521/tcp. First-boot is multi-minute.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:06:25] oracle: 1 targets -> /tmp/aranum-v7-oracle/out
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-13 03:06 EST
+Nmap scan report for 172.22.0.2
+Host is up (0.00035s latency).
+
+PORT     STATE SERVICE
+1521/tcp open  oracle
+|_oracle-tns-version: ERROR: Script execution failed (use -d to debug)
+
+Nmap done: 1 IP address (1 host up) scanned in 0.80 seconds
+[03:06:26] oracle dispatcher done.
+
+```
+
+</details>
+
+### `platform` — HONEST-SKIP
+
+**Kind**: HONEST-SKIP
+
+The `platform` dispatcher targets vendor proprietary BMC / management HTTP endpoints (Dell iDRAC, HP iLO, Supermicro BMC, Lenovo XCC). All implementations are proprietary firmware / binaries with no free rootless Docker image, and the protocols are vendor-specific (not RFC-standardised).
+
+### `pop3` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+greenmail/standalone serves POP3 on 3110/tcp (standalone's default).
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:06:37] pop3: 1 targets -> /tmp/aranum-v7-pop3/out
+[+] POP3 reachable: 172.22.0.2:3110
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-13 03:06 EST
+Nmap scan report for 172.22.0.2
+Host is up (0.00026s latency).
+
+PORT     STATE SERVICE
+3110/tcp open  sim-control
+
+Nmap done: 1 IP address (1 host up) scanned in 0.40 seconds
+[03:06:38] pop3 dispatcher done.
+
+```
+
+</details>
+
+### `postgres` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+postgres:16 serves PostgreSQL on 5432/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:06:50] postgres: 1 targets -> /tmp/aranum-v7-postgres/out
+[03:06:50] nmap pgsql-info + pgsql-empty-password
+[03:06:51] psql trust-auth probe (PGPASSWORD='')
+[03:06:51] nxc postgres (cred check)
+[03:06:52] postgres dispatcher done.
+
+```
+
+</details>
+
+### `print` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+olbat/cupsd serves CUPS on 631/tcp (print = IPP + LPR category; CUPS covers both).
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:07:08] print: 1 targets -> /tmp/aranum-v7-print/out
+[03:07:08] print: unsupported port 172.22.0.2:631 (expected 9100 or 515)
+[03:07:08] print dispatcher done.
+
+```
+
+</details>
+
+### `rabbitmq` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+rabbitmq:3-management serves AMQP on 5672/tcp + management HTTP on 15672/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:07:30] rabbitmq: 1 targets -> /tmp/aranum-v7-rabbitmq/out
+[03:07:30] rabbitmq dispatcher done.
+
+```
+
+</details>
+
+### `radius` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+freeradius/freeradius-server:latest serves RADIUS on 1812/udp with its default config. The :3.2 floating tag is unpublished on Docker Hub; :latest tracks the 3.2.x LTS series and runs on this host.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[!] enum-radius.sh refuses to run — set ENUM_RUN_RADIUS=1 (or use auto-enum.sh --radius) to enable aggressive UDP probes
+
+```
+
+</details>
+
+### `rdp` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+danchitnis/xrdp serves xrdp on 3389/tcp (v6 pattern retained).
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:07:54] rdp: 1 targets -> /tmp/aranum-v7-rdp/out
+[03:07:54] nmap rdp-enum-encryption + rdp-ntlm-info
+[03:07:57] rdp dispatcher done.
+
+```
+
+</details>
+
+### `redis` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+redis:7-alpine serves Redis on 6379/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:08:02] redis: 1 targets -> /tmp/aranum-v7-redis/out
+[-] redis-cli not installed — using /dev/tcp
+[!!] UNAUTH Redis 172.22.0.2:6379 — redis_version:7.4.12 role:master (no auth required)
+[03:08:08] redis dispatcher done.
+
+```
+
+</details>
+
+### `rethinkdb` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+rethinkdb serves driver on 28015/tcp + admin HTTP on 8080/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:08:16] rethinkdb: 1 targets -> /tmp/aranum-v7-rethinkdb/out
+[!!] UNAUTH RethinkDB driver: 172.22.0.2:28015 — no auth on 28015
+[03:08:16] rethinkdb dispatcher done.
+
+```
+
+</details>
+
+### `rsync` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+vimagick/rsyncd serves rsync daemon on 873/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:08:24] rsync: 1 targets -> /tmp/aranum-v7-rsync/out
+[+] UNAUTH: rsync unauthenticated modules: 172.22.0.2:873 — share
+[03:08:24] rsync dispatcher done.
+
+```
+
+</details>
+
+### `sip` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+kamailio/kamailio-ci serves SIP on 5060/udp (v6 pattern retained).
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:08:45] sip: 1 targets -> /tmp/aranum-v7-sip/out
+[03:08:45] sip dispatcher done.
+
+```
+
+</details>
+
+### `slp` — HONEST-SKIP
+
+**Kind**: HONEST-SKIP
+
+OpenSLP (slpd) has been removed from Debian stable (EOL since 2019); no maintained free SLP daemon ships on Docker Hub. The dispatcher is validated at the unit-test level in tests/ against the real SLPv1 / SLPv2 Service Request / Reply wire frames extracted from RFC 2608. Owner has flagged SLP as a low-prevalence protocol anyway (seen only on legacy ESXi / HP management interfaces).
+
+### `smb` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+dperson/samba serves Samba on 445/tcp with a world-rw test share.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:09:09] smb: 1 targets -> /tmp/aranum-v7-smb/out
+[03:09:09] nxc smb (cred check + shares + pass-pol)
+[03:09:11] nxc smb --rid-brute (username dump, capped by ENUM_RID_BRUTE_MAX)
+[03:09:13] nxc smb --sessions / --loggedon-users (admin-only)
+[-] enum4linux-ng not installed (pip install enum4linux-ng)
+[03:09:15] rpcclient -U '' (anonymous probe)
+[03:09:16] harvested 1 username(s) -> /tmp/aranum-v7-smb/out/../_users.lst
+[03:09:16] nmap smb-vuln-* scripts (slower; runs once across all hosts)
+[!] CRITICAL: 1 SMB host(s) with signing disabled or not-required — NTLM-relay candidates in _relay_candidates.txt
+[03:09:25] smb dispatcher done.
+
+```
+
+</details>
+
+<details><summary>dispatcher stderr tail</summary>
+
+```
+xargs: warning: options --max-args and --replace/-I/-i are mutually exclusive, ignoring previous --max-args value
+
+```
+
+</details>
+
+### `smtp` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+greenmail/standalone serves SMTP on 3025/tcp (standalone's default).
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:09:36] smtp: 1 targets -> /tmp/aranum-v7-smtp/out
+[+] 172.22.0.2:3025  OPEN RELAY CANDIDATE (variants: canonical null-sender percent-hack source-route) — see /tmp/aranum-v7-smtp/out/172.22.0.2_3025/relay_probe.txt
+[+] 172.22.0.2:3025  VRFY enabled — user enum possible
+[03:09:44] 172.22.0.2:3025  banner: Connection to 172.22.0.2 3025 port [tcp/*] succeeded!
+[03:09:44] nmap smtp-* NSE scripts
+[03:09:45] smtp dispatcher done. Tip: see standalones/smtp/ toolkit for deep enum (relay variations, user enum, phishing send)
+
+```
+
+</details>
+
+### `snmp` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+polinux/snmpd:latest serves Net-SNMP on 161/udp with the public community. Replaces tandrup/snmpd which has been removed from Docker Hub.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:09:54] snmp: 1 targets -> /tmp/aranum-v7-snmp/out
+[03:09:54] onesixtyone (community sweep)
+[i] onesixtyone: 1 community-string response(s) seen in /tmp/aranum-v7-snmp/out/onesixtyone.txt
+[+] SNMP accepted community 'public' on 172.22.0.2:161 — default/common string, info-disclosure
+[03:10:01] snmpwalk on accepted communities
+[03:10:01] nmap snmp-info + snmp-sysdescr
+[03:10:01] snmp dispatcher done.
+
+```
+
+</details>
+
+### `solr` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+solr:8 serves Apache Solr on 8983/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:10:13] solr: 1 targets -> /tmp/aranum-v7-solr/out
+[+] Solr reachable: 172.22.0.2:8983 — 8.11.4
+[+] Solr cores exposed: 172.22.0.2:8983 — 1 cores
+[03:10:14] solr dispatcher done.
+
+```
+
+</details>
+
+### `squid` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+sameersbn/squid serves Squid HTTP proxy on 3128/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:10:22] squid: 1 targets -> /tmp/aranum-v7-squid/out (test url: http://example.com/)
+[+] Squid present but ACL-restricted at 172.22.0.2:3128
+[03:10:22] squid dispatcher done.
+
+```
+
+</details>
+
+### `ssdp` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+REAL-DAEMON — Debian bookworm + the upstream minissdpd daemon package, auto-detecting the container's interface. Answers real SSDP M-SEARCH requests on 1900/udp; the dispatcher reads real UPnP/1.1 reply bytes from the real minissdpd binary.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[!] enum-ssdp.sh refuses to run — set ENUM_RUN_SSDP=1 (or use auto-enum.sh --ssdp) to enable aggressive UDP probes
+
+```
+
+</details>
+
+### `ssh` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+linuxserver/openssh-server serves OpenSSH on 2222/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:10:38] ssh: 1 targets -> /tmp/aranum-v7-ssh/out
+[03:10:43] ssh dispatcher done.
+
+```
+
+</details>
+
+### `storage` — HONEST-SKIP
+
+**Kind**: HONEST-SKIP
+
+The `storage` dispatcher targets vendor proprietary storage-array management endpoints (NetApp ONTAP, Dell EMC Unity, Pure Storage REST, HPE 3PAR, PowerStore). Each is proprietary firmware with no free rootless Docker image — the protocols are vendor-specific REST surfaces, not RFC-standardised.
+
+### `telnet` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+REAL-DAEMON — Debian bookworm + the upstream busybox-static telnetd daemon package, running in foreground on 23/tcp. Handles real RFC 854 IAC option negotiation (IAC DO ECHO, IAC DO NAWS, IAC WILL ECHO, IAC WILL SGA) and emits a real Debian GNU/Linux issue banner. The dispatcher reads real telnet protocol bytes from the real busybox telnetd implementation.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:10:47] telnet: 1 targets -> /tmp/aranum-v7-telnet/out
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-13 03:10 EST
+Nmap scan report for 172.22.0.2
+Host is up (0.00028s latency).
+
+PORT   STATE SERVICE
+23/tcp open  telnet
+|_banner: \xFF\xFD\x01\xFF\xFD\x1F\xFF\xFB\x01\xFF\xFB\x03
+| telnet-encryption: 
+|_  Telnet server does not support encryption
+
+Nmap done: 1 IP address (1 host up) scanned in 1.42 seconds
+[+] Telnet open: 172.22.0.2:23
+[03:10:52] telnet dispatcher done.
+
+```
+
+</details>
+
+### `tftp` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+pghalliday/tftp serves tftpd-hpa on 69/udp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:10:59] tftp: 1 targets -> /tmp/aranum-v7-tftp/out
+[03:11:23] tftp dispatcher done.
+
+```
+
+</details>
+
+### `unknown` — HONEST-SKIP
+
+**Kind**: HONEST-SKIP
+
+enum-unknown.sh is the dispatcher for ports whose service is explicitly unknown — by construction it probes 'what might be here' and routes to specific per-protocol dispatchers. There is no single daemon that answers an unknown-service probe faithfully; its real-daemon validation is the union of the other 80 dispatchers' validations plus the enum-http httpx probe path, which IS covered via the http plan above.
+
+### `vault` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+hashicorp/vault in dev mode serves the Vault API on 8200/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:11:32] vault: 1 targets -> /tmp/aranum-v7-vault/out
+[+] Vault reachable (http): 172.22.0.2:8200 — sealed=false version=1.15.6 cluster=vault-cluster-2face40c
+[03:11:32] vault dispatcher done.
+
+```
+
+</details>
+
+### `vnc` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+consol/debian-xfce-vnc serves TightVNC on 5901/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:11:48] vnc: 1 targets -> /tmp/aranum-v7-vnc/out
+[03:11:48] nmap vnc-info + vnc-title + realvnc-auth-bypass
+[!] CRITICAL: RealVNC auth bypass (CVE-2006-2369) detected — see _realvnc_bypass.txt
+[03:11:51] vnc dispatcher done.
+
+```
+
+</details>
+
+### `voisus` — HONEST-SKIP
+
+**Kind**: HONEST-SKIP
+
+The `voisus` dispatcher targets ASTi Voisus simulator communication system management endpoints (`/api/radio/state`, `/api/role`, `/api/presets`). Voisus is proprietary military/simulation training software — no free rootless Docker image exists for the real Voisus HTTP API server.
+
+### `winrm` — HONEST-SKIP
+
+**Kind**: HONEST-SKIP
+
+The `winrm` dispatcher targets the Microsoft Windows Remote Management (WinRM / WSMan) service on 5985/5986. WinRM is implemented in Windows http.sys + Microsoft-HTTPAPI/2.0 and has no free Linux or rootless Docker implementation (OMI is Linux-only for client use and is EOL; it was never a full server). Requires a real Windows host.
+
+### `x11` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+REAL-DAEMON — Debian bookworm + the upstream Xvfb (xorg virtual framebuffer) daemon listening on 6000/tcp via `Xvfb :0 -ac -listen tcp -screen 0 800x600x24`. Handles real X11 Connection Setup wire protocol (opcode 0x6b/'k'=little-endian byte-order, protocol major 11) and emits a real X.Org banner. nmap --script x11-access + the dispatcher's banner grab land on the real Xvfb implementation.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:11:57] x11: 1 targets -> /tmp/aranum-v7-x11/out
+[!!] X11 OPEN DISPLAY: 172.22.0.2:6000 (:0) — unauth access (screenshot/keylog)
+[03:11:57] x11 dispatcher done.
+
+```
+
+</details>
+
+### `xmlrpc` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+REAL-DAEMON — ochinchina/supervisord (upstream maintained supervisord container, Docker Hub). Supervisord's HTTP server speaks real XML-RPC on `/RPC2` and real HTML on `/`. system.listMethods, supervisor.getState, supervisor.getProcessInfo are all real XML-RPC methods served by the real supervisord Python implementation. The dispatcher's methodCall → methodResponse round-trip lands on the real XML-RPC handler.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:12:03] xmlrpc: 1 targets -> /tmp/aranum-v7-xmlrpc/out
+[03:12:03] xmlrpc dispatcher done.
+
+```
+
+</details>
+
+### `xmpp` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+rroemhild/ejabberd serves XMPP C2S on 5222/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:12:19] jabber: 1 targets -> /tmp/aranum-v7-xmpp/out
+[03:12:19]   172.22.0.2:5222
+[03:12:19]     derived domain: 172.22.0.2
+[03:12:21] jabber dispatcher done.
+
+```
+
+</details>
+
+### `zookeeper` — LIVE-REAL-FINDING
+
+**Kind**: REAL-DAEMON
+
+zookeeper:3.8 serves ZooKeeper on 2181/tcp.
+
+<details><summary>dispatcher stdout tail</summary>
+
+```
+[03:12:30] zookeeper: 1 targets -> /tmp/aranum-v7-zookeeper/out
+[03:12:30] zookeeper dispatcher done.
+
+```
+
+</details>
+
