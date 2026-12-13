@@ -9,6 +9,89 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.27] — 2026-12-13
+
+Stop-hook #23 closure. v0.36.26 was rejected on all three goals.
+Goal 1 — the 18 CAPTURED-RESPONSE daemons from v7 were
+assistant-authored stdlib servers mimicking vendor docs, not
+live services. Goal 2 — not worked on in v0.36.26 at all. Goal 3
+— chip-only sync on 79 wiki pages left content below the chip
+stale.
+
+v0.36.27 closes all three gaps per the 16NOV2026 "design-problem-
+to-hack" directive. Goal 1: `scripts/real-network-sweep-v8.py`
+eliminates the CAPTURED-RESPONSE category entirely — 6 dispatchers
+(finger, telnet, x11, ssdp, mdns, jsonrpc) upgraded to real
+upstream Debian-package daemons in locally-built rootless images;
+2 dispatchers (xmlrpc, artifact) upgraded to Docker Hub
+real-daemon images (`ochinchina/supervisord`,
+`sonatype/nexus3`); 10 proprietary / Windows-only / privileged-
+only protocols honestly promoted to HONEST-SKIP with written
+reasons (afp, backup, bambu, flexnet, kubernetes, nfs, platform,
+slp, storage, unknown, voisus, winrm). Final target split: 69
+REAL-DAEMON / 0 CAPTURED-RESPONSE / 12 HONEST-SKIP = 81. Every
+REAL-DAEMON row runs a real upstream binary (fingerd, busybox
+telnetd, Xvfb, minissdpd, avahi-daemon, jsonrpcserver, nexus3,
+supervisord, …) — no assistant-written code serves live traffic.
+OPSEC §9 preserved (`--internal` network, no `--privileged`
+containers; that's why kubernetes and nfs are HONEST-SKIP, not
+via workaround). Goal 2: round-5 dashboard reconfiguration —
+coverage matrix legend (R5-1), sticky coverage thead (R5-2),
+per-severity jump-bar on every severity_<sev>.html page (R5-3),
+"browse by severity" link in Index Recent-findings card (R5-4).
+Goal 3: `scripts/inject-v8-validation-content.py` injects a
+per-dispatcher "v8 real-network validation (aranum v0.36.27)"
+prose section below the chip on every wiki page — it names the
+real daemon / image, describes the wire-protocol surface,
+reports the live-run verdict and rc/duration; HONEST-SKIP pages
+get the written skip reason. The block is marked
+`<!-- v8_validation:begin -->` / `:end` and idempotent. Pytest:
+1016 passed / 1 skipped / 202 subtests passed.
+
+### Added
+- `scripts/real-network-sweep-v8.py` — v8 sweep catalog (81
+  dispatchers); eliminates CAPTURED-RESPONSE category entirely.
+- `scripts/inject-v8-validation-content.py` — per-dispatcher v8
+  validation prose injector for wiki pages.
+- `docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.27.{md,json}`
+  — full per-dispatcher verdict matrix for the v8 sweep.
+- `docs/release/RELEASE-NOTES-13DEC2026-v0.36.27.md`.
+- `docs/research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.27.md`
+  — classification of all 103 informational pages for the v8 cut.
+- Dockerfiles for 6 local real-daemon lab images under
+  `/tmp/aranum-v8-build/<svc>/`: finger, telnet, x11, ssdp, mdns,
+  jsonrpc.
+
+### Enhanced
+- `aranumtoolkit/network/report-dashboard.py`:
+  - `render_coverage` renders an inline cell-colour legend above
+    the matrix (R5-1), making the palette self-describing.
+  - `.coverage-matrix thead th` becomes `position: sticky; top: 0`
+    so rotated service headers stay visible on tall matrices (R5-2).
+  - `render_severity_detail` renders a jump-bar chip row linking
+    to every other severity_<sev>.html page, with the current
+    severity marked `aria-current="page"` (R5-3).
+  - `render_index` adds a "browse by severity" link to the Recent
+    findings card sub-copy (R5-4).
+- `wiki/*.md` (82 pages): per-dispatcher v8-validation prose
+  section injected below the `rev10:capabilities:end` marker;
+  idempotent via the `v8_validation:begin/end` sentinel.
+
+### Changed
+- `aranumtoolkit/network/dispatcher_validation.json`:
+  `cumulative_release` rolls v0.36.26 → v0.36.27; a new
+  `v8_real_network_sweep` wave entry joins the v5/v6/v7 waves.
+- `README.md`, `docs/README.md`: version strings roll v0.36.26 →
+  v0.36.27; ninth evidence layer added to the dispatcher
+  validation ladder.
+
+### Security
+- No OPSEC §9 invariant touched. Every REAL-DAEMON container
+  runs on an internal Docker network with no host-published
+  ports, no `--privileged`, no persistence, no auto-exfiltration.
+  All six custom-built v8 images are rootless (standard Debian
+  package install flow; no capabilities added).
+
 ## [v0.36.26] — 2026-12-13
 
 Stop-hook #22 closure. v0.36.25 was rejected on Goals 1 and 3:
