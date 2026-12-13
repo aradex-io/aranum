@@ -94,7 +94,7 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 ## Network Enumeration
 
 > **81 service dispatchers** in `aranumtoolkit/network/enum-*.sh` as of
-> v0.36.28. Every dispatcher is exercised against a 127.0.0.1 listener
+> v0.36.29. Every dispatcher is exercised against a 127.0.0.1 listener
 > through the sweep scripts under `scripts/`: **nine layers of
 > evidence** now stack — (1) **banner fixture** on 127.0.0.1 (minimal
 > identity listeners for ftp/telnet/pop3/imap/memcached/finger/nats/vnc/
@@ -158,7 +158,11 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 > the 6 locally-built v8 Dockerfiles live at `docker/v8/<svc>/` and
 > `scripts/build-v8-images.sh` rebuilds every `aranum-v8-<svc>:lab`
 > image from a fresh clone; the sweep auto-falls back to a local
-> build when the image is missing. Full per-dispatcher outcome matrix
+> build when the image is missing. v0.36.29 adds a fresh in-session
+> rerun of the full 81-dispatcher sweep plus two new evidence scripts
+> — `dashboard-efficiency-clicks.py` measures the four R5 affordances
+> head-vs-baseline, and `spot-check-pages.py` prints 10 random
+> informational pages' content for human-grade verification. Full per-dispatcher outcome matrix
 > in `docs/research/` (`BANNER-FIXTURE-SWEEP-11DEC2026.md`,
 > `MULTI-PROTOCOL-FIXTURE-SWEEP-V2-12DEC2026.md`,
 > `REAL-DAEMON-SWEEP-12DEC2026.md`,

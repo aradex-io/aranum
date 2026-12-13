@@ -23,23 +23,26 @@ audits, release notes, and gap analyses that span the whole repo.
 
 ## Current release ledger
 
-See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.28 —
-2026-12-13** (stop-hook #24 closure — v0.36.27 v8 Dockerfiles move
-from `/tmp/aranum-v8-build/` into the repo at `docker/v8/<svc>/`
-with a one-shot build script (`scripts/build-v8-images.sh`) and an
-auto-build fallback in `real-network-sweep-v8.py`, so the v8 sweep
-rebuilds end-to-end from a fresh clone; a new rendered-evidence
-script captures R5-1..R5-4 marker-presence verdicts, per-page +
-shared-asset byte sizes, Playwright DCL/Load medians against the
-`v0.36.26` baseline via `git worktree`, and full-page screenshots of
-4 key pages into
-[`research/dashboard-round5-screenshots-v0.36.28/`](./research/dashboard-round5-screenshots-v0.36.28/);
-a new audit script walks every informational surface (200 objects
-total) and classifies each from a content check, not assertion, and
-exits non-zero if any STALE row remains).
+See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.29 —
+2026-12-13** (stop-hook #25 closure — v8 sweep is rerun in this
+session with transcript-visible verdicts; `real-network-sweep-v8.py`
+is reparameterised to pick its release label from `VERSION` and
+to ignore flag-looking argv for the dispatcher filter so each cut
+writes its own dated artefact instead of overwriting the first;
+a new `scripts/dashboard-efficiency-clicks.py` drives 3 workflows
+through headless chromium against HEAD and a `v0.36.26` git-worktree
+baseline and prints the before/after click + median-ms + R5-1..R5-4
+affordance score to stdout — HEAD wins 3 affordances to 0 vs
+baseline; a new `scripts/spot-check-pages.py` prints 10 random
+informational pages' title line + injected content block + first
+substantive paragraph to the transcript so a reader can read actual
+page content, not a classifier verdict).
 
-## Most recent docs (2026-12-13 — v0.36.21 → v0.36.28)
+## Most recent docs (2026-12-13 — v0.36.21 → v0.36.29)
 
+- [`release/RELEASE-NOTES-13DEC2026-v0.36.29.md`](./release/RELEASE-NOTES-13DEC2026-v0.36.29.md) — v0.36.29 stop-hook #25 closure (fresh in-session v8 sweep, before/after dashboard efficiency measurement with R5 affordance score, human-grade spot-check of 10 random pages + audit output in transcript).
+- [`research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.29.md`](./research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.29.md) — fresh in-session v8 verdict per dispatcher against real upstream daemons across ALL 81 dispatchers.
+- [`research/DASHBOARD-EFFICIENCY-CLICKS-13DEC2026-v0.36.29.md`](./research/DASHBOARD-EFFICIENCY-CLICKS-13DEC2026-v0.36.29.md) — empirical before/after efficiency measurement: HEAD gains 3 of 4 R5-1..R5-4 affordances vs the pre-R5 baseline, with workflow median-ms deltas measured over 5-run headless-chromium sweeps.
 - [`release/RELEASE-NOTES-13DEC2026-v0.36.28.md`](./release/RELEASE-NOTES-13DEC2026-v0.36.28.md) — v0.36.28 stop-hook #24 closure (v8 Dockerfiles checked in at `docker/v8/<svc>/` with reproducible build script; dashboard R5-1..R5-4 rendered-evidence doc with Playwright perf + screenshots + navigation-steps-saved table; measured 200-page informational freshness audit with STALE-gate exit).
 - [`research/DASHBOARD-ROUND5-RENDERED-EVIDENCE-13DEC2026-v0.36.28.md`](./research/DASHBOARD-ROUND5-RENDERED-EVIDENCE-13DEC2026-v0.36.28.md) — R5-1..R5-4 all render-check ✓; byte cost + DCL/Load medians across 5 runs per page per version; 4 full-page screenshots × 2 versions in `research/dashboard-round5-screenshots-v0.36.28/`.
 - [`research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.28.md`](./research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.28.md) — measured 200-page freshness audit for the v0.36.28 cut; verdict column is a function of per-page content checks, not narrative.
