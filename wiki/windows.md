@@ -3,7 +3,7 @@ service: windows
 title: Windows Privilege Escalation
 ports: n/a
 aliases: winenum
-reviewed: v0.36.9 (11DEC2026)
+reviewed: v0.36.30 (13DEC2026)
 ---
 
 # Windows PrivEsc — quick wins
