@@ -128,6 +128,11 @@ The WinRM dispatcher's credentialed enumeration routes through nxc/netexec — w
   is also accepted — `hash-format.py` handles the conversion.
 - WinRM traffic is logged to `Microsoft-Windows-WinRM/Operational` on the target —
   assume your session is visible in a monitored environment.
+- `nxc` 1.5.1+ no longer accepts `-` as the stdin-target sentinel: it reads a
+  file-of-targets as a positional argument and treats a literal `-` as "no target
+  given", so the dispatcher stages `$IPS` into a mktemp'd targets file and passes
+  the path. Operators invoking `nxc winrm` by hand must do the same; piping the
+  target list into `-` is a silent no-op under 1.5.1 and later.
 
 ## Sources
 - HackTricks `winrm`; Hackviser WinRM pentesting;
