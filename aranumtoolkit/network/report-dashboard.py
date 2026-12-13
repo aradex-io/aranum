@@ -1605,7 +1605,7 @@ def render_index(model: dict) -> str:
 
   <div class="card">
     <h2 class="card-title">Recent findings</h2>
-    <p class="card-sub">Most-recent {min(8, len(findings))} of {len(findings)}.</p>
+    <p class="card-sub">Most-recent {min(8, len(findings))} of {len(findings)}. <a href="severity.html">→ browse by severity</a></p>
     <table class="data">
       <thead><tr><th>Severity</th><th>Finding</th><th>Host</th><th>Service</th></tr></thead>
       <tbody>{''.join(recent_rows) if recent_rows else '<tr><td colspan="4" class="muted">no findings</td></tr>'}</tbody>
@@ -2471,9 +2471,39 @@ def render_severity_detail(model: dict, sev: str) -> str:
 """
 
     n_groups = len(groups)
+
+    # R5-3 (DASHBOARD-UX-AUDIT-13DEC2026 round-5): on a severity-detail
+    # page, the only way to pivot to another severity was clicking
+    # "Severity" in the top nav, landing on severity.html, then clicking
+    # the next tile. Render a compact per-severity jump-bar inline on
+    # the page that mirrors the five-tile layout from the Index, so
+    # operators can move between severities in a single click. Each
+    # chip carries the count from `model["counts"]`, and the active
+    # severity is marked `sev-current` and un-linked.
+    _counts = model.get("summary", {}).get("counts", {}) or {}
+    nav_chips: list = []
+    for _s in SEVERITY_ORDER:
+        _n = _counts.get(_s, 0)
+        _active = _s == sev
+        _cls = "sev-jump-chip" + (" sev-jump-current" if _active else "")
+        if _active:
+            nav_chips.append(
+                f'<span class="{_cls}" aria-current="page">'
+                f'{severity_chip(_s)} <span class="sev-jump-n">{_n}</span>'
+                f'</span>'
+            )
+        else:
+            nav_chips.append(
+                f'<a class="{_cls}" href="severity_{e(_s)}.html">'
+                f'{severity_chip(_s)} <span class="sev-jump-n">{_n}</span>'
+                f'</a>'
+            )
+    sev_jumpbar = f'<nav class="sev-jumpbar" aria-label="Jump between severities">{" ".join(nav_chips)}</nav>'
+
     body = f"""
 <section class="hero">
   <p class="hero-sub">{severity_chip(sev)} · {len(attributed)} attributed finding{'s' if len(attributed) != 1 else ''} across {n_groups} class{'es' if n_groups != 1 else ''}{f' · {len(unattributed)} unattributed' if unattributed else ''}</p>
+  {sev_jumpbar}
 </section>
 
 <section class="card">
@@ -2706,11 +2736,29 @@ def render_coverage(model: dict) -> str:
             f'<tr><td><a href="host_{e(safe_name(host))}.html">{e(host)}</a></td>{"".join(cells)}</tr>'
         )
 
+    # R5-1 (DASHBOARD-UX-AUDIT-13DEC2026 round-5): the coverage matrix cell
+    # colours (cov-critical / cov-high / cov-medium / cov-low / cov-info /
+    # cov-empty) had no visual key on the page. Operators had to hover
+    # every cell to learn what each colour meant. Render a compact inline
+    # legend above the matrix, matching the chip palette used elsewhere.
+    legend_items = []
+    for s in ("critical", "high", "medium", "low", "info"):
+        legend_items.append(
+            f'<span class="cov-legend-item"><span class="cov-legend-swatch cov-{e(s)}"></span>{e(s)}</span>'
+        )
+    legend_items.append(
+        '<span class="cov-legend-item"><span class="cov-legend-swatch cov-empty"></span>no dispatcher ran</span>'
+    )
+    legend_items.append(
+        '<span class="cov-legend-item"><span class="cov-legend-dot">•</span>dispatcher ran, no finding</span>'
+    )
+    legend_html = f'<div class="cov-legend" aria-label="Coverage cell legend">{"".join(legend_items)}</div>'
     body = f"""
 <section class="hero">
   <p class="hero-sub">
     Coverage matrix — which dispatchers ran against which hosts, with finding count + max severity per cell. Hover for detail.
   </p>
+  {legend_html}
 </section>
 
 <section class="card scrollx">
@@ -3321,8 +3369,52 @@ details.kb-guide > summary { cursor: pointer; color: var(--accent, #6af); font-s
   /* coverage matrix */
 .coverage-matrix { font-size: 12.5px; }
 .coverage-matrix th.sticky-l { position: sticky; left: 0; z-index: 2; background: var(--bg-elev-2); }
+/* R5-2 (DASHBOARD-UX-AUDIT-13DEC2026 round-5): on a tall matrix (many
+   hosts), the rotated service headers scrolled off the top of the
+   viewport once the reader moved past the first 20 rows, leaving them
+   staring at an unlabelled grid of coloured cells. Pin the thead row to
+   the top of the scroll container so service labels stay readable at any
+   scroll offset. The intersection of sticky top + sticky left needs the
+   highest z-index so the corner cell stays on top. */
+.coverage-matrix thead th { position: sticky; top: 0; z-index: 3; background: var(--bg-elev-2); }
+.coverage-matrix thead th.sticky-l { z-index: 4; }
 .coverage-matrix th.rotated  { writing-mode: vertical-rl; transform: rotate(180deg); height: 140px; padding: 8px 4px; vertical-align: bottom; }
 .coverage-matrix td.cov { text-align: center; padding: 4px 6px; min-width: 32px; }
+
+/* R5-1 (DASHBOARD-UX-AUDIT-13DEC2026 round-5): inline legend above the
+   matrix, using the same cov-* classes as the cells so palette changes
+   stay DRY. */
+.cov-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.cov-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.cov-legend-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+}
+.cov-legend-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  text-align: center;
+  line-height: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
 /* R-9 (v0.36.25 G2 round-4): on sparse-fixture renders (e.g. single-host
    coverage) the first-column host cell drifted to the top of the combined
    header+row band and clipped behind the rotated service header above it.
@@ -3366,6 +3458,41 @@ details.kb-guide > summary { cursor: pointer; color: var(--accent, #6af); font-s
 /* expandable rows (per-host port table + evidence) */
 .hero-cta { margin-top: 6px; font-size: 13px; }
 .hero-cta a { font-weight: 600; }
+
+/* R5-3 (DASHBOARD-UX-AUDIT-13DEC2026 round-5): severity jump-bar
+   inline on every severity_<sev>.html page so the operator can pivot
+   between severity buckets in one click without bouncing through
+   severity.html. */
+.sev-jumpbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 10px;
+}
+.sev-jump-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--bg-elev);
+}
+.sev-jump-chip:hover { background: var(--bg-elev-2); }
+.sev-jump-chip .sev-jump-n {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+.sev-jump-current {
+  background: var(--bg-elev-2);
+  border-color: var(--accent, #4a7cff);
+  font-weight: 600;
+  cursor: default;
+}
 
 /* v0.36.16 G2: dispatcher fleet-coverage strip on the hero.  Compact
  * three-chip readout — live-validated / client-blocked / unreachable
