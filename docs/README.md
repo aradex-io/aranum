@@ -23,20 +23,20 @@ audits, release notes, and gap analyses that span the whole repo.
 
 ## Current release ledger
 
-See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.24 —
-2026-12-12** (real-network sweep **v6** closes the 5/14 HONEST-SKIP
-from v5 — bambu, hpc, ipmi, rdp, sip — against real daemons on the
-same no-published-port internal Docker pattern, bringing the v5+v6
-real-daemon coverage to **14/14 LIVE-REAL-FINDING** for every
-dispatcher v4 flagged STATIC; wiki + README freshness pass applied
-dispatcher-delta prose only — of 81 dispatchers only 3 (ike, slp,
-winrm) changed materially v0.36.18..HEAD, with winrm picking up a
-new paragraph on the nxc 1.5.1 target-file ABI break (ike + slp
-already landed in v0.36.23) and the other 76 untouched by design
-since no dispatcher behaviour changed; stop-hook #20 closure).
+See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.25 —
+2026-12-13** (round-4 dashboard visual/UX review + six concrete
+reconfigurations R-5..R-10 on top of v0.36.24's measured
+efficiency wins; every one of 79 dispatcher wiki pages picks up
+a new **Dispatcher reference** section mechanically derived from
+the shipped registries — invocation, env gates, tool chain, phase
+catalog, risk/tags, and cumulative v17/v18/v19 + v5/v6 sweep
+validation history — with per-dispatcher inputs so no two pages
+carry the same prose; stop-hook #21 closure).
 
-## Most recent docs (2026-12-12 — v0.36.20 → v0.36.24)
+## Most recent docs (2026-12-13 — v0.36.21 → v0.36.25)
 
+- [`release/RELEASE-NOTES-13DEC2026-v0.36.25.md`](./release/RELEASE-NOTES-13DEC2026-v0.36.25.md) — v0.36.25 stop-hook #21 closure (round-4 dashboard visual/UX review with 6 reconfigurations, and 79 wiki pages gain a per-dispatcher Dispatcher reference section).
+- [`research/DASHBOARD-ROUND4-VISUAL-UX-REVIEW-12DEC2026-v0.36.25.md`](./research/DASHBOARD-ROUND4-VISUAL-UX-REVIEW-12DEC2026-v0.36.25.md) — 9-observation, 6-reconfiguration hand-walk across 13 page types × 2 themes, with before/after screenshot pairs.
 - [`release/RELEASE-NOTES-12DEC2026-v0.36.24.md`](./release/RELEASE-NOTES-12DEC2026-v0.36.24.md) — v0.36.24 stop-hook #20 closure (real-network sweep v6 closes the 5 HONEST-SKIP + per-dispatcher-delta wiki + G2 efficiency matrix).
 - [`research/REAL-NETWORK-SWEEP-12DEC2026-v0.36.24.md`](./research/REAL-NETWORK-SWEEP-12DEC2026-v0.36.24.md) — 5-dispatcher v6 verdict against real Docker-backed daemons (5/5 LIVE-REAL-FINDING: bambu, hpc, ipmi, rdp, sip).
 - [`research/WIKI-PAGE-DISPATCHER-DELTA-12DEC2026-v0.36.24.md`](./research/WIKI-PAGE-DISPATCHER-DELTA-12DEC2026-v0.36.24.md) — per-dispatcher v0.36.18..HEAD materiality ledger: 3 MATERIAL (ike, slp, winrm — all prose applied) + 76 IMMATERIAL (no behaviour change, no content to add) + 2 informational freshness fixes.

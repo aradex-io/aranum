@@ -94,7 +94,7 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 ## Network Enumeration
 
 > **81 service dispatchers** in `aranumtoolkit/network/enum-*.sh` as of
-> v0.36.24. Every dispatcher is exercised against a 127.0.0.1 listener
+> v0.36.25. Every dispatcher is exercised against a 127.0.0.1 listener
 > through the sweep scripts under `scripts/`: **seven layers of
 > evidence** now stack — (1) **banner fixture** on 127.0.0.1 (minimal
 > identity listeners for ftp/telnet/pop3/imap/memcached/finger/nats/vnc/
