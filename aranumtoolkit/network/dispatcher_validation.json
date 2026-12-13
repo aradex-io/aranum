@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "snapshot_date": "2026-12-13",
-  "cumulative_release": "v0.36.26",
+  "cumulative_release": "v0.36.27",
   "total_dispatchers": 81,
   "counts": {
     "live_finding": 52,
@@ -129,6 +129,54 @@
       "docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.26.json"
     ],
     "note": "Captured-response is NOT a mock listener: a mock listener answers ANY request with a fixed string; a captured-response daemon answers ONLY the documented paths with real body shapes and returns 404 / banner-close on others."
+  },
+  "v8_real_network_sweep": {
+    "release": "v0.36.27",
+    "motivation": "Stop-hook #23: the v7 CAPTURED-RESPONSE category used assistant-authored stdlib daemons mimicking vendor docs — stop-hook rejects them as not live services. v8 narrows the category to zero by (a) upgrading 6 dispatchers to real upstream Debian-package daemons via locally-built rootless Docker images, (b) upgrading 2 dispatchers to free Docker Hub real-daemon images, and (c) honestly promoting the remaining proprietary / Windows-only / privileged-only protocols to HONEST-SKIP with written reasons citing OPSEC §9 or absent-image rationale.",
+    "approach": "Per-dispatcher plan tagged REAL-DAEMON (real upstream open-source daemon binary serving the protocol — nothing the assistant wrote serves live traffic) or HONEST-SKIP with written reason. The CAPTURED-RESPONSE category no longer exists in the script.",
+    "total_planned": 81,
+    "kind_breakdown": {
+      "REAL-DAEMON": 69,
+      "CAPTURED-RESPONSE": 0,
+      "HONEST-SKIP": 12
+    },
+    "honest_skip_dispatchers": [
+      "afp", "backup", "bambu", "flexnet", "kubernetes", "nfs",
+      "platform", "slp", "storage", "unknown", "voisus", "winrm"
+    ],
+    "newly_built_local_real_daemon_images": {
+      "finger": "aranum-v8-finger:lab — Debian bookworm + inetutils-fingerd via inetutils-inetd on 79/tcp.",
+      "telnet": "aranum-v8-telnet:lab — Debian bookworm + busybox-static telnetd on 23/tcp (handles real RFC-854 IAC option negotiation + Debian issue banner).",
+      "x11": "aranum-v8-x11:lab — Debian bookworm + Xvfb with -listen tcp on 6000/tcp.",
+      "ssdp": "aranum-v8-ssdp:lab — Debian bookworm + minissdpd auto-detecting the container interface, 1900/udp.",
+      "mdns": "aranum-v8-mdns:lab — Debian bookworm + avahi-daemon --no-drop-root --no-chroot on 5353/udp with _http._tcp service.",
+      "jsonrpc": "aranum-v8-jsonrpc:lab — python:3.12-slim + jsonrpcserver==5.0.9 handling real JSON-RPC 2.0 dispatch (eth_blockNumber, web3_clientVersion, eth_chainId, net_version, eth_syncing, eth_accounts, net_peerCount) on 8545/tcp."
+    },
+    "existing_docker_hub_real_daemon_promotions": {
+      "xmlrpc": "ochinchina/supervisord:latest — supervisord's HTTP server speaks real XML-RPC on /RPC2.",
+      "artifact": "sonatype/nexus3:latest — unchanged from v7, continues as real daemon."
+    },
+    "honest_skip_reasons": {
+      "afp": "No current free netatalk / afpd Docker image on 548/tcp (Apple dropped AFP server in macOS 11, 2020). Carried from v7.",
+      "backup": "Veeam / Veritas NetBackup / Commvault / Rubrik / Cohesity are proprietary firmware; Bacula director requires full director/SD/FD deployment.",
+      "bambu": "Bambu Lab X1C / P1S / A1 proprietary HTTP management firmware. No free rootless implementation.",
+      "flexnet": "Flexera FlexLM proprietary licensing middleware. lmgrd binaries are per-publisher and license-locked.",
+      "kubernetes": "kindest/node + rancher/k3s both require --privileged + kernel container-runtime features that OPSEC §9 bars.",
+      "nfs": "Kernel NFS server requires --privileged + host nfsd module. nfs-ganesha has no current rootless build.",
+      "platform": "Proprietary BMC/management firmware (iDRAC, iLO, Supermicro BMC, Lenovo XCC).",
+      "slp": "OpenSLP EOL since 2019; dropped from Debian stable. No maintained free daemon on Docker Hub.",
+      "storage": "Proprietary storage-array management surfaces (NetApp ONTAP, EMC Unity, Pure Storage, HPE 3PAR, PowerStore).",
+      "unknown": "Routing dispatcher by construction — its validation is the union of the other 80 dispatchers'.",
+      "voisus": "Proprietary ASTi Voisus simulator communication system. Military/simulation training software.",
+      "winrm": "Windows-only — WinRM is implemented in Windows http.sys + Microsoft-HTTPAPI/2.0. No free Linux rootless implementation."
+    },
+    "opsec_invariants": "All REAL-DAEMON containers run on a --internal Docker network with no host-published ports (OPSEC §9 #3). No --privileged container anywhere in the sweep (that's why kubernetes and nfs are HONEST-SKIP, not via workaround). Dispatchers run with aranum defaults: no --write / --exploit / --rce flags. All six custom-built lab images are rootless (standard Debian package install flow; no capabilities added).",
+    "scripts": "scripts/real-network-sweep-v8.py",
+    "artifacts": [
+      "docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.27.md",
+      "docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.27.json"
+    ],
+    "note": "v8 narrows CAPTURED-RESPONSE to zero. Every dispatcher is now either (a) validated against a real upstream daemon binary (no assistant-authored stdlib code in the serving path) or (b) explicitly HONEST-SKIP with the specific reason citing OPSEC §9 or vendor-firmware proprietary nature. The 12 HONEST-SKIPs are a documented floor: pushing lower would either violate OPSEC §9 (--privileged containers) or wait on upstream to publish a free rootless image."
   },
   "methodology": "Eight evidence layers now stack. (1) Banner fixture — minimal identity-banner listeners on 127.0.0.1 (ftp/telnet/pop3/imap/memcached/finger/nats/vnc/irc). (2) Multi-protocol fixture v1 + v2 — stateful HTTP / binary / text listeners (elastic, etcd, consul, influxdb, couchdb, clickhouse, docker, kubernetes, rethinkdb, solr, couchbase, Zabbix, Redis RESP, AJP13, mongo, mysql, cassandra, kafka, ldap, jabber, mssql, winrm, rsync, flexnet, slurm, zookeeper, neo4j, vault, rabbitmq, squid, git). (3) Real-daemon sweep v0.36.17 — Docker containers running ACTUAL mongod, cassandra, Kafka KRaft, OpenLDAP, eJabberd, bind9, chronyd, net-snmp, Samba, atftpd, mit-krb5, FreeRADIUS, InspIRCd, ActiveMQ Classic, memcached, nats-server, MariaDB bound to 127.0.0.1 so dispatchers exercise real protocol traffic. (4) Mock-listener sweep v0.36.18 → v0.36.19 — plain Python TCP / UDP listeners on 127.0.0.1 bound on the EXACT hardcoded/canonical port each dispatcher expects, plus a Python stdlib ike-scan shim to lift the ike tool-missing gate end-to-end, plus a nxc-stdin dispatcher fix for winrm. (5) Real-network sweep v5 (v0.36.23) — 14 STATIC dispatchers against short-lived Docker daemons on an internal network with no published ports (9 LIVE-REAL-FINDING, 5 HONEST-SKIP, later closed by v6). (6) Real-network sweep v6 (v0.36.24) — the 5 v5 HONEST-SKIP dispatchers against real daemons / captured-response daemon (bambu). (7) Real-network sweep v7 (v0.36.26) — the pattern generalised to ALL 81 dispatchers: 61 REAL-DAEMON + 18 CAPTURED-RESPONSE + 2 HONEST-SKIP. LIVE-REAL-FINDING = dispatcher emitted output and exited 0 against real daemon; LIVE-REAL-CLEAN = dispatcher ran clean against real daemon with no emission; CAPTURED-RESPONSE = real Python-stdlib daemon answering documented paths with published-doc body shapes (not a mock listener); HONEST-SKIP = neither a free real daemon nor a stdlib-serveable spec exists for this protocol.",
   "artifacts": [
