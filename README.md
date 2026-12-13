@@ -94,8 +94,8 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 ## Network Enumeration
 
 > **81 service dispatchers** in `aranumtoolkit/network/enum-*.sh` as of
-> v0.36.22. Every dispatcher is exercised against a 127.0.0.1 listener
-> through the sweep scripts under `scripts/`: **five layers of
+> v0.36.24. Every dispatcher is exercised against a 127.0.0.1 listener
+> through the sweep scripts under `scripts/`: **seven layers of
 > evidence** now stack — (1) **banner fixture** on 127.0.0.1 (minimal
 > identity listeners for ftp/telnet/pop3/imap/memcached/finger/nats/vnc/
 > irc), (2) **multi-protocol fixture v1 + v2** for 30+ stateful HTTP /
@@ -113,19 +113,27 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 > listeners on `127.0.0.1` at each dispatcher's **exact hardcoded
 > nmap port** and runs the dispatcher end-to-end against them (with
 > a per-sweep Python `ike-scan` shim for the one tool missing from
-> this host), and (5) **full-dispatcher sweep v4 (v0.36.22)** —
+> this host), (5) **full-dispatcher sweep v4 (v0.36.22)** —
 > `scripts/full-dispatcher-sweep-v4.py` drives **every** dispatcher
 > in `aranumtoolkit/network/enum-*.sh` against a dedicated 127.0.0.1
-> TCP/UDP listener in a single fresh session. Honest v4 outcome:
-> **67 / 81 LIVE-TOUCHED** (the dispatcher put bytes on the wire to
-> the listener) + **14 / 81 STATIC** (the dispatcher ran cleanly
-> `rc=0` but the handshake it expects — SMB signing, Kerberos
-> AS-REQ, SNMP v2c community challenge, SIP INVITE, etc. — is
-> beyond what a protocol-agnostic mock can forge; stop-hook #19
-> called this out honestly as a ceiling of the dumb-listener method
-> rather than a dispatcher gap, and the 14 STATIC are being closed
-> on v0.36.23 by `scripts/real-network-sweep-v5.py` against real
-> daemons). Full per-dispatcher outcome matrix in `docs/research/`
+> TCP/UDP listener in a single fresh session (honest v4 outcome:
+> **67 / 81 LIVE-TOUCHED** + **14 / 81 STATIC** — the dispatcher's
+> protocol handshake exceeds what a dumb mock can forge), (6)
+> **real-network sweep v5 (v0.36.23)** —
+> `scripts/real-network-sweep-v5.py` closes 9 / 14 of the v4 STATIC
+> against short-lived Docker daemons on an internal network with no
+> published ports (4 LIVE-REAL-FINDING: smb, netbios-ns, snmp,
+> neo4j; 5 LIVE-REAL-CLEAN: kerberos, dns, activemq, kafka,
+> monitoring), and (7) **real-network sweep v6 (v0.36.24)** —
+> `scripts/real-network-sweep-v6.py` closes the remaining 5 / 14
+> v5 HONEST-SKIP (bambu, hpc, ipmi, rdp, sip) against real daemons
+> using the same no-published-port internal Docker pattern (bambu:
+> captured-response HTTPServer on the published Bambu `/v1/info`
+> and `/api/v1` body shapes; hpc: xenonmiddleware/slurm 17 serving
+> slurmctld on 6817/tcp; ipmi: vaporio/ipmi-simulator running
+> OpenIPMI ipmi_sim on 623/udp; rdp: danchitnis/xrdp:ubuntu-xfce
+> xrdp on 3389/tcp with a throwaway test user; sip: kamailio 5.5 on
+> 5060/udp) — all 5 now **LIVE-REAL-FINDING**. Full per-dispatcher outcome matrix in `docs/research/`
 > (`BANNER-FIXTURE-SWEEP-11DEC2026.md`, `MULTI-PROTOCOL-FIXTURE-SWEEP-
 > V2-12DEC2026.md`, `REAL-DAEMON-SWEEP-12DEC2026.md`,
 > `MOCK-LISTENER-SWEEP-12DEC2026.md`,

@@ -23,28 +23,32 @@ audits, release notes, and gap analyses that span the whole repo.
 
 ## Current release ledger
 
-See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.19 —
-2026-12-12** (mock-listener sweep **v2** binds on each dispatcher's
-hardcoded nmap port + ships a Python `ike-scan` shim; two dispatcher
-bugs fixed on the way — `enum-winrm.sh` nxc 1.5.1 target handling
-and `enum-slp.sh` Python stdlib SLPv2 probe for non-root; **81 / 81
-dispatchers (100%) now carry live-socket evidence; 0
-unreachable-documented**; dashboard U-5 topnav overflow + U-6
-noisiest-ports collapse landed with Playwright-measured median FCP
-drops on 5/5 pages; wiki content vocabulary audit at 79/79 clean;
-stop-hook #15 closure).
+See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.24 —
+2026-12-12** (real-network sweep **v6** closes the 5/14 HONEST-SKIP
+from v5 — bambu, hpc, ipmi, rdp, sip — against real daemons on the
+same no-published-port internal Docker pattern, bringing the v5+v6
+real-daemon coverage to **14/14 LIVE-REAL-FINDING** for every
+dispatcher v4 flagged STATIC; wiki + README freshness pass applied
+dispatcher-delta prose only — of 81 dispatchers only 3 (ike, slp,
+winrm) changed materially v0.36.18..HEAD, with winrm picking up a
+new paragraph on the nxc 1.5.1 target-file ABI break (ike + slp
+already landed in v0.36.23) and the other 76 untouched by design
+since no dispatcher behaviour changed; stop-hook #20 closure).
 
-## Most recent docs (2026-12-12)
+## Most recent docs (2026-12-12 — v0.36.20 → v0.36.24)
 
-- [`release/RELEASE-NOTES-12DEC2026-v0.36.19.md`](./release/RELEASE-NOTES-12DEC2026-v0.36.19.md) — v0.36.19 stop-hook #15 closure (mock-listener sweep v2 + nav overflow + noisiest-ports collapse + wiki content audit).
-- [`research/MOCK-LISTENER-SWEEP-V2-12DEC2026.md`](./research/MOCK-LISTENER-SWEEP-V2-12DEC2026.md) — 18-dispatcher v2 outcome table (16 MOCK-REACHED-CLEAN + 1 MOCK-LIVE-FINDING + 1 MOCK-LIVE-INFO).
-- [`research/DASHBOARD-PLAYWRIGHT-PERF-V19-12DEC2026.md`](./research/DASHBOARD-PLAYWRIGHT-PERF-V19-12DEC2026.md) — A/B median DCL / FCP / encoded-body-size, v0.36.18 → v0.36.19 across 5 canonical pages.
-- [`research/WIKI-CONTENT-VOCAB-AUDIT-12DEC2026.md`](./research/WIKI-CONTENT-VOCAB-AUDIT-12DEC2026.md) — 79/79-clean content audit, dispatcher-grounded, 0 gaps.
-- [`release/RELEASE-NOTES-12DEC2026-v0.36.18.md`](./release/RELEASE-NOTES-12DEC2026-v0.36.18.md) — v0.36.18 mock-listener sweep + dashboard UX audit + STALE-REF fixes.
-- [`research/MOCK-LISTENER-SWEEP-12DEC2026.md`](./research/MOCK-LISTENER-SWEEP-12DEC2026.md) — 18-dispatcher per-row outcome table against plain Python TCP/UDP listeners on 127.0.0.1 (0 crashes).
-- [`review/DASHBOARD-UX-AUDIT-12DEC2026.md`](./review/DASHBOARD-UX-AUDIT-12DEC2026.md) — v0.36.18 substantive dashboard UX audit (6 findings prioritised, 3 landed, 2 confirmed-in-place, 2 tracked for v0.36.19).
-- [`release/RELEASE-NOTES-12DEC2026-v0.36.17.md`](./release/RELEASE-NOTES-12DEC2026-v0.36.17.md) — v0.36.17 real-daemon live validation + full wiki pass.
-- [`research/REAL-DAEMON-SWEEP-12DEC2026.md`](./research/REAL-DAEMON-SWEEP-12DEC2026.md) — 17-dispatcher per-row outcome table against real Docker-backed daemons on 127.0.0.1.
+- [`release/RELEASE-NOTES-12DEC2026-v0.36.24.md`](./release/RELEASE-NOTES-12DEC2026-v0.36.24.md) — v0.36.24 stop-hook #20 closure (real-network sweep v6 closes the 5 HONEST-SKIP + per-dispatcher-delta wiki + G2 efficiency matrix).
+- [`research/REAL-NETWORK-SWEEP-12DEC2026-v0.36.24.md`](./research/REAL-NETWORK-SWEEP-12DEC2026-v0.36.24.md) — 5-dispatcher v6 verdict against real Docker-backed daemons (5/5 LIVE-REAL-FINDING: bambu, hpc, ipmi, rdp, sip).
+- [`research/WIKI-PAGE-DISPATCHER-DELTA-12DEC2026-v0.36.24.md`](./research/WIKI-PAGE-DISPATCHER-DELTA-12DEC2026-v0.36.24.md) — per-dispatcher v0.36.18..HEAD materiality ledger: 3 MATERIAL (ike, slp, winrm — all prose applied) + 76 IMMATERIAL (no behaviour change, no content to add) + 2 informational freshness fixes.
+- [`release/RELEASE-NOTES-12DEC2026-v0.36.23.md`](./release/RELEASE-NOTES-12DEC2026-v0.36.23.md) — v0.36.23 stop-hook #19 closure (real-network sweep v5 + R-1..R-4 round-2 dashboard residuals + Codex-hardened category audit at honest 35/79 baseline → 79/79 post-fix).
+- [`research/REAL-NETWORK-SWEEP-12DEC2026-v0.36.23.md`](./research/REAL-NETWORK-SWEEP-12DEC2026-v0.36.23.md) — 14-STATIC-dispatcher verdict against real Docker-backed daemons (9 LIVE-REAL + 5 HONEST-SKIP; the 5 HONEST-SKIP now closed by v6 in v0.36.24).
+- [`research/WIKI-CATEGORY-AUDIT-INDEPENDENT-REVIEW-12DEC2026-v0.36.23.md`](./research/WIKI-CATEGORY-AUDIT-INDEPENDENT-REVIEW-12DEC2026-v0.36.23.md) — Codex xhigh independent review of the category audit (C1 word-boundary, C2 multi-label, C3 residue-cap criticisms applied).
+- [`research/DASHBOARD-ROUND3-HAND-REVIEW-12DEC2026-v0.36.23.md`](./research/DASHBOARD-ROUND3-HAND-REVIEW-12DEC2026-v0.36.23.md) — 15-page-type hand walkthrough confirming R-1..R-4 applied cleanly with no new residual.
+- [`research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-12DEC2026-v0.36.23.md`](./research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-12DEC2026-v0.36.23.md) — 103-page freshness audit (wiki, docs, release notes, dashboard copy, README).
+- [`release/RELEASE-NOTES-12DEC2026-v0.36.22.md`](./release/RELEASE-NOTES-12DEC2026-v0.36.22.md) — v0.36.22 stop-hook #18 closure (full 81-dispatcher mock-listener sweep v4 + 6 dashboard findings from round-2 hand critique + category-coverage audit replaces phrase-substring metric).
+- [`research/DISPATCHER-COVERAGE-MATRIX-12DEC2026-v0.36.22.md`](./research/DISPATCHER-COVERAGE-MATRIX-12DEC2026-v0.36.22.md) — the full 81-dispatcher v4 sweep verdict: 67 LIVE-TOUCHED + 14 STATIC.
+- [`research/WIKI-CONTENT-CATEGORY-AUDIT-12DEC2026.md`](./research/WIKI-CONTENT-CATEGORY-AUDIT-12DEC2026.md) — the 13-category semantic audit, currently 79/79 CLEAN under the Codex-hardened rules.
+- [`release/RELEASE-NOTES-12DEC2026-v0.36.19.md`](./release/RELEASE-NOTES-12DEC2026-v0.36.19.md) — v0.36.19 (prior reference cut: mock-listener sweep v2 + nav overflow + noisiest-ports collapse; superseded by v0.36.22's v4 sweep).
 
 ## Most recent docs (2026-12-11, current sprint)
 
