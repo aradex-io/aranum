@@ -43,6 +43,13 @@ OPSEC §9 invariants:
 Outputs:
 - ``docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.27.md`` + .json
 
+Prerequisite images:
+    The 6 ``aranum-v8-<svc>:lab`` images (finger, telnet, x11, ssdp, mdns,
+    jsonrpc) are built from Dockerfiles checked in at ``docker/v8/<svc>/``.
+    Build them once with ``./scripts/build-v8-images.sh`` before the first
+    sweep. The 2 Docker Hub images (ochinchina/supervisord, sonatype/nexus3)
+    are pulled on demand by docker itself.
+
 Usage:
 - ``python3 scripts/real-network-sweep-v8.py`` — runs all 81 plans
 - ``python3 scripts/real-network-sweep-v8.py http https ssh`` — runs
@@ -910,13 +917,37 @@ def _run_plan(plan: Plan, net: str) -> Result:
     # usable. Check for local presence first and skip the pull in that case.
     have = _run(["docker", "image", "inspect", plan.image], timeout=15)
     if have.returncode != 0:
-        pull = _run(["docker", "pull", plan.image], timeout=plan.pull_timeout)
-        if pull.returncode:
-            return Result(
-                svc=plan.svc, kind=plan.kind, image=plan.image,
-                verdict="PULL-FAIL", notes=plan.notes,
-                stderr_tail=_tail(pull.stderr, 600),
-            )
+        # For `aranum-v8-<svc>:lab` tags there is no registry — the image is
+        # built from `docker/v8/<svc>/Dockerfile` checked in at v0.36.28. Fall
+        # back to a local build before trying `docker pull`.
+        if plan.image.startswith("aranum-v8-") and plan.image.endswith(":lab"):
+            svc_name = plan.image[len("aranum-v8-"):-len(":lab")]
+            ctx = REPO / "docker" / "v8" / svc_name
+            if (ctx / "Dockerfile").is_file():
+                build = _run(
+                    ["docker", "build", "-t", plan.image, str(ctx)],
+                    timeout=plan.pull_timeout,
+                )
+                if build.returncode:
+                    return Result(
+                        svc=plan.svc, kind=plan.kind, image=plan.image,
+                        verdict="BUILD-FAIL", notes=plan.notes,
+                        stderr_tail=_tail(build.stderr, 600),
+                    )
+            else:
+                return Result(
+                    svc=plan.svc, kind=plan.kind, image=plan.image,
+                    verdict="BUILD-FAIL",
+                    notes=f"{plan.notes} (no Dockerfile at {ctx})",
+                )
+        else:
+            pull = _run(["docker", "pull", plan.image], timeout=plan.pull_timeout)
+            if pull.returncode:
+                return Result(
+                    svc=plan.svc, kind=plan.kind, image=plan.image,
+                    verdict="PULL-FAIL", notes=plan.notes,
+                    stderr_tail=_tail(pull.stderr, 600),
+                )
     cname = f"aranum-v7-{plan.svc}-{uuid.uuid4().hex[:6]}"
     run_cmd = ["docker", "run", "-d", "--rm", "--name", cname, "--network", net]
     for k, v in plan.env.items():
