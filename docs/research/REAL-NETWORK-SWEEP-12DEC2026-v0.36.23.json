@@ -1,0 +1,165 @@
+{
+  "generated_at": "2026-12-13T00:09:28+00:00",
+  "rows": [
+    {
+      "name": "smb",
+      "dispatcher": "enum-smb.sh",
+      "status": "LIVE-REAL-FINDING",
+      "rc": 0,
+      "emits": [
+        "[!] CRITICAL: 1 SMB host(s) with signing disabled or not-required \u2014 NTLM-relay candidates in _relay_candidates.txt"
+      ],
+      "target": "127.0.0.1:445",
+      "notes": "samba default public share; real SMB2 handshake"
+    },
+    {
+      "name": "netbios-ns",
+      "dispatcher": "enum-netbios-ns.sh",
+      "status": "LIVE-REAL-FINDING",
+      "rc": 0,
+      "emits": [
+        "[+] NetBIOS name table exposed: 127.0.0.1 \u2014 name=to workgroup=bind: mac=?"
+      ],
+      "target": "127.0.0.1:137",
+      "notes": "shared with smb container; nmbd on UDP 137"
+    },
+    {
+      "name": "snmp",
+      "dispatcher": "enum-snmp.sh",
+      "status": "LIVE-REAL-FINDING",
+      "rc": 0,
+      "emits": [
+        "[i] onesixtyone: 1 community-string response(s) seen in /srv/share/dev/tmp/real-network-sweep-v5/snmp/out/onesixtyone.txt",
+        "[+] SNMP accepted community 'public' on 127.0.0.1:161 \u2014 default/common string, info-disclosure"
+      ],
+      "target": "127.0.0.1:161",
+      "notes": "net-snmpd, public community accepts GET"
+    },
+    {
+      "name": "kerberos",
+      "dispatcher": "enum-kerberos.sh",
+      "status": "LIVE-REAL-CLEAN",
+      "rc": 0,
+      "emits": [],
+      "target": "127.0.0.1:88",
+      "notes": "real krb5-kdc; ENUM_DOMAIN gate set"
+    },
+    {
+      "name": "dns",
+      "dispatcher": "enum-dns.sh",
+      "status": "LIVE-REAL-CLEAN",
+      "rc": 0,
+      "emits": [],
+      "target": "127.0.0.1:1053",
+      "notes": "real bind9 caching resolver; listener on high port to avoid host resolver conflict"
+    },
+    {
+      "name": "activemq",
+      "dispatcher": "enum-activemq.sh",
+      "status": "LIVE-REAL-CLEAN",
+      "rc": 0,
+      "emits": [],
+      "target": "127.0.0.1:61616",
+      "notes": "real broker; OpenWire + Jolokia/console on 8161"
+    },
+    {
+      "name": "kafka",
+      "dispatcher": "enum-kafka.sh",
+      "status": "LIVE-REAL-CLEAN",
+      "rc": 0,
+      "emits": [],
+      "target": "127.0.0.1:9092",
+      "notes": "real broker, KRaft, no auth"
+    },
+    {
+      "name": "neo4j",
+      "dispatcher": "enum-neo4j.sh",
+      "status": "LIVE-REAL-FINDING",
+      "rc": 0,
+      "emits": [
+        "[+] Neo4j HTTP API: 127.0.0.1:7474 \u2014 2026.11.0"
+      ],
+      "target": "127.0.0.1:7474",
+      "notes": "real neo4j; NEO4J_AUTH=none reproduces the common misconfig"
+    },
+    {
+      "name": "monitoring",
+      "dispatcher": "enum-monitoring.sh",
+      "status": "LIVE-REAL-CLEAN",
+      "rc": 0,
+      "emits": [],
+      "target": "127.0.0.1:10051",
+      "notes": "Zabbix server trapper; 10050 agent side not in this image"
+    },
+    {
+      "name": "bambu",
+      "dispatcher": "enum-bambu.sh",
+      "status": "HONEST-SKIP",
+      "rc": null,
+      "emits": [],
+      "target": "\u2014",
+      "notes": "",
+      "skip_reason": "Dispatcher is intentionally evidence-only \u2014 its header explicitly states it 'sends no packet and does not attempt the proprietary 3000/3002 framing, MQTT auth, or FTPS auth'. There is no publicly available Bambu Lab server stand-in.",
+      "required_chain": "Real Bambu Lab printer firmware (vendor-locked).",
+      "dispatcher_expectation": "The dispatcher reads nmap-parse evidence already on disk \u2014 it has no live handshake path to validate.",
+      "non_mock_path_forward": "Supply a captured nmap XML from a real Bambu printer for evidence-replay validation."
+    },
+    {
+      "name": "hpc",
+      "dispatcher": "enum-hpc.sh",
+      "status": "HONEST-SKIP",
+      "rc": null,
+      "emits": [],
+      "target": "\u2014",
+      "notes": "",
+      "skip_reason": "SLURM controller requires mariadb + munge key sync + slurm.conf + slurmdbd before slurmctld will accept a connection on 6817. No single-container 'quick SLURM' image exists on Docker Hub.",
+      "required_chain": "mariadb + slurmdbd + slurmctld + munge (4-service chain).",
+      "dispatcher_expectation": "The dispatcher nmap-probes 6817 and expects a slurm controller response \u2014 a dumb listener can't forge the slurm RPC handshake.",
+      "non_mock_path_forward": "A dedicated lab HPC node, or the pre-built slurm-docker-cluster project from the SchedMD community (multi-container compose)."
+    },
+    {
+      "name": "ipmi",
+      "dispatcher": "enum-ipmi.sh",
+      "status": "HONEST-SKIP",
+      "rc": null,
+      "emits": [],
+      "target": "\u2014",
+      "notes": "",
+      "skip_reason": "IPMI 623/UDP requires the OpenIPMI simulator (ipmi_sim) or a real BMC \u2014 no publicly available Docker image packages ipmi_sim for one-shot --rm use.",
+      "required_chain": "ipmi_sim (OpenIPMI simulator) or a physical BMC.",
+      "dispatcher_expectation": "Dispatcher runs the ipmi-cipher-zero NSE which performs a RMCP+ handshake and requires a real IPMI session responder; a dumb listener can't produce a valid IPMI envelope.",
+      "non_mock_path_forward": "A physical BMC on the lab network, or the ipmi_sim binary from openipmi-tools built against lanserv.conf for cipher-zero testing."
+    },
+    {
+      "name": "rdp",
+      "dispatcher": "enum-rdp.sh",
+      "status": "HONEST-SKIP",
+      "rc": null,
+      "emits": [],
+      "target": "\u2014",
+      "notes": "",
+      "skip_reason": "RDP security checks (nmap rdp-ntlm-info / rdp-enum-encryption) require a TLS + NLA (CredSSP) handshake. xrdp is installed on the host but needs an Xorg session and a CredSSP configuration exercising SSL + cipher preference for the dispatcher's security-check path to fire. Not deliverable in the sweep's time budget without a real Windows RDP endpoint.",
+      "required_chain": "Windows host with Remote Desktop role (or a configured xrdp + CredSSP + Xorg stack).",
+      "dispatcher_expectation": "Dispatcher probes TLS handshake and CredSSP negotiation; a dumb listener can't negotiate TLS.",
+      "non_mock_path_forward": "A lab Windows Server VM with RDP enabled, or a hardened xrdp container (dockerized-rdp-nvidia-containerized is closest; requires GPU and X11 socket passthrough)."
+    },
+    {
+      "name": "sip",
+      "dispatcher": "enum-sip.sh",
+      "status": "HONEST-SKIP",
+      "rc": null,
+      "emits": [],
+      "target": "\u2014",
+      "notes": "",
+      "skip_reason": "SIP enumeration requires a registrar (asterisk / kamailio / FreePBX) with provisioned extensions for sipvicious / svwar to produce 401-Unauthorized vs 404-Not-Found responses. drachtio-server image is locally available but is a programmable SIP framework that requires a route handler, not a drop-in registrar with extensions. asterisk image is not locally pulled.",
+      "required_chain": "Asterisk / kamailio / FreePBX + provisioned extension range.",
+      "dispatcher_expectation": "Dispatcher sends OPTIONS / INVITE / REGISTER and parses 401 vs 404 responses; a dumb UDP listener can't produce real SIP reply envelopes.",
+      "non_mock_path_forward": "A pulled asterisk docker image with extensions 1000-1010, or a pre-configured FreePBX appliance VM."
+    }
+  ],
+  "tally": {
+    "LIVE-REAL-FINDING": 4,
+    "LIVE-REAL-CLEAN": 5,
+    "HONEST-SKIP": 5
+  }
+}
