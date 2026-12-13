@@ -1357,8 +1357,19 @@ def render_index(model: dict) -> str:
     noisy_rows = []
     for s in _collapsed_rows:
         ports_sorted = sorted({p for p in s["ports"]})
+        # R-7 (v0.36.25 G2 round-4): the collapsed-row cell used to render
+        # "<N> ports" the moment a (host, service, sev, count) group spanned
+        # more than one port — forcing a hover to see which ports they were.
+        # Inline up to 3 ports (matches the common LDAP 389/636 or SMB
+        # 139/445 pattern) and only fall back to "<N> ports" above that.
         if len(ports_sorted) == 1:
             port_cell = f'<span class="num">{ports_sorted[0]}</span>'
+        elif len(ports_sorted) <= 3:
+            port_cell = (
+                '<span class="num">'
+                + ", ".join(str(p) for p in ports_sorted)
+                + '</span>'
+            )
         else:
             port_cell = (
                 f'<span class="num" '
@@ -1396,7 +1407,7 @@ def render_index(model: dict) -> str:
             '<h2 class="card-title">Noisiest ports</h2>'
             f'{_noisy_sub}'
             '<table class="data">'
-            '<thead><tr><th>Host</th><th class="num">Port</th><th>Service</th>'
+            '<thead><tr><th>Host</th><th class="num">Port(s)</th><th>Service</th>'
             '<th>Max sev</th><th class="num">Findings</th></tr></thead>'
             f'<tbody>{"".join(noisy_rows)}</tbody>'
             '</table></div>'
@@ -2895,7 +2906,17 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
   text-decoration: none;
 }
 .nav-link:hover { color: var(--text); background: var(--bg-elev); text-decoration: none; }
-.nav-link.active { color: var(--text-strong); background: var(--bg-elev-2); }
+/* R-5 (v0.36.25 G2 round-4): the active-tab "you are here" accent was
+   just a slightly darker button background — easy to miss when the
+   operator tabs across pages. Add a 2px colour bar under the pressed
+   tab and bump font-weight so the active state reads at a glance on
+   both themes without changing layout flow (box-shadow sits inside
+   the padding, so neighbour tabs don't shift when the active one moves). */
+.nav-link.active {
+  color: var(--text-strong); background: var(--bg-elev-2);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 0 var(--link);
+}
 /* H-1: parent-dashboard back-link on children. Separated from the regular nav
    items by a hairline so operators can tell "up one level" from "sibling page". */
 .nav-link.nav-parent {
@@ -2916,6 +2937,11 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
 .nm > summary::-webkit-details-marker { display: none; }
 .nm[open] > summary,
 .nm.nma > summary { color: var(--text-strong); background: var(--bg-elev-2); }
+/* R-10 (v0.36.25 G2 round-4): mirror the R-5 active-tab accent on the
+   "More ▾" button when one of its child pages (Posture, Coverage …) is
+   the current page, so operators don't miss where they are just because
+   the page lives in the overflow menu. */
+.nm.nma > summary { font-weight: 600; box-shadow: inset 0 -2px 0 0 var(--link); }
 .nmp {
   position: absolute; top: 100%; right: 0; margin-top: 4px;
   display: flex; flex-direction: column; min-width: 180px; z-index: 10;
@@ -3007,12 +3033,23 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
 .tile-high     { border-left: 3px solid var(--sev-high); }
 .tile-medium   { border-left: 3px solid var(--sev-medium); }
 .tile-low      { border-left: 3px solid var(--sev-low); }
+/* R-6 (v0.36.25 G2 round-4): on the index-page severity tile row the
+   label (CRITICAL/HIGH/…) was muted gray on every tile — the eye got no
+   semantic colour cue from the label itself, only the thin left bar.
+   The severity-landing bigtiles already colour-match their labels; mirror
+   that on the index tiles so a glance at the row reads as colour-coded,
+   not just number-coded. Overridden by .tile-zero below (muted). */
+.tile-critical .tile-label { color: var(--sev-critical); }
+.tile-high     .tile-label { color: var(--sev-high); }
+.tile-medium   .tile-label { color: var(--sev-medium); }
+.tile-low      .tile-label { color: var(--sev-low); }
 /* F5/F-04 (stop-hook #18): zero-count tiles stay in the five-slot grid
    so the operator always sees the full severity range, in muted form so
    the eye immediately parses "nothing in this bucket" and the eye stays
    on the non-zero tiles. */
 .tile-zero { opacity: 0.55; }
 .tile-zero .tile-count { color: var(--text-muted); font-weight: 600; }
+.tile-zero .tile-label { color: var(--text-muted); } /* R-6: suppress sev-colour on empties */
 .tile-zero:hover { opacity: 0.85; transform: none; }
 /* UX-26 (v0.36.12 stop-hook #8): zero-state card for runs with no
    severity tiles — replaces the previously-empty <section class="tiles">
@@ -3215,6 +3252,17 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
 .pm-warn { background: color-mix(in srgb, var(--sev-medium) 14%, transparent); }
 .pm-err  { background: color-mix(in srgb, var(--sev-critical) 8%, transparent); }
 .pm-pass { background: color-mix(in srgb, #3fb950 12%, transparent); }
+/* R-8 (v0.36.25 G2 round-4): tinted-background-only posture cells read
+   semantically on skim but the status text itself was neutral body
+   colour, so a copy/paste of a row lost the severity. Pair each tint
+   with a matching text colour + semibold so the status word carries
+   the state on its own (useful on both the empty-state 3-row table
+   and inside the matrix "F1 W2" counts, which are colored by worst-
+   status per the existing model). */
+.pm.pm-fail { color: var(--sev-high);     font-weight: 600; }
+.pm.pm-warn { color: var(--sev-medium);   font-weight: 600; }
+.pm.pm-err  { color: var(--sev-critical); font-weight: 600; }
+.pm.pm-pass { color: #3fb950;             font-weight: 600; }
 /* S2 — KB test/remediation guidance + callouts */
 .callout { border-radius: 8px; padding: 10px 14px; margin: 10px 0 16px 0; border: 1px solid var(--border); background: var(--bg-elev-2); font-size: 0.9em; }
 .callout-warn { border-color: color-mix(in srgb, var(--sev-high) 45%, transparent); background: color-mix(in srgb, var(--sev-high) 10%, transparent); }
@@ -3273,8 +3321,21 @@ details.kb-guide > summary { cursor: pointer; color: var(--accent, #6af); font-s
   /* coverage matrix */
 .coverage-matrix { font-size: 12.5px; }
 .coverage-matrix th.sticky-l { position: sticky; left: 0; z-index: 2; background: var(--bg-elev-2); }
-.coverage-matrix th.rotated  { writing-mode: vertical-rl; transform: rotate(180deg); height: 140px; padding: 8px 4px; }
+.coverage-matrix th.rotated  { writing-mode: vertical-rl; transform: rotate(180deg); height: 140px; padding: 8px 4px; vertical-align: bottom; }
 .coverage-matrix td.cov { text-align: center; padding: 4px 6px; min-width: 32px; }
+/* R-9 (v0.36.25 G2 round-4): on sparse-fixture renders (e.g. single-host
+   coverage) the first-column host cell drifted to the top of the combined
+   header+row band and clipped behind the rotated service header above it.
+   Force the first-column body cell to bottom-align so the IP label sits
+   on the row's own baseline rather than floating into the header strip,
+   and clip header overflow to a determined box so rotated text can't
+   bleed outside its header cell either. */
+.coverage-matrix tbody th,
+.coverage-matrix tbody td.sticky-l {
+  vertical-align: middle;
+  background: var(--bg-elev); white-space: nowrap;
+}
+.coverage-matrix th.rotated { overflow: hidden; }
 /* R-1 (round-2, stop-hook #19): on tablet and narrower the sticky-l
    host column overlapped the first few rotated service headers and
    the 140px rotated-header height dominated the visible viewport.
