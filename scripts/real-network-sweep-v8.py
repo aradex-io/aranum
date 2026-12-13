@@ -73,8 +73,17 @@ REPO = Path(__file__).resolve().parents[1]
 NET = REPO / "aranumtoolkit" / "network"
 OUT_DIR = REPO / "docs" / "research"
 _OUT_SUFFIX = os.environ.get("REAL_NETWORK_SWEEP_V8_SUFFIX", "")
-OUT_MD = OUT_DIR / f"REAL-NETWORK-SWEEP-13DEC2026-v0.36.27{_OUT_SUFFIX}.md"
-OUT_JSON = OUT_DIR / f"REAL-NETWORK-SWEEP-13DEC2026-v0.36.27{_OUT_SUFFIX}.json"
+# Release tag embedded in the artifact filename. Reads from VERSION so a
+# rerun under a fresh cut (e.g. v0.36.29) lands at that cut's filename
+# instead of overwriting the first-cut (v0.36.27) artefact.
+# Override with --release=<label> if needed.
+try:
+    _RELEASE = (REPO / "VERSION").read_text().strip() or "0.36.27"
+except OSError:
+    _RELEASE = "0.36.27"
+_DATESTAMP = os.environ.get("REAL_NETWORK_SWEEP_V8_DATE", "13DEC2026")
+OUT_MD = OUT_DIR / f"REAL-NETWORK-SWEEP-{_DATESTAMP}-v{_RELEASE}{_OUT_SUFFIX}.md"
+OUT_JSON = OUT_DIR / f"REAL-NETWORK-SWEEP-{_DATESTAMP}-v{_RELEASE}{_OUT_SUFFIX}.json"
 
 
 @dataclass
@@ -991,6 +1000,8 @@ def _run_plan(plan: Plan, net: str) -> Result:
 def main() -> int:
     only = set()
     for a in sys.argv[1:]:
+        if a.startswith("-"):
+            continue  # reserved for future flag parsing; ignore for filter
         only.update(x for x in a.replace(",", " ").split() if x)
     if not only:
         only = {p.svc for p in PLANS}
@@ -1012,7 +1023,7 @@ def main() -> int:
         {
             "generated_utc": utc,
             "sweep": "real-network-sweep-v8",
-            "release": "v0.36.27",
+            "release": f"v{_RELEASE}",
             "total_planned": len(plans),
             "rows": [asdict(r) for r in results],
         },
@@ -1022,7 +1033,7 @@ def main() -> int:
     for r in results:
         counts[r.verdict] = counts.get(r.verdict, 0) + 1
     lines = [
-        "# Real-network sweep v8 — v0.36.27",
+        f"# Real-network sweep v8 — v{_RELEASE}",
         "",
         f"**UTC**: `{utc}`",
         "",
