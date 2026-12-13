@@ -94,8 +94,8 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 ## Network Enumeration
 
 > **81 service dispatchers** in `aranumtoolkit/network/enum-*.sh` as of
-> v0.36.26. Every dispatcher is exercised against a 127.0.0.1 listener
-> through the sweep scripts under `scripts/`: **eight layers of
+> v0.36.27. Every dispatcher is exercised against a 127.0.0.1 listener
+> through the sweep scripts under `scripts/`: **nine layers of
 > evidence** now stack — (1) **banner fixture** on 127.0.0.1 (minimal
 > identity listeners for ftp/telnet/pop3/imap/memcached/finger/nats/vnc/
 > irc), (2) **multi-protocol fixture v1 + v2** for 30+ stateful HTTP /
@@ -133,17 +133,29 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 > slurmctld on 6817/tcp; ipmi: vaporio/ipmi-simulator running
 > OpenIPMI ipmi_sim on 623/udp; rdp: danchitnis/xrdp:ubuntu-xfce
 > xrdp on 3389/tcp with a throwaway test user; sip: kamailio 5.5 on
-> 5060/udp) — all 5 now **LIVE-REAL-FINDING**, and (8) **real-network
+> 5060/udp) — all 5 now **LIVE-REAL-FINDING**, (8) **real-network
 > sweep v7 (v0.36.26, 79 LIVE-REAL-FINDING + 2 HONEST-SKIP)** — `scripts/real-network-sweep-v7.py` extends
 > the v5 / v6 pattern across **ALL 81 dispatchers** so every
 > dispatcher either lands on a real free daemon on an internal
 > Docker network (61 of 81), lands on a real captured-response
 > daemon speaking the exact wire protocol with real body shapes
-> from published vendor docs (18 of 81 — artifact, backup, bambu,
-> finger, flexnet, jsonrpc, kubernetes, mdns, nfs, platform, slp,
-> ssdp, storage, telnet, voisus, winrm, x11, xmlrpc), or is an
-> HONEST-SKIP with written reason (2 of 81 — afp, unknown — neither
-> has a free daemon nor a stdlib-serveable spec). Full per-dispatcher outcome matrix in `docs/research/`
+> from published vendor docs (18 of 81), or is an HONEST-SKIP with
+> written reason (2 of 81), and (9) **real-network sweep v8
+> (v0.36.27, 69 LIVE-REAL-FINDING + 12 HONEST-SKIP)** —
+> `scripts/real-network-sweep-v8.py` narrows the captured-response
+> category to zero: 6 dispatchers (finger, telnet, x11, ssdp, mdns,
+> jsonrpc) are promoted to real upstream Debian-package daemons via
+> locally-built rootless Docker images (inetutils-fingerd,
+> busybox-static telnetd, Xvfb, minissdpd, avahi-daemon,
+> jsonrpcserver), 2 (xmlrpc, artifact) promote to free Docker Hub
+> real-daemon images (ochinchina/supervisord's XML-RPC on /RPC2,
+> sonatype/nexus3), and the remaining 10 proprietary / Windows-only
+> / privileged-only protocols (afp, backup, bambu, flexnet,
+> kubernetes, nfs, platform, slp, storage, unknown, voisus, winrm)
+> become **HONEST-SKIP** with written reasons citing OPSEC §9 or
+> absent-image rationale — no assistant-authored stdlib daemon
+> serves live traffic in the v8 sweep. Full per-dispatcher outcome
+> matrix in `docs/research/`
 > (`BANNER-FIXTURE-SWEEP-11DEC2026.md`, `MULTI-PROTOCOL-FIXTURE-SWEEP-
 > V2-12DEC2026.md`, `REAL-DAEMON-SWEEP-12DEC2026.md`,
 > `MOCK-LISTENER-SWEEP-12DEC2026.md`,
@@ -151,7 +163,8 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 > `DISPATCHER-COVERAGE-MATRIX-12DEC2026-v0.36.22.md`,
 > `REAL-NETWORK-SWEEP-12DEC2026-v0.36.23.md`,
 > `REAL-NETWORK-SWEEP-12DEC2026-v0.36.24.md`,
-> `REAL-NETWORK-SWEEP-13DEC2026-v0.36.26.md`, and
+> `REAL-NETWORK-SWEEP-13DEC2026-v0.36.26.md`,
+> `REAL-NETWORK-SWEEP-13DEC2026-v0.36.27.md`, and
 > `UNVALIDATED-CLASSIFICATION-11DEC2026.md`). Keyboard-first
 > dashboard shortcuts documented in `?` overlay (since v0.36.8).
 
