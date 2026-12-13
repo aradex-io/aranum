@@ -150,9 +150,9 @@ listener on 4000) by:
 Each Voisus sub-probe guards its own tool — the admin probe skips when curl is missing (not installed) and the ACE probe skips when nc is missing, each with a dependency-skipping line so a partially tooled host still produces usable evidence from whichever path did run.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-voisus.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-voisus.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

@@ -139,9 +139,9 @@ FlexNet license servers routinely leak feature counts and active-user lists over
 The FlexNet License Manager daemon responds to the lmutil status query if it is listening on 27000 — the dispatcher writes a liveness line (daemon alive and answered) when that status handshake succeeds.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-flexnet.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-flexnet.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

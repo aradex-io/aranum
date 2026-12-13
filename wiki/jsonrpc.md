@@ -186,9 +186,9 @@ For a chain-TCP port with no HTTP-method match the dispatcher still writes
 `jsonrpc_<port>_identity.json` (the raw chain-identity response).
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-jsonrpc.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-jsonrpc.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

@@ -150,9 +150,9 @@ The HPC dispatcher's outer dependency guard trips when neither curl nor nc is in
 - Hadoop YARN ResourceManager REST API docs; SchedMD Slurm `scontrol`/`sinfo` reference; HTCondor manual; aranum iteration I-F.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-hpc.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-hpc.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

@@ -178,9 +178,9 @@ The outer guard trips with a dependency-skipping line when neither curl nor nc i
   ROADMAP-001 iteration I-H notes.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-backup.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-backup.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

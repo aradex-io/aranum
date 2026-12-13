@@ -122,9 +122,9 @@ second read/write path into the same queues.
   `standalones/activemq/README.md`.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-activemq.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-activemq.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

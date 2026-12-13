@@ -197,9 +197,9 @@ When `showmount` returns empty but `rpcinfo` still answers, the dispatcher's fin
 An unauthenticated `showmount -e` that returns exports to `*` is a critical finding — the dispatcher tags it as high-value and exploitable because any export open to the world is a direct credential-less read primitive, often with UID-0 squash disabled.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-nfs.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-nfs.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

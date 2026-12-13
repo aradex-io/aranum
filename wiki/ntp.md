@@ -108,9 +108,9 @@ against arbitrary/internet-facing addresses.
 NTP answers the mode-6 `readvar` query if the daemon is alive and listening on 123 — the dispatcher writes that liveness line before checking for the monlist amplification surface.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-ntp.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-ntp.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

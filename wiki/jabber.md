@@ -159,9 +159,9 @@ Of the four Jabber probe phases, phases 1/3/4 are skipping when nc is not instal
 - CVE-2023-32315 (Openfire) advisories; XEP-0077 / XEP-0030 specs; `standalones/jabber/README.md`; ADR-001-19MAY2026-jabber-scope.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-jabber.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-jabber.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

@@ -193,9 +193,9 @@ dispatcher will see it as a non-response; trust the port header, not
 the result.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-xmlrpc.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-xmlrpc.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

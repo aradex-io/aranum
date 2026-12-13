@@ -117,9 +117,9 @@ Decision gate before guessing more filenames:
 - HackTricks `69-udp-pentesting-tftp`; nmap `tftp-enum` docs; Cisco type-7 secret notes; aranum `enum-tftp.sh` header.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-tftp.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-tftp.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

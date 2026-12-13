@@ -141,9 +141,9 @@ A `Neo4j DEFAULT CRED (neo4j/neo4j) WORKED` line is the auth success signal — 
 - HackTricks `7474-pentesting-neo4j`; Neo4j APOC procedure docs; Neo4j default-credential/hardening notes.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-neo4j.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-neo4j.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

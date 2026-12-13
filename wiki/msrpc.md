@@ -146,9 +146,9 @@ After the endpoint mapper is reachable the dispatcher writes a product fingerpri
 If none of `impacket-rpcdump`, `rpcdump.py`, `rpcclient` or `nmap` is installed, the dispatcher emits a tool-not-found note and skips the endpoint enumeration — install Impacket and samba-common-bin before running on 135.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-msrpc.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-msrpc.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

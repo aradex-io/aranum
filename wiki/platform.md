@@ -136,9 +136,9 @@ curl is a hard dependency for the platform probe — without curl installed the 
 - HashiCorp Nomad API docs (ACL/`raw_exec`); Portainer `admin/init` writeups; Rancher/Argo CD default-credential notes; aranum `enum-platform.sh`.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-platform.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-platform.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

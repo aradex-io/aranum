@@ -134,9 +134,9 @@ spoofed traffic — treat the label as "worth testing against a patched host", n
 SLP SrvRqst answers with no credentials — the dispatcher writes the result as an unauthenticated service-type catalogue, emphasising that it was reached with no password and no auth challenge.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-slp.sh @ aranum v0.36.22 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-slp.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.22)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

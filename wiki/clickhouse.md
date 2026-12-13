@@ -136,9 +136,9 @@ faster on wide analytics tables.
 If `curl` is not installed the ClickHouse dispatcher logs a missing-tool skipping line and writes no artifacts — install curl before running, since every ClickHouse probe here is a ReST call to `/?query=`.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-clickhouse.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-clickhouse.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

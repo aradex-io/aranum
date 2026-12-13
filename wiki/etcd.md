@@ -144,9 +144,9 @@ If curl is not installed the etcd dispatcher never reaches `/version` and simply
 - HackTricks `2379-pentesting-etcd`; etcd API v2/v3 docs; Kubernetes etcd hardening guidance.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-etcd.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-etcd.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

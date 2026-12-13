@@ -121,9 +121,9 @@ A missing curl stops the IPP dispatcher at its first step with a dependency-skip
 - CVE-2024-47176 / -47076 / -47175 / -47177 advisories (Simone Margaritelli); HackTricks `631-internet-printing-protocol-ipp`; nmap `cups-*` NSE.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-ipp.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-ipp.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

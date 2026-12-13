@@ -148,9 +148,9 @@ Zabbix and NRPE agents are the main unauthenticated surface — the dispatcher's
 Zabbix, Nagios and Icinga each advertise a distinctive banner in their agent/web-UI headers — the dispatcher writes a product fingerprint line naming the detected platform and vendor so follow-on probes target the right default creds.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-monitoring.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-monitoring.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

@@ -154,9 +154,9 @@ transport without needing MLet.
   Code White "JMX Exploitation Revisited" (2023).
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-jmx.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-jmx.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

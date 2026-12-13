@@ -183,9 +183,9 @@ A missing curl (not installed) stops the Docker dispatcher at the dependency che
 A reachable Docker API on 2375 or 2376 answers `GET /version` instantly — the dispatcher records that liveness signal (the daemon is alive and listening without TLS) before probing for a container-escape path.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-docker.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-docker.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

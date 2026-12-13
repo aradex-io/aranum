@@ -127,9 +127,9 @@ A Couchbase probe cannot run without curl installed; the dispatcher's dependency
 - HackTricks Couchbase notes; Couchbase REST API (`/pools`) docs; aranum `enum-couchbase.sh` header.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-couchbase.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-couchbase.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

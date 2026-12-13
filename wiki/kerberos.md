@@ -186,9 +186,9 @@ setting ticket lifetime to ≤10h). This is a persistence/post-DA technique.
 Without `kerbrute` or the Impacket `GetNPUsers.py` the dispatcher writes a missing-tool skipping line and aborts — install either (Kerbrute release binary or `pipx install impacket`) before running on an AD domain.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-kerberos.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-kerberos.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

@@ -177,9 +177,9 @@ The WinRM dispatcher's credentialed enumeration routes through nxc/netexec — w
   evil-winrm README (Hackplayers/evil-winrm); NetExec wiki WinRM.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-winrm.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-winrm.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

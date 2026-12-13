@@ -121,9 +121,9 @@ A broker that answers the metadata request with a parsable response is written a
 The Kafka metadata response carries the `cluster_id` and controller node — the dispatcher captures those as a product fingerprint line identifying the Kafka vendor (Apache vs Confluent vs Redpanda) and platform generation.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-kafka.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-kafka.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

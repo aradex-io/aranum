@@ -136,9 +136,9 @@ Solr config endpoints like `/admin/cores` are routinely world-readable and the e
 - CVE-2019-17558 / CVE-2023-50386 / CVE-2017-12629 / CVE-2021-27905 advisories; HackTricks `8983-pentesting-apache-solr`; Metasploit `solr_velocity_rce`.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-solr.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-solr.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

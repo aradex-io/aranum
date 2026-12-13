@@ -200,9 +200,9 @@ a Sentinel topology — the detected vendor platform changes the attack path (pl
 Redis vs Sentinel master/replica vs TLS-wrapped managed service like ElastiCache).
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-redis.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-redis.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

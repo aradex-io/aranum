@@ -145,9 +145,9 @@ A single returned IKE Main Mode handshake is enough for the dispatcher to declar
 - `ike-scan`/`psk-crack` documentation (NTA Monitor); HackTricks `ipsec-ike-vpn-pentesting`; hashcat mode 5300 notes.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-ike.sh @ aranum v0.36.22 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-ike.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.22)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 

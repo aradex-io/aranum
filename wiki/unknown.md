@@ -159,9 +159,9 @@ the matching specialist page.
 The unknown-service dispatcher falls back to `httpx` plus `nmap -sV` — a missing httpx is logged as a skipping-dependency note, and the service is handed off to the nmap-only `-sV` probe instead.
 
 <!-- rev10:capabilities:start -->
-<!-- synced from enum-unknown.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+<!-- synced from enum-unknown.sh @ aranum v0.36.26 on 13DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
-## Capabilities (aranum v0.36.18)
+## Capabilities (aranum v0.36.26)
 
 ### CLI flags
 
