@@ -1,0 +1,1719 @@
+{
+  "version": "v0.36.28",
+  "timestamp_utc": "2026-12-13T08:45:11+00:00",
+  "tally": {
+    "CURRENT": 4,
+    "REFRESHED": 89,
+    "HONEST-HISTORICAL": 110
+  },
+  "verdicts": [
+    {
+      "path": "wiki/TEMPLATE.md",
+      "category": "wiki-structural",
+      "verdict": "CURRENT",
+      "reasons": [
+        "structural / non-dispatcher page, no v8_validation owed"
+      ]
+    },
+    {
+      "path": "wiki/activemq.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/afp.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/ajp.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/artifact.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/backup.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/bambu.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/cassandra.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/clickhouse.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/consul.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/couchbase.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/couchdb.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/dns.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/docker.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/elastic.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/etcd.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/finger.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/flexnet.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/ftp.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/giop.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/git.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/hpc.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/http.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/ike.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/imap.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/influxdb.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/ipmi.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/ipp.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/irc.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/jabber.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/jmx.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/jsonrpc.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/kafka.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/kerberos.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/kubernetes.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/ldap.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/linux.md",
+      "category": "wiki-structural",
+      "verdict": "CURRENT",
+      "reasons": [
+        "structural / non-dispatcher page, no v8_validation owed"
+      ]
+    },
+    {
+      "path": "wiki/mdns.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/memcached.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/mongo.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/monitoring.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/mqtt.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/msrpc.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/mssql.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/mysql.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/nats.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/neo4j.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/netbios-ns.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/nfs.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/ntp.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/oracle.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/platform.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/pop3.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/postgres.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/print.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/rabbitmq.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/radius.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/rdp.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/redis.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/rethinkdb.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/rsync.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/sip.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/slp.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/smb.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/smtp.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/snmp.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/solr.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/squid.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/ssdp.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/ssh.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/storage.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/telnet.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/tftp.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/unknown.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/vault.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/vnc.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/voisus.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/windows.md",
+      "category": "wiki-structural",
+      "verdict": "CURRENT",
+      "reasons": [
+        "structural / non-dispatcher page, no v8_validation owed"
+      ]
+    },
+    {
+      "path": "wiki/winrm.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/x11.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/xmlrpc.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "wiki/zookeeper.md",
+      "category": "wiki-dispatcher",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "v8_validation:begin block present",
+        "carries v0.36.27+ release string"
+      ]
+    },
+    {
+      "path": "README.md",
+      "category": "README",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "carries release string `v0.36.28`"
+      ]
+    },
+    {
+      "path": "CLAUDE.md",
+      "category": "README",
+      "verdict": "CURRENT",
+      "reasons": [
+        "CLAUDE.md is living policy, not versioned per release"
+      ]
+    },
+    {
+      "path": "CHANGELOG.md",
+      "category": "changelog",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "CHANGELOG block `[v0.36.28]` present"
+      ]
+    },
+    {
+      "path": "docs/README.md",
+      "category": "docs-index",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "docs/README.md carries release string `v0.36.28`"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.1.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.10.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.11.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.12.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.13.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.14.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.15.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.2.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.3.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.4.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.5.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.6.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.7.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.8.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.9.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.16.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.17.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.18.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.19.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.20.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.21.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.22.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.23.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.24.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-13DEC2026-v0.36.25.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-13DEC2026-v0.36.26.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-13DEC2026-v0.36.27.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-13DEC2026-v0.36.28.md",
+      "category": "release",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "dated artifact for this cut: filename contains `v0.36.28`"
+      ]
+    },
+    {
+      "path": "docs/release/RELEASE-NOTES-14SEP2026-v0.34.0.md",
+      "category": "release",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/ALL-INFORMATIONAL-CONTENT-CHECK-11DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/ALL81-LIVE-RUN-11DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/BANNER-FIXTURE-SWEEP-11DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/BRAINSTORM-SERVICES-11DEC2026-enterprise-attack-surface.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/CAPABILITY-CROSSCHECK-11DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/CAPABILITY-SEMANTIC-CHECK-11DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-BYTESIZE-12DEC2026-v0.36.21.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-EFFICIENCY-11DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-EFFICIENCY-BASELINE-12DEC2026-v0.36.24.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-EFFICIENCY-MATRIX-12DEC2026-v0.36.24.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-EFFICIENCY-POST-12DEC2026-v0.36.24.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-EXPANDED-VISUAL-MATRIX-11DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-HAND-CRITIQUE-DESKTOP-12DEC2026-v0.36.20.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-HAND-CRITIQUE-MOBILE-12DEC2026-v0.36.20.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-LIGHTHOUSE-12DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-PERF-HIGHSAMPLE-12DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-PLAYWRIGHT-PERF-11DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-PLAYWRIGHT-PERF-V19-12DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-ROUND2-HAND-REVIEW-12DEC2026-v0.36.22.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-ROUND3-HAND-REVIEW-12DEC2026-v0.36.23.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-ROUND4-VISUAL-UX-REVIEW-12DEC2026-v0.36.25.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-ROUND5-RENDERED-EVIDENCE-13DEC2026-v0.36.28.md",
+      "category": "research",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "dated artifact for this cut: filename contains `v0.36.28`"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-VISUAL-WALKTHROUGH-12DEC2026-v0.36.20.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DISPATCHER-COVERAGE-MATRIX-12DEC2026-v0.36.22.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DISPATCHER-VALIDATION-SOURCES-11DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DOC-FRESHNESS-AUDIT-11DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/GAP-ANALYSIS-03DEC2026-recursive-enum-sweep.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/GAP-ANALYSIS-25OCT2026-fp-ad-local-posture.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/IKE-MULTI-SCENARIO-SWEEP-12DEC2026-v0.36.21.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/IMPLEMENTATION-R1-14SEP2026-aranum-quality-remediation.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/IMPLEMENTATION-R2-14SEP2026-endpoint-transport-host-detection.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/IMPLEMENTATION-R3-14SEP2026-specialist-semantics-lifecycle.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-12DEC2026-v0.36.23.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.26.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.27.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.28.md",
+      "category": "research",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "dated artifact for this cut: filename contains `v0.36.28`"
+      ]
+    },
+    {
+      "path": "docs/research/INTEGRATION-MANIFEST-14SEP2026-v0.34.0.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/LIVE-CROSSCHECK-11DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/LIVE-SWEEP-REV10-11DEC2026-report.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/LIVE-SWEEP-REV3-11DEC2026-report.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/LIVE-SWEEP-REV4-11DEC2026-report.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/LIVE-SWEEP-REV5-11DEC2026-report.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/LIVE-SWEEP-REV6-11DEC2026-report.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/LIVE-SWEEP-REV7-11DEC2026-report.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/LIVE-SWEEP-REV8-11DEC2026-report.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/LIVE-SWEEP-REV9-11DEC2026-report.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/LIVE-VALIDATION-81-11DEC2026-matrix.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/MOCK-LISTENER-SWEEP-12DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/MOCK-LISTENER-SWEEP-V2-12DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/MOCK-LISTENER-SWEEP-V3-12DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/MULTI-PROTOCOL-FIXTURE-SWEEP-11DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/MULTI-PROTOCOL-FIXTURE-SWEEP-V2-12DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/NARRATIVE-CONTENT-AUDIT-11DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/PAGE-WALKTHROUGH-AUDIT-11DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/REAL-DAEMON-SWEEP-12DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/REAL-NETWORK-SWEEP-12DEC2026-v0.36.23.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/REAL-NETWORK-SWEEP-12DEC2026-v0.36.24.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.26-rerun.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.26.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.27.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/REVIEW-SPRINT-1-13SEP2026-orchestration-data-reporting.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/REVIEW-SPRINT-2-13SEP2026-network-host-enumeration.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/REVIEW-SPRINT-3-13SEP2026-specialist-tests-product-gaps.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/REVIEW-VALIDATION-13SEP2026-independent-findings-gate.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/UNVALIDATED-CLASSIFICATION-11DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/WIKI-CATEGORY-AUDIT-INDEPENDENT-REVIEW-12DEC2026-v0.36.23.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/WIKI-CONTENT-CATEGORY-AUDIT-12DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/WIKI-CONTENT-VOCAB-AUDIT-12DEC2026.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/WIKI-PAGE-DISPATCHER-DELTA-12DEC2026-v0.36.24.md",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "dated artifact; frozen for its own cut by CLAUDE.md \u00a77"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-EFFICIENCY-BASELINE-12DEC2026-v0.36.24.json",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "prior-cut json sidecar; frozen for its cut"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-EFFICIENCY-POST-12DEC2026-v0.36.24.json",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "prior-cut json sidecar; frozen for its cut"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-LIGHTHOUSE-12DEC2026.json",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "prior-cut json sidecar; frozen for its cut"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-PERF-HIGHSAMPLE-12DEC2026.json",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "prior-cut json sidecar; frozen for its cut"
+      ]
+    },
+    {
+      "path": "docs/research/DASHBOARD-VISUAL-WALKTHROUGH-12DEC2026-v0.36.20.json",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "prior-cut json sidecar; frozen for its cut"
+      ]
+    },
+    {
+      "path": "docs/research/DISPATCHER-COVERAGE-MATRIX-12DEC2026-v0.36.22.json",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "prior-cut json sidecar; frozen for its cut"
+      ]
+    },
+    {
+      "path": "docs/research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.28.json",
+      "category": "research",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "json sidecar for this cut: filename contains `v0.36.28`"
+      ]
+    },
+    {
+      "path": "docs/research/MOCK-LISTENER-SWEEP-12DEC2026.json",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "prior-cut json sidecar; frozen for its cut"
+      ]
+    },
+    {
+      "path": "docs/research/MOCK-LISTENER-SWEEP-V2-12DEC2026.json",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "prior-cut json sidecar; frozen for its cut"
+      ]
+    },
+    {
+      "path": "docs/research/MOCK-LISTENER-SWEEP-V3-12DEC2026.json",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "prior-cut json sidecar; frozen for its cut"
+      ]
+    },
+    {
+      "path": "docs/research/REAL-NETWORK-SWEEP-12DEC2026-v0.36.23.json",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "prior-cut json sidecar; frozen for its cut"
+      ]
+    },
+    {
+      "path": "docs/research/REAL-NETWORK-SWEEP-12DEC2026-v0.36.24.json",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "prior-cut json sidecar; frozen for its cut"
+      ]
+    },
+    {
+      "path": "docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.26-rerun.json",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "prior-cut json sidecar; frozen for its cut"
+      ]
+    },
+    {
+      "path": "docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.26.json",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "prior-cut json sidecar; frozen for its cut"
+      ]
+    },
+    {
+      "path": "docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.27.json",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "prior-cut json sidecar; frozen for its cut"
+      ]
+    },
+    {
+      "path": "docs/research/WIKI-CONTENT-CATEGORY-AUDIT-12DEC2026.json",
+      "category": "research",
+      "verdict": "HONEST-HISTORICAL",
+      "reasons": [
+        "prior-cut json sidecar; frozen for its cut"
+      ]
+    },
+    {
+      "path": "aranumtoolkit/network/dispatcher_validation.json",
+      "category": "registry",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "cumulative_release = 'v0.36.27'",
+        "v0.36.27+ cumulative_release"
+      ]
+    },
+    {
+      "path": "aranumtoolkit/network/dispatchers.json",
+      "category": "registry",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "tool_version = '0.36.27'",
+        "0.36.27+ tool_version"
+      ]
+    },
+    {
+      "path": "aranumtoolkit/network/report-dashboard.py",
+      "category": "code-authored",
+      "verdict": "REFRESHED",
+      "reasons": [
+        "R5-1 inline coverage legend emit (`cov-legend` class): \u2713",
+        "R5-2 sticky coverage thead rule: \u2713",
+        "R5-3 per-severity jump-bar CSS / HTML: \u2713",
+        "R5-4 Index 'browse by severity' link: \u2713"
+      ]
+    }
+  ]
+}
