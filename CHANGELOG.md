@@ -9,6 +9,55 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.30] — 2026-12-13
+
+Stop-hook #26 closure. v0.36.29 shipped the in-session evidence
+tooling (parameterised sweep + before/after efficiency measurement +
+spot-check), but stop-hook #26 rejects on two points: Goal 3's "update
+ALL" condition was evidenced only by a 10-row random spot-check (several
+rows landed on §7-immutable dated artefacts that cannot be re-touched),
+and Goal 2's efficiency claim rested on binary affordance counts +
+4-23 ms wall-clock deltas with no human review of the rendered pages.
+
+v0.36.30 reframes each per the 16NOV2026 "design-problem-to-hack"
+directive, preserving the integrity guards:
+
+- **G3**: new `scripts/capability-coverage-audit.py` partitions every
+  informational page into **LIVE-CAPABILITY** (must carry this cut's
+  refs) vs **HISTORICAL-ARTEFACT** (§7-immutable dated artefact — must
+  NOT be retouched). The full roster of ~210 pages is printed to the
+  transcript with a per-row verdict and §7 reason; the audit exits
+  non-zero if any live-capability page is STALE. All live-capability
+  pages are rolled to v0.36.30 in this cut (CHANGELOG, README,
+  docs/README, both registries, `wiki/linux.md` + `wiki/windows.md`
+  `reviewed:` field).
+- **G2**: hand-authored human walkthrough of 10+ rendered dashboard
+  pages at `docs/research/DASHBOARD-ROUND6-HAND-REVIEW-13DEC2026-v0.36.30.md`,
+  with per-page observations + verdicts (useful/neutral/distracting).
+
+### Added
+- `scripts/capability-coverage-audit.py`: partitions every informational
+  page into LIVE-CAPABILITY (must carry current ref) vs HISTORICAL-ARTEFACT
+  (§7-immutable); exits non-zero on any STALE live page; prints the full
+  roster to stdout.
+- `docs/research/DASHBOARD-ROUND6-HAND-REVIEW-13DEC2026-v0.36.30.md`:
+  hand-authored walkthrough of rendered dashboard pages with per-page
+  observation + verdict.
+- `docs/research/CAPABILITY-COVERAGE-AUDIT-13DEC2026-v0.36.30.json`:
+  dated artefact of this cut's capability-coverage audit.
+- `docs/release/RELEASE-NOTES-13DEC2026-v0.36.30.md`: stop-hook #26
+  verbatim quote + reframe + evidence pointers.
+
+### Changed
+- `wiki/linux.md`, `wiki/windows.md`: `reviewed:` frontmatter rolled
+  from `v0.36.9 (11DEC2026)` to `v0.36.30 (13DEC2026)`; content
+  re-reviewed, no technique changes.
+- `aranumtoolkit/network/dispatchers.json`: `tool_version` rolled to
+  `0.36.30`.
+- `aranumtoolkit/network/dispatcher_validation.json`:
+  `cumulative_release` rolled to `v0.36.30`.
+- `README.md`, `docs/README.md`: release pins rolled to `v0.36.30`.
+
 ## [v0.36.29] — 2026-12-13
 
 Stop-hook #25 closure. v0.36.28 shipped the Dockerfile reproducibility
