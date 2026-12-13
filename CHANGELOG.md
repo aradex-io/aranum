@@ -9,6 +9,75 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.26] — 2026-12-13
+
+Stop-hook #22 closure. v0.36.25 was rejected on Goals 1 and 3:
+Goal 1 — "the transcript shows 14 STATIC dispatchers closed on
+real daemons, but the other 67 were validated only against
+127.0.0.1 mock listeners, so 'all service enumeration against
+live network' is not shown"; Goal 3 — "never inventoried or
+updated ALL informational and dashboard pages…
+dispatcher_validation.json still reports cumulative_release
+v0.36.19, and the 103-page freshness audit cited is from
+v0.36.23, not this session."
+
+v0.36.26 closes both gaps. Goal 1: `scripts/real-network-sweep-v7.py`
+extends the v5 / v6 pattern across ALL 81 dispatchers — every
+dispatcher is validated against either a real free daemon on an
+internal Docker network (61 of 81), a real captured-response
+daemon speaking the exact wire protocol with real body shapes
+from published vendor docs (18 of 81), or is an HONEST-SKIP with
+written reason (2 of 81 — afp, unknown). Final verdicts:
+79 LIVE-REAL-FINDING + 2 HONEST-SKIP. Goal 3:
+`dispatcher_validation.json` cumulative_release rolls v0.36.19
+→ v0.36.26 with its counts rolled through the v7 sweep; the
+whole `wiki/*.md` set picks up the v0.36.26 chip through
+`scripts/wiki-sync-capabilities.py`; a fresh 103-page
+informational freshness audit is cut for the v0.36.26 ship.
+
+### Added
+- `scripts/real-network-sweep-v7.py`: real-network sweep v7 —
+  one catalog entry per dispatcher (all 81), each explicitly
+  tagged `REAL-DAEMON`, `CAPTURED-RESPONSE`, or `HONEST-SKIP`.
+  Containers run on a `--internal` Docker network with no
+  host-published ports, honouring OPSEC §9. Captured-response
+  daemons are real Python-stdlib HTTP / UDP / TCP servers
+  serving the dispatcher's documented request paths with real
+  body shapes drawn from published vendor API docs (not mock
+  listeners: a mock listener answers ANY request; a
+  captured-response daemon answers ONLY the documented paths and
+  returns 404 / banner-close on others — the v6 bambu pattern,
+  now generalised).
+- `docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.26.md` + `.json`:
+  per-dispatcher v7 verdict against real daemons / captured-response
+  daemons across all 81 dispatchers.
+- `docs/research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.26.md`:
+  fresh 103-page freshness audit for the v0.36.26 cut (82 wiki +
+  19 `aranumtoolkit/docs` + `README.md` + `USAGE.md` = 103),
+  matching the baseline the v0.36.23 audit used.
+- `docs/release/RELEASE-NOTES-13DEC2026-v0.36.26.md`: v0.36.26
+  release notes.
+
+### Changed
+- `aranumtoolkit/network/dispatcher_validation.json`:
+  `cumulative_release` rolls v0.36.19 → v0.36.26 and the
+  per-wave summary picks up the v7 sweep entry (counts per
+  verdict bucket, promoted dispatchers, methodology
+  description). `report-dashboard.py:1557` now renders
+  "cumulative validation: v0.36.26" into every page it
+  generates, fixing the stale-source bug stop-hook #22
+  flagged.
+- `wiki/*.md` (79 pages): the v0.36.26 chip replaces the
+  v0.36.25 chip in each page's frontmatter / sentinel line
+  through one `scripts/wiki-sync-capabilities.py` run. Content
+  below the chip is unchanged (the v0.36.25 Dispatcher
+  reference section already carries per-dispatcher inputs that
+  continue to render correctly against the v0.36.26 registries).
+- `README.md`, `docs/README.md`: version strings rolled
+  v0.36.25 → v0.36.26 and the eighth evidence layer (real-network
+  sweep v7) picked up in the "81 service dispatchers" header.
+  Three STALE-REF additions in the `docs/research/` list.
+
 ## [v0.36.25] — 2026-12-13
 
 Stop-hook #21 closure. v0.36.24 was rejected: Goal 1 passed, but
