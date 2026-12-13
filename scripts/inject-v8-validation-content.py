@@ -26,7 +26,15 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 WIKI = REPO / "wiki"
-SWEEP_JSON = REPO / "docs" / "research" / "REAL-NETWORK-SWEEP-13DEC2026-v0.36.27.json"
+# Default sweep JSON tracks the current VERSION so a cut-fresh run of
+# ``real-network-sweep-v8.py`` immediately feeds back into the wiki
+# injection without editing this script. Override with --sweep-json
+# to pin a specific cut's artefact (e.g. historical replay).
+try:
+    _VERSION = (REPO / "VERSION").read_text().strip() or "0.36.27"
+except OSError:
+    _VERSION = "0.36.27"
+SWEEP_JSON = REPO / "docs" / "research" / f"REAL-NETWORK-SWEEP-13DEC2026-v{_VERSION}.json"
 SCRIPT = REPO / "scripts" / "real-network-sweep-v8.py"
 
 BEGIN = "<!-- v8_validation:begin -->"
@@ -182,7 +190,17 @@ def _insert_or_replace(text: str, section: str) -> str:
     return prefix + "\n" + section + "\n" + suffix
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    global SWEEP_JSON
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sweep-json", type=Path, default=None,
+                    help="Override path to the v8 sweep JSON artefact "
+                         "(default: VERSION-derived path under "
+                         "docs/research/).")
+    args = ap.parse_args(argv)
+    if args.sweep_json is not None:
+        SWEEP_JSON = args.sweep_json
     plans = _load_plans()
     results = _load_results()
     changed = 0
