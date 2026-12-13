@@ -2052,9 +2052,8 @@ def render_inventory(model: dict) -> str:
 
 <div class="card">
   <p class="card-sub">
-    Click a column header to sort. Use the global search to filter — try
-    typing a port number, an IP, or a service name. Each row links to the
-    relevant host/service detail page. Probe-only rows are collapsed below.
+    Sortable columns · search filters port, IP, service name · probe-only
+    rows are in the disclosure below.
   </p>
   <table class="data sortable filterable" id="inventory-table">
     <thead><tr>
@@ -3071,10 +3070,14 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
 .chip-auth     { background: color-mix(in srgb, #a371f7 22%, transparent);              color: #a371f7;              border: 1px solid color-mix(in srgb, #a371f7 40%, transparent); font-weight: 600; letter-spacing: 0.04em; }
 /* F13 (stop-hook #18): zero-count variant of the severity chip. Keeps
    the five-slot pill row stable across pages without each zero pill
-   screaming for attention in its native severity colour. */
+   screaming for attention in its native severity colour.
+   R-4 (round-2, stop-hook #19): the 55%-alpha dashed border was too
+   faint on light themes; raise to 75% as the default and bump to 85%
+   under [data-theme="light"] so the dashes read on both themes. */
 .chip-zero { background: transparent !important; color: var(--text-muted) !important;
-  border: 1px dashed color-mix(in srgb, var(--text-muted) 55%, transparent) !important;
+  border: 1px dashed color-mix(in srgb, var(--text-muted) 75%, transparent) !important;
   font-weight: 600; }
+[data-theme="light"] .chip-zero { border-color: color-mix(in srgb, var(--text-muted) 85%, transparent) !important; }
 .sev-pill-row { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 /* F11 (stop-hook #18): posture empty-state two-pane layout. Operators who
    land on Posture before running `--with-posture` saw ~700 px of blank
@@ -3222,6 +3225,20 @@ details.kb-guide > summary { cursor: pointer; color: var(--accent, #6af); font-s
 .coverage-matrix th.sticky-l { position: sticky; left: 0; z-index: 2; background: var(--bg-elev-2); }
 .coverage-matrix th.rotated  { writing-mode: vertical-rl; transform: rotate(180deg); height: 140px; padding: 8px 4px; }
 .coverage-matrix td.cov { text-align: center; padding: 4px 6px; min-width: 32px; }
+/* R-1 (round-2, stop-hook #19): on tablet and narrower the sticky-l
+   host column overlapped the first few rotated service headers and
+   the 140px rotated-header height dominated the visible viewport.
+   Drop sticky positioning and shrink the rotated column headers at
+   <= 1024px so the matrix can scroll horizontally without stacking,
+   and keep the host column readable in the first scroll position. */
+@media (max-width: 1024px) {
+  .coverage-matrix th.sticky-l { position: static; }
+  .coverage-matrix th.rotated  { height: 100px; padding: 6px 3px; font-size: 11.5px; }
+  .coverage-matrix td.cov      { min-width: 28px; padding: 3px 4px; }
+}
+@media (max-width: 720px) {
+  .coverage-matrix th.rotated  { height: 80px; font-size: 11px; }
+}
 .cov-empty { background: transparent; }
 .cov-critical { background: color-mix(in srgb, var(--sev-critical) 30%, transparent); color: var(--sev-critical); }
 .cov-high     { background: color-mix(in srgb, var(--sev-high) 30%, transparent);     color: var(--sev-high); }
@@ -5191,8 +5208,17 @@ def main() -> int:
 
     # F14 (stop-hook #18): engagement-source name — the campaign directory
     # basename — carried into every page's chrome via set_engagement_name.
+    # R-2 (round-2, stop-hook #19): when the campaign tree is rooted at
+    # `<engagement>/raw/` the leaf is literally "raw" and reads as useless
+    # chrome; walk up one directory in that case so the chip shows the real
+    # engagement name (e.g. "goad-north-auth" instead of "raw").
     try:
-        set_engagement_name(Path(model.get("out_dir", "")).name or None)
+        _out_path = Path(model.get("out_dir", ""))
+        _leaf = _out_path.name
+        if _leaf == "raw" and _out_path.parent.name:
+            set_engagement_name(_out_path.parent.name)
+        else:
+            set_engagement_name(_leaf or None)
     except Exception:
         set_engagement_name(None)
 
