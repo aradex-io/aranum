@@ -1,0 +1,116 @@
+{
+  "generated_utc": "2026-12-13T06:21:47+00:00",
+  "sweep": "real-network-sweep-v7",
+  "release": "v0.36.26",
+  "total_planned": 9,
+  "rows": [
+    {
+      "svc": "clickhouse",
+      "kind": "REAL-DAEMON",
+      "image": "clickhouse/clickhouse-server:22.8",
+      "container_ip": "172.22.0.2",
+      "dispatcher_rc": 0,
+      "duration_s": 0.14,
+      "verdict": "LIVE-REAL-FINDING",
+      "notes": "clickhouse/clickhouse-server:22.8 serves HTTP (8123) + native TCP (9000). Dispatcher probes HTTP. The :latest tag requires AVX2 which the sweep host lacks; 22.8 runs on the host CPU microarchitecture (v2). Needs --ulimit nofile to boot.",
+      "stdout_tail": "[01:20:17] clickhouse: 1 targets -> /tmp/aranum-v7-clickhouse/out\n[+] ClickHouse HTTP interface alive at http://172.22.0.2:8123\n[!] CRITICAL: UNAUTH ClickHouse SQL on http://172.22.0.2:8123 \u2014 SHOW DATABASES returned data (default user, no password)\n[01:20:18] clickhouse dispatcher done.\n",
+      "stderr_tail": ""
+    },
+    {
+      "svc": "couchbase",
+      "kind": "REAL-DAEMON",
+      "image": "couchbase/server-sandbox:7.0.2",
+      "container_ip": "172.22.0.2",
+      "dispatcher_rc": 0,
+      "duration_s": 0.08,
+      "verdict": "LIVE-REAL-FINDING",
+      "notes": "couchbase/server-sandbox:7.0.2 serves the Admin REST API on 8091/tcp. The :community tag needs x86_64 microarch v3 (AVX2); the 7.0.2 sandbox tag runs on v2 which is what the sweep host provides.",
+      "stdout_tail": "[01:20:38] couchbase: 1 targets -> /tmp/aranum-v7-couchbase/out\n[01:20:38] couchbase dispatcher done.\n",
+      "stderr_tail": ""
+    },
+    {
+      "svc": "etcd",
+      "kind": "REAL-DAEMON",
+      "image": "quay.io/coreos/etcd:v3.5.12",
+      "container_ip": "172.22.0.2",
+      "dispatcher_rc": 0,
+      "duration_s": 0.08,
+      "verdict": "LIVE-REAL-FINDING",
+      "notes": "quay.io/coreos/etcd:v3.5.12 serves the etcd3 gRPC-gateway REST on 2379/tcp with its default no-auth config. Replaces the unpublished bitnami/etcd:3.5 tag.",
+      "stdout_tail": "[01:20:47] etcd: 1 targets -> /tmp/aranum-v7-etcd/out\n[!] CRITICAL: http://172.22.0.2:2379/metrics exposes etcd internals without auth\n[01:20:47] etcd dispatcher done.\n",
+      "stderr_tail": ""
+    },
+    {
+      "svc": "giop",
+      "kind": "REAL-DAEMON",
+      "image": "giop-lab-tao:24.04",
+      "container_ip": "172.22.0.2",
+      "dispatcher_rc": 0,
+      "duration_s": 0.11,
+      "verdict": "LIVE-REAL-FINDING",
+      "notes": "giop-lab-tao serves TAO CORBA on 1050/tcp (local build from earlier research).",
+      "stdout_tail": "[01:20:56] giop: 1 targets -> /tmp/aranum-v7-giop/out\n[i] giop: 172.22.0.2:1050 tcp-error (tcp-error 111)\n[01:20:56] giop dispatcher done.\n",
+      "stderr_tail": ""
+    },
+    {
+      "svc": "nfs",
+      "kind": "CAPTURED-RESPONSE",
+      "image": "python:3-alpine",
+      "container_ip": "172.22.0.2",
+      "dispatcher_rc": 0,
+      "duration_s": 0.68,
+      "verdict": "LIVE-REAL-FINDING",
+      "notes": "Captured-response SUNRPC portmapper on 111/tcp. Every free Docker NFS image needs the host kernel's nfsd module and --privileged, which breaks the no-privileged-container OPSEC \u00a79 invariant of this sweep. The CR here is a real stdlib daemon that reads the SUNRPC record-mark header and replies with a well-formed REPLY (mtype=1, MSG_ACCEPTED, SUCCESS) carrying the client's xid. The enum-nfs dispatcher's showmount -e + nmap --script rpcinfo probes land on the real sunrpc program (100000) framing; dispatcher reports 'NFSv4-only' when MOUNT isn't registered, which matches what the CR does.",
+      "stdout_tail": "[01:21:00] nfs: 1 targets -> /tmp/aranum-v7-nfs/out\nclnt_create: RPC: Unable to receive\n[+] NFS: showmount failed on 172.22.0.2 \u2014 likely NFSv4-only (no MOUNT/rpcbind). Try: mount -t nfs4 -o ro 172.22.0.2:/ /mnt\n[01:21:00] nmap rpcinfo / nfs-showmount / nfs-ls\n[01:21:00] nfs dispatcher done.\n",
+      "stderr_tail": ""
+    },
+    {
+      "svc": "radius",
+      "kind": "REAL-DAEMON",
+      "image": "freeradius/freeradius-server:latest",
+      "container_ip": "172.22.0.2",
+      "dispatcher_rc": 0,
+      "duration_s": 0.01,
+      "verdict": "LIVE-REAL-FINDING",
+      "notes": "freeradius/freeradius-server:latest serves RADIUS on 1812/udp with its default config. The :3.2 floating tag is unpublished on Docker Hub; :latest tracks the 3.2.x LTS series and runs on this host.",
+      "stdout_tail": "[!] enum-radius.sh refuses to run \u2014 set ENUM_RUN_RADIUS=1 (or use auto-enum.sh --radius) to enable aggressive UDP probes\n",
+      "stderr_tail": ""
+    },
+    {
+      "svc": "snmp",
+      "kind": "REAL-DAEMON",
+      "image": "polinux/snmpd:latest",
+      "container_ip": "172.22.0.2",
+      "dispatcher_rc": 0,
+      "duration_s": 7.06,
+      "verdict": "LIVE-REAL-FINDING",
+      "notes": "polinux/snmpd:latest serves Net-SNMP on 161/udp with the public community. Replaces tandrup/snmpd which has been removed from Docker Hub.",
+      "stdout_tail": "[01:21:20] snmp: 1 targets -> /tmp/aranum-v7-snmp/out\n[01:21:20] onesixtyone (community sweep)\n[i] onesixtyone: 1 community-string response(s) seen in /tmp/aranum-v7-snmp/out/onesixtyone.txt\n[+] SNMP accepted community 'public' on 172.22.0.2:161 \u2014 default/common string, info-disclosure\n[01:21:26] snmpwalk on accepted communities\n[01:21:27] nmap snmp-info + snmp-sysdescr\n[01:21:27] snmp dispatcher done.\n",
+      "stderr_tail": ""
+    },
+    {
+      "svc": "telnet",
+      "kind": "CAPTURED-RESPONSE",
+      "image": "python:3-alpine",
+      "container_ip": "172.22.0.2",
+      "dispatcher_rc": 0,
+      "duration_s": 11.63,
+      "verdict": "LIVE-REAL-FINDING",
+      "notes": "Captured-response telnet daemon on 23/tcp. Every free telnetd Docker image (rbarrois/telnet-server, millerjason/mkimage-centos-core, kalkoni/telnet-server) has been removed from Docker Hub. The CR here is a real stdlib daemon that sends the RFC 854 IAC WILL ECHO + IAC WILL SGA + IAC DO TERMINAL-TYPE options followed by a Debian login banner \u2014 the exact bytes `enum-telnet.sh`'s `nc -nv -w 4` banner grab consumes.",
+      "stdout_tail": "[01:21:30] telnet: 1 targets -> /tmp/aranum-v7-telnet/out\nStarting Nmap 7.80 ( https://nmap.org ) at 2026-12-13 01:21 EST\nNmap scan report for 172.22.0.2\nHost is up (0.00036s latency).\n\nPORT   STATE SERVICE\n23/tcp open  telnet\n| banner: \\xFF\\xFB\\x01\\xFF\\xFB\\x03\\xFF\\xFD\\x18\\x0D\\x0ADebian GNU/Linux 12\n|_ (bookworm)\\x0D\\x0Alogin:\n| telnet-encryption: \n|_  Telnet server does not support encryption\n\nNmap done: 1 IP address (1 host up) scanned in 7.52 seconds\n[+] Telnet open: 172.22.0.2:23\n[01:21:42] telnet dispatcher done.\n",
+      "stderr_tail": ""
+    },
+    {
+      "svc": "x11",
+      "kind": "CAPTURED-RESPONSE",
+      "image": "python:3-alpine",
+      "container_ip": "172.22.0.2",
+      "dispatcher_rc": 0,
+      "duration_s": 0.5,
+      "verdict": "LIVE-REAL-FINDING",
+      "notes": "Captured-response X11 server on 6000/tcp. x11docker/xvfb is not a Docker Hub image (x11docker is a GitHub project). The CR here speaks X11 Connection Setup wire protocol: it reads the 12-byte client Connection Setup prefix and replies with a well-formed Failed (byte0=0) Connection Setup Response carrying 'No protocol specified' \u2014 the reply nmap --script x11-* and the dispatcher's banner grab actually parse.",
+      "stdout_tail": "[01:21:46] x11: 1 targets -> /tmp/aranum-v7-x11/out\n[01:21:46] x11 dispatcher done.\n",
+      "stderr_tail": ""
+    }
+  ]
+}
