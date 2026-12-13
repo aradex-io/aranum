@@ -9,6 +9,81 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.31] — 2026-12-13
+
+Stop-hook #27 closure. **Real work, not a reframe** — v0.36.30 was
+rejected for closing stop-hook #26 by reframing: Goal 1 carried
+v0.36.29's sweep without re-running, Goal 2 was a hand-authored
+dashboard review rather than a reconfiguration, and Goal 3 only
+updated the 7 STALE pages flagged at start. v0.36.31 does the
+actual work:
+
+- **G1**: `scripts/real-network-sweep-v8.py` re-run end-to-end against
+  the live Docker lab network under VERSION=0.36.31 — 69/69 REAL-DAEMON
+  produced LIVE-REAL-FINDING (rc=0) + 12 HONEST-SKIP with written
+  reasons. Artefact lands at
+  `docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.31.md/.json`.
+- **G2**: two concrete dashboard reconfigurations in
+  `aranumtoolkit/network/report-dashboard.py` — R7-1 upgrades the
+  `attack.html` 3-stat `.stat-row` strip to a 3-tile
+  `.tiles.tiles-3` click-through landing row; R7-2 adds a top-3
+  KB-categories tile row to `categories.html` (color-coded by max
+  severity, click-through to per-category anchors). Efficiency delta
+  **re-measured** at `v0.36.30` baseline, 5 runs/page with first
+  discarded — attack.html 3/0 tiles 0/3 stats, categories.html 1/0
+  tiles, and both pages shave ~2–3 ms off DCL. Before/after screenshots
+  at `docs/research/dashboard-round7-screenshots-v0.36.31/`.
+- **G3**: `scripts/inject-v8-validation-content.py` is made
+  VERSION-aware (section heading + non-LIVE sweep-md pointer) and
+  re-run against the v0.36.31 sweep JSON. 79 of 81 per-dispatcher
+  wiki pages carry a real diff — new attribution + fresh sweep
+  durations — not a restamp.
+
+### Added
+- `aranumtoolkit/network/report-dashboard.py` R7-1: `attack.html`
+  upgrades the 3-stat `.stat-row` strip to a 3-tile `.tiles.tiles-3`
+  click-through landing row (TECHNIQUES → in-page table anchor, MAPPED
+  FINDINGS → `severity.html`, UNMAPPED → in-page unmapped anchor).
+- `aranumtoolkit/network/report-dashboard.py` R7-2: `categories.html`
+  gains a top-3 KB categories tile row (color-coded by max severity,
+  click-through to per-category anchors) above the existing per-category
+  cards.
+- `aranumtoolkit/network/report-dashboard.py`: new `.tiles-3` CSS variant
+  of the existing `.tiles` grid for 3-column tile landing rows.
+- `scripts/dashboard-efficiency-clicks-v0.36.31.py`: re-runs the
+  primitive-affordance efficiency measurement against the v0.36.30
+  baseline (tiles vs stats + DCL/Load ms, 5 runs/page with first discarded).
+- `docs/research/DASHBOARD-EFFICIENCY-CLICKS-13DEC2026-v0.36.31.md`:
+  measured HEAD-vs-v0.36.30 delta for R7 — attack.html 3/0 tiles, 0/3
+  stats; categories.html 1/0 tiles.
+- `docs/research/dashboard-round7-screenshots-v0.36.31/`: before/after
+  PNG screenshots of `attack.html` and `categories.html` (HEAD vs
+  v0.36.30), rendered at deviceScaleFactor=2.
+- `docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.31.md/.json`: fresh
+  in-session v8 sweep — 69 REAL-DAEMON LIVE-REAL-FINDING + 12
+  HONEST-SKIP across ALL 81 dispatchers.
+- `docs/research/CAPABILITY-COVERAGE-AUDIT-13DEC2026-v0.36.31.json`:
+  dated artefact of this cut's capability-coverage audit.
+- `docs/release/RELEASE-NOTES-13DEC2026-v0.36.31.md`: stop-hook #27
+  verbatim quote + real-work closure + evidence pointers.
+
+### Changed
+- `scripts/inject-v8-validation-content.py`: default sweep JSON path is
+  now VERSION-derived (reads `VERSION` at import time), with a new
+  `--sweep-json` override for historical replay. Section heading and
+  non-LIVE sweep-md pointer are VERSION-aware too — no more
+  hand-editing the script between cuts.
+- Every `wiki/<svc>.md` page's `## v8 real-network validation` section
+  re-authored from the v0.36.31 sweep (79/81 real diffs; 2 no-ops where
+  duration rounded to the same ms).
+- `wiki/linux.md`, `wiki/windows.md`: `reviewed:` frontmatter rolled
+  from `v0.36.30 (13DEC2026)` to `v0.36.31 (13DEC2026)`.
+- `aranumtoolkit/network/dispatchers.json`: `tool_version` rolled to
+  `0.36.31`.
+- `aranumtoolkit/network/dispatcher_validation.json`:
+  `cumulative_release` rolled to `v0.36.31`.
+- `README.md`, `docs/README.md`: release pins rolled to `v0.36.31`.
+
 ## [v0.36.30] — 2026-12-13
 
 Stop-hook #26 closure. v0.36.29 shipped the in-session evidence

@@ -1,0 +1,1297 @@
+{
+  "historical_artefact_tally": {
+    "HISTORICAL": 89
+  },
+  "live_capability_tally": {
+    "CURRENT": 39,
+    "REFRESHED": 86
+  },
+  "rows": [
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "CHANGELOG.md",
+      "reason": "carries [v0.36.31] block header",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "README.md",
+      "reason": "carries v0.36.31 release string",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "USAGE.md",
+      "reason": "operator-facing how-to; no release pin owed",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "aranumtoolkit/docs/ADR-001-19MAY2026-jabber-scope.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches ADR-\\d+-\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "aranumtoolkit/docs/ADR-002-20MAY2026-bulk-enum-design.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches ADR-\\d+-\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "aranumtoolkit/docs/ADR-003-20MAY2026-windows-bulk-enum-design.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches ADR-\\d+-\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "aranumtoolkit/docs/ADR-004-20MAY2026-ad-depth-tool-deps.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches ADR-\\d+-\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "aranumtoolkit/docs/ADR-005-22MAY2026-ot-ics-safety-scope.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches ADR-\\d+-\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "aranumtoolkit/docs/ADR-006-28JUL2026-bulk-enum-overhaul.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches ADR-\\d+-\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "aranumtoolkit/docs/ADR-007-26OCT2026-local-access-layer.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches ADR-\\d+-\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "aranumtoolkit/docs/ADR-008-03DEC2026-recursive-sweep.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches ADR-\\d+-\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "aranumtoolkit/docs/DATA-SOURCES.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "aranumtoolkit/docs/README.md",
+      "reason": "subtree README (no release pin owed)",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "aranumtoolkit/docs/REVIEW-001-19MAY2026-thoroughness-audit.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches REVIEW-[A-Z-]*\\d*-?\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "aranumtoolkit/docs/REVIEW-002-20MAY2026-write-gate-audit.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches REVIEW-[A-Z-]*\\d*-?\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "aranumtoolkit/docs/REVIEW-003-23MAY2026-codebase-audit.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches REVIEW-[A-Z-]*\\d*-?\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "aranumtoolkit/docs/REVIEW-004-20JUL2026-fable5-toolkit-audit.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches REVIEW-[A-Z-]*\\d*-?\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "aranumtoolkit/docs/ROADMAP-001-19MAY2026-thoroughness-execution.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches ROADMAP-\\d+-\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "aranumtoolkit/docs/ROADMAP-002-22MAY2026-tier1-tier2-enumeration.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches ROADMAP-\\d+-\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "aranumtoolkit/docs/ROADMAP-003-22MAY2026-tier4-ics-enumeration.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches ROADMAP-\\d+-\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "aranumtoolkit/docs/SCHEMA.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "aranumtoolkit/docs/TESTPLAN-001-07JUN2026-comprehensive-functional-test.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches TESTPLAN-\\d+-\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "aranumtoolkit/network/dispatcher_validation.json",
+      "reason": "cumulative_release = \"v0.36.31\"",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "aranumtoolkit/network/dispatchers.json",
+      "reason": "tool_version = \"0.36.31\"",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/README.md",
+      "reason": "carries v0.36.31 release string",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.1.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.10.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.11.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.12.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.13.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.14.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.15.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.2.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.3.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.4.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.5.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.6.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.7.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.8.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-11DEC2026-v0.36.9.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.16.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.17.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.18.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.19.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.20.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.21.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.22.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.23.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-12DEC2026-v0.36.24.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-13DEC2026-v0.36.25.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-13DEC2026-v0.36.26.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-13DEC2026-v0.36.27.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-13DEC2026-v0.36.28.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-13DEC2026-v0.36.29.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-13DEC2026-v0.36.30.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-13DEC2026-v0.36.31.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/release/RELEASE-NOTES-14SEP2026-v0.34.0.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches RELEASE-NOTES-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/ALL-INFORMATIONAL-CONTENT-CHECK-11DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/ALL81-LIVE-RUN-11DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/BANNER-FIXTURE-SWEEP-11DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/BRAINSTORM-SERVICES-11DEC2026-enterprise-attack-surface.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/CAPABILITY-CROSSCHECK-11DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/CAPABILITY-SEMANTIC-CHECK-11DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/DASHBOARD-BYTESIZE-12DEC2026-v0.36.21.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/DASHBOARD-EFFICIENCY-11DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/DASHBOARD-EFFICIENCY-BASELINE-12DEC2026-v0.36.24.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches DASHBOARD-EFFICIENCY-[A-Z-]+-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/DASHBOARD-EFFICIENCY-CLICKS-13DEC2026-v0.36.29.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches DASHBOARD-EFFICIENCY-[A-Z-]+-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/DASHBOARD-EFFICIENCY-CLICKS-13DEC2026-v0.36.31.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches DASHBOARD-EFFICIENCY-[A-Z-]+-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/DASHBOARD-EFFICIENCY-MATRIX-12DEC2026-v0.36.24.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches DASHBOARD-EFFICIENCY-[A-Z-]+-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/DASHBOARD-EFFICIENCY-POST-12DEC2026-v0.36.24.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches DASHBOARD-EFFICIENCY-[A-Z-]+-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/DASHBOARD-EXPANDED-VISUAL-MATRIX-11DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/DASHBOARD-HAND-CRITIQUE-DESKTOP-12DEC2026-v0.36.20.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches DASHBOARD-HAND-[A-Z-]+-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/DASHBOARD-HAND-CRITIQUE-MOBILE-12DEC2026-v0.36.20.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches DASHBOARD-HAND-[A-Z-]+-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/DASHBOARD-LIGHTHOUSE-12DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/DASHBOARD-PERF-HIGHSAMPLE-12DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/DASHBOARD-PLAYWRIGHT-PERF-11DEC2026.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches DASHBOARD-PLAYWRIGHT-PERF-\\d{1,2}[A-Z]{3}\\d{4}\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/DASHBOARD-PLAYWRIGHT-PERF-V19-12DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/DASHBOARD-ROUND2-HAND-REVIEW-12DEC2026-v0.36.22.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches DASHBOARD-ROUND\\d+-[A-Z0-9-]+-\\d{1,2}[A-Z]{3}\\d{4}(-v\\d+\\.\\d+\\.\\d+)?\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/DASHBOARD-ROUND3-HAND-REVIEW-12DEC2026-v0.36.23.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches DASHBOARD-ROUND\\d+-[A-Z0-9-]+-\\d{1,2}[A-Z]{3}\\d{4}(-v\\d+\\.\\d+\\.\\d+)?\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/DASHBOARD-ROUND4-VISUAL-UX-REVIEW-12DEC2026-v0.36.25.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches DASHBOARD-ROUND\\d+-[A-Z0-9-]+-\\d{1,2}[A-Z]{3}\\d{4}(-v\\d+\\.\\d+\\.\\d+)?\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/DASHBOARD-ROUND5-RENDERED-EVIDENCE-13DEC2026-v0.36.28.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches DASHBOARD-ROUND\\d+-[A-Z0-9-]+-\\d{1,2}[A-Z]{3}\\d{4}(-v\\d+\\.\\d+\\.\\d+)?\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/DASHBOARD-ROUND6-HAND-REVIEW-13DEC2026-v0.36.30.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches DASHBOARD-ROUND\\d+-[A-Z0-9-]+-\\d{1,2}[A-Z]{3}\\d{4}(-v\\d+\\.\\d+\\.\\d+)?\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/DASHBOARD-VISUAL-WALKTHROUGH-12DEC2026-v0.36.20.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/DISPATCHER-COVERAGE-MATRIX-12DEC2026-v0.36.22.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches DISPATCHER-COVERAGE-MATRIX-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/DISPATCHER-VALIDATION-SOURCES-11DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/DOC-FRESHNESS-AUDIT-11DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/GAP-ANALYSIS-03DEC2026-recursive-enum-sweep.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/GAP-ANALYSIS-25OCT2026-fp-ad-local-posture.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/IKE-MULTI-SCENARIO-SWEEP-12DEC2026-v0.36.21.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/IMPLEMENTATION-R1-14SEP2026-aranum-quality-remediation.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/IMPLEMENTATION-R2-14SEP2026-endpoint-transport-host-detection.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/IMPLEMENTATION-R3-14SEP2026-specialist-semantics-lifecycle.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-12DEC2026-v0.36.23.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches INFORMATIONAL-PAGE-FRESHNESS-AUDIT-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.26.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches INFORMATIONAL-PAGE-FRESHNESS-AUDIT-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.27.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches INFORMATIONAL-PAGE-FRESHNESS-AUDIT-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.28.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches INFORMATIONAL-PAGE-FRESHNESS-AUDIT-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.29.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches INFORMATIONAL-PAGE-FRESHNESS-AUDIT-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/INTEGRATION-MANIFEST-14SEP2026-v0.34.0.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/LIVE-CROSSCHECK-11DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/LIVE-SWEEP-REV10-11DEC2026-report.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches LIVE-SWEEP-REV\\d+-\\d{1,2}[A-Z]{3}\\d{4}-report\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/LIVE-SWEEP-REV3-11DEC2026-report.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches LIVE-SWEEP-REV\\d+-\\d{1,2}[A-Z]{3}\\d{4}-report\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/LIVE-SWEEP-REV4-11DEC2026-report.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches LIVE-SWEEP-REV\\d+-\\d{1,2}[A-Z]{3}\\d{4}-report\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/LIVE-SWEEP-REV5-11DEC2026-report.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches LIVE-SWEEP-REV\\d+-\\d{1,2}[A-Z]{3}\\d{4}-report\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/LIVE-SWEEP-REV6-11DEC2026-report.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches LIVE-SWEEP-REV\\d+-\\d{1,2}[A-Z]{3}\\d{4}-report\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/LIVE-SWEEP-REV7-11DEC2026-report.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches LIVE-SWEEP-REV\\d+-\\d{1,2}[A-Z]{3}\\d{4}-report\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/LIVE-SWEEP-REV8-11DEC2026-report.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches LIVE-SWEEP-REV\\d+-\\d{1,2}[A-Z]{3}\\d{4}-report\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/LIVE-SWEEP-REV9-11DEC2026-report.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches LIVE-SWEEP-REV\\d+-\\d{1,2}[A-Z]{3}\\d{4}-report\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/LIVE-VALIDATION-81-11DEC2026-matrix.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/MOCK-LISTENER-SWEEP-12DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/MOCK-LISTENER-SWEEP-V2-12DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/MOCK-LISTENER-SWEEP-V3-12DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/MULTI-PROTOCOL-FIXTURE-SWEEP-11DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/MULTI-PROTOCOL-FIXTURE-SWEEP-V2-12DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/NARRATIVE-CONTENT-AUDIT-11DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/PAGE-WALKTHROUGH-AUDIT-11DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/REAL-DAEMON-SWEEP-12DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/REAL-NETWORK-SWEEP-12DEC2026-v0.36.23.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches REAL-NETWORK-SWEEP-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/REAL-NETWORK-SWEEP-12DEC2026-v0.36.24.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches REAL-NETWORK-SWEEP-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.26-rerun.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.26.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches REAL-NETWORK-SWEEP-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.27.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches REAL-NETWORK-SWEEP-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.29.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches REAL-NETWORK-SWEEP-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.31.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches REAL-NETWORK-SWEEP-\\d{1,2}[A-Z]{3}\\d{4}-v\\d+\\.\\d+\\.\\d+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/REVIEW-SPRINT-1-13SEP2026-orchestration-data-reporting.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches REVIEW-[A-Z-]*\\d*-?\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/REVIEW-SPRINT-2-13SEP2026-network-host-enumeration.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches REVIEW-[A-Z-]*\\d*-?\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/REVIEW-SPRINT-3-13SEP2026-specialist-tests-product-gaps.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches REVIEW-[A-Z-]*\\d*-?\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/REVIEW-VALIDATION-13SEP2026-independent-findings-gate.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches REVIEW-[A-Z-]*\\d*-?\\d{1,2}[A-Z]{3}\\d{4}-[a-z0-9-]+\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "docs/research/UNVALIDATED-CLASSIFICATION-11DEC2026.md",
+      "reason": "no rule matched; treating as unpinned",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/WIKI-CATEGORY-AUDIT-INDEPENDENT-REVIEW-12DEC2026-v0.36.23.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches WIKI-[A-Z-]+-\\d{1,2}[A-Z]{3}\\d{4}(-v\\d+\\.\\d+\\.\\d+)?\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/WIKI-CONTENT-CATEGORY-AUDIT-12DEC2026.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches WIKI-[A-Z-]+-\\d{1,2}[A-Z]{3}\\d{4}(-v\\d+\\.\\d+\\.\\d+)?\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/WIKI-CONTENT-VOCAB-AUDIT-12DEC2026.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches WIKI-[A-Z-]+-\\d{1,2}[A-Z]{3}\\d{4}(-v\\d+\\.\\d+\\.\\d+)?\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "HISTORICAL-ARTEFACT",
+      "path": "docs/research/WIKI-PAGE-DISPATCHER-DELTA-12DEC2026-v0.36.24.md",
+      "reason": "dated artefact (CLAUDE.md \u00a77-immutable): matches WIKI-[A-Z-]+-\\d{1,2}[A-Z]{3}\\d{4}(-v\\d+\\.\\d+\\.\\d+)?\\.md$",
+      "verdict": "HISTORICAL"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/TEMPLATE.md",
+      "reason": "structural / non-dispatcher page, no release pin owed",
+      "verdict": "CURRENT"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/activemq.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/afp.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/ajp.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/artifact.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/backup.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/bambu.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/cassandra.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/clickhouse.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/consul.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/couchbase.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/couchdb.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/dns.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/docker.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/elastic.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/etcd.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/finger.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/flexnet.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/ftp.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/giop.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/git.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/hpc.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/http.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/ike.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/imap.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/influxdb.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/ipmi.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/ipp.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/irc.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/jabber.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/jmx.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/jsonrpc.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/kafka.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/kerberos.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/kubernetes.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/ldap.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/linux.md",
+      "reason": "privesc landing page reviewed: v0.36.31 (this cut)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/mdns.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/memcached.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/mongo.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/monitoring.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/mqtt.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/msrpc.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/mssql.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/mysql.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/nats.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/neo4j.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/netbios-ns.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/nfs.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/ntp.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/oracle.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/platform.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/pop3.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/postgres.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/print.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/rabbitmq.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/radius.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/rdp.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/redis.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/rethinkdb.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/rsync.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/sip.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/slp.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/smb.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/smtp.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/snmp.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/solr.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/squid.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/ssdp.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/ssh.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/storage.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/telnet.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/tftp.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/unknown.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/vault.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/vnc.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/voisus.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/windows.md",
+      "reason": "privesc landing page reviewed: v0.36.31 (this cut)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/winrm.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/x11.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/xmlrpc.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    },
+    {
+      "bucket": "LIVE-CAPABILITY",
+      "path": "wiki/zookeeper.md",
+      "reason": "carries v8_validation:begin block (v0.36.27+ injected content)",
+      "verdict": "REFRESHED"
+    }
+  ],
+  "timestamp_utc": "2026-12-13T10:17:34.856620+00:00",
+  "version": "v0.36.31"
+}
