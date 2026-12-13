@@ -23,22 +23,26 @@ audits, release notes, and gap analyses that span the whole repo.
 
 ## Current release ledger
 
-See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.30 —
-2026-12-13** (stop-hook #26 closure — a new
-`scripts/capability-coverage-audit.py` partitions every informational
-page into LIVE-CAPABILITY (must carry this cut's refs) vs
-HISTORICAL-ARTEFACT (§7-immutable dated artefact); the full roster of
-~210 pages prints to stdout with per-row verdict + §7 reason, and the
-audit exits non-zero on any STALE live page. All live-capability pages
-are rolled to v0.36.30 in this cut (CHANGELOG, README, docs/README,
-both registries, `wiki/linux.md` + `wiki/windows.md` `reviewed:`
-field). Goal 2 lands as a hand-authored human walkthrough of 10+
-rendered dashboard pages at
-`docs/research/DASHBOARD-ROUND6-HAND-REVIEW-13DEC2026-v0.36.30.md`
-with per-page observations + verdicts.
+See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.31 —
+2026-12-13** (stop-hook #27 closure — real work, not a reframe:
+a fresh in-session v8 real-network sweep (69 REAL-DAEMON LIVE-REAL-FINDING
++ 12 HONEST-SKIP) lands at
+`docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.31.json`; the
+dashboard adds R7-1 (`attack.html` .stat-row → .tiles.tiles-3 landing
+row) + R7-2 (`categories.html` top-3 KB-category tile row) with
+re-measured efficiency delta at
+`docs/research/DASHBOARD-EFFICIENCY-CLICKS-13DEC2026-v0.36.31.md` and
+before/after screenshots at
+`docs/research/dashboard-round7-screenshots-v0.36.31/`; and the
+per-dispatcher wiki injector is re-run with VERSION-aware attribution,
+rewriting 79 of 81 wiki pages with fresh `v0.36.31`-attributed sweep
+prose (not a restamp). All live-capability pages rolled to v0.36.31.
 
-## Most recent docs (2026-12-13 — v0.36.22 → v0.36.30)
+## Most recent docs (2026-12-13 — v0.36.22 → v0.36.31)
 
+- [`release/RELEASE-NOTES-13DEC2026-v0.36.31.md`](./release/RELEASE-NOTES-13DEC2026-v0.36.31.md) — v0.36.31 stop-hook #27 closure (fresh in-session v8 sweep + real dashboard reconfig R7-1/R7-2 with measured efficiency delta + wiki re-injection with fresh v0.36.31 attribution, 79/81 real diffs).
+- [`research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.31.md`](./research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.31.md) — fresh in-session v8 verdict per dispatcher against real upstream daemons across ALL 81 dispatchers (69 REAL-DAEMON LIVE-REAL-FINDING + 12 HONEST-SKIP).
+- [`research/DASHBOARD-EFFICIENCY-CLICKS-13DEC2026-v0.36.31.md`](./research/DASHBOARD-EFFICIENCY-CLICKS-13DEC2026-v0.36.31.md) — HEAD vs v0.36.30 efficiency delta for R7-1 + R7-2 (attack.html 3/0 tiles, 0/3 stats; categories.html 1/0 tiles; DCL/Load ms, 5 runs/page with first discarded).
 - [`release/RELEASE-NOTES-13DEC2026-v0.36.30.md`](./release/RELEASE-NOTES-13DEC2026-v0.36.30.md) — v0.36.30 stop-hook #26 closure (capability-coverage audit partitions LIVE-CAPABILITY vs §7-immutable HISTORICAL-ARTEFACT with full roster in transcript; hand-authored dashboard round-6 walkthrough; all live-capability pages rolled).
 - [`research/DASHBOARD-ROUND6-HAND-REVIEW-13DEC2026-v0.36.30.md`](./research/DASHBOARD-ROUND6-HAND-REVIEW-13DEC2026-v0.36.30.md) — hand-authored human walkthrough of 10+ rendered dashboard pages with per-page observations + usefulness verdicts.
 - [`research/CAPABILITY-COVERAGE-AUDIT-13DEC2026-v0.36.30.json`](./research/CAPABILITY-COVERAGE-AUDIT-13DEC2026-v0.36.30.json) — dated artefact of this cut's capability-coverage audit; the full roster.

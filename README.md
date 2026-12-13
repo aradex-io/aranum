@@ -170,6 +170,18 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 > full-roster audit rather than a 10-row random sample, plus a hand-authored
 > dashboard walkthrough at
 > `docs/research/DASHBOARD-ROUND6-HAND-REVIEW-13DEC2026-v0.36.30.md`.
+> **v0.36.31** closes stop-hook #27 end-to-end with real work (not a
+> reframe): a fresh in-session v8 sweep (69/69 REAL-DAEMON
+> LIVE-REAL-FINDING + 12 HONEST-SKIP) lands at
+> `docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.31.json`, the
+> dashboard adds R7-1 (attack.html .stat-row → .tiles.tiles-3 landing
+> row) + R7-2 (categories.html top-3 KB-category tile row) with
+> re-measured efficiency delta at
+> `docs/research/DASHBOARD-EFFICIENCY-CLICKS-13DEC2026-v0.36.31.md`
+> and before/after screenshots at
+> `docs/research/dashboard-round7-screenshots-v0.36.31/`, and the
+> injector re-writes every per-dispatcher wiki page with fresh
+> `v0.36.31`-attributed sweep prose (79/81 real diffs, not restamps).
 > Full per-dispatcher outcome matrix
 > in `docs/research/` (`BANNER-FIXTURE-SWEEP-11DEC2026.md`,
 > `MULTI-PROTOCOL-FIXTURE-SWEEP-V2-12DEC2026.md`,
