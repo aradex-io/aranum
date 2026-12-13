@@ -23,22 +23,30 @@ audits, release notes, and gap analyses that span the whole repo.
 
 ## Current release ledger
 
-See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.26 —
-2026-12-13** (stop-hook #22 closure — real-network sweep v7
-extends the v5 / v6 pattern to ALL 81 dispatchers, so every
-dispatcher is validated against either a real free daemon on an
-internal Docker network, a real captured-response daemon
-speaking its exact wire protocol with real body shapes from
-published vendor docs, or an HONEST-SKIP with a written reason;
-`dispatcher_validation.json` cumulative_release rolls v0.36.19
-→ v0.36.26 and its counts are rolled through the v7 sweep;
-79 wiki pages picked up the v0.36.26 chip through
-`scripts/wiki-sync-capabilities.py`; full 103-page
-informational freshness audit for the v0.36.26 cut — no new
-STALE-CONTENT inside baseline).
+See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.27 —
+2026-12-13** (stop-hook #23 closure — real-network sweep v8
+narrows the CAPTURED-RESPONSE category to zero: 6 dispatchers
+upgrade to real upstream Debian-package daemons via locally-built
+rootless Docker images, 2 promote to free Docker Hub real-daemon
+images, and the remaining 12 proprietary / Windows-only /
+privileged-only protocols become HONEST-SKIP with written reasons
+citing OPSEC §9 or absent-image rationale; no assistant-authored
+stdlib daemon serves live traffic in the v8 sweep.
+`dispatcher_validation.json` cumulative_release rolls v0.36.26
+→ v0.36.27; a round-5 dashboard reconfiguration lands coverage
+matrix legend (R5-1), sticky coverage thead (R5-2), per-severity
+jump-bar (R5-3), and a "browse by severity" link in the Index
+Recent-findings card (R5-4); every wiki page gains substantive
+per-dispatcher v8-validation prose below the capabilities chip —
+not a chip restamp; the 12 HONEST-SKIP pages carry explicit
+written reasons citing OPSEC §9 or vendor-firmware proprietary
+nature).
 
-## Most recent docs (2026-12-13 — v0.36.21 → v0.36.26)
+## Most recent docs (2026-12-13 — v0.36.21 → v0.36.27)
 
+- [`release/RELEASE-NOTES-13DEC2026-v0.36.27.md`](./release/RELEASE-NOTES-13DEC2026-v0.36.27.md) — v0.36.27 stop-hook #23 closure (real-network sweep v8 narrows CAPTURED-RESPONSE to zero across ALL 81 dispatchers; `dispatcher_validation.json` cumulative_release rolls to v0.36.27; round-5 dashboard reconfigurations R5-1..R5-4; per-dispatcher v8-validation prose injected below the chip on every wiki page).
+- [`research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.27.md`](./research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.27.md) — per-dispatcher v8 verdict against real upstream daemons across ALL 81 dispatchers (69 REAL-DAEMON + 0 CAPTURED-RESPONSE + 12 HONEST-SKIP).
+- [`research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.27.md`](./research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.27.md) — fresh 103-page freshness audit for the v0.36.27 cut (substantive content refresh below the chip on every wiki page; not a sync restamp).
 - [`release/RELEASE-NOTES-13DEC2026-v0.36.26.md`](./release/RELEASE-NOTES-13DEC2026-v0.36.26.md) — v0.36.26 stop-hook #22 closure (real-network sweep v7 extends the v5 / v6 pattern to ALL 81 dispatchers; `dispatcher_validation.json` cumulative_release rolls to v0.36.26; 103-page informational freshness audit for this cut).
 - [`research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.26.md`](./research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.26.md) — per-dispatcher v7 verdict against real daemons / captured-response daemons across ALL 81 dispatchers (61 REAL-DAEMON + 18 CAPTURED-RESPONSE + 2 HONEST-SKIP).
 - [`research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.26.md`](./research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.26.md) — fresh 103-page freshness audit for the v0.36.26 cut (18 CURRENT + 79 STALE-ROLLABLE wiki + 1 README + 2 HONEST-HISTORICAL + 3 DATED-ARCHIVE).
