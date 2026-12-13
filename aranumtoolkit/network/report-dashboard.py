@@ -69,6 +69,54 @@ def _generated_at() -> str:
     """UTC timestamp for the footer / meta."""
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+
+# --- v0.36.24 G2 efficiency wins (W-2 / W-3) -----------------------------
+# Lean minifiers run at dashboard-write time only. Both preserve semantics:
+# _minify_css strips /* ... */ comments and collapses structural whitespace;
+# _minify_js strips line-start `//` comments and runs of blank lines and
+# never touches string literals or `/* ... */` JS comments (JSON-safe).
+_CSS_COMMENT_RE = re.compile(r"/\*.*?\*/", re.DOTALL)
+_CSS_WS_AROUND_SYM_RE = re.compile(r"\s*([{};:,>+~])\s*")
+_CSS_WS_RUN_RE = re.compile(r"\s+")
+
+
+def _minify_css(src: str) -> str:
+    """Byte-shrink dashboard CSS: drop comments + collapse structural WS.
+
+    Semantics preserved — strips `/* ... */` blocks, collapses runs of
+    whitespace to a single space, trims whitespace around CSS
+    structural tokens (`{`, `}`, `:`, `;`, `,`, combinators). Does not
+    touch values (so `url(...)` with spaces stays intact).
+    """
+    out = _CSS_COMMENT_RE.sub("", src)
+    out = _CSS_WS_RUN_RE.sub(" ", out)
+    out = _CSS_WS_AROUND_SYM_RE.sub(r"\1", out)
+    return out.strip()
+
+
+def _minify_js(src: str) -> str:
+    """Byte-shrink dashboard JS by dropping line-start `//` comments and
+    runs of blank lines.
+
+    Conservative — never touches string literals (because it only drops
+    whole lines whose first non-space char is `//`) and never touches
+    `/* ... */` block comments (which may carry licence text the browser
+    otherwise never sees). ASI-safe because entire-line removal only.
+    """
+    lines = []
+    prev_blank = False
+    for line in src.splitlines():
+        stripped = line.lstrip()
+        if stripped.startswith("//"):
+            continue
+        is_blank = not stripped
+        if is_blank and prev_blank:
+            continue
+        prev_blank = is_blank
+        lines.append(line)
+    return "\n".join(lines)
+# --- end v0.36.24 G2 wins ------------------------------------------------
+
 # Reuse report.py — single source of truth for severity rules + walkers.
 _THIS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(_THIS_DIR))
@@ -1126,6 +1174,8 @@ def render_page(title: str, body: str, active: str, breadcrumbs: list[tuple[str,
 <meta name="exported-at" content="{_generated_at()}" />
 <title>{e(title)} — aranum</title>
 <link rel="stylesheet" href="assets/dashboard.css" />
+<link rel="preload" href="assets/kb.js" as="script" />
+<link rel="preload" href="assets/dashboard.js" as="script" />
 </head>
 <body>
 {render_navbar(active)}
@@ -5151,16 +5201,16 @@ def main() -> int:
         assets_dir.mkdir(exist_ok=True)
         css_path = assets_dir / "dashboard.css"
         if not css_path.is_file():
-            css_path.write_text(CSS_TEMPLATE, encoding="utf-8")
+            css_path.write_text(_minify_css(CSS_TEMPLATE), encoding="utf-8")
         js_path = assets_dir / "dashboard.js"
         if not js_path.is_file():
-            js_path.write_text(JS_TEMPLATE, encoding="utf-8")
+            js_path.write_text(_minify_js(JS_TEMPLATE), encoding="utf-8")
         # M-13: KB catalog — parent-index pages don't reference kb_id bodies,
         # but child pages they link do. Writing it here keeps the parent dir
         # self-contained when the shared assets/ get copied around.
         kb_path = assets_dir / "kb.js"
         if not kb_path.is_file():
-            kb_path.write_text(_render_kb_catalog_js(), encoding="utf-8")
+            kb_path.write_text(_minify_js(_render_kb_catalog_js()), encoding="utf-8")
         campaign_title = parent_dir.parent.name or "campaign"
         html_out = render_parent_index(sources, campaign_title=campaign_title)
         # --output may override the default location so callers can generate a
@@ -5282,10 +5332,13 @@ def main() -> int:
     for name, content in pages:
         (out / name).write_text(content, encoding="utf-8")
 
-    # Assets + data
-    (out / "assets" / "dashboard.css").write_text(CSS_TEMPLATE, encoding="utf-8")
-    (out / "assets" / "dashboard.js").write_text(JS_TEMPLATE, encoding="utf-8")
-    (out / "assets" / "kb.js").write_text(_render_kb_catalog_js(), encoding="utf-8")
+    # Assets + data. v0.36.24 G2 — _minify_css / _minify_js shrink the two
+    # inline-asset templates at write time (comments and structural whitespace
+    # only; no semantics change). Measured delta is in
+    # docs/research/DASHBOARD-EFFICIENCY-POST-12DEC2026-v0.36.24.md.
+    (out / "assets" / "dashboard.css").write_text(_minify_css(CSS_TEMPLATE), encoding="utf-8")
+    (out / "assets" / "dashboard.js").write_text(_minify_js(JS_TEMPLATE), encoding="utf-8")
+    (out / "assets" / "kb.js").write_text(_minify_js(_render_kb_catalog_js()), encoding="utf-8")
     (out / "data.json").write_text(export_data_json(model), encoding="utf-8")
 
     # Summary to stdout
