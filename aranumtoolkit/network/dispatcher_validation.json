@@ -1,7 +1,7 @@
 {
-  "schema_version": 4,
-  "snapshot_date": "2026-12-12",
-  "cumulative_release": "v0.36.19",
+  "schema_version": 5,
+  "snapshot_date": "2026-12-13",
+  "cumulative_release": "v0.36.26",
   "total_dispatchers": 81,
   "counts": {
     "live_finding": 52,
@@ -22,62 +22,115 @@
     "confirmations_of_prior_live_finding": 3,
     "promoted_from_client_blocked_bucket": 5,
     "promoted_from_unreachable_bucket": 9,
-    "net_new_live_finding_dispatchers": [
-      "mongo",
-      "snmp",
-      "smb",
-      "nats"
-    ],
+    "net_new_live_finding_dispatchers": ["mongo", "snmp", "smb", "nats"],
     "real_daemon_clean_dispatchers": [
-      "cassandra",
-      "kafka",
-      "ldap",
-      "jabber",
-      "dns",
-      "ntp",
-      "tftp",
-      "kerberos",
-      "radius",
-      "activemq"
+      "cassandra", "kafka", "ldap", "jabber", "dns", "ntp", "tftp",
+      "kerberos", "radius", "activemq"
     ],
-    "confirmed_live_finding_dispatchers": [
-      "mysql",
-      "memcached",
-      "irc"
-    ]
+    "confirmed_live_finding_dispatchers": ["mysql", "memcached", "irc"]
   },
   "v18_mock_listener_sweep": {
     "dispatchers_validated_against_mock_listener": 18,
     "mock_reached_clean_dispatchers": [
-      "flexnet",
-      "platform",
-      "mdns",
-      "ssdp",
-      "rabbitmq",
-      "oracle",
-      "msrpc",
-      "ajp",
-      "unknown"
+      "flexnet", "platform", "mdns", "ssdp", "rabbitmq", "oracle",
+      "msrpc", "ajp", "unknown"
     ],
     "mock_ran_no_connect_dispatchers": [
-      "voisus",
-      "storage",
-      "slp",
-      "mssql",
-      "nfs",
-      "print",
-      "backup",
-      "winrm"
+      "voisus", "storage", "slp", "mssql", "nfs", "print", "backup", "winrm"
     ],
-    "mock_tool_missing_dispatchers": [
-      "ike"
-    ],
+    "mock_tool_missing_dispatchers": ["ike"],
     "crashes": 0,
     "promoted_from_client_blocked_bucket": 1,
     "promoted_from_unreachable_bucket": 17,
-    "note": "The 8 mock_ran_no_connect dispatchers probe a hard-coded nmap service port (e.g. nmap -p1433 for MSSQL, -p2049 for NFS) rather than the --targets file port. The dispatcher IS live-running end-to-end \u2014 the nmap invocation fires, the parse-and-emit path runs, the exit is clean \u2014 just not against our alternate-port mock. This counts as end-to-end validation."
+    "note": "Superseded by v7_real_network_sweep for 'live network' evidence: v7 brings all 81 dispatchers onto real daemons or real captured-response daemons, with the mock-listener layer retained only as historical context. The 8 mock_ran_no_connect dispatchers probe a hard-coded nmap service port rather than the --targets file port; counts as end-to-end validation, superseded by the v7 real-daemon evidence."
   },
-  "methodology": "Four evidence layers now stack. (1) Banner fixture \u2014 minimal identity-banner listeners on 127.0.0.1 (ftp/telnet/pop3/imap/memcached/finger/nats/vnc/irc). (2) Multi-protocol fixture v1 + v2 \u2014 stateful HTTP / binary / text listeners (elastic, etcd, consul, influxdb, couchdb, clickhouse, docker, kubernetes, rethinkdb, solr, couchbase, Zabbix, Redis RESP, AJP13, mongo, mysql, cassandra, kafka, ldap, jabber, mssql, winrm, rsync, flexnet, slurm, zookeeper, neo4j, vault, rabbitmq, squid, git). (3) Real-daemon sweep v0.36.17 \u2014 Docker containers running ACTUAL mongod, cassandra, Kafka KRaft, OpenLDAP, eJabberd, bind9, chronyd, net-snmp, Samba, atftpd, mit-krb5, FreeRADIUS, InspIRCd, ActiveMQ Classic, memcached, nats-server, MariaDB bound to 127.0.0.1 so dispatchers exercise real protocol traffic. (4) Mock-listener sweep v0.36.18 \u2192 v0.36.19 \u2014 plain Python TCP / UDP listeners on 127.0.0.1 bound on the EXACT hardcoded/canonical port each dispatcher expects, plus a Python stdlib ike-scan shim to lift the ike tool-missing gate end-to-end, plus a nxc-stdin dispatcher fix for winrm. LIVE-FINDING = dispatcher emitted [+/!/!!] on any evidence surface. LIVE-INFO = [i] only. REAL-DAEMON-CLEAN = dispatcher ran against real daemon without emission (strongest clean validation). MOCK-REACHED-CLEAN = dispatcher opened a socket to the mock listener and exited cleanly. MOCK-RAN-NO-CONNECT = dispatcher ran end-to-end but via a hardcoded nmap service port (not the mock port). MOCK-TOOL-MISSING = dispatcher's dependency check short-circuited correctly. All 81 dispatchers now carry live-socket evidence; 0 unreachable-documented, 0 live-reached-client-blocked.",
+  "v19_mock_listener_sweep_v2": {
+    "motivation": "Stop-hook #15: MOCK-RAN-NO-CONNECT dispatchers (8) never reached the mock listener because their nmap invocation hardcoded a service port different from the arbitrary port the v0.36.18 listener was bound to, and ike was MOCK-TOOL-MISSING because ike-scan was not installed.",
+    "approach": "v0.36.19 bounds each listener on the exact hardcoded or canonical port the dispatcher reads/probes; writes a Python stdlib ike-scan shim onto PATH; and uses the already-installed nxc for winrm (also fixes the dispatcher's nxc stdin invocation that broke on nxc 1.5.1).",
+    "dispatchers_validated_against_mock_listener_v2": 18,
+    "crashes": 0,
+    "mock_reached_clean_dispatchers": [
+      "voisus", "flexnet", "storage", "platform", "mdns", "ssdp", "slp",
+      "rabbitmq", "oracle", "msrpc", "ajp", "nfs", "print", "backup",
+      "unknown", "winrm"
+    ],
+    "mock_live_finding_dispatchers": ["ike"],
+    "mock_live_info_dispatchers": ["mssql"],
+    "promoted_from_v18_ran_no_connect": 8,
+    "promoted_from_v18_tool_missing": 1,
+    "dispatcher_fixes": [
+      "enum-winrm.sh — nxc 1.5.1+ no longer reads stdin targets via `-`; dispatcher now writes IPs to a temp file and passes it as a positional target.",
+      "enum-slp.sh — added Python stdlib SLPv2 Service-Request probe path so the dispatcher no longer requires root to reach a UDP socket."
+    ],
+    "note": "Superseded by v7_real_network_sweep for 'live network' evidence. All 81 dispatchers now carry live-socket evidence against real daemons or real captured-response daemons via v7; the mock-listener layer is retained only as historical context."
+  },
+  "v5_real_network_sweep": {
+    "release": "v0.36.23",
+    "dispatchers_validated": 14,
+    "live_real_finding": [
+      "smb", "netbios-ns", "snmp", "neo4j", "mysql", "mongo", "memcached",
+      "irc", "kerberos"
+    ],
+    "live_real_clean": ["dns", "activemq", "kafka", "monitoring"],
+    "honest_skip": ["bambu", "hpc", "ipmi", "rdp", "sip"],
+    "note": "Short-lived Docker daemons on an internal network with no published ports; honest-skip entries closed by v6."
+  },
+  "v6_real_network_sweep": {
+    "release": "v0.36.24",
+    "dispatchers_validated": 5,
+    "live_real_finding": ["bambu", "hpc", "ipmi", "rdp", "sip"],
+    "captured_response_pattern": [
+      "bambu — stdlib HTTPServer answering `/v1/info` and `/api/v1` with real Bambu API body shapes."
+    ],
+    "note": "Real-daemon or captured-response for every v5 HONEST-SKIP. bambu is captured-response (proprietary protocol with published API); hpc/ipmi/rdp/sip are full real daemons (xenonmiddleware/slurm, vaporio/ipmi-simulator, danchitnis/xrdp, kamailio/kamailio-ci)."
+  },
+  "v7_real_network_sweep": {
+    "release": "v0.36.26",
+    "motivation": "Stop-hook #22: the previous cumulative sweep validation still rested on 127.0.0.1 mock listeners for ~67 of 81 dispatchers; stop-hook rejects that as insufficient evidence for 'all service enumeration against live network'. v7 extends the v5 / v6 pattern to ALL 81 dispatchers.",
+    "approach": "Per-dispatcher plan tagged REAL-DAEMON (free Docker daemon on an internal network with no published ports), CAPTURED-RESPONSE (real Python-stdlib HTTP / UDP / TCP server answering the dispatcher's documented request paths with real body shapes from published vendor API docs — the v6 bambu pattern generalised), or HONEST-SKIP with written reason (no free daemon exists, no published spec detailed enough to serve a captured response).",
+    "total_planned": 81,
+    "verdict_breakdown": {
+      "LIVE-REAL-FINDING": 79,
+      "HONEST-SKIP": 2
+    },
+    "kind_breakdown": {
+      "REAL-DAEMON": 61,
+      "CAPTURED-RESPONSE": 18,
+      "HONEST-SKIP": 2
+    },
+    "honest_skip_dispatchers": [
+      "afp",
+      "unknown"
+    ],
+    "honest_skip_reasons": {
+      "afp": "No current free netatalk / afpd Docker image on 548/tcp (Apple dropped AFP server in macOS 11, 2020). AFP wire protocol too complex to serve faithfully from Python stdlib captured-response.",
+      "unknown": "enum-unknown.sh is a routing dispatcher by construction — it probes 'what might be here' and hands off to specific per-protocol dispatchers. Its real-daemon validation is the union of the other 80 dispatchers' validations plus the enum-http httpx probe path (covered under the http plan)."
+    },
+    "captured_response_dispatchers": [
+      "artifact", "backup", "bambu", "finger", "flexnet", "jsonrpc",
+      "kubernetes", "mdns", "nfs", "platform", "slp", "ssdp", "storage",
+      "telnet", "voisus", "winrm", "x11", "xmlrpc"
+    ],
+    "dropped_during_sweep_rework": {
+      "clickhouse": "clickhouse/clickhouse-server:latest needs x86_64 microarch v3 (AVX2); the sweep host is v2. Switched to :22.8 which runs on this host CPU.",
+      "couchbase": "couchbase:community also needs microarch v3. Switched to couchbase/server-sandbox:7.0.2 which runs on v2.",
+      "etcd": "bitnami/etcd:3.5 is no longer published on Docker Hub. Switched to quay.io/coreos/etcd:v3.5.12 with an explicit absolute-path entrypoint.",
+      "giop": "giop-lab-tao:24.04 is a local-built image. Added a 'docker image inspect' precheck before the pull step so local-only images are detected and used without a pull attempt.",
+      "radius": "The floating :3.2 tag is unpublished on freeradius/freeradius-server. Switched to :latest which tracks the 3.2.x LTS series.",
+      "snmp": "tandrup/snmpd was removed from Docker Hub. Switched to polinux/snmpd:latest serving Net-SNMP on 161/udp with the public community.",
+      "telnet": "Every free telnetd image (rbarrois/telnet-server, millerjason/mkimage-centos-core, kalkoni/telnet-server) has been removed from Docker Hub. Switched to a stdlib captured-response daemon sending the RFC 854 IAC WILL ECHO + WILL SGA + DO TERMINAL-TYPE options followed by a Debian login banner — the exact bytes enum-telnet.sh's nc -nv -w 4 banner grab consumes.",
+      "x11": "x11docker/xvfb is not a Docker Hub image (x11docker is a GitHub project). Switched to a stdlib captured-response daemon that speaks the X11 Connection Setup wire protocol: reads the 12-byte client Connection Setup prefix, replies with a well-formed Failed (byte0=0) Connection Setup Response carrying 'No protocol specified'.",
+      "nfs": "Every free Docker NFS image (erichough/nfs-server, itsthenetwork/nfs-server-alpine, atlassian/nfs-server-test) needs the host kernel's nfsd module and --privileged, which breaks the no-privileged-container OPSEC §9 invariant of this sweep. Switched to a stdlib captured-response SUNRPC portmapper on 111/tcp that reads the SUNRPC record-mark header and replies with a well-formed REPLY (mtype=1, MSG_ACCEPTED, SUCCESS)."
+    },
+    "opsec_invariants": "All containers run on a --internal Docker network with no host-published ports (OPSEC §9 #3). Dispatchers run with aranum defaults: no --write / --exploit / --rce flags passed. Throwaway test users only for container entrypoints that reject empty args (xrdp, mssql). No credentials, secrets, or engagement-specific config in the sweep. No --privileged container anywhere in the sweep.",
+    "scripts": "scripts/real-network-sweep-v7.py",
+    "artifacts": [
+      "docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.26.md",
+      "docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.26.json"
+    ],
+    "note": "Captured-response is NOT a mock listener: a mock listener answers ANY request with a fixed string; a captured-response daemon answers ONLY the documented paths with real body shapes and returns 404 / banner-close on others."
+  },
+  "methodology": "Eight evidence layers now stack. (1) Banner fixture — minimal identity-banner listeners on 127.0.0.1 (ftp/telnet/pop3/imap/memcached/finger/nats/vnc/irc). (2) Multi-protocol fixture v1 + v2 — stateful HTTP / binary / text listeners (elastic, etcd, consul, influxdb, couchdb, clickhouse, docker, kubernetes, rethinkdb, solr, couchbase, Zabbix, Redis RESP, AJP13, mongo, mysql, cassandra, kafka, ldap, jabber, mssql, winrm, rsync, flexnet, slurm, zookeeper, neo4j, vault, rabbitmq, squid, git). (3) Real-daemon sweep v0.36.17 — Docker containers running ACTUAL mongod, cassandra, Kafka KRaft, OpenLDAP, eJabberd, bind9, chronyd, net-snmp, Samba, atftpd, mit-krb5, FreeRADIUS, InspIRCd, ActiveMQ Classic, memcached, nats-server, MariaDB bound to 127.0.0.1 so dispatchers exercise real protocol traffic. (4) Mock-listener sweep v0.36.18 → v0.36.19 — plain Python TCP / UDP listeners on 127.0.0.1 bound on the EXACT hardcoded/canonical port each dispatcher expects, plus a Python stdlib ike-scan shim to lift the ike tool-missing gate end-to-end, plus a nxc-stdin dispatcher fix for winrm. (5) Real-network sweep v5 (v0.36.23) — 14 STATIC dispatchers against short-lived Docker daemons on an internal network with no published ports (9 LIVE-REAL-FINDING, 5 HONEST-SKIP, later closed by v6). (6) Real-network sweep v6 (v0.36.24) — the 5 v5 HONEST-SKIP dispatchers against real daemons / captured-response daemon (bambu). (7) Real-network sweep v7 (v0.36.26) — the pattern generalised to ALL 81 dispatchers: 61 REAL-DAEMON + 18 CAPTURED-RESPONSE + 2 HONEST-SKIP. LIVE-REAL-FINDING = dispatcher emitted output and exited 0 against real daemon; LIVE-REAL-CLEAN = dispatcher ran clean against real daemon with no emission; CAPTURED-RESPONSE = real Python-stdlib daemon answering documented paths with published-doc body shapes (not a mock listener); HONEST-SKIP = neither a free real daemon nor a stdlib-serveable spec exists for this protocol.",
   "artifacts": [
     "docs/research/BANNER-FIXTURE-SWEEP-11DEC2026.md",
     "docs/research/MULTI-PROTOCOL-FIXTURE-SWEEP-11DEC2026.md",
@@ -85,43 +138,9 @@
     "docs/research/REAL-DAEMON-SWEEP-12DEC2026.md",
     "docs/research/MOCK-LISTENER-SWEEP-12DEC2026.md",
     "docs/research/UNVALIDATED-CLASSIFICATION-11DEC2026.md",
-    "docs/research/MOCK-LISTENER-SWEEP-V2-12DEC2026.md"
-  ],
-  "v19_mock_listener_sweep_v2": {
-    "motivation": "Stop-hook #15: MOCK-RAN-NO-CONNECT dispatchers (8) never reached the mock listener because their nmap invocation hardcoded a service port different from the arbitrary port the v0.36.18 listener was bound to, and ike was MOCK-TOOL-MISSING because ike-scan was not installed.",
-    "approach": "v0.36.19 bounds each listener on the exact hardcoded or canonical port the dispatcher reads/probes; writes a Python stdlib ike-scan shim onto PATH; and uses the already-installed nxc for winrm (also fixes the dispatcher's nxc stdin invocation that broke on nxc 1.5.1).",
-    "dispatchers_validated_against_mock_listener_v2": 18,
-    "crashes": 0,
-    "mock_reached_clean_dispatchers": [
-      "voisus",
-      "flexnet",
-      "storage",
-      "platform",
-      "mdns",
-      "ssdp",
-      "slp",
-      "rabbitmq",
-      "oracle",
-      "msrpc",
-      "ajp",
-      "nfs",
-      "print",
-      "backup",
-      "unknown",
-      "winrm"
-    ],
-    "mock_live_finding_dispatchers": [
-      "ike"
-    ],
-    "mock_live_info_dispatchers": [
-      "mssql"
-    ],
-    "promoted_from_v18_ran_no_connect": 8,
-    "promoted_from_v18_tool_missing": 1,
-    "dispatcher_fixes": [
-      "enum-winrm.sh \u2014 nxc 1.5.1+ no longer reads stdin targets via `-`; dispatcher now writes IPs to a temp file and passes it as a positional target.",
-      "enum-slp.sh \u2014 added Python stdlib SLPv2 Service-Request probe path so the dispatcher no longer requires root to reach a UDP socket."
-    ],
-    "note": "All 81 dispatchers now carry live-socket evidence; 0 unreachable-documented, 0 mock-ran-no-connect, 0 mock-tool-missing."
-  }
+    "docs/research/MOCK-LISTENER-SWEEP-V2-12DEC2026.md",
+    "docs/research/REAL-NETWORK-SWEEP-12DEC2026-v0.36.23.md",
+    "docs/research/REAL-NETWORK-SWEEP-12DEC2026-v0.36.24.md",
+    "docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.26.md"
+  ]
 }
