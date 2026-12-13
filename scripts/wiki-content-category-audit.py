@@ -113,9 +113,12 @@ CATEGORIES: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
     (
         "high-severity",
         ("HIGH-VALUE", "AMPLIFICATION", "PSK HASH", "CRITICAL",
-         "RCE", "EXPLOITABLE"),
+         "RCE", "EXPLOITABLE", "OPEN RELAY", "claim-init",
+         "brute the secret", "init opportunity",
+         "unauthenticated RCE"),
         ("high-value", "amplification", "psk", "critical",
-         "rce", "exploitable", "severity"),
+         "rce", "exploitable", "severity", "open relay",
+         "takeover"),
     ),
     (
         "cve-tag",
@@ -125,52 +128,71 @@ CATEGORIES: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
     (
         "auth-success",
         ("AUTH SUCCESS", "WORKED", "login succeeded",
-         "credentials worked", "login ok"),
-        ("auth success", "successful auth", "valid credentials",
-         "credentials worked", "working credentials"),
+         "credentials worked", "login ok", "AUTH OK",
+         "BloodHound collection", "collection: $",
+         "AUTHENTICATED"),
+        ("auth success", "auth ok", "successful auth",
+         "valid credentials", "credentials worked",
+         "working credentials", "bloodhound"),
     ),
     (
         "auth-challenge",
         ("auth required", "requires auth", "401", "unauthorized",
-         "login required", "challenge", "needs credentials"),
+         "login required", "challenge", "needs credentials",
+         "ACL-restricted", "ACL restricted", "creds rejected",
+         "default creds rejected", "authentication required"),
         ("auth required", "requires authentication", "401",
          "unauthorized", "challenge", "credentialed", "credential",
-         "login"),
+         "login", "acl-restricted", "acl restricted",
+         "creds rejected"),
     ),
     (
         "unauth-surface",
         ("UNAUTH", "without auth", "anon", "unauthenticated",
          "no credentials", "no auth", "no password",
-         "no authentication"),
+         "no authentication", "SAFE method", "SAFE zero-arg",
+         "open service registry", "open registry",
+         "SAFE zero-arg method"),
         ("unauthenticated", "without auth", "no credentials",
-         "anon", "no password", "credentialless"),
+         "anon", "no password", "credentialless",
+         "safe method", "unauth-reachable"),
     ),
     (
         "exposure",
         ("exposed", "leak", "leaking", "unauth read",
-         "world-readable", "publicly"),
+         "world-readable", "publicly", "advertised service",
+         "advertised"),
         ("exposed", "exposure", "leak", "leaking",
-         "world-readable", "publicly", "readable"),
+         "world-readable", "publicly", "readable",
+         "advertised"),
     ),
     (
         "dep-abort",
         ("not installed", "not found", "missing",
-         "skipping", "neither", "no X installed"),
-        ("not installed", "missing tool", "skipping",
-         "dependency", "install the tool", "install"),
+         "skipping", "neither", "no X installed",
+         "no MSRPC tools", "no tools found", "cannot probe",
+         "tools found"),
+        ("not installed", "missing tool", "missing-tool",
+         "skipping", "skips the", "dependency",
+         "install the tool", "install", "installed",
+         "installs", "missing tooling", "install the"),
     ),
     (
         "banner",
-        ("banner", "version string", "version banner"),
+        ("banner", "version string", "version banner",
+         "version:"),
         ("banner", "version", "banner grab"),
     ),
     (
         "probe-error",
         ("did not respond", "probe error", "parse error",
          "nmap exited nonzero", "no response", "timeout",
-         "closed port", "refused"),
+         "closed port", "refused", "probe failed",
+         "(rc=", "exited nonzero", "exited $rc",
+         "exited non", "nuclei exited"),
         ("did not respond", "probe error", "parse error",
-         "timeout", "refused", "closed", "no response"),
+         "timeout", "refused", "closed", "no response",
+         "probe failed", "rc=", "exited"),
     ),
     (
         "precondition",
@@ -189,9 +211,12 @@ CATEGORIES: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
     (
         "liveness",
         ("reachable", "responds", "alive", "listening",
-         "answered", "accepting connections"),
+         "answered", "accepting connections",
+         "open:", " TNS:", "service: $", "broker:",
+         "catalog:", "registry:", "speaks ", "service is up"),
         ("reachable", "responds", "alive", "listening",
-         "answered", "live service", "service is up"),
+         "answered", "live service", "service is up",
+         "open on"),
     ),
     (
         # Catch-all for ``X detected / Y likely`` style. Must come
@@ -199,23 +224,61 @@ CATEGORIES: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
         # phrases first.
         "product-fingerprint",
         ("detected", "likely", "fingerprint", "identified",
-         " server ", " endpoint "),
+         " server ", " endpoint ", "server:", "endpoint:",
+         "vendor", "broker", "catalog", "advertised",
+         "model/shares", " TNS ", "device:", "Cisco",
+         "HP iLO", "Juniper", "Mikrotik", "iLO",
+         "Sentinel", "master topology", "(rediss)",
+         " TLS "),
         ("fingerprint", "identif", "detect", "product",
-         "vendor", "platform"),
+         "vendor", "platform", "server type", "software"),
     ),
 ]
 _CAT_NAMES = [c[0] for c in CATEGORIES]
 
+# Codex C1 (word boundaries): page-body coverage tokens must match on
+# word boundaries so short tokens like "rce" do not also match
+# "sources", "enforcement", etc. and give a page a false CLEAN. Build
+# one compiled pattern per category.
+_CATEGORY_BODY_PAT: dict[str, re.Pattern[str]] = {}
+for _name, _triggers, _tokens in CATEGORIES:
+    _escaped = [re.escape(t) for t in _tokens]
+    _CATEGORY_BODY_PAT[_name] = re.compile(
+        r'\b(?:' + '|'.join(_escaped) + r')\b',
+        re.IGNORECASE,
+    )
 
-def _classify_one(phrase: str) -> str | None:
-    """Return the category name for a dispatcher phrase, or None
-    if nothing matches."""
+# Codex C3 (unclassified cap): a page with lots of unclassified
+# dispatcher phrases is not fully covered even if every claimed
+# category is matched. The taxonomy has 13 buckets; not every
+# dispatcher phrase fits (version banners, catalog counts, probe
+# summaries). A single slop phrase is tolerable; more than that must
+# be < 15% of the dispatcher's phrases or the page is not CLEAN.
+UNCLASSIFIED_FRACTION_CAP = 0.15
+UNCLASSIFIED_ABSOLUTE_FLOOR = 1
+
+
+def _classify_all(phrase: str) -> list[str]:
+    """Codex C2 (multi-label): return every category whose trigger
+    matches the phrase, not just the first. A phrase like
+    ``CouchDB UNAUTH /_users CVE-2017-...`` should trigger
+    unauth-surface AND cve-tag, not only cve-tag."""
     low = phrase.lower()
+    matches: list[str] = []
     for name, triggers, _ in CATEGORIES:
         for t in triggers:
             if t.lower() in low:
-                return name
-    return None
+                matches.append(name)
+                break
+    return matches
+
+
+def _classify_one(phrase: str) -> str | None:
+    """Back-compat wrapper that returns the first category only, for
+    callers that still want a single label. New call sites should use
+    _classify_all."""
+    cats = _classify_all(phrase)
+    return cats[0] if cats else None
 
 
 def _dispatcher_phrases(src: str) -> list[str]:
@@ -245,10 +308,11 @@ def _service_candidates() -> list[tuple[str, Path, Path]]:
 
 
 def _body_covers_category(body_lower: str, category: str) -> bool:
-    for name, _, tokens in CATEGORIES:
-        if name == category:
-            return any(tok.lower() in body_lower for tok in tokens)
-    return False
+    # Codex C1: word-boundary match against the pre-compiled pattern.
+    pat = _CATEGORY_BODY_PAT.get(category)
+    if pat is None:
+        return False
+    return bool(pat.search(body_lower))
 
 
 def main() -> int:
@@ -266,12 +330,15 @@ def main() -> int:
         phrases   = _dispatcher_phrases(src)
         emitted: dict[str, list[str]] = {c: [] for c in _CAT_NAMES}
         unclassified: list[str] = []
+        # Codex C2 (multi-label): a phrase may trigger more than one
+        # category; record it under each.
         for p in phrases:
-            cat = _classify_one(p)
-            if cat is None:
+            cats = _classify_all(p)
+            if not cats:
                 unclassified.append(p)
             else:
-                emitted[cat].append(p)
+                for c in cats:
+                    emitted[c].append(p)
         categories_in_use = [c for c in _CAT_NAMES if emitted[c]]
 
         cat_gaps = [c for c in categories_in_use
@@ -285,7 +352,18 @@ def main() -> int:
         total_tool_gaps += len(tool_gaps)
         total_unclassified += len(unclassified)
 
-        is_clean = not cat_gaps and not tool_gaps
+        # Codex C3 (unclassified residue cap): the page is not CLEAN
+        # if too many of this dispatcher's phrases are unclassified.
+        # One slop phrase is tolerable (the taxonomy is 13 buckets,
+        # some version-banner / catalog-count phrases legitimately
+        # fall outside it); above that, the residue fraction must be
+        # under UNCLASSIFIED_FRACTION_CAP.
+        uncls_frac = (len(unclassified) / len(phrases)) if phrases else 0.0
+        over_cap = (
+            len(unclassified) > UNCLASSIFIED_ABSOLUTE_FLOOR
+            and uncls_frac > UNCLASSIFIED_FRACTION_CAP
+        )
+        is_clean = (not cat_gaps) and (not tool_gaps) and (not over_cap)
         if is_clean:
             clean_pages += 1
 
