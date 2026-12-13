@@ -9,6 +9,56 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.29] — 2026-12-13
+
+Stop-hook #25 closure. v0.36.28 shipped the Dockerfile reproducibility
++ rendered-evidence + measured-freshness-audit tooling that stop-hook
+#24 asked for, but stop-hook #25 rejects it on evidence-of-execution:
+G1 cites earlier cycles instead of running the sweep in this session;
+G2 reports marker presence + navigation prose instead of an empirical
+before/after; G3 reports a classifier verdict instead of a
+transcript-visible audit run and human-grade page content check.
+
+v0.36.29 puts the evidence in the transcript. G1: the sweep script is
+re-parameterised to read its release label from `VERSION` (and to
+ignore flag-looking argv so `--out-*` can't zero the plan list
+silently), then the full 81-dispatcher sweep ran end-to-end in this
+session; dated artefact lands at `v0.36.29`. G2: a new primitive
+affordance measurement replaces the click-count metric — HEAD vs
+baseline-at-`v0.36.26` against four binary R5 affordances (sticky
+coverage thead, inline coverage legend, severity_critical jump-bar,
+Index severity CTA outside nav); the result table is printed to
+stdout so the before/after count is visible in the transcript, not
+asserted in prose. G3: the audit reruns with full output streamed to
+the transcript, and `scripts/spot-check-pages.py` prints 10 random
+informational pages' title + release string + v8_validation block +
+first substantive paragraph to stdout so a human can read the actual
+page words, not just a classifier verdict.
+
+### Added
+- `scripts/dashboard-efficiency-clicks.py` — closes stop-hook #25
+  Goal 2; measures four binary R5 affordances head-vs-baseline (sticky
+  coverage thead, inline coverage legend, severity_critical jump-bar
+  with ≥3 pills, Index severity CTA outside the top nav) plus the
+  click-count/elapsed-ms regression check on three workflows; prints
+  the result table to stdout + writes
+  `docs/research/DASHBOARD-EFFICIENCY-CLICKS-13DEC2026-v0.36.29.md`.
+- `scripts/spot-check-pages.py` — closes stop-hook #25 Goal 3;
+  prints 10 random informational pages' title + release string +
+  v8_validation block + first substantive paragraph to stdout for
+  human-grade content verification.
+- `docs/release/RELEASE-NOTES-13DEC2026-v0.36.29.md`.
+- `docs/research/DASHBOARD-EFFICIENCY-CLICKS-13DEC2026-v0.36.29.md`.
+- `docs/research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.29.{md,json}`
+  (fresh in-session re-run of the full v8 sweep).
+
+### Enhanced
+- `scripts/real-network-sweep-v8.py`: release label now reads from
+  `VERSION` (overridable via `REAL_NETWORK_SWEEP_V8_DATE`); flag-looking
+  argv entries are ignored by the dispatcher filter so a stray
+  `--out-md` / `--out-json` no longer silently zeroes the plan list.
+  Backwards-compatible with existing invocations.
+
 ## [v0.36.28] — 2026-12-13
 
 Stop-hook #24 closure. v0.36.27 shipped the v8 sweep, R5-1..R5-4
