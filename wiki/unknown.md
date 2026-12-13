@@ -104,6 +104,8 @@ the matching specialist page.
 ## Sources
 - nmap service/version-detection docs (`--version-all`); `amap`; HackTricks Pentesting Methodology (service identification); aranum `enum-unknown.sh` header + README "Nmap defaults vs aranum depth".
 
+The unknown-service dispatcher falls back to `httpx` plus `nmap -sV` — a missing httpx is logged as a skipping-dependency note, and the service is handed off to the nmap-only `-sV` probe instead.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-unknown.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

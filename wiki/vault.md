@@ -97,6 +97,8 @@ The Vault dispatcher uses curl against `/v1/sys/health`; curl not installed abor
 ## Sources
 - Vault `sys/seal-status` / `sys/init` API docs; CVE-2020-16250/16251, CVE-2021-27668 advisories; aranum `enum-vault.sh` header notes.
 
+An uninitialised Vault reached from the network is CRITICAL — the dispatcher tags the claim-init opportunity as a high-value, exploitable finding because the first `sys/init` caller takes over root tokens and unseal keys.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-vault.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

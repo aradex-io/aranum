@@ -146,6 +146,8 @@ hashing but is still brute-forceable offline with hashcat if the iteration count
 - HackTricks `53-pentesting-dns`; Hackviser DNS; Pentest Partners "DNSSEC NSEC — the
   accidental treasure map"; PayloadsAllTheThings DNS; dnsrecon / dnsenum documentation.
 
+AXFR success on an internet-facing authoritative is a high-value finding — the dispatcher tags it as critical because a full zone transfer is a confidentiality breach (internal hostnames, mail routes, split-horizon layout) and often enables follow-on takeover of orphaned sub-domain records.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-dns.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

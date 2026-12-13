@@ -145,6 +145,8 @@ A missing curl (not installed) stops the RabbitMQ dispatcher with a dependency-s
   (hacktricks.wiki); Hackviser RabbitMQ; RabbitMQ official docs (access control,
   loopback_users).
 
+When default credentials (`guest:guest` or a seeded user) worked, the dispatcher emits an AUTH OK line — treat successful auth on the management API as working credentials for the whole AMQP surface.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-rabbitmq.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

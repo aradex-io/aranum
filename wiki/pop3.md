@@ -88,6 +88,8 @@ The dispatcher's POP3 greeting hit is the liveness anchor — once the service r
 ## Sources
 - HackTricks `110-995-pentesting-pop`; nmap `pop3-*` NSE; netexec POP3 module.
 
+The POP3 dispatcher falls back to `openssl s_client` for the implicit-TLS leg on 995 — a missing openssl is logged as a skipping-dependency note and the TLS probe is dropped.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-pop3.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

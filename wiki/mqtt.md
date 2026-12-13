@@ -141,6 +141,8 @@ If neither python3 nor mosquitto_sub is installed the MQTT dispatcher exits at i
   SecurityCafe "IoT Pentesting 101: How to Hack MQTT"; Airbus Protect "Whispers of the
   Machines"; Vaishali Nagori Medium MQTT pentesting guide.
 
+The MQTT CONNACK plus `$SYS/#` subscription reveals the broker product — Mosquitto, HiveMQ, EMQX or AWS IoT — and its version; the dispatcher writes this as a product fingerprint line identifying the detected vendor.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-mqtt.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

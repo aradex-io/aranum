@@ -117,6 +117,8 @@ Tomcat Manager is a common AJP mount and when it responds the dispatcher records
 - HackTricks `8009-pentesting-apache-jserv-protocol-ajp`; Hackviser Apache Tomcat
   Pentesting; Tenable CVE-2020-1938 advisory; NVD CVE-2020-1938.
 
+Ghostcat is an unauthenticated read primitive against the AJP connector — the dispatcher emits the UNAUTH finding when the probe reaches the connector without credentials, and no password is required to pull `WEB-INF/web.xml` once it does.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-ajp.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

@@ -78,6 +78,8 @@ If neither `nbtscan` nor `nmblookup` is installed the dispatcher cannot query Ne
 ## Sources
 - `nbtscan` / `nmblookup` man pages; nmap `nbstat` NSE; HackTricks `137-138-139-pentesting-netbios`.
 
+NetBIOS-NS name leakage is tagged as a high-severity, exploitable finding — the dispatcher writes a CRITICAL line when a host answers UDP 137 with its workstation/domain name, because that primitive is the pivot for LLMNR/NBT-NS poisoning and relay to SMB.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-netbios-ns.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

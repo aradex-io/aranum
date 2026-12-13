@@ -204,6 +204,8 @@ approval** (resetting breaks domain replication).
   0xdf SMB Enum Cheatsheet; PayloadsAllTheThings AD — NTLM Relay;
   PetitPotam — NTLM Relay to AD CS (pentestlab.blog); CVE-2020-1472 dirkjanm.
 
+The SMB dispatcher chains `nxc`, `enum4linux-ng`, `rpcclient`, `smbclient`, `smbmap` and `impacket-*` — a missing tool is logged as a skipping-dependency note with which install name provides it.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-smb.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

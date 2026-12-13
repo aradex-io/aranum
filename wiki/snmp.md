@@ -129,6 +129,8 @@ snmpwalk -v3 -l noAuthNoPriv -u OPERATOR H 1.3.6.1.2.1.1  # valid user = differe
 ## Sources
 - HackTricks `161-162-pentesting-snmp` + "SNMP RCE"; Hackviser SNMP; common MIB OID cheat sheets.
 
+SNMP needs `snmpwalk`, `snmpbulkwalk` or `onesixtyone` — if all three are missing, the dispatcher emits a tool-not-found skipping line. Install snmp-utils or onesixtyone before running.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-snmp.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

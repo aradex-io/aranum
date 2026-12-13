@@ -96,6 +96,8 @@ The IMAP greeting banner is the dispatcher's liveness anchor — it confirms the
 ## Sources
 - HackTricks `143-993-pentesting-imap`; nmap `imap-*` NSE docs; netexec IMAP module.
 
+If `openssl s_client` is not installed the IMAP dispatcher aborts the STARTTLS leg with a skipping-dependency note; install the openssl package to enable the authenticated mailbox walk.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-imap.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

@@ -124,6 +124,8 @@ natively.
 - HackTricks `873-pentesting-rsync`; Hackviser Rsync pentesting;
   ivanversluis/pentest-hacktricks `873-pentesting-rsync.md`; VeryLazyTech Rsync port 873.
 
+A successful module read with `ENUM_USER` / `ENUM_PASSWORD` set is emitted as an auth success line — successful auth against an rsyncd module with working credentials is a direct file-read primitive.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-rsync.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

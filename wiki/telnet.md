@@ -121,6 +121,8 @@ negotiation banner — useful for AD scoping without authenticating.
 - HackTricks `23-pentesting-telnet`; Hackviser Telnet; Hacking Articles "Penetration
   Testing on Telnet (Port 23)"; enum-telnet.sh inline comments (device family list).
 
+A Telnet IAC DO/DONT exchange confirms the daemon is alive and listening — the dispatcher writes the liveness line when the server answers the negotiation, which is a prerequisite for the banner-grab and credential leg.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-telnet.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

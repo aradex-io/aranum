@@ -159,6 +159,10 @@ alone gives RCE, no `CONFIG` needed. Try this first on Debian-family targets.
 - HackTricks `6379-pentesting-redis`; Hackviser Redis; RouteZero Redis cheat sheet;
   Knownsec404 "RCE via master-slave replication"; CVE-2022-0543 advisories.
 
+The dispatcher writes a product fingerprint line when it detects TLS (rediss://) or
+a Sentinel topology — the detected vendor platform changes the attack path (plain
+Redis vs Sentinel master/replica vs TLS-wrapped managed service like ElastiCache).
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-redis.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

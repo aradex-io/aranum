@@ -158,6 +158,8 @@ When `showmount` returns empty but `rpcinfo` still answers, the dispatcher's fin
   PayloadsAllTheThings `linux-privilege-escalation/nfs-no_root_squash-misconfiguration-pe`;
   Tib3rius Pentest-Cheatsheets linux privesc.
 
+An unauthenticated `showmount -e` that returns exports to `*` is a critical finding — the dispatcher tags it as high-value and exploitable because any export open to the world is a direct credential-less read primitive, often with UID-0 squash disabled.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-nfs.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

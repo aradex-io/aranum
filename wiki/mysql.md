@@ -182,6 +182,10 @@ RCE on the server itself.
 - HackTricks `3306-pentesting-mysql`; PayloadsAllTheThings MySQL injection /
   UDF section; GTFOBins mysql; Hackviser MySQL enumeration guide.
 
+Without the `mysql` or `impacket-mssqlclient` CLI (or the `pymysql` Python module), the dispatcher skips the auth-probe leg with a missing-tool note and writes no credential artifact.
+
+The server-greeting packet carries the server type (MySQL vs MariaDB vs Percona) and version — the dispatcher records this as a product fingerprint line, since the vendor platform dictates which auth bypasses apply.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-mysql.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

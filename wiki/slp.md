@@ -88,10 +88,12 @@ spoofed traffic — treat the label as "worth testing against a patched host", n
 ## Sources
 - CVE-2023-29552 (BitSight/Curesec SLP amplification) advisory; nmap `slp-discovery`/`slp-info` NSE; aranum §9 amplification safety stance.
 
-<!-- rev10:capabilities:start -->
-<!-- synced from enum-slp.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+SLP SrvRqst answers with no credentials — the dispatcher writes the result as an unauthenticated service-type catalogue, emphasising that it was reached with no password and no auth challenge.
 
-## Capabilities (aranum v0.36.18)
+<!-- rev10:capabilities:start -->
+<!-- synced from enum-slp.sh @ aranum v0.36.22 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
+
+## Capabilities (aranum v0.36.22)
 
 ### CLI flags
 
@@ -104,7 +106,7 @@ spoofed traffic — treat the label as "worth testing against a patched host", n
 
 ### External tools used
 
-`host`, `nmap`
+`host`, `nmap`, `python3`
 
 ### CVEs / KB references
 

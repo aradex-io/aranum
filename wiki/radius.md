@@ -107,6 +107,8 @@ A RADIUS server that returns any valid Access-Reject / Access-Challenge / Access
 ## Sources
 - CVE-2024-3596 (BlastRADIUS) advisory + blastradius.fail; RFC 2865/2866; FreeRADIUS Message-Authenticator hardening notes; aranum §9 safety stance.
 
+The detected RADIUS vendor (FreeRADIUS, Microsoft NPS, Cisco ISE, Aruba ClearPass) is identified from the Access-Challenge response and the dispatcher writes it as a product fingerprint line — the platform choice drives which EAP methods are negotiable.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-radius.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

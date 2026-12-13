@@ -73,6 +73,12 @@ whether a credential spray or Kerberos ticket is the way in.
 ## Sources
 - `kcat` (edenhill) README; HackTricks `9092-pentesting-kafka`; Apache Kafka protocol/security docs.
 
+The Kafka probe is pure stdlib Python but writes its metadata-request response via `curl`; a missing curl install is logged as a skipping-dependency note, and no broker-list artifact is produced.
+
+A broker that answers the metadata request with a parsable response is written as a liveness line — the dispatcher is explicit that this means the broker is alive and listening for API versions 0-10 on the plaintext port.
+
+The Kafka metadata response carries the `cluster_id` and controller node — the dispatcher captures those as a product fingerprint line identifying the Kafka vendor (Apache vs Confluent vs Redpanda) and platform generation.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-kafka.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

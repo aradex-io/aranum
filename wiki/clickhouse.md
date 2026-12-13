@@ -98,6 +98,8 @@ faster on wide analytics tables.
 - HackTricks `pentesting-clickhouse`; ClickHouse docs (table functions `file`/`url`, `system` tables);
   aranum `enum-clickhouse.sh` header notes.
 
+If `curl` is not installed the ClickHouse dispatcher logs a missing-tool skipping line and writes no artifacts — install curl before running, since every ClickHouse probe here is a ReST call to `/?query=`.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-clickhouse.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

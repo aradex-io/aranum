@@ -198,6 +198,10 @@ the host mount namespace — equivalent to root on the underlying node.
   CloudSecDocs Kubelet Exploit; HackingDream Kubernetes Penetration Testing Guide 2026;
   aquasecurity/kube-hunter documentation.
 
+`kubectl` is optional, but without `curl` the dispatcher skips both the `/version` probe and the token-whoami check with a missing-tool note; install curl before running.
+
+The `/version` response carries `gitVersion` and `platform` — the dispatcher emits a product fingerprint line with the detected Kubernetes platform (upstream vs OpenShift vs EKS) and server software identifier.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-kubernetes.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

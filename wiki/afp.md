@@ -73,6 +73,8 @@ If `nmap` is not installed the dispatcher aborts with a skipping-dependency line
 ## Sources
 - HackTricks `548-pentesting-apple-filing-protocol-afp`; nmap `afp-serverinfo` / `afp-showmount` docs; aranum `enum-afp.sh` header.
 
+On a reachable AFP server the dispatcher writes a product fingerprint line noting the detected vendor and software version from the AFPInfo response — this is how to tell a Netatalk box from a macOS Server, which changes the exploit set.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-afp.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

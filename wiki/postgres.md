@@ -179,6 +179,8 @@ hosts the operator cannot.
 - HackTricks `5432-pentesting-postgresql`; CVE-2019-9193 advisory; PayloadsAllTheThings
   PostgreSQL section; Hackviser PostgreSQL enumeration guide.
 
+If `psql` is not installed the dispatcher skips the authentication-probe leg with a missing-tool note; install postgresql-client before running, since the raw stdlib startup packet cannot forge SCRAM-SHA-256.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-postgres.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 

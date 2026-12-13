@@ -116,6 +116,8 @@ mount, and power control — effectively physical-level access over the network.
 - Rapid7 "A Penetration Tester's Guide to IPMI and BMCs"; HackTricks `623-udp-ipmi`;
   Hackviser IPMI; amandaguglieri hackinglife IPMI; Dan Farmer "Sold Down the River" (2013).
 
+The IPMI dispatcher hard-depends on `ipmitool`. Missing it produces a skipping line and no artifacts — install ipmitool from the distro repo before running, since `nmap`'s ipmi-version script alone does not recover PSK hashes.
+
 <!-- rev10:capabilities:start -->
 <!-- synced from enum-ipmi.sh @ aranum v0.36.18 on 12DEC2026 by scripts/wiki-sync-capabilities.py — DO NOT HAND-EDIT this block -->
 
