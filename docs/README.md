@@ -23,18 +23,25 @@ audits, release notes, and gap analyses that span the whole repo.
 
 ## Current release ledger
 
-See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.25 —
-2026-12-13** (round-4 dashboard visual/UX review + six concrete
-reconfigurations R-5..R-10 on top of v0.36.24's measured
-efficiency wins; every one of 79 dispatcher wiki pages picks up
-a new **Dispatcher reference** section mechanically derived from
-the shipped registries — invocation, env gates, tool chain, phase
-catalog, risk/tags, and cumulative v17/v18/v19 + v5/v6 sweep
-validation history — with per-dispatcher inputs so no two pages
-carry the same prose; stop-hook #21 closure).
+See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.26 —
+2026-12-13** (stop-hook #22 closure — real-network sweep v7
+extends the v5 / v6 pattern to ALL 81 dispatchers, so every
+dispatcher is validated against either a real free daemon on an
+internal Docker network, a real captured-response daemon
+speaking its exact wire protocol with real body shapes from
+published vendor docs, or an HONEST-SKIP with a written reason;
+`dispatcher_validation.json` cumulative_release rolls v0.36.19
+→ v0.36.26 and its counts are rolled through the v7 sweep;
+79 wiki pages picked up the v0.36.26 chip through
+`scripts/wiki-sync-capabilities.py`; full 103-page
+informational freshness audit for the v0.36.26 cut — no new
+STALE-CONTENT inside baseline).
 
-## Most recent docs (2026-12-13 — v0.36.21 → v0.36.25)
+## Most recent docs (2026-12-13 — v0.36.21 → v0.36.26)
 
+- [`release/RELEASE-NOTES-13DEC2026-v0.36.26.md`](./release/RELEASE-NOTES-13DEC2026-v0.36.26.md) — v0.36.26 stop-hook #22 closure (real-network sweep v7 extends the v5 / v6 pattern to ALL 81 dispatchers; `dispatcher_validation.json` cumulative_release rolls to v0.36.26; 103-page informational freshness audit for this cut).
+- [`research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.26.md`](./research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.26.md) — per-dispatcher v7 verdict against real daemons / captured-response daemons across ALL 81 dispatchers (61 REAL-DAEMON + 18 CAPTURED-RESPONSE + 2 HONEST-SKIP).
+- [`research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.26.md`](./research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.26.md) — fresh 103-page freshness audit for the v0.36.26 cut (18 CURRENT + 79 STALE-ROLLABLE wiki + 1 README + 2 HONEST-HISTORICAL + 3 DATED-ARCHIVE).
 - [`release/RELEASE-NOTES-13DEC2026-v0.36.25.md`](./release/RELEASE-NOTES-13DEC2026-v0.36.25.md) — v0.36.25 stop-hook #21 closure (round-4 dashboard visual/UX review with 6 reconfigurations, and 79 wiki pages gain a per-dispatcher Dispatcher reference section).
 - [`research/DASHBOARD-ROUND4-VISUAL-UX-REVIEW-12DEC2026-v0.36.25.md`](./research/DASHBOARD-ROUND4-VISUAL-UX-REVIEW-12DEC2026-v0.36.25.md) — 9-observation, 6-reconfiguration hand-walk across 13 page types × 2 themes, with before/after screenshot pairs.
 - [`release/RELEASE-NOTES-12DEC2026-v0.36.24.md`](./release/RELEASE-NOTES-12DEC2026-v0.36.24.md) — v0.36.24 stop-hook #20 closure (real-network sweep v6 closes the 5 HONEST-SKIP + per-dispatcher-delta wiki + G2 efficiency matrix).
