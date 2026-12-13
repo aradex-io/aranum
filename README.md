@@ -94,7 +94,7 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 ## Network Enumeration
 
 > **81 service dispatchers** in `aranumtoolkit/network/enum-*.sh` as of
-> v0.36.27. Every dispatcher is exercised against a 127.0.0.1 listener
+> v0.36.28. Every dispatcher is exercised against a 127.0.0.1 listener
 > through the sweep scripts under `scripts/`: **nine layers of
 > evidence** now stack — (1) **banner fixture** on 127.0.0.1 (minimal
 > identity listeners for ftp/telnet/pop3/imap/memcached/finger/nats/vnc/
@@ -154,10 +154,14 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 > kubernetes, nfs, platform, slp, storage, unknown, voisus, winrm)
 > become **HONEST-SKIP** with written reasons citing OPSEC §9 or
 > absent-image rationale — no assistant-authored stdlib daemon
-> serves live traffic in the v8 sweep. Full per-dispatcher outcome
-> matrix in `docs/research/`
-> (`BANNER-FIXTURE-SWEEP-11DEC2026.md`, `MULTI-PROTOCOL-FIXTURE-SWEEP-
-> V2-12DEC2026.md`, `REAL-DAEMON-SWEEP-12DEC2026.md`,
+> serves live traffic in the v8 sweep. v0.36.28 adds reproducibility:
+> the 6 locally-built v8 Dockerfiles live at `docker/v8/<svc>/` and
+> `scripts/build-v8-images.sh` rebuilds every `aranum-v8-<svc>:lab`
+> image from a fresh clone; the sweep auto-falls back to a local
+> build when the image is missing. Full per-dispatcher outcome matrix
+> in `docs/research/` (`BANNER-FIXTURE-SWEEP-11DEC2026.md`,
+> `MULTI-PROTOCOL-FIXTURE-SWEEP-V2-12DEC2026.md`,
+> `REAL-DAEMON-SWEEP-12DEC2026.md`,
 > `MOCK-LISTENER-SWEEP-12DEC2026.md`,
 > `MOCK-LISTENER-SWEEP-V2-12DEC2026.md`,
 > `DISPATCHER-COVERAGE-MATRIX-12DEC2026-v0.36.22.md`,

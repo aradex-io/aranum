@@ -23,27 +23,26 @@ audits, release notes, and gap analyses that span the whole repo.
 
 ## Current release ledger
 
-See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.27 —
-2026-12-13** (stop-hook #23 closure — real-network sweep v8
-narrows the CAPTURED-RESPONSE category to zero: 6 dispatchers
-upgrade to real upstream Debian-package daemons via locally-built
-rootless Docker images, 2 promote to free Docker Hub real-daemon
-images, and the remaining 12 proprietary / Windows-only /
-privileged-only protocols become HONEST-SKIP with written reasons
-citing OPSEC §9 or absent-image rationale; no assistant-authored
-stdlib daemon serves live traffic in the v8 sweep.
-`dispatcher_validation.json` cumulative_release rolls v0.36.26
-→ v0.36.27; a round-5 dashboard reconfiguration lands coverage
-matrix legend (R5-1), sticky coverage thead (R5-2), per-severity
-jump-bar (R5-3), and a "browse by severity" link in the Index
-Recent-findings card (R5-4); every wiki page gains substantive
-per-dispatcher v8-validation prose below the capabilities chip —
-not a chip restamp; the 12 HONEST-SKIP pages carry explicit
-written reasons citing OPSEC §9 or vendor-firmware proprietary
-nature).
+See [`../CHANGELOG.md`](../CHANGELOG.md). Latest cut: **v0.36.28 —
+2026-12-13** (stop-hook #24 closure — v0.36.27 v8 Dockerfiles move
+from `/tmp/aranum-v8-build/` into the repo at `docker/v8/<svc>/`
+with a one-shot build script (`scripts/build-v8-images.sh`) and an
+auto-build fallback in `real-network-sweep-v8.py`, so the v8 sweep
+rebuilds end-to-end from a fresh clone; a new rendered-evidence
+script captures R5-1..R5-4 marker-presence verdicts, per-page +
+shared-asset byte sizes, Playwright DCL/Load medians against the
+`v0.36.26` baseline via `git worktree`, and full-page screenshots of
+4 key pages into
+[`research/dashboard-round5-screenshots-v0.36.28/`](./research/dashboard-round5-screenshots-v0.36.28/);
+a new audit script walks every informational surface (200 objects
+total) and classifies each from a content check, not assertion, and
+exits non-zero if any STALE row remains).
 
-## Most recent docs (2026-12-13 — v0.36.21 → v0.36.27)
+## Most recent docs (2026-12-13 — v0.36.21 → v0.36.28)
 
+- [`release/RELEASE-NOTES-13DEC2026-v0.36.28.md`](./release/RELEASE-NOTES-13DEC2026-v0.36.28.md) — v0.36.28 stop-hook #24 closure (v8 Dockerfiles checked in at `docker/v8/<svc>/` with reproducible build script; dashboard R5-1..R5-4 rendered-evidence doc with Playwright perf + screenshots + navigation-steps-saved table; measured 200-page informational freshness audit with STALE-gate exit).
+- [`research/DASHBOARD-ROUND5-RENDERED-EVIDENCE-13DEC2026-v0.36.28.md`](./research/DASHBOARD-ROUND5-RENDERED-EVIDENCE-13DEC2026-v0.36.28.md) — R5-1..R5-4 all render-check ✓; byte cost + DCL/Load medians across 5 runs per page per version; 4 full-page screenshots × 2 versions in `research/dashboard-round5-screenshots-v0.36.28/`.
+- [`research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.28.md`](./research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.28.md) — measured 200-page freshness audit for the v0.36.28 cut; verdict column is a function of per-page content checks, not narrative.
 - [`release/RELEASE-NOTES-13DEC2026-v0.36.27.md`](./release/RELEASE-NOTES-13DEC2026-v0.36.27.md) — v0.36.27 stop-hook #23 closure (real-network sweep v8 narrows CAPTURED-RESPONSE to zero across ALL 81 dispatchers; `dispatcher_validation.json` cumulative_release rolls to v0.36.27; round-5 dashboard reconfigurations R5-1..R5-4; per-dispatcher v8-validation prose injected below the chip on every wiki page).
 - [`research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.27.md`](./research/REAL-NETWORK-SWEEP-13DEC2026-v0.36.27.md) — per-dispatcher v8 verdict against real upstream daemons across ALL 81 dispatchers (69 REAL-DAEMON + 0 CAPTURED-RESPONSE + 12 HONEST-SKIP).
 - [`research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.27.md`](./research/INFORMATIONAL-PAGE-FRESHNESS-AUDIT-13DEC2026-v0.36.27.md) — fresh 103-page freshness audit for the v0.36.27 cut (substantive content refresh below the chip on every wiki page; not a sync restamp).
