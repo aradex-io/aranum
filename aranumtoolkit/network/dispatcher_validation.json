@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "snapshot_date": "2026-12-13",
-  "cumulative_release": "v0.36.27",
+  "cumulative_release": "v0.36.28",
   "total_dispatchers": 81,
   "counts": {
     "live_finding": 52,
