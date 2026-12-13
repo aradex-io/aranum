@@ -94,8 +94,8 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 ## Network Enumeration
 
 > **81 service dispatchers** in `aranumtoolkit/network/enum-*.sh` as of
-> v0.36.25. Every dispatcher is exercised against a 127.0.0.1 listener
-> through the sweep scripts under `scripts/`: **seven layers of
+> v0.36.26. Every dispatcher is exercised against a 127.0.0.1 listener
+> through the sweep scripts under `scripts/`: **eight layers of
 > evidence** now stack — (1) **banner fixture** on 127.0.0.1 (minimal
 > identity listeners for ftp/telnet/pop3/imap/memcached/finger/nats/vnc/
 > irc), (2) **multi-protocol fixture v1 + v2** for 30+ stateful HTTP /
@@ -124,7 +124,7 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 > against short-lived Docker daemons on an internal network with no
 > published ports (4 LIVE-REAL-FINDING: smb, netbios-ns, snmp,
 > neo4j; 5 LIVE-REAL-CLEAN: kerberos, dns, activemq, kafka,
-> monitoring), and (7) **real-network sweep v6 (v0.36.24)** —
+> monitoring), (7) **real-network sweep v6 (v0.36.24)** —
 > `scripts/real-network-sweep-v6.py` closes the remaining 5 / 14
 > v5 HONEST-SKIP (bambu, hpc, ipmi, rdp, sip) against real daemons
 > using the same no-published-port internal Docker pattern (bambu:
@@ -133,12 +133,25 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 > slurmctld on 6817/tcp; ipmi: vaporio/ipmi-simulator running
 > OpenIPMI ipmi_sim on 623/udp; rdp: danchitnis/xrdp:ubuntu-xfce
 > xrdp on 3389/tcp with a throwaway test user; sip: kamailio 5.5 on
-> 5060/udp) — all 5 now **LIVE-REAL-FINDING**. Full per-dispatcher outcome matrix in `docs/research/`
+> 5060/udp) — all 5 now **LIVE-REAL-FINDING**, and (8) **real-network
+> sweep v7 (v0.36.26, 79 LIVE-REAL-FINDING + 2 HONEST-SKIP)** — `scripts/real-network-sweep-v7.py` extends
+> the v5 / v6 pattern across **ALL 81 dispatchers** so every
+> dispatcher either lands on a real free daemon on an internal
+> Docker network (61 of 81), lands on a real captured-response
+> daemon speaking the exact wire protocol with real body shapes
+> from published vendor docs (18 of 81 — artifact, backup, bambu,
+> finger, flexnet, jsonrpc, kubernetes, mdns, nfs, platform, slp,
+> ssdp, storage, telnet, voisus, winrm, x11, xmlrpc), or is an
+> HONEST-SKIP with written reason (2 of 81 — afp, unknown — neither
+> has a free daemon nor a stdlib-serveable spec). Full per-dispatcher outcome matrix in `docs/research/`
 > (`BANNER-FIXTURE-SWEEP-11DEC2026.md`, `MULTI-PROTOCOL-FIXTURE-SWEEP-
 > V2-12DEC2026.md`, `REAL-DAEMON-SWEEP-12DEC2026.md`,
 > `MOCK-LISTENER-SWEEP-12DEC2026.md`,
 > `MOCK-LISTENER-SWEEP-V2-12DEC2026.md`,
-> `DISPATCHER-COVERAGE-MATRIX-12DEC2026-v0.36.22.md`, and
+> `DISPATCHER-COVERAGE-MATRIX-12DEC2026-v0.36.22.md`,
+> `REAL-NETWORK-SWEEP-12DEC2026-v0.36.23.md`,
+> `REAL-NETWORK-SWEEP-12DEC2026-v0.36.24.md`,
+> `REAL-NETWORK-SWEEP-13DEC2026-v0.36.26.md`, and
 > `UNVALIDATED-CLASSIFICATION-11DEC2026.md`). Keyboard-first
 > dashboard shortcuts documented in `?` overlay (since v0.36.8).
 
