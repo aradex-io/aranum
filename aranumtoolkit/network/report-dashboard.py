@@ -2636,20 +2636,29 @@ def render_attack(model: dict) -> str:
     unmapped_block = ""
     if unmapped_count:
         unmapped_block = f"""
-<section class="card">
+<section class="card" id="attack-unmapped">
   <h3 class="card-title">Findings without an ATT&amp;CK mapping</h3>
   <p class="card-sub">{unmapped_count} finding{'s' if unmapped_count != 1 else ''} did not carry an attack.mitre.org reference in their KB entry. These are included in the detail pages but are not grouped under a technique id.</p>
 </section>"""
+    mapped_findings = sum(r['count'] for r in rows if r['id'] != 'UNMAPPED')
+    _unmapped_zero_cls = " tile-zero" if unmapped_count == 0 else ""
     body = f"""
 <p class="card-sub">MITRE ATT&amp;CK rollup — findings grouped by the technique IDs their KB entries cite. Techniques are sorted by worst severity then count. Click a row to open its per-technique detail, or follow the external link to attack.mitre.org for the authoritative definition.</p>
-<section class="card">
-  <div class="stat-row">
-    <div class="stat"><div class="stat-val">{mapped}</div><div class="stat-lbl">Techniques observed</div></div>
-    <div class="stat"><div class="stat-val">{sum(r['count'] for r in rows if r['id'] != 'UNMAPPED')}</div><div class="stat-lbl">Mapped findings</div></div>
-    <div class="stat"><div class="stat-val">{unmapped_count}</div><div class="stat-lbl">Unmapped</div></div>
-  </div>
+<section class="tiles tiles-3" aria-label="ATT&amp;CK coverage summary">
+  <a class="tile tile-info" href="#attack-table">
+    <div class="tile-count">{mapped}</div>
+    <div class="tile-label">TECHNIQUES</div>
+  </a>
+  <a class="tile tile-info" href="severity.html">
+    <div class="tile-count">{mapped_findings}</div>
+    <div class="tile-label">MAPPED FINDINGS</div>
+  </a>
+  <a class="tile tile-medium{_unmapped_zero_cls}" href="#attack-unmapped">
+    <div class="tile-count">{unmapped_count}</div>
+    <div class="tile-label">UNMAPPED</div>
+  </a>
 </section>
-<section class="card">
+<section class="card" id="attack-table">
   <table class="data filterable">
     <thead><tr><th>Severity</th><th>Technique</th><th class="num">Findings</th><th>Sample host · service</th><th>MITRE</th></tr></thead>
     <tbody>{''.join(tbody_parts)}</tbody>
@@ -3065,6 +3074,14 @@ code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; border:
   display: grid; gap: var(--gap);
   grid-template-columns: repeat(5, minmax(0, 1fr));
   margin-bottom: var(--gap-lg);
+}
+/* R7-1 / R7-2 (v0.36.31 stop-hook #27 G2): 3-column variant of .tiles for
+   pages whose landing stat strip is 3-up rather than 5-up (ATT&CK
+   rollup, Categories). Reuses .tile styles so the primary-number-first
+   pattern on index/severity carries to these pages that were only
+   "neutral" in the round-6 hand review. */
+.tiles-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .tile {
   display: flex; flex-direction: column; gap: 4px;
@@ -4795,6 +4812,29 @@ def render_categories(model: dict) -> str:
 the finding knowledge base (<code class="mono">aranumtoolkit/network/finding-kb.json</code>).</p>
 """
     body = [intro]
+    # R7-2 (v0.36.31 stop-hook #27 G2): top-3 categories tile row at the
+    # head of categories.html. Before the reconfig, the page opened
+    # straight into an alphabetical stack of per-category cards and the
+    # operator had to scroll (plus scan chip counts) to spot "where's the
+    # biggest cluster". Three tiles answer that in one glance and are
+    # click-through anchors to the per-category card. On zero-finding
+    # runs the tile strip is suppressed so the "no non-low findings"
+    # card still carries the whole page.
+    if ordered:
+        _top3 = sorted(by_cat.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:3]
+        _tile_slots: list[str] = []
+        for _cat, _group in _top3:
+            _title = cats.get(_cat, {}).get("title", _cat)
+            _max_sev = max_severity(_group)
+            _tile_cls = f"tile-{e(_max_sev)}" if _max_sev in SEVERITY_ORDER else "tile-info"
+            _tile_slots.append(f"""
+  <a class="tile {_tile_cls}" href="#{e(_cat)}">
+    <div class="tile-count">{len(_group)}</div>
+    <div class="tile-label">{e(_title.upper())}</div>
+  </a>""")
+        body.append(f"""
+<section class="tiles tiles-3" aria-label="Top categories by finding count">{''.join(_tile_slots)}
+</section>""")
     if not ordered:
         body.append('<section class="card"><p class="muted">No non-low findings.</p></section>')
     for cat in ordered:
