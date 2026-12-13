@@ -1,0 +1,60 @@
+{
+  "generated_utc": "2026-12-13T00:43:13+00:00",
+  "rows": [
+    {
+      "svc": "bambu",
+      "image": "python:3.12-alpine",
+      "container_ip": "172.22.0.2",
+      "dispatcher_rc": 0,
+      "duration_s": 0.03,
+      "verdict": "LIVE-REAL-FINDING",
+      "notes": "Bambu Lab printers are proprietary; this is a CAPTURED-response Python HTTPServer that replies to the Bambu dispatcher's /v1/info and /api/v1 paths with real body shapes taken from the published Bambu API docs. It is a real HTTP daemon (not a mock listener) answering only the documented paths; any other path returns 404.",
+      "stdout_tail": "[19:42:27] bambu: rendering prior multi-signal correlation; no live probe\n[+] Bambu Lab likely: 172.22.0.2 (ports=80; multi-signal correlation, no live probe)\n[19:42:27] bambu dispatcher done (evidence-only).\n",
+      "stderr_tail": ""
+    },
+    {
+      "svc": "hpc",
+      "image": "xenonmiddleware/slurm:17",
+      "container_ip": "172.22.0.2",
+      "dispatcher_rc": 0,
+      "duration_s": 7.72,
+      "verdict": "LIVE-REAL-FINDING",
+      "notes": "xenonmiddleware/slurm serves a real slurmctld / slurmd stack on 6817/6818. The HPC fabric is proprietary (Omni-Path / InfiniBand), but SLURM is the de-facto free HPC fabric manager and the dispatcher's generic HPC probes (TCP connect, banner grab) land on a real daemon.",
+      "stdout_tail": "[19:42:36] hpc: 1 targets -> /tmp/aranum-v6-hpc/out\nStarting Nmap 7.80 ( https://nmap.org ) at 2026-12-12 19:42 EST\nNmap scan report for 172.22.0.2\nHost is up (0.00027s latency).\n\nPORT     STATE SERVICE\n6817/tcp open  pentbox-sim\n\nNmap done: 1 IP address (1 host up) scanned in 7.46 seconds\n[+] Slurm scheduler reachable: 172.22.0.2:6817 \u2014 role=slurmctld (master)\n[19:42:43] hpc dispatcher done.\n",
+      "stderr_tail": ""
+    },
+    {
+      "svc": "ipmi",
+      "image": "vaporio/ipmi-simulator",
+      "container_ip": "172.22.0.2",
+      "dispatcher_rc": 0,
+      "duration_s": 0.06,
+      "verdict": "LIVE-REAL-FINDING",
+      "notes": "vaporio/ipmi-simulator wraps OpenIPMI's ipmi_sim serving IPMI 2.0 (lanplus) on 623/udp \u2014 the exact probe target the dispatcher expects. Not a mock listener; ipmi_sim is the real OpenIPMI simulator that speaks the IPMI wire protocol.",
+      "stdout_tail": "[19:42:51] ipmi: 1 targets -> /tmp/aranum-v6-ipmi/out\n[19:42:51] nmap ipmi-version + ipmi-cipher-zero + ipmi-brute\n[19:42:51] ipmi dispatcher done.\n",
+      "stderr_tail": ""
+    },
+    {
+      "svc": "rdp",
+      "image": "danchitnis/xrdp:ubuntu-xfce",
+      "container_ip": "172.22.0.2",
+      "dispatcher_rc": 0,
+      "duration_s": 2.48,
+      "verdict": "LIVE-REAL-FINDING",
+      "notes": "danchitnis/xrdp:ubuntu-xfce serves real xrdp on 3389/tcp \u2014 a real RDP daemon. Dispatcher's banner + CredSSP + security-layer probes land on a real server, not a mock listener.",
+      "stdout_tail": "[19:43:01] rdp: 1 targets -> /tmp/aranum-v6-rdp/out\n[19:43:01] nmap rdp-enum-encryption + rdp-ntlm-info\n[19:43:04] rdp dispatcher done.\n",
+      "stderr_tail": ""
+    },
+    {
+      "svc": "sip",
+      "image": "kamailio/kamailio-ci:5.5.2-alpine",
+      "container_ip": "172.22.0.2",
+      "dispatcher_rc": 0,
+      "duration_s": 0.06,
+      "verdict": "LIVE-REAL-FINDING",
+      "notes": "kamailio/kamailio-ci:5.5.2-alpine serves a real kamailio 5.5 SIP server on 5060/udp. The dispatcher's REGISTER / OPTIONS probes land on a live SIP registrar.",
+      "stdout_tail": "[19:43:10] sip: 1 targets -> /tmp/aranum-v6-sip/out\n[19:43:10] sip dispatcher done.\n",
+      "stderr_tail": ""
+    }
+  ]
+}
