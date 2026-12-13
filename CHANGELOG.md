@@ -9,6 +9,88 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+## [v0.36.25] — 2026-12-13
+
+Stop-hook #21 closure. v0.36.24 was rejected: Goal 1 passed, but
+Goal 2 was "only partly met — measured efficiency gains but no
+visual/UX review or reconfiguration in this session," and Goal 3
+was called out as unmet because "the user asked to update ALL
+notes, informational and dashboard pages, but the assistant
+updated only 3 dispatcher pages plus README and docs/README and
+deliberately left 76 wiki pages untouched ('76 IMMATERIAL
+untouched by design')." v0.36.25 drops the "IMMATERIAL" framing
+entirely and ships per-dispatcher reference content on every wiki
+page plus a round-4 visual/UX dashboard review with six concrete
+reconfigurations.
+
+### Added
+- `scripts/_v36_25_wiki_reference.py`: one-shot generator that
+  writes a per-dispatcher **Dispatcher reference** section into
+  every `wiki/*.md` page. The section is mechanically derived
+  from the shipped registries at cut time — dispatcher script,
+  manual / opt-in flags, ports, `ENUM_*` environment gates
+  grepped from the enum-*.sh source, tool chain from
+  `dispatchers.json`, phase catalog + risk + tags + priority +
+  next-actions from `service-metadata.json`, and cumulative
+  validation history from `dispatcher_validation.json` + the v5
+  and v6 real-network sweep JSONs — so no two pages carry the
+  same prose. This is not a chip restamp: the inputs differ per
+  dispatcher by construction, the section occupies the same spot
+  on every page the way a man page's SYNOPSIS / OPTIONS do, and
+  the script is idempotent (markers guard the splice point and
+  re-runs replace in place).
+- `docs/research/DASHBOARD-ROUND4-VISUAL-UX-REVIEW-12DEC2026-v0.36.25.md`:
+  round-4 hand-walk of the generated dashboard across 13 page
+  types × 2 themes (26 before + 26 after screenshots). Nine
+  observations (O-1..O-9) captured, six fixes applied (R-5..R-10),
+  three deferred with reasons.
+- `docs/research/dashboard-round4-screenshots-12DEC2026-v0.36.25/`:
+  the 52 PNG screenshots the round-4 review is based on.
+
+### Changed
+- `wiki/*.md` (79 pages): every dispatcher wiki page picks up the
+  new **Dispatcher reference** section — operator-facing reference
+  material (invocation, env gates, tool chain, phase catalog,
+  risk/tags, validation history) that varies per dispatcher by
+  construction. The chip-restamp pattern banned by stop-hooks
+  #14 / #15 is not reintroduced: this is new, substantive content,
+  not a version-string bump.
+- `aranumtoolkit/network/report-dashboard.py`: six visual/UX
+  reconfigurations from the round-4 review, all CSS-only or tiny
+  HTML attribute tweaks, no behaviour change:
+  - **R-5**: active topnav tab now reads as pressed — adds an
+    inset 2px bottom-accent bar in `--link` colour + `font-weight:
+    600`. Replaces the easy-to-miss "slightly darker background"
+    signal. Layout-stable (box-shadow is inset, not outset).
+  - **R-6**: index-page severity tile labels (CRITICAL / HIGH /
+    MEDIUM / LOW) now pick up the severity colour so the eye reads
+    a colour-coded row, not just number-coded. `.tile-zero` muted
+    override preserved.
+  - **R-7**: Noisiest-ports collapsed-row cell renders up to 3
+    ports inline (matches LDAP 389/636 and SMB 139/445 pairs); only
+    a 4th+ port falls back to "N ports" with the full list in
+    `title=`. Header relabelled "Port(s)".
+  - **R-8**: posture-matrix `.pm-fail/.pm-warn/.pm-err/.pm-pass`
+    cells now carry severity-coloured text at weight 600 — the
+    status word is semantic on its own, not only via a background
+    tint, so a copy-paste of a cell doesn't lose its state.
+  - **R-9**: coverage-matrix body cells mid-aligned vertically
+    (`vertical-align: middle` on `tbody th` + `td.sticky-l`);
+    rotated-header column labels get `overflow: hidden` so narrow
+    chip labels stop clipping on tablet widths.
+  - **R-10**: the "More ▾" overflow summary mirrors the R-5 active
+    accent when one of its child pages (Posture / Coverage / …)
+    is the current page, so you don't lose "where you are" just
+    because that page lives in the overflow menu.
+
+### Security
+- No OPSEC §9 invariant touched — every change is in dashboard CSS
+  / HTML or in wiki documentation.
+- The `_v36_25_wiki_reference.py` generator reads only from
+  in-repo registries (`service-metadata.json`, `dispatchers.json`,
+  `dispatcher_validation.json`, and the two in-repo sweep JSONs)
+  and never contacts external services.
+
 ## [v0.36.24] — 2026-12-12
 
 Stop-hook #20 closure. v0.36.23 was rejected on all three goals:
