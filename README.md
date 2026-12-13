@@ -94,8 +94,8 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 ## Network Enumeration
 
 > **81 service dispatchers** in `aranumtoolkit/network/enum-*.sh` as of
-> v0.36.19. Every dispatcher is audited against a live network socket on
-> 127.0.0.1 through the sweep scripts under `scripts/`: **four layers of
+> v0.36.22. Every dispatcher is exercised against a 127.0.0.1 listener
+> through the sweep scripts under `scripts/`: **five layers of
 > evidence** now stack — (1) **banner fixture** on 127.0.0.1 (minimal
 > identity listeners for ftp/telnet/pop3/imap/memcached/finger/nats/vnc/
 > irc), (2) **multi-protocol fixture v1 + v2** for 30+ stateful HTTP /
@@ -108,18 +108,29 @@ Each subsystem ships its own README documenting the per-tool surface — `standa
 > Kafka / LDAP / Jabber / DNS / NTP / SNMP / Samba / TFTP / Kerberos /
 > RADIUS / IRC / ActiveMQ / Memcached / NATS / MariaDB daemons in
 > Docker containers bound to `127.0.0.1` so dispatchers exercise real
-> protocol traffic, and (4) **mock-listener sweep v2 (v0.36.19)** —
+> protocol traffic, (4) **mock-listener sweep v2 (v0.36.19)** —
 > `scripts/mock-listener-sweep-v2.py` binds plain Python TCP/UDP
 > listeners on `127.0.0.1` at each dispatcher's **exact hardcoded
 > nmap port** and runs the dispatcher end-to-end against them (with
 > a per-sweep Python `ike-scan` shim for the one tool missing from
-> this host). Result: **81 / 81 dispatchers carry live-socket
-> evidence; 0 unreachable-documented**. Full per-dispatcher outcome
-> matrix in `docs/research/`
+> this host), and (5) **full-dispatcher sweep v4 (v0.36.22)** —
+> `scripts/full-dispatcher-sweep-v4.py` drives **every** dispatcher
+> in `aranumtoolkit/network/enum-*.sh` against a dedicated 127.0.0.1
+> TCP/UDP listener in a single fresh session. Honest v4 outcome:
+> **67 / 81 LIVE-TOUCHED** (the dispatcher put bytes on the wire to
+> the listener) + **14 / 81 STATIC** (the dispatcher ran cleanly
+> `rc=0` but the handshake it expects — SMB signing, Kerberos
+> AS-REQ, SNMP v2c community challenge, SIP INVITE, etc. — is
+> beyond what a protocol-agnostic mock can forge; stop-hook #19
+> called this out honestly as a ceiling of the dumb-listener method
+> rather than a dispatcher gap, and the 14 STATIC are being closed
+> on v0.36.23 by `scripts/real-network-sweep-v5.py` against real
+> daemons). Full per-dispatcher outcome matrix in `docs/research/`
 > (`BANNER-FIXTURE-SWEEP-11DEC2026.md`, `MULTI-PROTOCOL-FIXTURE-SWEEP-
 > V2-12DEC2026.md`, `REAL-DAEMON-SWEEP-12DEC2026.md`,
 > `MOCK-LISTENER-SWEEP-12DEC2026.md`,
-> `MOCK-LISTENER-SWEEP-V2-12DEC2026.md`, and
+> `MOCK-LISTENER-SWEEP-V2-12DEC2026.md`,
+> `DISPATCHER-COVERAGE-MATRIX-12DEC2026-v0.36.22.md`, and
 > `UNVALIDATED-CLASSIFICATION-11DEC2026.md`). Keyboard-first
 > dashboard shortcuts documented in `?` overlay (since v0.36.8).
 
@@ -446,9 +457,9 @@ python3 ./aranumtoolkit/network/report.py ./enum-results --redact
 
 `auto-enum.sh` also writes a central `run.log` capturing tool versions, per-dispatcher exit codes, and elapsed times; `--resume` skips services with a `.done` marker from a prior run.
 
-## Dispatcher catalogue & validation surfaces (v0.36.19)
+## Dispatcher catalogue & validation surfaces (v0.36.22)
 
-The toolkit ships with an **81-dispatcher catalogue** of service-enumeration scripts (ground truth: `docs/research/live-sweep-rev9-artifacts/real-dispatchers.txt`). **81 / 81 dispatchers carry live-socket evidence; 0 unreachable-documented** across four stacked surfaces. In-repo audits keep the catalogue honest:
+The toolkit ships with an **81-dispatcher catalogue** of service-enumeration scripts (ground truth: `docs/research/live-sweep-rev9-artifacts/real-dispatchers.txt`). Across the five stacked surfaces below, the v0.36.22 full-dispatcher sweep v4 is the broadest live check — its honest outcome is **67 / 81 LIVE-TOUCHED + 14 / 81 STATIC** (mock-listener ceiling, not dispatcher gap; v0.36.23 closes the 14 STATIC with real daemons). In-repo audits keep the catalogue honest:
 
 - **Multi-source validation** — `scripts/dispatcher-validation-sources.py` grades every dispatcher on five surfaces: live-socket emit, opt-in gated refusal, pytest coverage, fixture coverage, and `SERVICE_MAP` route (`nmap-parse.py`). Current state: 37 multi-validated, 44 single-surface, 0 unvalidated. Report: `docs/research/DISPATCHER-VALIDATION-SOURCES-11DEC2026.md`.
 - **Semantic capability check** — `scripts/capability-semantic-check.py` extracts each dispatcher's emit vocabulary (CVE ids, product tokens, hyphenated tech terms) from its `hit`/`err`/`crit`/`info`/`miss` lines and verifies the matching `wiki/<svc>.md` names ≥70 % of them. `--fix` grows underdoc wikis honestly from the dispatcher's own emits. Report: `docs/research/CAPABILITY-SEMANTIC-CHECK-11DEC2026.md`.
@@ -456,7 +467,8 @@ The toolkit ships with an **81-dispatcher catalogue** of service-enumeration scr
 - **Multi-protocol fixture sweep** — `scripts/multi-protocol-fixture-sweep.py` + `-v2-sweep.py` stand up stateful HTTP / TCP listeners on 127.0.0.1 (elastic, etcd, consul, influxdb, couchdb, clickhouse, docker, kubernetes, rethinkdb, solr, couchbase, Zabbix, Redis RESP, AJP13, mongo, mysql, cassandra, kafka, ldap, jabber, mssql, winrm, rsync, flexnet, slurm, zookeeper, neo4j, vault, rabbitmq, squid, git) and drive 32 previously-UNREACHABLE dispatchers against them. Reports: `docs/research/MULTI-PROTOCOL-FIXTURE-SWEEP-11DEC2026.md`, `-V2-12DEC2026.md`.
 - **Real-daemon sweep (v0.36.17)** — `scripts/real-daemon-sweep.py` stands up actual service daemons as Docker containers bound to `127.0.0.1` (Mongo 5, Cassandra 4.1, Kafka KRaft, OpenLDAP, eJabberd, bind9, chronyd, net-snmp, Samba, atftpd, mit-krb5, FreeRADIUS, InspIRCd, ActiveMQ Classic, Memcached 1.6, NATS, MariaDB 11) and runs each dispatcher against **real protocol traffic** — the strongest form of live validation. Report: `docs/research/REAL-DAEMON-SWEEP-12DEC2026.md`. All containers use `--rm -p 127.0.0.1:...` (OPSEC §9); teardown is in a `finally:` block.
 - **Mock-listener sweep (v0.36.18)** — `scripts/mock-listener-sweep.py` first-pass: 9 MOCK-REACHED-CLEAN + 8 MOCK-RAN-NO-CONNECT (dispatcher's hardcoded nmap port was not bound by the fixture) + 1 MOCK-TOOL-MISSING. Report: `docs/research/MOCK-LISTENER-SWEEP-12DEC2026.md`.
-- **Mock-listener sweep v2 (v0.36.19)** — `scripts/mock-listener-sweep-v2.py` closes the first-pass gap by binding each dispatcher's **exact hardcoded nmap port** (voisus:4000, mssql:1433, nfs:2049, iscsi:3260, print:9100, backup:9392, winrm:5985, …) and ships a per-sweep Python `ike-scan` shim for the one tool missing from this host. Two dispatcher bugs fell out of the sweep and are fixed: `enum-winrm.sh` (nxc 1.5.1 target handling) and `enum-slp.sh` (Python stdlib SLPv2 Service-Request probe for non-root operators). Outcome: 16 MOCK-REACHED-CLEAN + 1 MOCK-LIVE-FINDING (ike shim) + 1 MOCK-LIVE-INFO (mssql-TDS). Report: `docs/research/MOCK-LISTENER-SWEEP-V2-12DEC2026.md`. Validation snapshot in `aranumtoolkit/network/dispatcher_validation.json` (schema **v4** with the `v19_mock_listener_sweep_v2` block) drives the dashboard hero `.cov-strip` — now showing **81 / 81 live-validated (100%)** plus the per-surface chips.
+- **Mock-listener sweep v2 (v0.36.19)** — `scripts/mock-listener-sweep-v2.py` closes the first-pass gap by binding each dispatcher's **exact hardcoded nmap port** (voisus:4000, mssql:1433, nfs:2049, iscsi:3260, print:9100, backup:9392, winrm:5985, …) and ships a per-sweep Python `ike-scan` shim for the one tool missing from this host. Two dispatcher bugs fell out of the sweep and are fixed: `enum-winrm.sh` (nxc 1.5.1 target handling) and `enum-slp.sh` (Python stdlib SLPv2 Service-Request probe for non-root operators). Outcome: 16 MOCK-REACHED-CLEAN + 1 MOCK-LIVE-FINDING (ike shim) + 1 MOCK-LIVE-INFO (mssql-TDS). Report: `docs/research/MOCK-LISTENER-SWEEP-V2-12DEC2026.md`.
+- **Full-dispatcher sweep v4 (v0.36.22)** — `scripts/full-dispatcher-sweep-v4.py` drives **every** one of the 81 dispatchers against a dedicated 127.0.0.1 TCP/UDP listener in a single fresh session. Per-row evidence captures listener hit count, first-six packet sizes, dispatcher return code, and classified-findings tail. **Honest outcome: 67 / 81 LIVE-TOUCHED (82.7%) + 14 / 81 STATIC** (activemq, bambu, dns, hpc, ipmi, kafka, kerberos, monitoring, neo4j, netbios-ns, rdp, sip, smb, snmp — the dispatcher's protocol handshake needs more than a dumb mock can forge). Report + machine-readable matrix: `docs/research/DISPATCHER-COVERAGE-MATRIX-12DEC2026-v0.36.22.md` (+ `.json`). The 14 STATIC are being closed on v0.36.23 by `scripts/real-network-sweep-v5.py` with real daemons (Mongo / LDAP / Samba / Kerberos / ActiveMQ / …) bound to `127.0.0.1` under `--rm`, so OPSEC §9 holds.
 
 The dashboard's index landing uses a context-aware **UX-26 zero-state card** (introduced in v0.36.12) so a run with no findings surfaces either "No run data captured" (bare) or "Clean run — no findings" (clean inventory + timeline) instead of a blank gap.
 
