@@ -443,6 +443,12 @@ watchdog() {
 }
 ( watchdog ) </dev/null >/dev/null 2>&1 3>&- 10>&- 11>&- &
 wd_pid=$!
+# S1-R round-2 B2 fix: a SIGKILL to the wrapper cannot run EXIT traps, so the watchdog
+# subshell can outlive the wrapper and keep arbitrating the deadline. The orchestrator
+# reads wrapper.pid to decide when scratch has drained; if only wrapper.pid is known,
+# the orphan watchdog goes undetected and can signal a recycled col_pgid. Write the
+# watchdog pid immediately so _wrapper_pid_alive can see it too.
+printf '%s\n' "$wd_pid" > "$d/watchdog.pid" 2>/dev/null || true
 
 # ---------------------------------------------------------------- wait for collector; capture rc EXACTLY
 # NO `!` negation and NO `if` wrapper: $? must be read on the very next statement.

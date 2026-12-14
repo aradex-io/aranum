@@ -616,6 +616,37 @@ class TestWrapDirSweep(unittest.TestCase):
     def test_a_missing_output_is_not_an_error(self):
         self.assertEqual(le.sweep_wrap_dirs(Path("/nonexistent/aranum-out")), 0)
 
+    def test_scratch_with_live_watchdog_but_dead_wrapper_is_not_swept(self):
+        # S1-R round-2 B2 fix: a SIGKILL to the wrapper leaves the watchdog subshell alive. If the
+        # sweep reads only wrapper.pid, the orphan watchdog can signal a recycled col_pgid before
+        # it fires. _wrapper_pid_alive must return True while EITHER pidfile is live.
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            scratch = out / "linux" / ".wrap-a.1"
+            scratch.mkdir(parents=True)
+            # wrapper gone (unreachable pid), watchdog still this test process → alive
+            (scratch / "wrapper.pid").write_text("2147483647\n")  # max int32, won't exist
+            (scratch / "watchdog.pid").write_text(f"{os.getpid()}\n")
+            self.assertEqual(le.sweep_wrap_dirs(out), 0)
+            self.assertTrue(scratch.is_dir())
+
+    def test_scratch_with_both_pidfiles_dead_is_swept(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            scratch = out / "linux" / ".wrap-a.1"
+            scratch.mkdir(parents=True)
+            (scratch / "wrapper.pid").write_text("2147483647\n")
+            (scratch / "watchdog.pid").write_text("2147483646\n")
+            self.assertEqual(le.sweep_wrap_dirs(out), 1)
+            self.assertFalse(scratch.exists())
+
+    def test_scratch_with_no_pidfile_is_swept_as_prior_run_orphan(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            scratch = out / "linux" / ".wrap-a.1"
+            scratch.mkdir(parents=True)
+            self.assertEqual(le.sweep_wrap_dirs(out), 1)
+
 
 class TestRunSweepsAndFlags(unittest.TestCase):
     def setUp(self):

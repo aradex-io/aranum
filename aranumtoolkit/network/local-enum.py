@@ -1254,14 +1254,10 @@ def record_driver_warning(out: Path, host: str, kind: str, reason: str) -> None:
         write_json_atomic(path, {"schema": WARNINGS_SCHEMA, "warnings": items})
 
 
-def _wrapper_pid_alive(scratch: Path) -> bool:
-    """True iff `scratch/wrapper.pid` names a process that is still alive. The wrapper writes the
-    file at startup (ADDENDUM-01 §3.5); its absence means 'ran before the pidfile feature or already
-    cleaned up its own scratch', so the directory is safe to remove."""
-    try:
-        pid = int((scratch / "wrapper.pid").read_text().strip())
-    except (OSError, ValueError):
-        return False
+def _pid_alive(pid: int) -> bool:
+    """True iff `pid` names a currently-live process. PermissionError (EPERM from `kill(0)` against
+    a process owned by another uid) means the pid exists — treat as alive. ProcessLookupError/OSError
+    means it's gone."""
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
@@ -1271,6 +1267,29 @@ def _wrapper_pid_alive(scratch: Path) -> bool:
     except OSError:
         return False
     return True
+
+
+def _pidfile_alive(scratch: Path, name: str) -> bool:
+    """True iff `scratch/<name>` holds a pid that is still running. Missing/unreadable/garbage
+    pidfile → False (treat as dead)."""
+    try:
+        pid = int((scratch / name).read_text().strip())
+    except (OSError, ValueError):
+        return False
+    return _pid_alive(pid)
+
+
+def _wrapper_pid_alive(scratch: Path) -> bool:
+    """True iff the wrapper OR its watchdog subshell is still alive in `scratch`. The wrapper writes
+    `wrapper.pid` at startup and `watchdog.pid` immediately after launching the watchdog
+    (ADDENDUM-01 §3.5). Absence of both files means 'ran before the pidfile feature or already
+    cleaned up its own scratch', so the directory is safe to remove.
+
+    S1-R round-2 B2 fix: a SIGKILL to the wrapper kills the wrapper but leaves the watchdog
+    subshell alive — it keeps arbitrating the deadline and can SIGTERM/SIGKILL a recycled pgid if
+    the orchestrator drains before it fires. Treat the scratch as 'still live' until the watchdog
+    is also gone, not just the wrapper."""
+    return _pidfile_alive(scratch, "wrapper.pid") or _pidfile_alive(scratch, "watchdog.pid")
 
 
 def sweep_wrap_dirs(out: Path) -> int:
