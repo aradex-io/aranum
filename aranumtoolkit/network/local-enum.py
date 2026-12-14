@@ -1575,9 +1575,15 @@ def run_self_scan(out: Path, args, default: Cred, registry=None) -> int:
                          "self-scan did not finish: the driver stopped before every collector "
                          "reported", ev, erf, rc=1, cred=default, args=args, invocations=entries)
 
+    # S1-R HIGH fix: the self-scan budget is `--self-host-timeout` (default 0 = unlimited),
+    # NOT `--host-timeout`. Previously a 600 s remote-lane cap clamped the registry's
+    # 1800 s linenum-fast deadline down to ~540 s and reproduced the premature-timeout
+    # class the registry was introduced to close. Each collector is still deadline-bounded
+    # by the registry, so 0 cannot run forever.
+    self_budget = getattr(args, "self_host_timeout", 0)
     run = run_wrapped_host(out, root, osn, SELF_HOST, _self_scan_jobs(osn, args),
                            registry=registry, timeout_s=getattr(args, "timeout_s", None),
-                           budget=args.host_timeout, ps=ps, persist=persist,
+                           budget=self_budget, ps=ps, persist=persist,
                            gate_env=_gate_env(args))
     if run is None:                     # unreachable for "localhost"; the sweep would go on regardless
         return 0
@@ -1735,7 +1741,13 @@ def build_parser() -> argparse.ArgumentParser:
                      help=f"parallel workers (default 4, capped {PARALLEL_CAP})")
     tun.add_argument("--connect-timeout", type=int, default=10, help="seconds (default 10)")
     tun.add_argument("--host-timeout", type=int, default=600,
-                     help="per-host wall-clock cap, seconds (default 600; 0 = unlimited)")
+                     help="per-host wall-clock cap, seconds (default 600; 0 = unlimited). "
+                          "Applies to remote lanes only. --self uses --self-host-timeout.")
+    tun.add_argument("--self-host-timeout", type=int, default=0,
+                     help="per-host wall-clock cap for --self, seconds (default 0 = unlimited; "
+                          "each self-scan collector is still bounded by its own registry "
+                          "deadline, so a 0 budget cannot run forever). Set >0 to enforce an "
+                          "operator ceiling on the whole self-scan.")
     tun.add_argument("--timeout-s", type=int, metavar="SECS",
                      help="per-collector deadline for the self-scan, seconds (1..86400); wins over "
                           "standalones/timeouts.json, never exceeds a non-zero --host-timeout")
@@ -1818,6 +1830,8 @@ def main(argv: Optional[list] = None) -> int:
             raise UsageError(f"-P must be in 1..{PARALLEL_CAP}")
         if args.host_timeout < 0:
             raise UsageError("--host-timeout must be >= 0")
+        if getattr(args, "self_host_timeout", 0) < 0:
+            raise UsageError("--self-host-timeout must be >= 0")
         registry = None
         if args.timeout_s is not None and not (
                 TIMEOUTS.MIN_TIMEOUT_S <= args.timeout_s <= TIMEOUTS.MAX_TIMEOUT_S):
