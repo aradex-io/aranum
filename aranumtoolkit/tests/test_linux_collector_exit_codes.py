@@ -9,6 +9,7 @@ the code it exits with, and for every N/A path also pin the neighbouring path th
 C6a (ADDENDUM-02 section 3.9-5): eight collectors exit 77 when the check does not apply to the host.
 C6b (ADDENDUM-02 section 3.9-5): four collectors that ended on an incidental `[ test ] && ...` / `grep` / `exit $?`
 and so reported rc 1 on a clean run now end with an explicit `exit 0`.
+C6c (ADDENDUM-02 section 3.9-5): capabilities-enum exits 77, not 1, when `getcap` is missing.
 
 Hermetic by construction: each run gets a private PATH made of symlinks to the few real tools the script needs
 plus stubs (a `uname` that names a kernel, a `pkexec` that is or is not setuid), so "tool missing" is real and
@@ -502,6 +503,49 @@ class ImdsCheck(BoxCase):
 
 
 # --------------------------------------------------------------------------------------------------------------
+# C6c: a missing tool is "this check cannot run here", not a failure
+# --------------------------------------------------------------------------------------------------------------
+class CapabilitiesEnum(BoxCase):
+    SCRIPT = "capabilities-enum.sh"
+    TOOLS = ["sort", "grep", "awk", "basename", "cat"]
+
+    def test_missing_getcap_is_na(self) -> None:
+        self.box.tools(self.TOOLS)
+        cp = self.box.run(self.SCRIPT)
+        self.assertRc(cp, NA, "no getcap on PATH")
+        self.assertIn("getcap not installed", out(cp))
+        self.assertNotIn("File capabilities", out(cp))
+
+    def test_getcap_present_with_nothing_to_report_is_a_real_result(self) -> None:
+        self.box.tools(self.TOOLS)
+        self.box.stub("getcap", "exit 0")
+        cp = self.box.run(self.SCRIPT)
+        self.assertRc(cp, 0, "getcap finds no file capabilities")
+        self.assertIn("=== File capabilities (filesystem-wide) ===", out(cp))
+        self.assertNotIn("[+]", out(cp))
+
+    def test_getcap_failing_is_still_a_real_result(self) -> None:
+        # getcap -r / is run as an unprivileged user and its stderr is discarded; a non-zero getcap
+        # (unreadable directories) is a measured result, not a reason to report error or N/A.
+        self.box.tools(self.TOOLS)
+        self.box.stub("getcap", "exit 1")
+        cp = self.box.run(self.SCRIPT)
+        self.assertRc(cp, 0, "getcap exits non-zero")
+
+    def test_exploitable_capability_is_reported(self) -> None:
+        self.box.tools(self.TOOLS)
+        self.box.stub("getcap", "echo '/usr/bin/python3.10 cap_setuid=ep'\necho '/usr/bin/ping cap_net_raw=ep'\n"
+                                "echo '/usr/bin/mtr-packet cap_dummy=ep'")
+        cp = self.box.run(self.SCRIPT)
+        self.assertRc(cp, 0, "getcap lists capabilities")
+        text = out(cp)
+        self.assertIn("/usr/bin/python3.10 cap_setuid=ep", text)
+        self.assertIn("gtfobins.github.io/gtfobins/python3.10/#capabilities", text)
+        self.assertIn("gtfobins.github.io/gtfobins/ping/#capabilities", text)
+        self.assertNotIn("gtfobins/mtr-packet/", text)
+
+
+# --------------------------------------------------------------------------------------------------------------
 # Static pins
 # --------------------------------------------------------------------------------------------------------------
 class StaticExitCodes(unittest.TestCase):
@@ -510,17 +554,25 @@ class StaticExitCodes(unittest.TestCase):
         "apt-source-check.sh": 1, "container-detect.sh": 1, "io-uring-check.sh": 1, "namespaces-check.sh": 1,
         "overlayfs-check.sh": 1, "proc-hardening-check.sh": 1, "looney-check.sh": 1, "pwnkit-check.sh": 2,
     }
+    # C6c: a missing getcap is one more N/A path (it used to be `exit 1`).
+    C6C_77_COUNT = {"capabilities-enum.sh": 1}
+    ALL_77_COUNT = {**C6A_77_COUNT, **C6C_77_COUNT}
 
     def test_c6a_scripts_parse(self) -> None:
         if not BASH:
             self.skipTest("needs-posix bash")
-        for name in self.C6A_77_COUNT:
+        for name in self.ALL_77_COUNT:
             with self.subTest(script=name):
                 cp = subprocess.run([BASH, "-n", str(LINUX / name)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
                 self.assertEqual(cp.returncode, 0, cp.stderr.decode("utf-8", "replace"))
 
+    def test_capabilities_enum_has_no_exit_1(self) -> None:
+        lines = (LINUX / "capabilities-enum.sh").read_text(encoding="utf-8").splitlines()
+        code = [ln.split("#", 1)[0] for ln in lines]
+        self.assertFalse([ln for ln in code if "exit 1" in ln], "the missing-getcap path must not exit 1 any more")
+
     def test_c6a_exit_77_statement_counts(self) -> None:
-        for name, want in self.C6A_77_COUNT.items():
+        for name, want in self.ALL_77_COUNT.items():
             with self.subTest(script=name):
                 lines = (LINUX / name).read_text(encoding="utf-8").splitlines()
                 got = sum(1 for ln in lines if ln.lstrip().startswith("#") is False and "exit 77" in ln.split("#", 1)[0])

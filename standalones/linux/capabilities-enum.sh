@@ -5,7 +5,8 @@ set -u
 EXPLOIT='cap_setuid|cap_setgid|cap_dac_read_search|cap_dac_override|cap_sys_admin|cap_sys_ptrace|cap_sys_module|cap_chown|cap_fowner|cap_net_raw|cap_net_admin|cap_net_bind_service|cap_audit_write|cap_kill|cap_sys_chroot|cap_sys_rawio|cap_sys_resource|cap_sys_boot'
 
 if ! command -v getcap >/dev/null; then
-    echo "getcap not installed — install libcap2-bin (Debian) or libcap (RHEL)"; exit 1
+    echo "getcap not installed — install libcap2-bin (Debian) or libcap (RHEL)"
+    exit 77   # the check cannot run here; the wrapper records skipped_not_applicable (ADR-008 ADDENDUM-02 s3.9-5)
 fi
 
 echo "=== File capabilities (filesystem-wide) ==="

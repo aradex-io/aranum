@@ -30,6 +30,7 @@ Collectors that exit `77`, and when:
 | Collector | Exits 77 when |
 | --- | --- |
 | `apt-source-check.sh` | `apt-get` is absent (not a Debian-family host) and no `ARANUM_APT_ROOT` is given |
+| `capabilities-enum.sh` | `getcap` is not installed (it used to exit `1`, which the wrapper would record as `error`) |
 | `container-detect.sh` | no container marker is found |
 | `io-uring-check.sh` | the kernel is older than 5.1 (no io_uring) |
 | `namespaces-check.sh` | `unshare` is missing, so the userns probe cannot run |
