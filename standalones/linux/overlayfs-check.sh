@@ -40,5 +40,8 @@ case "$KERNEL" in
     *)
         printf "%s[?]%s Kernel %s not in the well-documented Ubuntu HWE vulnerable ranges.\n" "$C_WARN" "$C_RST" "$KERNEL"
         printf "  Check distro changelog for backport status (PoC: github.com/xkaneiki/CVE-2023-0386).\n"
+        # No verdict is possible: the range table only covers Ubuntu HWE kernels. Not applicable here; the
+        # wrapper records skipped_not_applicable (ADR-008 ADDENDUM-02 s3.9-5).
+        exit 77
         ;;
 esac

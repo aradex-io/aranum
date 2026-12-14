@@ -12,7 +12,8 @@ if [ -r /proc/1/cgroup ] && grep -Eq 'docker|kubepods|containerd|lxc|garden' /pr
     RUNTIME="${RUNTIME:-$(grep -Eo 'docker|kubepods|containerd|lxc|garden' /proc/1/cgroup | head -1)}"
 fi
 
-if [ "$IN_CONTAINER" -eq 0 ]; then echo "[-] Not in a container (or runtime is hidden)"; exit 0; fi
+# exit 77: not applicable here; the wrapper records skipped_not_applicable (ADR-008 ADDENDUM-02 s3.9-5)
+if [ "$IN_CONTAINER" -eq 0 ]; then echo "[-] Not in a container (or runtime is hidden)"; exit 77; fi
 echo "[+] Inside container, runtime: $RUNTIME"
 
 echo

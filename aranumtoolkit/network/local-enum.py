@@ -23,6 +23,16 @@ failed to authenticate):
 
 --transport SELECTS which pathways are allowed; it never reorders them.
 
+The --self collectors run through the execution-result wrapper (standalones/wrap-collector.sh,
+standalones/Invoke-WrappedCollector.ps1), so each one leaves a BEGIN/RESULT record in the evidence
+and an entry in _meta.json["invocations"] (docs/adr/ADR-008 and its addenda). Each collector's
+deadline comes from standalones/timeouts.json; --timeout-s overrides it.
+
+Three opt-in gates let a --self collector do more than the default lane: --write
+(ARANUM_WRITE_ENABLED=1), --imds-probe (ARANUM_IMDS_PROBE=1) and --allow-domain-reads
+(ARANUM_ALLOW_DOMAIN_READS=1). Each is refused without the master gate --unsafe (exit 2, usage
+text), and the wrapper's environment never inherits any of the three from your shell.
+
 EXEC CAVEAT (ADR-007 section 9): the exec methods write to the target through
 their own mechanism (output file on ADMIN$; a service + batch file; an uploaded
 service binary + service) and remove it themselves. They run only with BOTH
@@ -47,7 +57,10 @@ import signal
 import socket
 import subprocess
 import sys
+import threading
 import time
+import urllib.parse
+import uuid
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -62,7 +75,10 @@ LIN_PRIVESC = PROJECT_ROOT / "standalones" / "linux" / "linenum-fast.sh"
 LIN_POSTURE = PROJECT_ROOT / "standalones" / "linux" / "host-posture.sh"
 WIN_PRIVESC = PROJECT_ROOT / "standalones" / "windows" / "Invoke-PrivEscEnum.ps1"
 WIN_POSTURE = PROJECT_ROOT / "standalones" / "windows" / "Invoke-HostPosture.ps1"
+WRAP_LINUX = PROJECT_ROOT / "standalones" / "wrap-collector.sh"
+WRAP_WINDOWS = PROJECT_ROOT / "standalones" / "Invoke-WrappedCollector.ps1"
 MANIFEST_MODULE = HERE / "manifest.py"
+TIMEOUTS_MODULE = HERE / "collector_timeouts.py"
 AUTH_SCOPE_MODULE = HERE / "auth_scope.py"
 HARVEST_MODULE = HERE / "harvest.py"
 LOCKOUT_MODULE = HERE / "lockout.py"
@@ -145,6 +161,18 @@ def _load_auth_scope_module():
 
 
 AUTH_SCOPE = _load_auth_scope_module()
+
+
+def _load_timeouts_module():
+    """Per-slug collector deadlines (standalones/timeouts.json), loaded by path."""
+    spec = importlib.util.spec_from_file_location("aranum_collector_timeouts_local_enum", TIMEOUTS_MODULE)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["aranum_collector_timeouts_local_enum"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+TIMEOUTS = _load_timeouts_module()
 
 
 def _load_lockout_module():
@@ -662,10 +690,12 @@ def annotate_omitted(text: str, method: str, omitted: list) -> str:
 
 # --------------------------------------------------------------------- process + fs helpers
 def run_bounded(argv: list, *, timeout: int, stdin_data: Optional[str] = None,
-                stdout_path: Optional[Path] = None, stderr_path: Optional[Path] = None) -> tuple:
+                stdout_path: Optional[Path] = None, stderr_path: Optional[Path] = None,
+                env: Optional[dict] = None) -> tuple:
     """Run argv in its own process group under a wall-clock bound. Output goes to
     the given files when set (so a timeout keeps partial output), else is
-    returned. Returns (rc, stdout, stderr, timed_out); rc 124 on timeout."""
+    returned. `env` replaces the child's environment when given (default: inherit).
+    Returns (rc, stdout, stderr, timed_out); rc 124 on timeout."""
     out_f = open(stdout_path, "wb") if stdout_path else None
     err_f = open(stderr_path, "wb") if stderr_path else None
     try:
@@ -673,7 +703,7 @@ def run_bounded(argv: list, *, timeout: int, stdin_data: Optional[str] = None,
             argv,
             stdin=subprocess.PIPE if stdin_data is not None else subprocess.DEVNULL,
             stdout=out_f or subprocess.PIPE, stderr=err_f or subprocess.PIPE,
-            start_new_session=True)
+            start_new_session=True, env=env)
         timed_out = False
         try:
             out, errb = p.communicate(
@@ -1120,6 +1150,354 @@ def run_exec_probe(host: str, cred: Cred, method: str, probe, hdir: Path,
     return base
 
 
+# --------------------------------------------------------------------- host-enum envelope (ADR-008)
+# The self-scan runs each collector through the wrapper (standalones/wrap-collector.sh on Linux,
+# standalones/Invoke-WrappedCollector.ps1 on Windows), which brackets the collector's output with a
+# BEGIN/RESULT record carrying an invocation id. The driver mints those ids first and keeps them in
+# _meta.json["invocations"], so a record that was never minted, or a minted id that never produced
+# a record, is detectable later (ADDENDUM-01 s3.3). Collector status is read back from the RESULT
+# record, never inferred from the wrapper's own exit code (ADDENDUM-03 s3.6).
+SELF_HOST = "localhost"
+WARNINGS_FILE = "host-enum-warnings.json"
+WARNINGS_SCHEMA = "aranum-host-enum-warnings/1"
+# The wrapper kills the collector at its deadline, then waits up to 5 s (kill), 10 s (drain) and 2 s
+# (stragglers). The driver only kills the wrapper itself this long AFTER that deadline.
+WRAP_OUTER_GRACE_S = 30
+RESULT_STATUSES = frozenset({"completed", "skipped_not_applicable", "error", "timeout"})
+# Set by the driver or not at all: an ambient value of any of these must not reach a wrapper.
+# Control plane = ids and paths the wrapper trusts; gates = the three opt-ins a collector honors.
+WRAPPER_ENV_SCRUB = frozenset({
+    "ARANUM_INVOCATION_ID", "ARANUM_RESULT_FD", "ARANUM_DIAG_FD", "ARANUM_RUN_DIR",
+    "ARANUM_WRAPPER_HOST",
+    "ARANUM_IMDS_PROBE", "ARANUM_ALLOW_DOMAIN_READS", "ARANUM_WRITE_ENABLED",
+})
+# The gates an operator can open, as (flag, argparse dest, environment variable). Each also needs --unsafe.
+GATE_FLAGS = (
+    ("--write", "write", "ARANUM_WRITE_ENABLED"),
+    ("--imds-probe", "imds_probe", "ARANUM_IMDS_PROBE"),
+    ("--allow-domain-reads", "allow_domain_reads", "ARANUM_ALLOW_DOMAIN_READS"),
+)
+
+_RESERVED_DEVICE_NAMES = frozenset({
+    "con", "nul", "aux", "prn",
+    "com1", "com2", "com3", "com4", "com5", "com6", "com7", "com8", "com9",
+    "lpt1", "lpt2", "lpt3", "lpt4", "lpt5", "lpt6", "lpt7", "lpt8", "lpt9",
+})
+# ADDENDUM-03 s3.5: the four productions the wrapper accepts for --host.
+_HOST_GRAMMAR = (
+    ("ipv4", re.compile(r"^[0-9]{1,3}(\.[0-9]{1,3}){3}\Z")),
+    ("ipv6", re.compile(r"^\[[0-9A-Fa-f]+(:[0-9A-Fa-f]+)*(%[A-Za-z0-9]+)?\]\Z")),
+    ("domain", re.compile(r"^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*\Z")),
+    ("encoded", re.compile(r"^([A-Za-z0-9_.-]|%[0-9A-Fa-f]{2})+\Z")),
+)
+
+
+class HostSlugInvalid(ValueError):
+    """A host that cannot name a directory on every platform, or that the wrapper would refuse."""
+
+
+def make_host_slug(host: str) -> str:
+    """Directory name for `host` (ADDENDUM-03 s3.3, v2): percent-encoded and case-folded, then
+    refused when it is a Windows device name (with or without an extension), degenerate, or holds
+    a byte no filesystem accepts."""
+    slug = urllib.parse.quote(host, safe="").casefold()
+    basename_stem = slug.split(".", 1)[0]
+    if basename_stem in _RESERVED_DEVICE_NAMES:
+        raise HostSlugInvalid(f"reserved Windows device basename: {basename_stem}")
+    if slug in (".", "..", "") or slug.endswith(".") or slug.startswith("."):
+        raise HostSlugInvalid(f"degenerate slug: {slug}")
+    if any(c in slug for c in ("\x00", "/", "\\", ":")):
+        raise HostSlugInvalid(f"invalid filesystem char in slug: {slug}")
+    return slug
+
+
+def slug_matches_meta_host(slug_from_dir: str, meta_host: str) -> bool:
+    """True when a host directory name is the slug of `meta_host` (both sides case-folded)."""
+    return urllib.parse.unquote(slug_from_dir).casefold() == meta_host.casefold()
+
+
+def validate_wrapper_host(host: str) -> str:
+    """The slug for `host`, or HostSlugInvalid when it matches none of the four ADDENDUM-03 s3.5
+    host productions (the wrapper would refuse it with rc 2) or its slug is unusable."""
+    if not any(rx.match(host) for _kind, rx in _HOST_GRAMMAR):
+        raise HostSlugInvalid("host matches none of the ipv4/ipv6/domain/encoded productions")
+    return make_host_slug(host)
+
+
+class HostSerializer:
+    """At most one wrapper per host slug at a time (ADDENDUM-03 s3.1): a second launch on a slug
+    waits for the first to exit; different slugs never wait for each other."""
+
+    def __init__(self) -> None:
+        self._guard = threading.Lock()
+        self._locks: dict = {}
+
+    def lock_for(self, slug: str) -> threading.Lock:
+        with self._guard:
+            return self._locks.setdefault(slug, threading.Lock())
+
+
+HOST_SERIALIZER = HostSerializer()
+_WARNINGS_LOCK = threading.Lock()
+
+
+def record_driver_warning(out: Path, host: str, kind: str, reason: str) -> None:
+    """Append a driver-side warning (for example host_slug_invalid) to OUT/host-enum-warnings.json
+    so the reporter can surface it; a host with no usable slug has no directory to hold it."""
+    path = out / WARNINGS_FILE
+    with _WARNINGS_LOCK:
+        try:
+            items = json.loads(path.read_text(encoding="utf-8")).get("warnings", [])
+        except (OSError, ValueError, AttributeError):
+            items = []
+        items.append({"host": host, "kind": kind, "reason": reason, "ts": now_iso()})
+        write_json_atomic(path, {"schema": WARNINGS_SCHEMA, "warnings": items})
+
+
+def _pid_alive(pid: int) -> bool:
+    """True iff `pid` names a currently-live process. PermissionError (EPERM from `kill(0)` against
+    a process owned by another uid) means the pid exists — treat as alive. ProcessLookupError/OSError
+    means it's gone."""
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+    return True
+
+
+def _pidfile_alive(scratch: Path, name: str) -> bool:
+    """True iff `scratch/<name>` holds a pid that is still running. Missing/unreadable/garbage
+    pidfile → False (treat as dead)."""
+    try:
+        pid = int((scratch / name).read_text().strip())
+    except (OSError, ValueError):
+        return False
+    return _pid_alive(pid)
+
+
+def _wrapper_pid_alive(scratch: Path) -> bool:
+    """True iff the wrapper OR its watchdog subshell is still alive in `scratch`. The wrapper writes
+    `wrapper.pid` at startup and `watchdog.pid` immediately after launching the watchdog
+    (ADDENDUM-01 §3.5). Absence of both files means 'ran before the pidfile feature or already
+    cleaned up its own scratch', so the directory is safe to remove.
+
+    S1-R round-2 B2 fix: a SIGKILL to the wrapper kills the wrapper but leaves the watchdog
+    subshell alive — it keeps arbitrating the deadline and can SIGTERM/SIGKILL a recycled pgid if
+    the orchestrator drains before it fires. Treat the scratch as 'still live' until the watchdog
+    is also gone, not just the wrapper."""
+    return _pidfile_alive(scratch, "wrapper.pid") or _pidfile_alive(scratch, "watchdog.pid")
+
+
+def sweep_wrap_dirs(out: Path) -> int:
+    """Remove `.wrap-*` per-invocation scratch directories a killed wrapper left under OUT/<os>/;
+    they hold collector I/O and are never evidence. Returns how many were removed.
+
+    S1-R B2 fix: never remove a scratch dir whose wrapper is still alive, else the final sweep can
+    race the still-live watchdog and leave the collector unkillable. A dir with no pidfile is
+    orphan-from-a-prior-run and safe to remove."""
+    removed = 0
+    for osn in ("linux", "windows"):
+        root = out / osn
+        if not root.is_dir():
+            continue
+        for p in root.glob(".wrap-*"):
+            if not (p.is_dir() and not p.is_symlink()):
+                continue
+            if _wrapper_pid_alive(p):
+                continue
+            shutil.rmtree(p, ignore_errors=True)
+            removed += 1
+    return removed
+
+
+def _wait_for_wrap_drain(out: Path, deadline_s: float = 10.0) -> int:
+    """Wait up to `deadline_s` seconds for every `.wrap-*` under OUT/<os>/ to lose its live wrapper
+    PID. Returns the number of live wrappers that were still alive at the deadline (0 = clean
+    drain). Used after a wrapper exits with missing_result / wrapper_crashed to let the orphan
+    watchdog finish its arbitration before the next wrapper on the same host opens its segment."""
+    t_end = time.time() + deadline_s
+    while True:
+        live = 0
+        for osn in ("linux", "windows"):
+            root = out / osn
+            if not root.is_dir():
+                continue
+            for p in root.glob(".wrap-*"):
+                if p.is_dir() and not p.is_symlink() and _wrapper_pid_alive(p):
+                    live += 1
+        if live == 0 or time.time() >= t_end:
+            return live
+        time.sleep(0.1)
+
+
+def mint_invocation(host: str, collector: str) -> dict:
+    """One manifest entry (ADDENDUM-01 s3.3): a fresh uuid4, status pending."""
+    return {"host": host, "collector": collector, "invocation_id": str(uuid.uuid4()),
+            "started_at": now_iso(), "status": "pending", "watchdog_fired": False}
+
+
+def find_result(path: Path, inv: str) -> Optional[dict]:
+    """The last well-formed `[RESULT]` record for `inv` in `path` (ADDENDUM-03 s3.6), as a dict of
+    its key=value fields, or None. The wrapper writes RESULT after every collector byte, so the
+    last match is the wrapper's own even when the collector printed a look-alike line earlier."""
+    found = None
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                if not line.startswith("[RESULT] "):
+                    continue
+                fields = dict(tok.split("=", 1) for tok in line.split()[1:] if "=" in tok)
+                if fields.get("inv") == inv and fields.get("status") in RESULT_STATUSES:
+                    found = fields
+    except OSError:
+        return None
+    return found
+
+
+def apply_result(entry: dict, result: Optional[dict], wrapper_rc: int) -> None:
+    """Fill a pending entry from its RESULT record (ADDENDUM-03 s3.6). Without one the entry is an
+    error: wrapper_crashed when the wrapper exited non-zero, missing_result when it exited 0.
+    watchdog_fired comes only from the record's own field, never from the wrapper's exit."""
+    entry["wrapper_rc"] = wrapper_rc
+    if result is not None:
+        entry["status"] = result["status"]
+        rc = result.get("rc", "")
+        entry["rc"] = int(rc) if rc.isdigit() else rc      # "-" when the deadline fired
+        entry["watchdog_fired"] = result.get("watchdog_fired") == "true"
+    else:
+        entry["status"] = "error"
+        entry["watchdog_fired"] = False
+        entry["wrapper_crashed" if wrapper_rc != 0 else "missing_result"] = True
+
+
+def collector_slug(script: Path, default: str) -> str:
+    """The slug the wrapper will record for `script`: its basename without extension when that
+    is a legal slug, else the role's own slug."""
+    stem = script.stem
+    return stem if TIMEOUTS.SLUG_RE.match(stem) else default
+
+
+def _gate_env(args) -> dict:
+    """The gate variables the operator opened on the command line: a gate flag counts only together with
+    --unsafe, and only as a real True (never a truthy stand-in for a missing option)."""
+    if getattr(args, "unsafe", False) is not True:
+        return {}
+    return {var: "1" for _flag, attr, var in GATE_FLAGS if getattr(args, attr, False) is True}
+
+
+def _wrapper_env(run_dir: Path, inv: str, gates: Optional[dict] = None) -> dict:
+    """The environment a wrapper starts with: the ambient one minus the control plane and the gates (an
+    operator's shell never opens a gate), plus exactly the gates the command line opened, plus the driver's
+    own run dir and invocation id, which nothing else can override."""
+    env = {k: v for k, v in os.environ.items() if k not in WRAPPER_ENV_SCRUB}
+    env.update(gates or {})
+    env["ARANUM_RUN_DIR"] = str(run_dir)
+    env["ARANUM_INVOCATION_ID"] = inv
+    return env
+
+
+@dataclass
+class WrapJob:
+    """One collector the driver will run through the wrapper."""
+    label: str
+    script: Path
+    slug: str
+    ad_checks: bool = False
+
+
+def _is_windows_host() -> bool:
+    """True on a real Windows host (a function so tests can flip it without repatching os.name,
+    which pathlib reads)."""
+    return os.name == "nt"
+
+
+def _wrapper_argv(osn: str, ps: Optional[str], host: str, job: WrapJob, secs: int) -> list:
+    if osn == "linux":
+        return ["bash", str(WRAP_LINUX), "--host", host, job.slug, str(secs), "--",
+                "bash", str(job.script)]
+    argv = [ps or "pwsh", "-NoProfile", "-NonInteractive"]
+    if _is_windows_host():
+        # The wrapper is a .ps1 file, which a default (Restricted) policy refuses to run; the bulk
+        # engine and the wrapper's own child launch pass the same per-process switch.
+        argv += ["-ExecutionPolicy", "Bypass"]
+    argv += ["-File", str(WRAP_WINDOWS), "-CollectorPath", str(job.script),
+             "-TimeoutSecs", str(secs), "-TargetHost", host]
+    if job.ad_checks:
+        # Shim mode only takes a hashtable, which `-File` cannot carry; Direct mode passes tokens.
+        argv += ["-LaunchMode", "Direct", "-CollectorArguments:-AdChecks"]
+    return argv
+
+
+def run_wrapped_host(out: Path, root: Path, osn: str, host: str, jobs: list, *, registry,
+                     timeout_s: Optional[int] = None, budget: int = 0, ps: Optional[str] = None,
+                     persist=None, gate_env: Optional[dict] = None) -> Optional[dict]:
+    """Run `jobs` for `host`, one wrapper at a time, under OUT/<os>/<host-slug>/.
+
+    Mints every invocation before the first wrapper starts and hands the list to `persist` (so
+    _meta.json already names them), then runs each wrapper and fills its entry from the RESULT
+    record. Returns {"entries", "clamped", "stream", "err"} (clamped = ids whose deadline the host
+    budget cut short), or None when the host has no usable slug: that records a host_slug_invalid
+    warning, spawns nothing, and lets the sweep go on."""
+    try:
+        host_slug = validate_wrapper_host(host)
+    except HostSlugInvalid as exc:
+        record_driver_warning(out, host, "host_slug_invalid", str(exc))
+        warn(f"{host}: host_slug_invalid ({exc}); no wrapper started")
+        return None
+    hdir = root / host_slug
+    hdir.mkdir(parents=True, exist_ok=True)
+    stream = hdir / ("linenum.txt" if osn == "linux" else "winenum.txt")
+    sidecar = stream if osn == "linux" else hdir / "wrapper-results.log"
+    err_file = hdir / ("linenum.err" if osn == "linux" else "winenum.err")
+    for stale in {stream, sidecar, err_file}:
+        stale.unlink(missing_ok=True)       # the wrapper appends; a rerun must not inherit old records
+    entries = [mint_invocation(host, j.slug) for j in jobs]
+    if persist:
+        persist(entries)
+    clamped: set = set()
+    t0 = time.time()
+    with open(err_file, "ab") as errf:
+        for job, entry in zip(jobs, entries):
+            secs = registry.timeout_for(job.slug, timeout_s)
+            if budget > 0:
+                left = budget - int(time.time() - t0)
+                if left <= 0:
+                    entry["status"] = "error"
+                    entry["not_run"] = True
+                    clamped.add(entry["invocation_id"])
+                    continue
+                if secs > left:
+                    secs = left
+                    clamped.add(entry["invocation_id"])
+            entry["timeout_s"] = secs
+            with HOST_SERIALIZER.lock_for(host_slug):
+                entry["started_at"] = now_iso()
+                rc, _so, se, _to = run_bounded(
+                    _wrapper_argv(osn, ps, host, job, secs), timeout=secs + WRAP_OUTER_GRACE_S,
+                    env=_wrapper_env(root, entry["invocation_id"], gate_env))
+                apply_result(entry, find_result(sidecar, entry["invocation_id"]), rc)
+                # S1-R B2 fix: if the wrapper went down without a RESULT
+                # (wrapper_crashed / missing_result), it may have left an
+                # orphan watchdog + collector tree racing the next wrapper.
+                # Wait inside the host lock for every live-wrapper scratch
+                # to drain before releasing it, so the next collector on
+                # this host doesn't receive the dying one's output.
+                if entry.get("wrapper_crashed") or entry.get("missing_result"):
+                    stuck = _wait_for_wrap_drain(out, deadline_s=secs + WRAP_OUTER_GRACE_S)
+                    if stuck:
+                        entry["orphan_drain_timeout"] = True
+            errf.write(f"== {job.label} rc={rc} ==\n".encode())
+            errf.write(se.encode("utf-8", "replace"))
+            errf.flush()
+            if persist:
+                persist(entries)
+    return {"entries": entries, "clamped": clamped, "stream": stream, "err": err_file}
+
+
 # --------------------------------------------------------------------- self-scan (local host)
 def _which_powershell() -> Optional[str]:
     return shutil.which("pwsh") or shutil.which("powershell") or shutil.which("powershell.exe")
@@ -1131,85 +1509,116 @@ def _self_scan_os() -> str:
     return "windows" if os.name == "nt" else "linux"
 
 
-def run_self_scan(out: Path, args, default: Cred) -> int:
-    """Enumerate THIS machine directly (no transport). Posture collector first
-    (fast), then the privesc collector (its SUID walk can run minutes), sharing
-    one wall-clock --host-timeout; partial output is kept on timeout."""
+def _self_scan_jobs(osn: str, args) -> list:
+    """The collectors of the self-scan, in run order. Linux: posture (fast), then privesc (its SUID
+    walk can run minutes). Windows: privesc, then posture (+ AD checks with --ad)."""
+    if osn == "linux":
+        posture = Path(args.linux_posture_script) if args.linux_posture_script else LIN_POSTURE
+        privesc = Path(args.linux_script) if args.linux_script else LIN_PRIVESC
+        return [WrapJob("posture", posture, collector_slug(posture, "host-posture")),
+                WrapJob("privesc", privesc, collector_slug(privesc, "linenum-fast"))]
+    privesc = Path(args.windows_script) if args.windows_script else WIN_PRIVESC
+    return [WrapJob("privesc", privesc, collector_slug(privesc, "Invoke-PrivEscEnum")),
+            WrapJob("posture", WIN_POSTURE, collector_slug(WIN_POSTURE, "Invoke-HostPosture"),
+                    ad_checks=bool(args.ad))]
+
+
+def _entry_rc(entry: dict, fallback: int = 1) -> int:
+    """The collector's own exit code from its RESULT record, else the wrapper's, else `fallback`."""
+    for raw in (entry.get("rc"), entry.get("wrapper_rc")):
+        try:
+            rc = int(raw)
+        except (TypeError, ValueError):
+            continue
+        if rc:
+            return rc
+    return fallback
+
+
+def _self_scan_verdict(entries: list, clamped: set) -> tuple:
+    """(status, reason, rc) for the host from its invocations. A collector that reports
+    skipped_not_applicable ran as designed; only error and timeout make the host non-OK."""
+    unfinished = [e for e in entries if e["status"] == "timeout" or e.get("not_run")]
+    failed = [e for e in entries if e["status"] == "error" and not e.get("not_run")]
+    rc = _entry_rc(failed[0]) if failed else 0
+    if unfinished:
+        first = unfinished[0]
+        if first["invocation_id"] in clamped:
+            reason = "self-scan exceeded --host-timeout (partial output kept)"
+        else:
+            reason = (f"collector {first['collector']} exceeded its {first.get('timeout_s')} s "
+                      "deadline (partial output kept)")
+        return "HOST_TIMEOUT", reason, rc or 1
+    if failed:
+        first = failed[0]
+        if first.get("wrapper_crashed") or first.get("missing_result"):
+            reason = (f"collector {first['collector']} left no RESULT record "
+                      f"(wrapper rc={first.get('wrapper_rc')}; partial output kept)")
+        else:
+            reason = f"self-scan collector {first['collector']} exited rc={rc} (partial output kept)"
+        return "COLLECTOR_ERR", reason, rc
+    return "OK", "", 0
+
+
+def run_self_scan(out: Path, args, default: Cred, registry=None) -> int:
+    """Enumerate THIS machine directly (no transport), every collector through the wrapper. The
+    posture and privesc collectors share one wall-clock --host-timeout; partial output is kept
+    on timeout. Each collector's deadline comes from the timeout registry (--timeout-s overrides)."""
     osn = _self_scan_os()
     root = out / osn
     mark_root(root, osn)
-    hdir = root / "localhost"
-    hdir.mkdir(parents=True, exist_ok=True)
     started = now_iso()
     t0 = time.time()
-    budget = args.host_timeout
-
-    def remaining() -> int:
-        if budget <= 0:
-            return 0
-        return max(1, budget - int(time.time() - t0))
-
-    timed_out = False
-    collector_rc = 0            # first non-zero, non-timeout collector exit
-    if osn == "linux":
-        ev = hdir / "linenum.txt"
-        erf = hdir / "linenum.err"
-        posture = Path(args.linux_posture_script) if args.linux_posture_script else LIN_POSTURE
-        privesc = Path(args.linux_script) if args.linux_script else LIN_PRIVESC
-        with open(ev, "wb") as o, open(erf, "wb") as e:
-            for label, script in (("posture", posture), ("privesc", privesc)):
-                o.write(f"== aranum local self-scan: {label} ({script.name}) ==\n".encode())
-                o.flush()
-                rc, so, se, to = run_bounded(["bash", str(script)], timeout=remaining())
-                o.write(so.encode("utf-8", "replace"))
-                o.write(b"\n")
-                e.write(f"== {label} rc={rc} ==\n".encode())
-                e.write(se.encode("utf-8", "replace"))
-                timed_out = timed_out or to
-                if rc != 0 and not to and not collector_rc:
-                    collector_rc = rc
-                if to:
-                    break
-    else:
+    ps = None
+    if osn == "windows":
         ps = _which_powershell()
-        ev = hdir / "winenum.txt"
-        erf = hdir / "winenum.err"
         if not ps:
-            (hdir / "winenum.txt").write_text("")
+            hdir = root / SELF_HOST
+            hdir.mkdir(parents=True, exist_ok=True)
+            ev, erf = hdir / "winenum.txt", hdir / "winenum.err"
+            ev.write_text("")
             erf.write_text("no PowerShell (pwsh/powershell) on PATH\n")
             _write_self_meta(hdir, osn, started, int(time.time() - t0), "DEP_MISSING",
-                             "no PowerShell interpreter", ev, erf, cred=default, args=args)
+                             "no PowerShell interpreter", ev, erf, cred=default, args=args,
+                             invocations=[])
             return 0
-        privesc = Path(args.windows_script) if args.windows_script else WIN_PRIVESC
-        payload = WE.build_posture_payload(privesc.read_text(encoding="utf-8"),
-                                           WIN_POSTURE.read_text(encoding="utf-8"), ad=args.ad)
-        rc, so, se, to = run_bounded([ps, "-NoProfile", "-NonInteractive", "-Command", "-"],
-                                     timeout=remaining(), stdin_data=payload)
-        ev.write_text(so)
-        erf.write_text(se)
-        timed_out = to
-        if rc != 0 and not to:
-            collector_rc = rc
-    if timed_out:
-        status = "HOST_TIMEOUT"
-        reason = "self-scan exceeded --host-timeout (partial output kept)"
-    elif collector_rc:
-        status = "COLLECTOR_ERR"
-        reason = f"self-scan collector exited rc={collector_rc} (partial output kept)"
-    else:
-        status = "OK"
-        reason = ""
+    registry = registry or TIMEOUTS.load_registry()
+    hdir = root / make_host_slug(SELF_HOST)
+    ev = hdir / ("linenum.txt" if osn == "linux" else "winenum.txt")
+    erf = hdir / ("linenum.err" if osn == "linux" else "winenum.err")
+
+    def persist(entries: list) -> None:
+        # Until every collector has reported, the record says the run is unfinished: a driver
+        # that dies mid-scan leaves a failure on disk, never a pending invocation under OK.
+        _write_self_meta(hdir, osn, started, int(time.time() - t0), "COLLECTOR_ERR",
+                         "self-scan did not finish: the driver stopped before every collector "
+                         "reported", ev, erf, rc=1, cred=default, args=args, invocations=entries)
+
+    # S1-R HIGH fix: the self-scan budget is `--self-host-timeout` (default 0 = unlimited),
+    # NOT `--host-timeout`. Previously a 600 s remote-lane cap clamped the registry's
+    # 1800 s linenum-fast deadline down to ~540 s and reproduced the premature-timeout
+    # class the registry was introduced to close. Each collector is still deadline-bounded
+    # by the registry, so 0 cannot run forever.
+    self_budget = getattr(args, "self_host_timeout", 0)
+    run = run_wrapped_host(out, root, osn, SELF_HOST, _self_scan_jobs(osn, args),
+                           registry=registry, timeout_s=getattr(args, "timeout_s", None),
+                           budget=self_budget, ps=ps, persist=persist,
+                           gate_env=_gate_env(args))
+    if run is None:                     # unreachable for "localhost"; the sweep would go on regardless
+        return 0
+    status, reason, rc = _self_scan_verdict(run["entries"], run["clamped"])
     _write_self_meta(hdir, osn, started, int(time.time() - t0), status, reason, ev, erf,
-                     rc=collector_rc, cred=default, args=args)
+                     rc=rc, cred=default, args=args, invocations=run["entries"])
     log(f"self-scan ({osn}): localhost status={status}")
     return 0
 
 
 def _write_self_meta(hdir: Path, osn: str, started: str, elapsed: int, status: str,
                      reason: str, ev: Path, erf: Path, rc: int = 0,
-                     cred: Optional[Cred] = None, args=None) -> None:
+                     cred: Optional[Cred] = None, args=None,
+                     invocations: Optional[list] = None) -> None:
     cred = cred or Cred()
-    write_json_atomic(hdir / "_meta.json", {
+    meta = {
         "host": "localhost", "user": "", "port": "",
         "rc": rc if rc else (0 if status == "OK" else 1), "status": status, "fail_reason": reason,
         "transport": "local", "artifact_id": "localhost",
@@ -1218,7 +1627,10 @@ def _write_self_meta(hdir: Path, osn: str, started: str, elapsed: int, status: s
         "err_bytes": erf.stat().st_size if erf.exists() else 0,
         "domain": cred.domain,
         "invocation": invocation_for(cred, args) if args is not None else {},
-    })
+    }
+    if invocations is not None:
+        meta["invocations"] = invocations
+    write_json_atomic(hdir / "_meta.json", meta)
 
 
 # --------------------------------------------------------------------- run orchestration
@@ -1348,7 +1760,16 @@ def build_parser() -> argparse.ArgumentParser:
                      help=f"parallel workers (default 4, capped {PARALLEL_CAP})")
     tun.add_argument("--connect-timeout", type=int, default=10, help="seconds (default 10)")
     tun.add_argument("--host-timeout", type=int, default=600,
-                     help="per-host wall-clock cap, seconds (default 600; 0 = unlimited)")
+                     help="per-host wall-clock cap, seconds (default 600; 0 = unlimited). "
+                          "Applies to remote lanes only. --self uses --self-host-timeout.")
+    tun.add_argument("--self-host-timeout", type=int, default=0,
+                     help="per-host wall-clock cap for --self, seconds (default 0 = unlimited; "
+                          "each self-scan collector is still bounded by its own registry "
+                          "deadline, so a 0 budget cannot run forever). Set >0 to enforce an "
+                          "operator ceiling on the whole self-scan.")
+    tun.add_argument("--timeout-s", type=int, metavar="SECS",
+                     help="per-collector deadline for the self-scan, seconds (1..86400); wins over "
+                          "standalones/timeouts.json, never exceeds a non-zero --host-timeout")
     tun.add_argument("--linux-script", help="override the Linux privesc collector (self-scan)")
     tun.add_argument("--linux-posture-script", help="override the Linux posture collector (self-scan)")
     tun.add_argument("--windows-script", help="override the Windows privesc collector (self-scan)")
@@ -1356,6 +1777,19 @@ def build_parser() -> argparse.ArgumentParser:
                      help="append the read-only Linux battery and harvest readable artifacts")
     tun.add_argument("--dry-run", action="store_true", help="print the PLAN rows, open nothing")
     tun.add_argument("--propagation-cell", action="store_true", help=argparse.SUPPRESS)
+    gate = ap.add_argument_group(
+        "opt-in gates (the --self collectors; each of the three needs --unsafe, and none is ever "
+        "taken from your shell environment)")
+    gate.add_argument("--unsafe", action="store_true",
+                      help="master gate: required with --write, --imds-probe and --allow-domain-reads")
+    gate.add_argument("--write", action="store_true",
+                      help="let a collector that probes by writing do so (ARANUM_WRITE_ENABLED=1)")
+    gate.add_argument("--imds-probe", action="store_true",
+                      help="let a collector query the cloud instance-metadata endpoint "
+                           "(ARANUM_IMDS_PROBE=1)")
+    gate.add_argument("--allow-domain-reads", action="store_true",
+                      help="let a collector read from the domain controller / SYSVOL "
+                           "(ARANUM_ALLOW_DOMAIN_READS=1)")
     ap.add_argument("-o", "--output", required=True, help="results dir (bulk layout)")
     return ap
 
@@ -1392,7 +1826,23 @@ def resolve_allowed(transport: str, *, self_scan: bool, win_exec: Optional[str],
 
 
 def main(argv: Optional[list] = None) -> int:
-    args = build_parser().parse_args(argv)
+    ap = build_parser()
+    args = ap.parse_args(argv)
+    # S1-R B1 fix: `--ad` is a compatibility alias for `--allow-domain-reads`.
+    # The AD-depth lane in Invoke-PrivEscEnum and the Get-ADCSMisconfig /
+    # Get-LAPSPassword collectors all now gate on ARANUM_ALLOW_DOMAIN_READS,
+    # so opening `--ad` without that gate used to route around the gate. Fold
+    # it into the real gate flag and require --unsafe just like the other
+    # gates.
+    if getattr(args, "ad", False) is True:
+        args.allow_domain_reads = True
+    opened = [flag for flag, attr, _var in GATE_FLAGS if getattr(args, attr)]
+    if opened and not args.unsafe:
+        ap.error(f"{', '.join(opened)} requires --unsafe (the master gate for a lane that writes to "
+                 "a target or reaches beyond it)")
+    if opened and not args.self_scan:
+        warn(f"{', '.join(opened)} reach only the --self collectors in this release; targets reached "
+             "over ssh or winrm are not run through the wrapper, so the gate does not apply to them")
     try:
         if not (args.targets or args.from_inventory or args.self_scan):
             raise UsageError("nothing to do: pass --targets, --from-inventory, and/or --self")
@@ -1407,6 +1857,18 @@ def main(argv: Optional[list] = None) -> int:
             raise UsageError(f"-P must be in 1..{PARALLEL_CAP}")
         if args.host_timeout < 0:
             raise UsageError("--host-timeout must be >= 0")
+        if getattr(args, "self_host_timeout", 0) < 0:
+            raise UsageError("--self-host-timeout must be >= 0")
+        registry = None
+        if args.timeout_s is not None and not (
+                TIMEOUTS.MIN_TIMEOUT_S <= args.timeout_s <= TIMEOUTS.MAX_TIMEOUT_S):
+            raise UsageError(f"--timeout-s must be in {TIMEOUTS.MIN_TIMEOUT_S}.."
+                             f"{TIMEOUTS.MAX_TIMEOUT_S} seconds")
+        if args.self_scan and not args.dry_run:
+            try:
+                registry = TIMEOUTS.load_registry()
+            except TIMEOUTS.TimeoutRegistryError as e:
+                raise UsageError(f"collector timeout registry unusable: {e}")
         allowed = resolve_allowed(args.transport, self_scan=args.self_scan,
                                   win_exec=args.win_exec, use_smb_admin=args.use_smb_admin,
                                   desktop_ok=args.desktop_ok)
@@ -1454,12 +1916,16 @@ def main(argv: Optional[list] = None) -> int:
         MANIFEST.stage_end(out, "local", 0)
         return 0
 
-    if args.self_scan and "local" in allowed:
-        run_self_scan(out, args, default)
-    execute_plans(plans, out, allowed, args.win_exec, probe, args.tls, args)
-    if args.with_battery:
-        harvested = _load_harvest_module().harvest_tree(out)
-        log(f"credential harvest: {len(harvested)} untrusted evidence record(s)")
+    sweep_wrap_dirs(out)                # scratch a killed wrapper of an earlier run left behind
+    try:
+        if args.self_scan and "local" in allowed:
+            run_self_scan(out, args, default, registry)
+        execute_plans(plans, out, allowed, args.win_exec, probe, args.tls, args)
+        if args.with_battery:
+            harvested = _load_harvest_module().harvest_tree(out)
+            log(f"credential harvest: {len(harvested)} untrusted evidence record(s)")
+    finally:
+        sweep_wrap_dirs(out)
     log(f"local-enum complete -> {out}")
     MANIFEST.stage_end(out, "local", 0)
     return 0

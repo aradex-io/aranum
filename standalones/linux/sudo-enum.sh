@@ -73,3 +73,4 @@ done
 echo
 echo "=== Wildcards / scripts in sudo allowed list (review for arg injection) ==="
 echo "$SUDO_L" | grep -E '\*|\$|\.sh|\.py|\.pl|\.rb'
+exit 0   # ran to completion; a grep with no match above must not become the exit code (ADR-008 s2.5)

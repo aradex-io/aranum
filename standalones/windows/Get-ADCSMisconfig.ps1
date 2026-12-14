@@ -74,7 +74,7 @@ try {
     $configNC = $root.configurationNamingContext
 } catch {
     Write-Host "[!] Cannot read configurationNamingContext - not domain-joined or no LDAP reach" -ForegroundColor Red
-    exit 1
+    exit 77   # not applicable here; the wrapper records skipped_not_applicable (ADR-008 ADDENDUM-02 s3.9-5)
 }
 
 $templatesPath = "LDAP://CN=Certificate Templates,CN=Public Key Services,CN=Services,$configNC"
@@ -85,7 +85,7 @@ try {
     $templates = [ADSI]$templatesPath
 } catch {
     Write-Host "[!] Cannot read Certificate Templates container: $($_.Exception.Message)" -ForegroundColor Red
-    exit 1
+    exit 77   # not applicable here; the wrapper records skipped_not_applicable (ADR-008 ADDENDUM-02 s3.9-5)
 }
 
 # OID -> human-readable EKU map (subset that matters for escalation)

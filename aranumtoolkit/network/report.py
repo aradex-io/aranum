@@ -1244,11 +1244,19 @@ class Redactor:
                 except ValueError:
                     if key not in host_set:
                         return raw
-            if key not in self._map:
-                self._counter += 1
-                self._map[key] = f"<TARGET-{self._counter}>"
-            return self._map[key]
+            return self.token(raw)
         return self._target_re().sub(_sub, text)
+
+    def token(self, raw: str) -> str:
+        """The stable <TARGET-N> for one exact identity. For a name the host pattern cannot be trusted to find
+        (a malformed host such as `name.`, which has no word boundary after it)."""
+        if not self.enable:
+            return raw
+        key = raw.lower()
+        if key not in self._map:
+            self._counter += 1
+            self._map[key] = f"<TARGET-{self._counter}>"
+        return self._map[key]
 
 
 # ---------------------------------------------------- bulk-enum severity rules
@@ -1492,14 +1500,16 @@ def _compose_rules(*rule_lists) -> "list[Rule]":
 def _is_bulk_enum_dir(out_dir: Path) -> bool:
     """Return True iff out_dir looks like a bulk-enum output tree.
     Heuristic: at least one direct subdir contains a `_meta.json` AND either
-    a `linenum.txt` (Linux side, J) or a `winenum.txt` (Windows side, K).
+    a `linenum.txt` (Linux side, J) or a `winenum.txt` (Windows side, K) or the
+    Windows wrapper's `wrapper-results.log` control sidecar (ADR-008).
     auto-enum.sh subdirs are service names containing host subdirs — they
     never contain a top-level linenum.txt/winenum.txt."""
     for sub in out_dir.iterdir():
         if not sub.is_dir() or sub.is_symlink():
             continue
         if (sub / "_meta.json").is_file():
-            if (sub / "linenum.txt").is_file() or (sub / "winenum.txt").is_file():
+            if ((sub / "linenum.txt").is_file() or (sub / "winenum.txt").is_file()
+                    or (sub / "wrapper-results.log").is_file()):
                 return True
     return False
 
@@ -2845,6 +2855,282 @@ def _auth_outcomes(out_dir: Path) -> list[dict]:
     ))
 
 
+# ---------------------------------------------------- host-enum wrapper records (ADR-008)
+# The collector wrapper writes a BEGIN record, a boundary line, the collector's own output and a RESULT
+# record (ADDENDUM-02 s3.1, s3.2). `_meta.json["invocations"][]` is the manifest of what the driver meant to
+# run, written before any wrapper started (ADDENDUM-01 s3.3). A record counts only when it matches that
+# manifest; collector output is untrusted text, so a line that merely LOOKS like a record is never one.
+_HE_UUID = r"[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}"
+_HE_SLUG = r"[A-Za-z][A-Za-z0-9_-]*"
+_HE_UUID_RE = re.compile(_HE_UUID)
+_HE_BEGIN_RE = re.compile(
+    rf"^\[COLLECTOR-BEGIN\] collector=({_HE_SLUG}) inv=({_HE_UUID}) host=(\S+) "
+    r"ts=(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)$")
+_HE_RESULT_RE = re.compile(
+    rf"^\[RESULT\] collector=({_HE_SLUG}) status=(completed|skipped_not_applicable|error|timeout) "
+    rf"rc=(\d+|-) dur_ms=(\d+) bytes_out=(\d+) bytes_err=(\d+) inv=({_HE_UUID}) record_version=1"
+    r"(?: watchdog_fired=(true|false))?(?: oom_suspected=(true|false))?$")
+_HE_BOUNDARY_RE = re.compile(rf"^--- collector=({_HE_SLUG}) inv=({_HE_UUID}) ---$")
+_HE_BEGIN_PREFIX = "[COLLECTOR-BEGIN] "
+_HE_RESULT_PREFIX = "[RESULT] "
+_HE_SIDECAR = "wrapper-results.log"
+
+
+def _new_host_enum_sink() -> dict:
+    """Mutable accumulator the bulk walker fills: `results` (one object per accepted RESULT record) and
+    `warnings` (one object per rejected or missing record)."""
+    return {"results": [], "warnings": []}
+
+
+_HE_DRIVER_FILE = "host-enum-warnings.json"
+_HE_DRIVER_SCHEMA = "aranum-host-enum-warnings/1"
+_HE_DRIVER_KINDS = ("host_slug_invalid",)
+
+
+def _driver_host_enum_warnings(out_dir: Path) -> "list[dict]":
+    """Warnings local-enum.py recorded in OUT/host-enum-warnings.json for a host that never got a directory
+    (ADDENDUM-02 s3.7: an unusable host slug spawns no wrapper, so no manifest holds it). Only the kinds the
+    driver can write are accepted; a missing, unreadable or foreign file yields nothing."""
+    try:
+        doc = json.loads((out_dir / _HE_DRIVER_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    items = doc.get("warnings") if isinstance(doc, dict) and doc.get("schema") == _HE_DRIVER_SCHEMA else None
+    if not isinstance(items, list):
+        return []
+    return [{"host": item["host"], "kind": item["kind"], "warning": item["kind"], "reason": item["reason"],
+             "collector": "", "invocation_id": "", "evidence_path": _HE_DRIVER_FILE}
+            for item in items
+            if isinstance(item, dict) and item.get("kind") in _HE_DRIVER_KINDS
+            and isinstance(item.get("host"), str) and isinstance(item.get("reason"), str)]
+
+
+def _redact_host_enum(summary: dict, redactor: "Redactor") -> None:
+    """--redact for summary.host_enum_results / host_enum_warnings (ADR-008 X-3): the host, the evidence path
+    and the reason are target identity. A host_slug_invalid reason quotes a slug derived from the host, which
+    the known-host match cannot be trusted to find, so its detail is dropped and only the cause kept."""
+    for key in ("host_enum_results", "host_enum_warnings"):
+        for rec in summary.get(key, []):
+            # a host_slug_invalid host is malformed by definition, so it is replaced by exact match
+            rec["host"] = (redactor.token(rec["host"]) if rec.get("kind") == "host_slug_invalid"
+                           else redactor(rec["host"]))
+            rec["evidence_path"] = redactor(rec["evidence_path"])
+            if "reason" in rec:
+                reason = rec["reason"]
+                if rec.get("kind") == "host_slug_invalid" and ": " in reason:
+                    reason = reason.split(": ", 1)[0] + ": <redacted>"
+                rec["reason"] = redactor(reason)
+
+
+def _host_enum_manifest(meta_obj: dict) -> "tuple[dict, list] | None":
+    """The `invocations[]` manifest as ({invocation_id: entry}, [invocation_id in manifest order]), or None
+    when the host has none (a bulk-engine host: no wrapper ran, no record means anything)."""
+    raw = meta_obj.get("invocations") if isinstance(meta_obj, dict) else None
+    if not isinstance(raw, list):
+        return None
+    manifest: dict = {}
+    order: list = []
+    for entry in raw:
+        if not isinstance(entry, dict):
+            continue
+        inv, collector, host = entry.get("invocation_id"), entry.get("collector"), entry.get("host")
+        if not (isinstance(inv, str) and _HE_UUID_RE.fullmatch(inv)
+                and isinstance(collector, str) and isinstance(host, str)) or inv in manifest:
+            continue
+        manifest[inv] = entry
+        order.append(inv)
+    return manifest, order
+
+
+class _HostEnumRecords:
+    """BEGIN / RESULT parsing for one host directory.
+
+    The two evidence layouts share one acceptance rule (ADDENDUM-03 s3.1, s3.6):
+      Linux    linenum.txt is one stream: BEGIN, boundary, collector output, RESULT, per collector.
+      Windows  wrapper-results.log holds only the control records; winenum.txt holds the collector output,
+               cut into segments by the wrapper's `--- collector=<slug> inv=<uuid> ---` boundary lines.
+    A BEGIN opens a segment only when its inv is in the manifest, is new, and its collector and host match
+    the manifest entry. A RESULT counts only for the segment that is open, with that segment's collector.
+    When a segment has more than one RESULT the last one wins: the wrapper writes its record after the
+    collector has exited, so anything the collector printed earlier cannot stand in for it."""
+
+    def __init__(self, host: str, manifest: dict, order: list) -> None:
+        self.host = host
+        self.manifest = manifest
+        self.order = order
+        self.begins: dict = {}
+        self.results: dict = {}
+        self.warnings: list = []
+        self.open_inv: "str | None" = None
+
+    # ------------------------------------------------------------------ rejection bookkeeping
+    def _warn(self, kind: str, reason: str, path: str, inv: str = "", collector: str = "") -> None:
+        # ADDENDUM-01 s3.3 names the discriminator `kind`, ADDENDUM-02 s3.7 `warning`; both carry the same value
+        self.warnings.append({"host": self.host, "kind": kind, "warning": kind, "reason": reason,
+                              "collector": collector, "invocation_id": inv, "evidence_path": path})
+
+    # ------------------------------------------------------------------ records
+    def _begin(self, line: str, path: str) -> None:
+        m = _HE_BEGIN_RE.match(line)
+        if not m:
+            return self._warn("unknown_invocation", "malformed BEGIN record", path)
+        collector, inv, host, ts = m.groups()
+        entry = self.manifest.get(inv)
+        if entry is None:
+            return self._warn("unknown_invocation", "BEGIN inv is not in _meta.json invocations",
+                              path, inv, collector)
+        if inv in self.begins:
+            return self._warn("duplicate_begin", "a second BEGIN for an invocation that already began",
+                              path, inv, collector)
+        if entry["collector"] != collector or entry["host"] != host:
+            return self._warn("unknown_invocation",
+                              "BEGIN collector or host does not match the manifest entry", path, inv, collector)
+        self.begins[inv] = {"ts": ts, "path": path}
+        self.open_inv = inv
+
+    def _result(self, line: str, path: str) -> None:
+        m = _HE_RESULT_RE.match(line)
+        if not m:
+            return self._warn("forged_result", "malformed RESULT record", path)
+        collector, status, rc, dur_ms, bytes_out, bytes_err, inv, watchdog, oom = m.groups()
+        entry = self.manifest.get(inv)
+        if entry is None:
+            return self._warn("forged_result", "RESULT inv is not in _meta.json invocations",
+                              path, inv, collector)
+        if inv not in self.begins:
+            return self._warn("orphan_result", "RESULT without a prior BEGIN for its invocation",
+                              path, inv, collector)
+        if inv != self.open_inv or entry["collector"] != collector:
+            return self._warn("forged_result", "RESULT does not belong to the invocation open here",
+                              path, inv, collector)
+        timeout_ok = rc == "-" and watchdog == "true"
+        if (status == "timeout" and not timeout_ok) or (status != "timeout" and watchdog == "true"):
+            return self._warn("forged_result",
+                              "RESULT breaks the grammar (timeout needs rc=- and watchdog_fired=true)",
+                              path, inv, collector)
+        if inv in self.results:
+            self._warn("forged_result", "more than one RESULT for the invocation; the last one is used",
+                       path, inv, collector)
+        self.results[inv] = {
+            "status": status, "rc": int(rc) if rc.isdigit() else rc, "dur_ms": int(dur_ms),
+            "bytes_out": int(bytes_out), "bytes_err": int(bytes_err),
+            "watchdog_fired": watchdog == "true", "oom_suspected": oom == "true", "path": path}
+
+    def _control(self, line: str, path: str) -> bool:
+        """True when `line` has the shape of a BEGIN or RESULT record, accepted or not: it is never evidence."""
+        if line.startswith(_HE_BEGIN_PREFIX):
+            self._begin(line, path)
+            return True
+        if line.startswith(_HE_RESULT_PREFIX):
+            self._result(line, path)
+            return True
+        return False
+
+    def _lookalike(self, line: str, path: str) -> None:
+        """A BEGIN- or RESULT-shaped line inside collector output. The wrapper writes its records to the
+        sidecar there, so none of these is genuine."""
+        if line.startswith(_HE_RESULT_PREFIX):
+            m = _HE_RESULT_RE.match(line)
+            self._warn("forged_result", "RESULT-shaped line in collector output", path,
+                       m.group(7) if m else "", m.group(1) if m else "")
+            return
+        m = _HE_BEGIN_RE.match(line)
+        if m and m.group(2) in self.manifest:
+            self._warn("duplicate_begin", "BEGIN-shaped line in collector output", path,
+                       m.group(2), m.group(1))
+        else:
+            self._warn("unknown_invocation", "BEGIN-shaped line in collector output", path,
+                       m.group(2) if m else "", m.group(1) if m else "")
+
+    # ------------------------------------------------------------------ streams
+    def sidecar(self, lines: "list[str]", path: str) -> None:
+        """Windows wrapper-results.log: control records only; anything else (the `child-suspended` test
+        hook line) is not a record and is ignored."""
+        for line in lines:
+            self._control(line, path)
+
+    def inline(self, lines: "list[str]", path: str) -> "Iterable[tuple[str, str | None]]":
+        """Linux linenum.txt: yield (line, invocation_id) for every line that is collector output."""
+        for line in lines:
+            if self._control(line, path):
+                continue
+            m = _HE_BOUNDARY_RE.match(line)
+            if m and m.group(2) == self.open_inv and self.manifest[m.group(2)]["collector"] == m.group(1):
+                continue
+            yield line, self.open_inv
+
+    def findings_stream(self, lines: "list[str]", path: str) -> "Iterable[tuple[str, str | None]]":
+        """Windows winenum.txt: yield (line, invocation_id), cutting segments at the wrapper's boundaries.
+        A boundary for a collector or inv the manifest does not hold is just text of the current segment."""
+        current: "str | None" = None
+        seen: set = set()
+        for line in lines:
+            m = _HE_BOUNDARY_RE.match(line)
+            if m:
+                entry = self.manifest.get(m.group(2))
+                if entry is not None and entry["collector"] == m.group(1) and m.group(2) not in seen:
+                    seen.add(m.group(2))
+                    current = m.group(2)
+                    continue
+            if line.startswith((_HE_BEGIN_PREFIX, _HE_RESULT_PREFIX)):
+                self._lookalike(line, path)
+                continue
+            yield line, current
+
+    def completeness(self, path: str) -> None:
+        """ADDENDUM-01 s3.3 parser obligations 3 and 4: every manifest entry should have left one accepted BEGIN
+        and one accepted RESULT. `path` is where those records were expected.
+
+        S1-R fix: a `not_run: true` entry is not silently exempt. ADDENDUM-01 requires visible
+        accounting for EVERY manifest invocation, including ones the driver clamped before launching
+        the wrapper. We emit a distinct `not_run_without_records` warning in that case so the auditor
+        sees exactly what happened without us pretending the two conditions are the same."""
+        for inv in self.order:
+            entry = self.manifest[inv]
+            not_run = entry.get("not_run") is True
+            if inv not in self.begins:
+                if not_run:
+                    self._warn("not_run_without_records",
+                               "manifest invocation clamped before launch: no BEGIN record expected",
+                               path, inv, entry["collector"])
+                else:
+                    self._warn("missing_begin", "no accepted BEGIN record for a manifest invocation",
+                               path, inv, entry["collector"])
+            if inv not in self.results:
+                if not_run:
+                    # If completeness already emitted the clamped-before-launch note for BEGIN,
+                    # don't emit it again for RESULT — one warning per not_run entry is enough.
+                    if inv in self.begins:
+                        self._warn("not_run_without_records",
+                                   "manifest invocation clamped before completion: no RESULT record expected",
+                                   path, inv, entry["collector"])
+                else:
+                    self._warn("missing_result", "no accepted RESULT record for a manifest invocation",
+                               path, inv, entry["collector"])
+
+    # ------------------------------------------------------------------ output
+    def attribute(self, finding: dict, inv: "str | None") -> dict:
+        """Tag a finding with the invocation whose output it came from."""
+        if inv is not None:
+            finding["collector"] = self.manifest[inv]["collector"]
+            finding["invocation_id"] = inv
+        return finding
+
+    def result_objects(self) -> "list[dict]":
+        out = []
+        for inv in self.order:
+            res = self.results.get(inv)
+            if res is None:
+                continue
+            out.append({
+                "host": self.host, "collector": self.manifest[inv]["collector"], "invocation_id": inv,
+                "status": res["status"], "rc": res["rc"], "dur_ms": res["dur_ms"],
+                "bytes_out": res["bytes_out"], "bytes_err": res["bytes_err"],
+                "watchdog_fired": res["watchdog_fired"], "oom_suspected": res["oom_suspected"],
+                "started_at": self.begins[inv]["ts"], "evidence_path": res["path"]})
+        return out
+
+
 def walk_findings_bulk(
     out_dir: Path,
     extra_rules,
@@ -2852,6 +3138,7 @@ def walk_findings_bulk(
     diagnostics: list[dict] | None = None,
     posture: dict | None = None,
     rel_base: Path | None = None,
+    host_enum: dict | None = None,
 ) -> Iterable[dict]:
     """Walk a bulk-enum output tree. Each top-level subdir is one host. The
     host's output file selects the rule set + service label:
@@ -2863,7 +3150,12 @@ def walk_findings_bulk(
     S3/D3.3: `POSTURE|…` lines bypass the regex rules entirely and go to the
     strict posture parser; host FAIL/WARN become findings here, everything
     else (and every domain-scope observation) lands in the `posture` sink
-    (see _new_posture_sink)."""
+    (see _new_posture_sink).
+
+    ADR-008: a host whose `_meta.json` carries an `invocations[]` manifest was run through the collector
+    wrapper. Its BEGIN / RESULT records are read here (never graded as findings), each finding is tagged
+    with the `collector` and `invocation_id` whose output it came from, and the accepted records and
+    rejections land in the `host_enum` sink (see _new_host_enum_sink)."""
     if service_metadata is None:
         service_metadata = _load_service_metadata(out_dir)
     if posture is None:
@@ -2928,6 +3220,17 @@ def walk_findings_bulk(
                 f"[bulk-enum] host NOT fully enumerated — status={_status} ({_reason})",
                 str(meta.relative_to(rel_base)), service_metadata,
                 identity["protocol"]), identity)
+        records = None
+        _manifest = _host_enum_manifest(_meta_obj)
+        if _manifest is not None:
+            records = _HostEnumRecords(identity["host"], *_manifest)
+            sidecar = host_dir / _HE_SIDECAR
+            if sidecar.is_file():
+                try:
+                    records.sidecar(sidecar.read_text(errors="replace").splitlines(),
+                                    str(sidecar.relative_to(rel_base)))
+                except OSError:
+                    pass
         for fname, rules, svc in (
             ("linenum.txt", linux_rules, "linenum"),
             ("winenum.txt", win_rules,   "winenum"),
@@ -2940,18 +3243,26 @@ def walk_findings_bulk(
             except Exception:
                 continue
             rel = str(evidence.relative_to(rel_base))
-            for line in text.splitlines():
+            lines = text.splitlines()
+            if records is None:
+                tagged = ((line, None) for line in lines)
+            elif fname == "linenum.txt":
+                tagged = records.inline(lines, rel)
+            else:
+                tagged = records.findings_stream(lines, rel)
+            for line, inv in tagged:
                 if "POSTURE|" in line[:16]:
                     pf = _ingest_posture_line(
                         line, identity["host"], svc, rel, posture, diagnostics,
                         service_metadata, kb, identity.get("auth_context"))
                     if pf is not None:
-                        yield _with_bulk_identity(pf, identity)
+                        yield _with_bulk_identity(
+                            records.attribute(pf, inv) if records else pf, identity)
                     continue
                 matched = _classify_line(line, rules)
                 if matched is None:
                     continue
-                yield _with_bulk_identity(_structured_finding(
+                finding = _with_bulk_identity(_structured_finding(
                     identity["host"],
                     identity["port"],
                     svc,
@@ -2962,6 +3273,15 @@ def walk_findings_bulk(
                     identity["protocol"],
                     rule_id=matched.rule_id,
                 ), identity)
+                yield records.attribute(finding, inv) if records else finding
+        if records is not None and host_enum is not None:
+            # the records live in the Windows sidecar or the Linux stream; a host that got neither is
+            # reported against its own directory
+            expected = next((p for p in (host_dir / _HE_SIDECAR, host_dir / "linenum.txt") if p.is_file()),
+                            host_dir)
+            records.completeness(str(expected.relative_to(rel_base)))
+            host_enum["results"].extend(records.result_objects())
+            host_enum["warnings"].extend(records.warnings)
 
 
 # ---------------------------------------------------- host posture (S3/D3.3)
@@ -3700,6 +4020,7 @@ class Collection(NamedTuple):
     posture: "dict | None" = None
     domains: "dict | None" = None
     diagnostics: "list[dict] | None" = None
+    host_enum: "dict | None" = None                  # {"results": [...], "warnings": [...]} (ADR-008)
 
 
 def collect(out_dir: Path, rules, service_metadata: "dict | None" = None,
@@ -3708,7 +4029,19 @@ def collect(out_dir: Path, rules, service_metadata: "dict | None" = None,
 
     This is the single collection path. `report.main` and
     `report-dashboard.build_index` both call it; neither detects bulk layout or
-    walks findings on its own."""
+    walks findings on its own. The driver's own host-enum warnings (OUT/host-enum-warnings.json) are added
+    here, whatever the layout: a run where every host slug was rejected has no host directory to walk."""
+    collection = _collect_tree(out_dir, rules, service_metadata, diagnostics=diagnostics)
+    driver = _driver_host_enum_warnings(out_dir)
+    if not driver:
+        return collection
+    sink = collection.host_enum or _new_host_enum_sink()
+    return collection._replace(host_enum={"results": sink["results"], "warnings": sink["warnings"] + driver})
+
+
+def _collect_tree(out_dir: Path, rules, service_metadata: "dict | None" = None,
+                  *, diagnostics: "list[dict] | None" = None) -> Collection:
+    """The layout-specific walk behind collect()."""
     diags = diagnostics if diagnostics is not None else []
     if service_metadata is None:
         service_metadata = _load_service_metadata(out_dir)
@@ -3730,12 +4063,13 @@ def collect(out_dir: Path, rules, service_metadata: "dict | None" = None,
                         and p.name not in exclude
                         and not _is_generated_dashboard_dir(p)]
         sink = _new_posture_sink()
+        enum_sink = _new_host_enum_sink()
         bulk_hosts: set = set()
 
         def _bulk_chain():
             for root in roots:
                 for f in walk_findings_bulk(root, rules, service_metadata, diags,
-                                            posture=sink, rel_base=out_dir):
+                                            posture=sink, rel_base=out_dir, host_enum=enum_sink):
                     bulk_hosts.add(f.get("host", ""))
                     yield f
             yield from _posture_domain_findings(sink, _load_finding_kb(), service_metadata)
@@ -3751,11 +4085,14 @@ def collect(out_dir: Path, rules, service_metadata: "dict | None" = None,
         layout = {"service_findings": sum(1 for f in findings if f.get("host") not in bulk_hosts),
                   "bulk_hosts": sorted(h for h in bulk_hosts if h)}
         return Collection(findings=findings, per_host=per_host, mode=mode, layout=layout,
-                          posture=posture, domains=sink["domains"] or None, diagnostics=diags)
+                          posture=posture, domains=sink["domains"] or None, diagnostics=diags,
+                          host_enum=enum_sink if (enum_sink["results"] or enum_sink["warnings"]) else None)
 
     if _is_bulk_enum_dir(out_dir):
         sink = _new_posture_sink()
-        walked = walk_findings_bulk(out_dir, rules, service_metadata, diags, posture=sink)
+        enum_sink = _new_host_enum_sink()
+        walked = walk_findings_bulk(out_dir, rules, service_metadata, diags, posture=sink,
+                                    host_enum=enum_sink)
         # The domain generator runs only after the walk is exhausted (chain is
         # lazy), so every host's observations are in the sink before rollup.
         domain_findings = _posture_domain_findings(sink, _load_finding_kb(), service_metadata)
@@ -3763,7 +4100,8 @@ def collect(out_dir: Path, rules, service_metadata: "dict | None" = None,
         posture = {"hosts": sink["hosts"], "domains": sink["domains"]} if sink["hosts"] else None
         return Collection(findings=findings, per_host=_per_host_verdicts(findings),
                           mode="bulk-enum", posture=posture,
-                          domains=sink["domains"] or None, diagnostics=diags)
+                          domains=sink["domains"] or None, diagnostics=diags,
+                          host_enum=enum_sink if (enum_sink["results"] or enum_sink["warnings"]) else None)
     findings = finalize_findings(out_dir, walk_findings(out_dir, rules, service_metadata))
     return Collection(findings=findings, per_host=None, mode="auto-enum", diagnostics=diags)
 
@@ -3818,6 +4156,14 @@ def main() -> int:
         # A host that reported only PASS/INFO posture was still assessed; it
         # must be a known host (it also seeds --redact for posture.json).
         summary["hosts"] = sorted(set(summary["hosts"]) | set(posture["hosts"]))
+    # ADR-008 (ADDENDUM-01 s3.6): wrapper results and warnings live under `summary`, which the findings-2
+    # envelope leaves open; a top-level key would fail its additionalProperties:false. Each is emitted only
+    # when there is something in it. A warning is never a report_diagnostic: it must not make the run partial.
+    host_enum = collection.host_enum or {}
+    if host_enum.get("results"):
+        summary["host_enum_results"] = [dict(r) for r in host_enum["results"]]
+    if host_enum.get("warnings"):
+        summary["host_enum_warnings"] = [dict(w) for w in host_enum["warnings"]]
     # S3 — a quarantined POSTURE line is a data-quality diagnostic, not a
     # failed collection: it is reported but does not mark the run partial.
     partial_diagnostics = [d for d in report_diagnostics if d.get("type") != "posture_quarantine"]
@@ -3872,6 +4218,9 @@ def main() -> int:
                                  + [str(item.get("host", "")) for item in auth_outcomes]
                                  + [str(host) for host in summary.get("sweep", {}).get(
                                      "discovered", [])]
+                                 + [str(rec.get("host", "")) for key in ("host_enum_results",
+                                                                          "host_enum_warnings")
+                                    for rec in summary.get(key, [])]
                                  + outcome_identities)
         for f in findings_json["findings"]:
             f["host"] = redactor(f["host"])
@@ -3903,6 +4252,7 @@ def main() -> int:
             findings_json["summary"][field] = [redactor(h) for h in summary.get(field, [])]
         for record in findings_json["summary"].get("coverage", []):
             record["host"] = redactor(str(record.get("host", "")))
+        _redact_host_enum(findings_json["summary"], redactor)
         sweep_summary = findings_json["summary"].get("sweep")
         if isinstance(sweep_summary, dict):
             for field in ("owned", "discovered", "rediscovery_rejected"):

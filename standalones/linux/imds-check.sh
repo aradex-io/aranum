@@ -4,7 +4,18 @@
 # this (unprivileged) context and, for AWS, whether IMDSv1 (no token) still
 # answers. Reports reachability ONLY — it does NOT fetch, print, or store any
 # credential material (OPSEC §9). No dependencies beyond curl OR bash /dev/tcp.
+#
+# Gated. Per ADDENDUM-01 §4 this collector reaches an infrastructure endpoint
+# outside the host (169.254.169.254, metadata.google.internal) and so only runs
+# when the operator opens the ARANUM_IMDS_PROBE gate via `local-enum --unsafe
+# --imds-probe`. Otherwise it exits 77 (HONEST-SKIP) without sending a single
+# packet.
 set -u
+
+if [ "${ARANUM_IMDS_PROBE:-0}" != "1" ]; then
+    printf '[-] imds-check: gate ARANUM_IMDS_PROBE not opened; skipping (no packets sent)\n'
+    exit 77
+fi
 
 C_RST=$'\033[0m'; C_HIT=$'\033[1;33m'; C_HDR=$'\033[1;36m'
 [ -t 1 ] || { C_RST=""; C_HIT=""; C_HDR=""; }
@@ -65,3 +76,4 @@ if [ "$reachable" = 1 ] && [ "$have_curl" = 1 ]; then
         "http://$AWS_IP/metadata/instance?api-version=2021-02-01" 2>/dev/null)
     [ "$a" = "200" ] && printf "%s[!] Azure IMDS reachable — managed-identity token surface%s\n" "$C_HIT" "$C_RST"
 fi
+exit 0   # ran to completion; a reachable non-Azure endpoint must not exit 1 (ADR-008 s2.5)

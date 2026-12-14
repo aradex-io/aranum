@@ -12,7 +12,7 @@ printf "%s== CVE-2021-4034 PwnKit check ==%s\n" "$C_HDR" "$C_RST"
 PKEXEC=$(command -v pkexec 2>/dev/null)
 if [ -z "$PKEXEC" ]; then
     printf "  pkexec not on PATH — not vulnerable.\n"
-    exit 0
+    exit 77   # not applicable here; the wrapper records skipped_not_applicable (ADR-008 ADDENDUM-02 s3.9-5)
 fi
 
 ls -l "$PKEXEC"
@@ -20,7 +20,7 @@ if [ -u "$PKEXEC" ]; then
     printf "%s[+]%s pkexec is setuid (root)\n" "$C_HIT" "$C_RST"
 else
     printf "  pkexec present but NOT setuid — exploit requires setuid bit.\n"
-    exit 0
+    exit 77   # not applicable here; the wrapper records skipped_not_applicable (ADR-008 ADDENDUM-02 s3.9-5)
 fi
 
 # Try to get version from the package manager (most reliable signal). Keep the

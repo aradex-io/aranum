@@ -51,7 +51,7 @@ if [[ "${1:-}" != "--battery-safe" ]]; then
     for f in ~/.kube/config /root/.kube/config /var/lib/kubelet/kubeconfig; do
         [ -r "$f" ] && { echo "[+] $f"; head -20 "$f"; }
     done
-    exit $?
+    exit 0   # ran to completion; "exit $?" leaked the last [ -r ] test, so a clean run reported 1 (ADR-008 s2.5)
 fi
 
 shift

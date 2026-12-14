@@ -22,8 +22,9 @@ no dependencies, no installation, nothing written to the target.
 
 - **Right-click the `.ps1` → "Run with PowerShell"** for a quick default run.
 
-- `enum.bat` needs no PowerShell at all — double-click or run it when PowerShell is blocked
-  or restricted (`enum.bat > out.txt`).
+- There is no longer a batch fallback for hosts where PowerShell is blocked: `enum.bat` was
+  removed (ADR-008 ADDENDUM-01 section 3.9) and `Invoke-PrivEscEnum.ps1` is its replacement,
+  AutoLogon check included.
 
 Do **not** paste raw multi-line script text into an interactive prompt — line-by-line paste
 can misfire on `if { }` blocks. Always run via `-File` (above).
@@ -57,6 +58,23 @@ scripts avoid that by staying ASCII-only).
 | `Get-DPAPIBlobs.ps1` | Locate DPAPI-protected blobs (presence only — no decryption). |
 | `Get-StoredCreds.ps1` | Stored / cached credential enumeration. |
 | `Get-ThickClientEnum.ps1` | Thick-client credential-at-rest: PuTTY / WinSCP / RDP / VPN / browser / Electron. |
-| `enum.bat` | No-PowerShell batch enumeration for when PS is blocked. |
 
 All `Get-*` / `Invoke-*` scripts carry comment-based help — run `Get-Help .\Script.ps1 -Full`.
+
+## Exit codes
+
+When a collector runs under `standalones/Invoke-WrappedCollector.ps1`, its exit code decides the `status`
+in the `[RESULT]` record: `0` is `completed` (including "nothing found" and a measured negative), `77` is
+`skipped_not_applicable` (the check does not apply to this host, so no verdict was produced), and any other
+code is `error`.
+
+Collectors that exit `77`, and when:
+
+| Collector | Exits 77 when |
+| --- | --- |
+| `Get-ADCSMisconfig.ps1` | the AD `RootDSE` cannot be read (not domain-joined, or no LDAP reach), or the Certificate Templates container cannot be read |
+| `Get-LAPSPassword.ps1` | the current domain context cannot be resolved (not domain-joined) |
+| `Get-PrintNightmare.ps1` | the Print Spooler service is not present |
+
+The first two used to exit `1` on these paths and `Get-PrintNightmare.ps1` exited `0`, so the wrapper recorded
+`error` and `completed` respectively for a host the check simply does not apply to.

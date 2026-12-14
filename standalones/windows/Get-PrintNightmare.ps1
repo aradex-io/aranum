@@ -35,7 +35,7 @@ Hdr "PRINTNIGHTMARE MITIGATION STATE"
 $spooler = Get-Service -Name Spooler -ErrorAction SilentlyContinue
 if (-not $spooler) {
     Miss "Spooler service not present - host is not vulnerable"
-    exit 0
+    exit 77   # not applicable here; the wrapper records skipped_not_applicable (ADR-008 ADDENDUM-02 s3.9-5)
 }
 "Spooler service: $($spooler.Status) (StartType=$($spooler.StartType))"
 

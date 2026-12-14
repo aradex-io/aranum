@@ -14,6 +14,9 @@ hdr()  { printf "%s== %s ==%s\n" "$C_HDR" "$1" "$C_RST"; }
 flag() { printf "%s[!] HARDENING: %s%s\n" "$C_HIT" "$1" "$C_RST"; }
 okln() { printf "  [ok] %s\n" "$1"; }
 
+# Knobs actually read; zero means /proc/sys is unavailable and nothing was audited.
+SYSCTL_READ=0
+
 # check_sysctl PATH WEAK_REGEX MESSAGE — flag when the value matches WEAK_REGEX.
 check_sysctl() {
     path="$1"; weak="$2"; msg="$3"
@@ -21,6 +24,7 @@ check_sysctl() {
         printf "  [?] %s unreadable\n" "$path"
         return
     fi
+    SYSCTL_READ=$((SYSCTL_READ + 1))
     val=$(cat "$path" 2>/dev/null)
     if printf '%s' "$val" | grep -qE "$weak"; then
         flag "$msg (value=$val)"
@@ -42,6 +46,14 @@ check_sysctl /proc/sys/fs/protected_hardlinks         '^0$'        "fs.protected
 check_sysctl /proc/sys/fs/protected_fifos             '^0$'        "fs.protected_fifos=0 — FIFO-in-sticky-dir hardening off"
 check_sysctl /proc/sys/fs/protected_regular           '^0$'        "fs.protected_regular=0 — regular-file-in-sticky-dir hardening off"
 check_sysctl /proc/sys/fs/suid_dumpable               '^(1|2)$'    "fs.suid_dumpable!=0 — setuid core dumps enabled (credential leak)"
+
+# Not a single sysctl was readable (no /proc/sys): there is nothing to audit, and the /proc mount checks below
+# would only report on a /proc that is not there. Not applicable here; the wrapper records skipped_not_applicable
+# (ADR-008 ADDENDUM-02 s3.9-5).
+if [ "$SYSCTL_READ" -eq 0 ]; then
+    printf "  no sysctl under /proc/sys is readable — hardening audit not applicable on this host.\n"
+    exit 77
+fi
 
 echo
 hdr "LSM / MAC posture"
