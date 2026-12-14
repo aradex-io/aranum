@@ -15,14 +15,14 @@ Rev4 is an **errata patch** on rev3, not a full republication. All rev3 commits,
 
 Rev3 header said "32 commits". Actual count is **34**:
 
-- S1: 14 named commits (C1, C2, C3, C4, C5, C6a, C6b, C6c, C7, C9, C10, C11, C12, C13, C14) — the brief listed C6 as "split into C6a/b/c" which added 2 to the count without adjusting the header. **S1 = 14 commits.**
-- Note: there is no C8 in S1 (rev2's C8 was split into C7 Windows + C6c Linux capability, per ADDENDUM-02 §3.9-8); the numbering gap is intentional.
+- S1: 15 named commits (C1, C2, C3, C4, C5, C6a, C6b, C6c, C7, C9, C10, C11, C12, C13, C14).
+- Note: there is no C8 in S1 (rev2's C8 was split into C7 Windows + C6c Linux capability, per ADDENDUM-02 §3.9-8); the C8 numbering gap is intentional, but the three C6-splits (C6a/C6b/C6c) + the standalone C7 do raise S1's count to 15 named commits.
 - S2: 3 commits (C15, C16, C17).
 - S2-R: 15 commits (C18 helper + C19..C32 emitter-specific).
 - S2 invariant: 1 commit (C33).
-- **Total = 14 + 3 + 15 + 1 = 33.** Correction: rev3's S1 actually has 14 named commits (C1..C14 minus C8); S2 has 3; S2-R has 15; C33 = 1. **Grand total = 33.**
+- **Total = 15 + 3 + 15 + 1 = 34.**
 
-Rev4 header is **33 commits**.
+Rev4 header is **34 commits**.
 
 ### Corrections to specific commits
 
