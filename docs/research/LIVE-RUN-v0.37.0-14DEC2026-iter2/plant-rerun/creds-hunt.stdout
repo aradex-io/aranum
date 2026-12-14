@@ -1,0 +1,25 @@
+=== High-value files by name ===
+/etc/ssl/certs/ssl-cert-snakeoil.pem
+/home/labuser/.aws/credentials
+
+=== History files ===
+
+=== Greppable text files in /etc /opt /var/www /home /root /tmp /srv /usr/local /var/log (top 200 hits) ===
+/etc/nsswitch.conf:passwd:         files
+/etc/debconf.conf:#BindPasswd: secret
+/etc/ssl/openssl.cnf:# input_password = secret
+/etc/ssl/openssl.cnf:# output_password = secret
+/etc/ssl/openssl.cnf:challengePassword		= A challenge password
+/etc/ssl/openssl.cnf:secret = pass:insta # can be used for both client and server side
+/etc/ssl/openssl.cnf:secret = $insta::secret # pass:insta
+/etc/ssl/openssl.cnf:secret = # disable PBM
+/opt/vuln-lab/root-notes.txt:user: postgres  password: not-a-real-password-labonly
+
+=== Cloud-provider credentials ===
+[+] /home/labuser/.aws/credentials
+[default]
+aws_access_key_id = AKIAFAKE000000000000
+aws_secret_access_key = not-a-real-secret-aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+region = us-east-2
+
+=== Kubernetes contexts ===

@@ -1,0 +1,24 @@
+Scanning for SUID/SGID binaries (excluding common safe paths)...
+
+=== SUID binaries ===
+[1;32m[+] -rwsr-xr-x root root /opt/vuln-lab/awk[0m  -> https://gtfobins.github.io/gtfobins/awk/#suid
+[1;32m[+] -rwsr-xr-x root root /opt/vuln-lab/find[0m  -> https://gtfobins.github.io/gtfobins/find/#suid
+[1;33m[?] unknown-SUID (root-owned): -rwsr-xr-x root root /opt/vuln-lab/strange-helper[0m  -> inspect: file /opt/vuln-lab/strange-helper; ltrace -f /opt/vuln-lab/strange-helper; strings /opt/vuln-lab/strange-helper | grep -E 'system|exec|setuid'
+[1;33m[?] unknown-SUID (root-owned): -rwsr-xr-x root root /usr/bin/chfn[0m  -> inspect: file /usr/bin/chfn; ltrace -f /usr/bin/chfn; strings /usr/bin/chfn | grep -E 'system|exec|setuid'
+[1;33m[?] unknown-SUID (root-owned): -rwsr-xr-x root root /usr/bin/chsh[0m  -> inspect: file /usr/bin/chsh; ltrace -f /usr/bin/chsh; strings /usr/bin/chsh | grep -E 'system|exec|setuid'
+[1;33m[?] unknown-SUID (root-owned): -rwsr-xr-x root root /usr/bin/gpasswd[0m  -> inspect: file /usr/bin/gpasswd; ltrace -f /usr/bin/gpasswd; strings /usr/bin/gpasswd | grep -E 'system|exec|setuid'
+[1;32m[+] -rwsr-xr-x root root /usr/bin/mount[0m  -> https://gtfobins.github.io/gtfobins/mount/#suid
+[1;33m[?] unknown-SUID (root-owned): -rwsr-xr-x root root /usr/bin/newgrp[0m  -> inspect: file /usr/bin/newgrp; ltrace -f /usr/bin/newgrp; strings /usr/bin/newgrp | grep -E 'system|exec|setuid'
+[1;33m[?] unknown-SUID (root-owned): -rwsr-xr-x root root /usr/bin/passwd[0m  -> inspect: file /usr/bin/passwd; ltrace -f /usr/bin/passwd; strings /usr/bin/passwd | grep -E 'system|exec|setuid'
+[1;33m[?] unknown-SUID (root-owned): -rwsr-xr-x root root /usr/bin/su[0m  -> inspect: file /usr/bin/su; ltrace -f /usr/bin/su; strings /usr/bin/su | grep -E 'system|exec|setuid'
+[1;33m[?] unknown-SUID (root-owned): -rwsr-xr-x root root /usr/bin/sudo[0m  -> inspect: file /usr/bin/sudo; ltrace -f /usr/bin/sudo; strings /usr/bin/sudo | grep -E 'system|exec|setuid'
+[1;33m[?] unknown-SUID (root-owned): -rwsr-xr-x root root /usr/bin/umount[0m  -> inspect: file /usr/bin/umount; ltrace -f /usr/bin/umount; strings /usr/bin/umount | grep -E 'system|exec|setuid'
+
+=== SGID binaries ===
+    -rwxr-sr-x root shadow /usr/bin/chage
+    -rwxr-sr-x root shadow /usr/bin/expiry
+    -rwxr-sr-x root shadow /usr/sbin/pam_extrausers_chkpwd
+    -rwxr-sr-x root shadow /usr/sbin/unix_chkpwd
+
+Note: also check the binary's resolved target (file <path>) — sometimes a
+      shell wrapper around a vulnerable interpreter is the actual sink.
