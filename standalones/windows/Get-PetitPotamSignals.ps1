@@ -23,12 +23,15 @@
 [CmdletBinding()]
 param()
 
-function Hit($t)  { Write-Host "[+] $t" -ForegroundColor Green }
-function Miss($t) { Write-Host "[-] $t" -ForegroundColor DarkGray }
-function Warn($t) { Write-Host "[!] $t" -ForegroundColor Yellow }
-function Hdr($t)  { Write-Host ""; Write-Host ("="*70) -ForegroundColor Cyan
-                    Write-Host "  $t" -ForegroundColor Cyan
-                    Write-Host ("="*70) -ForegroundColor Cyan }
+# F-W-01: emit to the output stream, not the host stream. Write-Host writes
+# to the Information stream, which is silently dropped by nxc / evil-winrm
+# and most WinRM-based sweep transports, so credentialed remote sweeps saw
+# zero rows regardless of findings. Implicit emission survives both local
+# interactive use (shown in the console) and remoting.
+function Hit($t)  { "[+] $t" }
+function Miss($t) { "[-] $t" }
+function Warn($t) { "[!] $t" }
+function Hdr($t)  { ""; ("="*70); "  $t"; ("="*70) }
 
 Hdr "NTLM RELAY / COERCION SIGNALS (THIS HOST)"
 

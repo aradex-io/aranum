@@ -29,18 +29,23 @@ if ($OutFile) {
     Start-Transcript -Path $OutFile -Force | Out-Null
 }
 
+# F-W-01: emit to the output stream, not the host stream. Write-Host writes
+# to the Information stream, which is silently dropped by nxc / evil-winrm
+# and most WinRM-based sweep transports, so credentialed remote sweeps saw
+# zero rows regardless of findings. Implicit emission survives both local
+# interactive use (shown in the console) and remoting.
 function Section($t) {
-    Write-Host ""
-    Write-Host ("=" * 70) -ForegroundColor Cyan
-    Write-Host "  $t" -ForegroundColor Cyan
-    Write-Host ("=" * 70) -ForegroundColor Cyan
+    ""
+    ("=" * 70)
+    "  $t"
+    ("=" * 70)
 }
 function Sub($t) {
-    Write-Host ""
-    Write-Host "[*] $t" -ForegroundColor Yellow
+    ""
+    "[*] $t"
 }
-function Hit($t) { Write-Host "[+] $t" -ForegroundColor Green }
-function Miss($t) { Write-Host "[-] $t" -ForegroundColor DarkGray }
+function Hit($t) { "[+] $t" }
+function Miss($t) { "[-] $t" }
 
 function Get-ServiceExecutablePath([string]$CommandLine) {
     if ([string]::IsNullOrWhiteSpace($CommandLine)) { return $null }
@@ -265,7 +270,7 @@ foreach ($p in $searchPaths) {
 # ---------- 12. LANGUAGE MODE / DOWNLEVEL SURVIVABILITY ----------
 Section "PowerShell posture"
 $lm = $ExecutionContext.SessionState.LanguageMode
-Write-Host "  LanguageMode: $lm   PSVersion: $($PSVersionTable.PSVersion)"
+"  LanguageMode: $lm   PSVersion: $($PSVersionTable.PSVersion)"
 if ($lm -ne 'FullLanguage') {
     Miss "Constrained/Restricted Language Mode - .NET/[ADSI] sections may be blocked; native EXEs (reg/sc/schtasks/whoami) still work"
 }
@@ -280,27 +285,27 @@ $wu = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'
 $wuServer = RegVal $wu 'WUServer'
 $useWU    = RegVal "$wu\AU" 'UseWUServer'
 if ($wuServer) {
-    Write-Host "  WUServer: $wuServer  (UseWUServer=$useWU)"
+    "  WUServer: $wuServer  (UseWUServer=$useWU)"
     if ($wuServer -match '^http://') { Hit "WSUS over HTTP: $wuServer - WSUS-spoofing (PyWSUS) MITM to SYSTEM" }
 }
 # UAC / token-filter - LocalAccountTokenFilterPolicy=1 = local-admin-over-network w/o UAC filtering
 $sys = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'
 $latfp = RegVal $sys 'LocalAccountTokenFilterPolicy'
 if ($latfp -eq 1) { Hit "LocalAccountTokenFilterPolicy=1 - local admins usable over the network without UAC filtering" }
-Write-Host "  EnableLUA=$(RegVal $sys 'EnableLUA')  ConsentPromptBehaviorAdmin=$(RegVal $sys 'ConsentPromptBehaviorAdmin')  FilterAdministratorToken=$(RegVal $sys 'FilterAdministratorToken')"
+"  EnableLUA=$(RegVal $sys 'EnableLUA')  ConsentPromptBehaviorAdmin=$(RegVal $sys 'ConsentPromptBehaviorAdmin')  FilterAdministratorToken=$(RegVal $sys 'FilterAdministratorToken')"
 # LSASS posture (informs later mimikatz decisions)
 $wdig = RegVal 'HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest' 'UseLogonCredential'
 if ($wdig -eq 1) { Hit "WDigest UseLogonCredential=1 - cleartext creds recoverable from LSASS" }
 $lsa = 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa'
-Write-Host "  RunAsPPL=$(RegVal $lsa 'RunAsPPL')  LmCompatibilityLevel=$(RegVal $lsa 'LmCompatibilityLevel')  LsaCfgFlags(CredGuard)=$(RegVal "$lsa\..\DeviceGuard" 'LsaCfgFlags')"
+"  RunAsPPL=$(RegVal $lsa 'RunAsPPL')  LmCompatibilityLevel=$(RegVal $lsa 'LmCompatibilityLevel')  LsaCfgFlags(CredGuard)=$(RegVal "$lsa\..\DeviceGuard" 'LsaCfgFlags')"
 
 # ---------- 14. SCCM / MECM (NAA credential path) ----------
 Section "SCCM / MECM"
 if (Test-Path 'C:\Windows\CCM' -PathType Container) {
     $ccm = 'HKLM:\SOFTWARE\Microsoft\CCM'
     Hit "SCCM client present (C:\Windows\CCM) - Network Access Account (NAA) credential path"
-    Write-Host "  Site/MP: $(RegVal $ccm 'DisableSiteOptIn')  $(RegVal 'HKLM:\SOFTWARE\Microsoft\SMS\Mobile Client' 'AssignedSiteCode')"
-    Write-Host "  Loot: NAA blobs in CIM/WMI (root\ccm\policy\Machine\ActualConfig CCM_NetworkAccessAccount) or CCM\Logs; decrypt with SharpDPAPI/SCCMHunter"
+    "  Site/MP: $(RegVal $ccm 'DisableSiteOptIn')  $(RegVal 'HKLM:\SOFTWARE\Microsoft\SMS\Mobile Client' 'AssignedSiteCode')"
+    "  Loot: NAA blobs in CIM/WMI (root\ccm\policy\Machine\ActualConfig CCM_NetworkAccessAccount) or CCM\Logs; decrypt with SharpDPAPI/SCCMHunter"
 } else { Miss "No SCCM client (C:\Windows\CCM absent)" }
 
 # ---------- 15. DOMAIN-JOINED AD DEPTH (applicability-gated, pure ADSI) ----------
@@ -333,7 +338,7 @@ if ($domainJoined) {
         $wc = Get-Service WebClient -ErrorAction Stop
         if ($wc.Status -eq 'Running') { Hit "WebClient service running - coercion (PetitPotam/PrinterBug) becomes relayable to LDAP/ADCS (ESC8)" }
     } catch {}
-    Write-Host "  Deep AD-depth: run standalones/windows/Get-ADCSMisconfig.ps1, Get-GPPCPassword.ps1, Get-DPAPIBlobs.ps1, Get-PetitPotamSignals.ps1, Test-CoercedAuth.ps1"
+    "  Deep AD-depth: run standalones/windows/Get-ADCSMisconfig.ps1, Get-GPPCPassword.ps1, Get-DPAPIBlobs.ps1, Get-PetitPotamSignals.ps1, Test-CoercedAuth.ps1"
 }
 
 # ---------- 16. THICK CLIENT / WORKSTATION APPS ----------
@@ -406,6 +411,6 @@ foreach ($r in @($env:APPDATA, $env:LOCALAPPDATA)) {
             } catch {}
         }
 }
-Write-Host "  Deep thick-client detail: standalones\windows\Get-ThickClientEnum.ps1"
+"  Deep thick-client detail: standalones\windows\Get-ThickClientEnum.ps1"
 
-if ($OutFile) { Stop-Transcript | Out-Null; Write-Host "`nWrote transcript to $OutFile" -ForegroundColor Cyan }
+if ($OutFile) { Stop-Transcript | Out-Null; "`nWrote transcript to $OutFile" }
