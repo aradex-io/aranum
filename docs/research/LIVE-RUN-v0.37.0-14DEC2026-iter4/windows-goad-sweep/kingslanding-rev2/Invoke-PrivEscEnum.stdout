@@ -1,0 +1,805 @@
+WINRM                    192.168.56.10   5985   KINGSLANDING     [*] Windows 10 / Server 2019 Build 17763 (name:KINGSLANDING) (domain:sevenkingdoms.local) 
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] sevenkingdoms.local\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.10   5985   KINGSLANDING     OS:           Microsoft Windows Server 2019 Datacenter Evaluation [10.0.17763 build 17763]
+WINRM                    192.168.56.10   5985   KINGSLANDING     Architecture: 64-bit
+WINRM                    192.168.56.10   5985   KINGSLANDING     Hostname:     KINGSLANDING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Domain:       SEVENKINGDOMS
+WINRM                    192.168.56.10   5985   KINGSLANDING     Install date: 11/23/2026 09:49:04
+WINRM                    192.168.56.10   5985   KINGSLANDING     Last boot:    12/13/2026 21:52:18
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     HotFixID  Description     InstalledOn
+WINRM                    192.168.56.10   5985   KINGSLANDING     --------  -----------     -----------
+WINRM                    192.168.56.10   5985   KINGSLANDING     KB4589208 Update          5/12/2021 12:00:00 AM
+WINRM                    192.168.56.10   5985   KINGSLANDING     KB4580325 Security Update 5/12/2021 12:00:00 AM
+WINRM                    192.168.56.10   5985   KINGSLANDING     KB5003171 Security Update 5/12/2021 12:00:00 AM
+WINRM                    192.168.56.10   5985   KINGSLANDING     KB5003243 Security Update 5/12/2021 12:00:00 AM
+WINRM                    192.168.56.10   5985   KINGSLANDING     KB4601558 Update          5/12/2021 12:00:00 AM
+WINRM                    192.168.56.10   5985   KINGSLANDING     KB4535680 Security Update 5/12/2021 12:00:00 AM
+WINRM                    192.168.56.10   5985   KINGSLANDING     KB4577586 Update          5/12/2021 12:00:00 AM
+WINRM                    192.168.56.10   5985   KINGSLANDING     KB4512577 Security Update 9/7/2019 12:00:00 AM
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     User:        vagrant
+WINRM                    192.168.56.10   5985   KINGSLANDING     Domain:      SEVENKINGDOMS
+WINRM                    192.168.56.10   5985   KINGSLANDING     User Profile: C:\Users\vagrant
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     USER INFORMATION
+WINRM                    192.168.56.10   5985   KINGSLANDING     ----------------
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     User Name             SID
+WINRM                    192.168.56.10   5985   KINGSLANDING     ===================== ==============================================
+WINRM                    192.168.56.10   5985   KINGSLANDING     sevenkingdoms\vagrant S-1-5-21-4107109638-2007564207-3613947950-1000
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     GROUP INFORMATION
+WINRM                    192.168.56.10   5985   KINGSLANDING     -----------------
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     Group Name                                 Type             SID          Attributes
+WINRM                    192.168.56.10   5985   KINGSLANDING     ========================================== ================ ============ ===============================================================
+WINRM                    192.168.56.10   5985   KINGSLANDING     Everyone                                   Well-known group S-1-1-0      Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.10   5985   KINGSLANDING     BUILTIN\Administrators                     Alias            S-1-5-32-544 Mandatory group, Enabled by default, Enabled group, Group owner
+WINRM                    192.168.56.10   5985   KINGSLANDING     BUILTIN\Users                              Alias            S-1-5-32-545 Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.10   5985   KINGSLANDING     BUILTIN\Pre-Windows 2000 Compatible Access Alias            S-1-5-32-554 Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.10   5985   KINGSLANDING     BUILTIN\Certificate Service DCOM Access    Alias            S-1-5-32-574 Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.10   5985   KINGSLANDING     NT AUTHORITY\NETWORK                       Well-known group S-1-5-2      Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.10   5985   KINGSLANDING     NT AUTHORITY\Authenticated Users           Well-known group S-1-5-11     Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.10   5985   KINGSLANDING     NT AUTHORITY\This Organization             Well-known group S-1-5-15     Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.10   5985   KINGSLANDING     NT AUTHORITY\NTLM Authentication           Well-known group S-1-5-64-10  Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.10   5985   KINGSLANDING     Mandatory Label\High Mandatory Level       Label            S-1-16-12288
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     PRIVILEGES INFORMATION
+WINRM                    192.168.56.10   5985   KINGSLANDING     ----------------------
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     Privilege Name                            Description                                                        State
+WINRM                    192.168.56.10   5985   KINGSLANDING     ========================================= ================================================================== =======
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeIncreaseQuotaPrivilege                  Adjust memory quotas for a process                                 Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeMachineAccountPrivilege                 Add workstations to domain                                         Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeSecurityPrivilege                       Manage auditing and security log                                   Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeTakeOwnershipPrivilege                  Take ownership of files or other objects                           Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeLoadDriverPrivilege                     Load and unload device drivers                                     Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeSystemProfilePrivilege                  Profile system performance                                         Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeSystemtimePrivilege                     Change the system time                                             Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeProfileSingleProcessPrivilege           Profile single process                                             Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeIncreaseBasePriorityPrivilege           Increase scheduling priority                                       Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeCreatePagefilePrivilege                 Create a pagefile                                                  Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeBackupPrivilege                         Back up files and directories                                      Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeRestorePrivilege                        Restore files and directories                                      Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeShutdownPrivilege                       Shut down the system                                               Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeDebugPrivilege                          Debug programs                                                     Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeSystemEnvironmentPrivilege              Modify firmware environment values                                 Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeChangeNotifyPrivilege                   Bypass traverse checking                                           Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeRemoteShutdownPrivilege                 Force shutdown from a remote system                                Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeUndockPrivilege                         Remove computer from docking station                               Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeEnableDelegationPrivilege               Enable computer and user accounts to be trusted for delegation     Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeManageVolumePrivilege                   Perform volume maintenance tasks                                   Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeImpersonatePrivilege                    Impersonate a client after authentication                          Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeCreateGlobalPrivilege                   Create global objects                                              Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeIncreaseWorkingSetPrivilege             Increase a process working set                                     Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeTimeZonePrivilege                       Change the time zone                                               Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeCreateSymbolicLinkPrivilege             Create symbolic links                                              Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     SeDelegateSessionUserImpersonatePrivilege Obtain an impersonation token for another user in the same session Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     USER CLAIMS INFORMATION
+WINRM                    192.168.56.10   5985   KINGSLANDING     -----------------------
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     User claims unknown.
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     Kerberos support for Dynamic Access Control on this device has been disabled.
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\Active Directory Rights Management Services Client\AD RMS Rights Policy Template Management (Manual) ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [LOCAL SERVICE] \Microsoft\Windows\AppID\EDP Policy Manager ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\Application Experience\StartupAppTask -> %windir%\system32\rundll32.exe Startupscan.dll,SusRunTask
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\ApplicationData\appuriverifierdaily -> %windir%\system32\AppHostRegistrationVerifier.exe
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\ApplicationData\appuriverifierinstall -> %windir%\system32\AppHostRegistrationVerifier.exe
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\BitLocker\BitLocker Encrypt All Drives ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\BitLocker\BitLocker MDM policy Refresh ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\CertificateServicesClient\UserTask ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\CertificateServicesClient\UserTask-Roam ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\Device Setup\Metadata Refresh ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\Diagnosis\Scheduled ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\DiskCleanup\SilentCleanup -> %windir%\system32\cleanmgr.exe /autoclean /d %systemdrive%
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\DiskFootprint\StorageSense ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\EDP\EDP App Launch Task ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\EDP\EDP Auth Task ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\EDP\EDP Inaccessible Credentials Task ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\EDP\StorageCardEncryption Task ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\InstallService\ScanForUpdatesAsUser ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\LanguageComponentsInstaller\Installation ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\License Manager\TempSignedLicenseExchange ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\Location\Notifications -> %windir%\System32\LocationNotificationWindows.exe
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\Location\WindowsActionDialog -> %windir%\System32\WindowsActionDialog.exe
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\Maintenance\WinSAT ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\Maps\MapsToastTask ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\NetTrace\GatherNetworkInfo -> %windir%\system32\gatherNetworkInfo.vbs
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\Plug and Play\Device Install Reboot Required ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [LOCAL SERVICE] \Microsoft\Windows\Ras\MobilityManager ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\RecoveryEnvironment\VerifyWinRE ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\Server Manager\ServerManager -> %windir%\system32\ServerManagerLauncher.exe
+WINRM                    192.168.56.10   5985   KINGSLANDING     [LOCAL SERVICE] \Microsoft\Windows\Shell\IndexerAutomaticMaintenance ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\Speech\HeadsetButtonPress -> %windir%\system32\speech_onecore\common\SpeechRuntime.exe StartedFromTask
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\Task Manager\Interactive ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\TextServicesFramework\MsCtfMonitor ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [LOCAL SERVICE] \Microsoft\Windows\Time Synchronization\ForceSynchronizeTime ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [LOCAL SERVICE] \Microsoft\Windows\Time Synchronization\SynchronizeTime -> %windir%\system32\sc.exe start w32time task_started
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\WDI\ResolutionHost ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\Windows Media Sharing\UpdateLibrary -> "%ProgramFiles%\Windows Media Player\wmpnscfg.exe"
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\WindowsColorSystem\Calibration Loader ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     [] \Microsoft\Windows\Wininet\CacheTask ->
+WINRM                    192.168.56.10   5985   KINGSLANDING     HKLM =  | HKCU =
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     Currently stored credentials:
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     * NONE *
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING         Directory: C:\Users\vagrant\AppData\Local\Microsoft\Credentials
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     Mode          LastWriteTime Length Name
+WINRM                    192.168.56.10   5985   KINGSLANDING     ----          ------------- ------ ----
+WINRM                    192.168.56.10   5985   KINGSLANDING     -a-hs- 11/23/2026   9:50 AM  11120 DFBE70A7E5CC19A398EBF1B96859CE5D
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     Id      : 2904
+WINRM                    192.168.56.10   5985   KINGSLANDING     Handles : 1015
+WINRM                    192.168.56.10   5985   KINGSLANDING     CPU     : 449.453125
+WINRM                    192.168.56.10   5985   KINGSLANDING     SI      : 0
+WINRM                    192.168.56.10   5985   KINGSLANDING     Name    : MsMpEng
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     Windows IP Configuration
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING        Host Name . . . . . . . . . . . . : kingslanding
+WINRM                    192.168.56.10   5985   KINGSLANDING        Primary Dns Suffix  . . . . . . . : sevenkingdoms.local
+WINRM                    192.168.56.10   5985   KINGSLANDING        Node Type . . . . . . . . . . . . : Hybrid
+WINRM                    192.168.56.10   5985   KINGSLANDING        IP Routing Enabled. . . . . . . . : No
+WINRM                    192.168.56.10   5985   KINGSLANDING        WINS Proxy Enabled. . . . . . . . : No
+WINRM                    192.168.56.10   5985   KINGSLANDING        DNS Suffix Search List. . . . . . : sevenkingdoms.local
+WINRM                    192.168.56.10   5985   KINGSLANDING                                            net0
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     Ethernet adapter Ethernet:
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING        Connection-specific DNS Suffix  . : net0
+WINRM                    192.168.56.10   5985   KINGSLANDING        Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter
+WINRM                    192.168.56.10   5985   KINGSLANDING        Physical Address. . . . . . . . . : 08-00-27-7A-A2-FC
+WINRM                    192.168.56.10   5985   KINGSLANDING        DHCP Enabled. . . . . . . . . . . : Yes
+WINRM                    192.168.56.10   5985   KINGSLANDING        Autoconfiguration Enabled . . . . : Yes
+WINRM                    192.168.56.10   5985   KINGSLANDING        IPv6 Address. . . . . . . . . . . : fd17:625c:f037:2:680d:6c58:e347:7cc4(Preferred)
+WINRM                    192.168.56.10   5985   KINGSLANDING        Link-local IPv6 Address . . . . . : fe80::680d:6c58:e347:7cc4%3(Preferred)
+WINRM                    192.168.56.10   5985   KINGSLANDING        IPv4 Address. . . . . . . . . . . : 10.0.2.15(Preferred)
+WINRM                    192.168.56.10   5985   KINGSLANDING        Subnet Mask . . . . . . . . . . . : 255.255.255.0
+WINRM                    192.168.56.10   5985   KINGSLANDING        Lease Obtained. . . . . . . . . . : Sunday, December 13, 2026 9:52:32 PM
+WINRM                    192.168.56.10   5985   KINGSLANDING        Lease Expires . . . . . . . . . . : Monday, December 14, 2026 9:52:32 PM
+WINRM                    192.168.56.10   5985   KINGSLANDING        Default Gateway . . . . . . . . . : fe80::2%3
+WINRM                    192.168.56.10   5985   KINGSLANDING                                            10.0.2.2
+WINRM                    192.168.56.10   5985   KINGSLANDING        DHCP Server . . . . . . . . . . . : 10.0.2.2
+WINRM                    192.168.56.10   5985   KINGSLANDING        DHCPv6 IAID . . . . . . . . . . . : 101187623
+WINRM                    192.168.56.10   5985   KINGSLANDING        DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-96-33-FB-08-00-27-7A-A2-FC
+WINRM                    192.168.56.10   5985   KINGSLANDING        DNS Servers . . . . . . . . . . . : ::1
+WINRM                    192.168.56.10   5985   KINGSLANDING                                            127.0.0.1
+WINRM                    192.168.56.10   5985   KINGSLANDING        NetBIOS over Tcpip. . . . . . . . : Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING        Connection-specific DNS Suffix Search List :
+WINRM                    192.168.56.10   5985   KINGSLANDING                                            net0
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     Ethernet adapter Ethernet 2:
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING        Connection-specific DNS Suffix  . :
+WINRM                    192.168.56.10   5985   KINGSLANDING        Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter #2
+WINRM                    192.168.56.10   5985   KINGSLANDING        Physical Address. . . . . . . . . : 08-00-27-68-EF-0B
+WINRM                    192.168.56.10   5985   KINGSLANDING        DHCP Enabled. . . . . . . . . . . : No
+WINRM                    192.168.56.10   5985   KINGSLANDING        Autoconfiguration Enabled . . . . : Yes
+WINRM                    192.168.56.10   5985   KINGSLANDING        Link-local IPv6 Address . . . . . : fe80::ddf3:14f5:b293:5aa8%6(Preferred)
+WINRM                    192.168.56.10   5985   KINGSLANDING        IPv4 Address. . . . . . . . . . . : 192.168.56.10(Preferred)
+WINRM                    192.168.56.10   5985   KINGSLANDING        Subnet Mask . . . . . . . . . . . : 255.255.255.0
+WINRM                    192.168.56.10   5985   KINGSLANDING        Default Gateway . . . . . . . . . :
+WINRM                    192.168.56.10   5985   KINGSLANDING        DHCPv6 IAID . . . . . . . . . . . : 117964839
+WINRM                    192.168.56.10   5985   KINGSLANDING        DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-96-33-FB-08-00-27-7A-A2-FC
+WINRM                    192.168.56.10   5985   KINGSLANDING        DNS Servers . . . . . . . . . . . : ::1
+WINRM                    192.168.56.10   5985   KINGSLANDING                                            127.0.0.1
+WINRM                    192.168.56.10   5985   KINGSLANDING        NetBIOS over Tcpip. . . . . . . . : Enabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 5
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:80             0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 6
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:88             0.0.0.0:0              LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 7
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       860
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 8
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:389            0.0.0.0:0              LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 9
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:445            0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 10
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:464            0.0.0.0:0              LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 11
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:593            0.0.0.0:0              LISTENING       860
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 12
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:636            0.0.0.0:0              LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 13
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:3268           0.0.0.0:0              LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 14
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:3269           0.0.0.0:0              LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 15
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:3389           0.0.0.0:0              LISTENING       1008
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 16
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:5985           0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 17
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:5986           0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 18
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:9389           0.0.0.0:0              LISTENING       2576
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 19
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:47001          0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 20
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:49664          0.0.0.0:0              LISTENING       464
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 21
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:49665          0.0.0.0:0              LISTENING       752
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 22
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:49666          0.0.0.0:0              LISTENING       1160
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 23
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:49667          0.0.0.0:0              LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 24
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:49671          0.0.0.0:0              LISTENING       2012
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 25
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:49678          0.0.0.0:0              LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 26
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:49679          0.0.0.0:0              LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 27
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:49681          0.0.0.0:0              LISTENING       2540
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 28
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:49684          0.0.0.0:0              LISTENING       600
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 29
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:49691          0.0.0.0:0              LISTENING       2696
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 30
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:49704          0.0.0.0:0              LISTENING       2644
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 31
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    0.0.0.0:49719          0.0.0.0:0              LISTENING       2592
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 32
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    10.0.2.15:139          0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 33
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    127.0.0.1:53           0.0.0.0:0              LISTENING       2696
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 34
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    192.168.56.10:53       0.0.0.0:0              LISTENING       2696
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 35
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    192.168.56.10:139      0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 58
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:80                [::]:0                 LISTENING       4
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 59
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:88                [::]:0                 LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 60
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:135               [::]:0                 LISTENING       860
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 61
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:389               [::]:0                 LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 62
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:445               [::]:0                 LISTENING       4
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 63
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:464               [::]:0                 LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 64
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:593               [::]:0                 LISTENING       860
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 65
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:636               [::]:0                 LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 66
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:3268              [::]:0                 LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 67
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:3269              [::]:0                 LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 68
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:3389              [::]:0                 LISTENING       1008
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 69
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:5985              [::]:0                 LISTENING       4
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 70
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:5986              [::]:0                 LISTENING       4
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 71
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:9389              [::]:0                 LISTENING       2576
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 72
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:47001             [::]:0                 LISTENING       4
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 73
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:49664             [::]:0                 LISTENING       464
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 74
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:49665             [::]:0                 LISTENING       752
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 75
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:49666             [::]:0                 LISTENING       1160
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 76
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:49667             [::]:0                 LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 77
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:49671             [::]:0                 LISTENING       2012
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 78
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:49678             [::]:0                 LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 79
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:49679             [::]:0                 LISTENING       608
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 80
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:49681             [::]:0                 LISTENING       2540
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 81
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:49684             [::]:0                 LISTENING       600
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 82
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:49691             [::]:0                 LISTENING       2696
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 83
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:49704             [::]:0                 LISTENING       2644
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 84
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::]:49719             [::]:0                 LISTENING       2592
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     IgnoreCase : True
+WINRM                    192.168.56.10   5985   KINGSLANDING     LineNumber : 85
+WINRM                    192.168.56.10   5985   KINGSLANDING     Line       :   TCP    [::1]:53               [::]:0                 LISTENING       2696
+WINRM                    192.168.56.10   5985   KINGSLANDING     Filename   : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Path       : InputStream
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pattern    : LISTENING
+WINRM                    192.168.56.10   5985   KINGSLANDING     Context    :
+WINRM                    192.168.56.10   5985   KINGSLANDING     Matches    : {0}
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     Share name   Resource                        Remark
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     -------------------------------------------------------------------------------
+WINRM                    192.168.56.10   5985   KINGSLANDING     C$           C:\                             Default share
+WINRM                    192.168.56.10   5985   KINGSLANDING     IPC$                                         Remote IPC
+WINRM                    192.168.56.10   5985   KINGSLANDING     ADMIN$       C:\Windows                      Remote Admin
+WINRM                    192.168.56.10   5985   KINGSLANDING     CertEnroll   C:\Windows\system32\CertSrv\CertEnroll
+WINRM                    192.168.56.10   5985   KINGSLANDING                                                  Active Directory Certificate Se...
+WINRM                    192.168.56.10   5985   KINGSLANDING     NETLOGON     C:\Windows\SYSVOL\sysvol\sevenkingdoms.local\SCRIPTS
+WINRM                    192.168.56.10   5985   KINGSLANDING                                                  Logon server share
+WINRM                    192.168.56.10   5985   KINGSLANDING     SYSVOL       C:\Windows\SYSVOL\sysvol        Logon server share
+WINRM                    192.168.56.10   5985   KINGSLANDING     The command completed successfully.
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
