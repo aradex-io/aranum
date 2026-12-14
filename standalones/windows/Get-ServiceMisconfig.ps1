@@ -63,7 +63,24 @@ Get-CimInstance Win32_Service | ForEach-Object {
 if ($binHits -eq 0) { "[none] no modifiable service binaries found" }
 
 ""
-"=== Modifiable service registry keys ==="
+# F-W-05: suppress rows where the granted principal is itself already
+# privileged (Administrators, Domain Admins, Enterprise Admins, SYSTEM).
+# Previously every default service regkey on a vagrant-admin GOAD host
+# emitted a row because vagrant is in Administrators and every default
+# service grants FullControl to BUILTIN\Administrators — hundreds of
+# technically-correct but non-escalation rows per host. A privesc
+# primitive requires a less-privileged principal granted write — not
+# an already-privileged one.
+$ALREADY_PRIV_SIDS = @(
+    'S-1-5-18',             # LocalSystem
+    'S-1-5-32-544',         # Administrators
+    'S-1-5-32-549',         # Server Operators
+    'S-1-5-32-551'          # Backup Operators
+)
+# Well-known domain-prefix SIDs ending in these RIDs are also already-priv
+$ALREADY_PRIV_RID_RE = '-(500|512|519)$'   # Admin, Domain Admins, Enterprise Admins
+
+"=== Modifiable service registry keys (non-privileged principals only) ==="
 $regHits = 0
 Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Services' -ErrorAction SilentlyContinue | ForEach-Object {
     $key = $_.PSPath
@@ -73,13 +90,14 @@ Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Services' -ErrorAction SilentlyCon
         if ($a.RegistryRights -notmatch 'FullControl|SetValue|WriteKey') { continue }
         try { $sid = (New-Object Security.Principal.NTAccount($a.IdentityReference)).Translate([Security.Principal.SecurityIdentifier]).Value }
         catch { continue }
-        if ($mySids -contains $sid) {
-            $regHits++
-            "[+] $($_.PSChildName) granted $($a.RegistryRights) to $($a.IdentityReference)"
-        }
+        if ($mySids -notcontains $sid) { continue }
+        if ($ALREADY_PRIV_SIDS -contains $sid) { continue }
+        if ($sid -match $ALREADY_PRIV_RID_RE) { continue }
+        $regHits++
+        "[+] $($_.PSChildName) granted $($a.RegistryRights) to $($a.IdentityReference)"
     }
 }
-if ($regHits -eq 0) { "[none] no modifiable service registry keys found" }
+if ($regHits -eq 0) { "[none] no non-privileged-principal grant on service registry keys" }
 
 ""
 # F-W-02: proper DACL-only ACE parse. The previous substring match on
