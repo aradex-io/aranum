@@ -300,7 +300,7 @@ function ConvertTo-ArEnvBlock {
     }
     if ($Environment.Count -eq 0) { [void]$sb.Append([char]0) }              # an empty block is two NULs
     [void]$sb.Append([char]0)
-    return $sb.ToString().ToCharArray()
+    return ,$sb.ToString().ToCharArray()                                     # unary comma: do not unroll into object[]
 }
 
 function Write-ArDiag {
