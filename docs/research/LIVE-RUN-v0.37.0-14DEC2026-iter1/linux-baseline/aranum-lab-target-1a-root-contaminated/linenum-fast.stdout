@@ -1,0 +1,147 @@
+
+===[ SYSTEM ]===
+Linux aranum-lab-target 6.8.0-149-generic #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC  x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=22.04
+DISTRIB_CODENAME=jammy
+DISTRIB_DESCRIPTION="Ubuntu 22.04.5 LTS"
+Hostname: aranum-lab-target
+Uptime  : up 4 weeks, 7 hours, 34 minutes
+Kernel  : 6.8.0-149-generic
+Arch    : x86_64
+[!] Kernel 6.8.0 — recent LPEs; check io_uring_disabled sysctl + nf_tables
+
+===[ USER / GROUPS ]===
+uid=0(root) gid=0(root) groups=0(root)
+root
+Logged-in users:
+Last logins:
+  member of root
+
+===[ SUDO ]===
+Sudo version 1.9.9
+Matching Defaults entries for root on aranum-lab-target:
+    env_reset, mail_badpass, secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin\:/snap/bin, use_pty
+
+User root may run the following commands on aranum-lab-target:
+    (ALL : ALL) ALL
+
+===[ SUID / SGID binaries ]===
+-rwsr-xr-x root root /opt/vuln-lab/awk
+-rwsr-xr-x root root /opt/vuln-lab/find
+-rwsr-xr-x root root /opt/vuln-lab/strange-helper
+-rwsr-xr-x root root /usr/bin/chfn
+-rwsr-xr-x root root /usr/bin/chsh
+-rwsr-xr-x root root /usr/bin/gpasswd
+-rwsr-xr-x root root /usr/bin/mount
+-rwsr-xr-x root root /usr/bin/newgrp
+-rwsr-xr-x root root /usr/bin/passwd
+-rwsr-xr-x root root /usr/bin/su
+-rwsr-xr-x root root /usr/bin/sudo
+-rwsr-xr-x root root /usr/bin/umount
+-rwxr-sr-x root shadow /usr/bin/chage
+-rwxr-sr-x root shadow /usr/bin/expiry
+-rwxr-sr-x root shadow /usr/sbin/pam_extrausers_chkpwd
+-rwxr-sr-x root shadow /usr/sbin/unix_chkpwd
+
+===[ CAPABILITIES ]===
+
+===[ CRON ]===
+/etc/cron.d:
+total 16
+drwxr-xr-x 2 root root 4096 Nov 14 14:11 .
+drwxr-xr-x 1 root root 4096 Dec 14 05:33 ..
+-rw-r--r-- 1 root root  201 Jan  8  2022 e2scrub_all
+
+/etc/cron.daily:
+total 20
+drwxr-xr-x 2 root root 4096 Nov 14 14:11 .
+drwxr-xr-x 1 root root 4096 Dec 14 05:33 ..
+-rwxr-xr-x 1 root root 1478 Apr  8  2022 apt-compat
+-rwxr-xr-x 1 root root  123 Dec  5  2021 dpkg
+[+] WRITABLE cron: /etc/cron.d/e2scrub_all
+[+] WRITABLE cron: /etc/cron.daily/apt-compat
+[+] WRITABLE cron: /etc/cron.daily/dpkg
+
+===[ Writable sensitive files ]===
+[+] WRITABLE: /etc/passwd
+[+] WRITABLE: /etc/shadow
+[+] WRITABLE: /etc/sudoers
+[+] WRITABLE: /etc/sudoers.d/README
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+[+] WRITABLE PATH dir: /usr/local/sbin
+[+] WRITABLE PATH dir: /usr/local/bin
+[+] WRITABLE PATH dir: /usr/sbin
+[+] WRITABLE PATH dir: /usr/bin
+[+] WRITABLE PATH dir: /sbin
+[+] WRITABLE PATH dir: /bin
+
+===[ LD_* environment ]===
+    env_reset, mail_badpass, secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin\:/snap/bin, use_pty
+
+===[ World-writable files in standard dirs (top 50) ]===
+/etc/systemd/system/vuln-lab.service
+/opt/vuln-lab/root-notes.txt
+
+===[ SSH keys / configs ]===
+
+===[ Shell histories ]===
+
+===[ Listening services ]===
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                         
+tcp   LISTEN 0      244        127.0.0.1:5432      0.0.0.0:*                                   
+tcp   LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=42,fd=3))
+tcp   LISTEN 0      244            [::1]:5432         [::]:*                                   
+
+===[ Active connections ]===
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+
+===[ NFS exports / mounts ]===
+# UNCONFIGURED FSTAB FOR BASE SYSTEM
+
+===[ Container indicators ]===
+[!] /.dockerenv present — inside Docker
+
+===[ Service files & writable binaries in /etc/systemd ]===
+/etc/systemd/system/multi-user.target.wants/e2scrub_reap.service
+/etc/systemd/system/multi-user.target.wants/postgresql.service
+/etc/systemd/system/vuln-lab.service
+/etc/systemd/system/sudo.service
+/usr/lib/systemd/system/motd-news.service
+/usr/lib/systemd/system/apt-daily-upgrade.service
+/usr/lib/systemd/system/fstrim.service
+/usr/lib/systemd/system/e2scrub_all.service
+/usr/lib/systemd/system/dpkg-db-backup.service
+/usr/lib/systemd/system/e2scrub_fail@.service
+/usr/lib/systemd/system/apt-daily.service
+/usr/lib/systemd/system/e2scrub_reap.service
+/usr/lib/systemd/system/e2scrub@.service
+/usr/lib/systemd/system/pg_basebackup@.service
+/usr/lib/systemd/system/postgresql@.service
+/usr/lib/systemd/system/postgresql.service
+/usr/lib/systemd/system/pg_compresswal@.service
+/usr/lib/systemd/system/pg_dump@.service
+/usr/lib/systemd/system/pg_receivewal@.service
+/etc/init.d/hwclock.sh
+/etc/init.d/procps
+/etc/init.d/postgresql
+
+===[ Backup files (.bak/.old/.swp/.save) ]===
+
+===[ THICK-CLIENT / WORKSTATION APPS (creds/config at rest) ]===
+
+===[ DONE ]===
+Run with -v for more detail; consider also linpeas / lse / linenum.sh for deeper coverage.
+Thick-client detail: standalones/linux/thickclient-hunt.sh

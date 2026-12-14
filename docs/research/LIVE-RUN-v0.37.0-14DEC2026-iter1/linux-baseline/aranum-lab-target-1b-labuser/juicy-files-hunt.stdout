@@ -1,0 +1,59 @@
+=== Search Roots ===
+/etc
+/opt
+/srv
+/var/log
+/home
+/root
+/usr/local
+
+=== High-Value Filenames ===
+/etc/systemd/system/vuln-lab.service
+/etc/ssl/certs/ssl-cert-snakeoil.pem
+/home/labuser/.aws/credentials
+/home/labuser/.ssh/authorized_keys
+/home/labuser/.ssh/id_ed25519.pub
+/home/labuser/.ssh/id_ed25519
+
+=== Credential-Like Content (grep -Ilr + samples) ===
+--- /etc/nsswitch.conf
+7:passwd:         files
+--- /etc/ssl/openssl.cnf
+153:# input_password = secret
+154:# output_password = secret
+197:challengePassword		= A challenge password
+352:secret = pass:insta # can be used for both client and server side
+366:secret = $insta::secret # pass:insta
+--- /etc/sudo.conf
+19:# Sudo askpass:
+--- /opt/vuln-lab/root-notes.txt
+3:user: postgres  password: not-a-real-password-labonly
+
+=== Keyboard-Walk / Weak-Password Content ===
+--- /etc/debconf.conf
+14:# World-readable, and accepts everything but passwords.
+18:Reject-Type: password
+21:# Not world readable (the default), and accepts only passwords.
+22:Name: passwords
+27:Accept-Type: password
+--- /etc/postgresql/14/main/postgresql.conf
+96:#password_encryption = scram-sha-256	# scram-sha-256 or md5
+--- /etc/ssl/openssl.cnf
+152:# Passwords for private keys if not present they will be prompted for
+153:# input_password = secret
+154:# output_password = secret
+197:challengePassword		= A challenge password
+198:challengePassword_min		= 4
+--- /etc/sudo.conf
+23:# password prompt for "sudo -A" support.  Sudo does not ship with its
+--- /opt/vuln-lab/root-notes.txt
+3:user: postgres  password: not-a-real-password-labonly
+
+=== Service Files With ExecStart / Credentials Context ===
+--- /etc/systemd/system/vuln-lab.service
+5:ExecStart=/bin/echo "lab service placeholder"
+
+=== Shell / DB / Language History Hits ===
+
+=== Cloud / Kubernetes Config Presence ===
+[+] /home/labuser/.aws/credentials

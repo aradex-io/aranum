@@ -1,0 +1,11 @@
+=== sudo version ===
+Sudo version 1.9.9
+Sudoers policy plugin version 1.9.9
+Sudoers file grammar version 48
+Parsed: 1.9.9
+[!!] CVE-2023-22809 (sudoedit env-var escape) candidate
+[!!] CVE-2025-32462 (sudo --host rule leak) candidate
+  (version-based signals — a distro may have backported the fix without bumping the version; confirm the package revision)
+
+=== sudo -l (no password) ===
+(sudo -l requires password — try sudo -l after auth)

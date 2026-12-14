@@ -1,0 +1,19 @@
+=== /etc sensitive ===
+
+=== /etc/systemd unit + drop-in files ===
+/etc/systemd/system/vuln-lab.service
+/etc/systemd/system/sudo.service
+--- writable ExecStart=/EnvironmentFile= targets of root units ---
+
+=== Init scripts ===
+
+=== Writable dirs in PATH ===
+
+=== World-writable files in /etc, /opt, /usr/local, /srv (top 50) ===
+/etc/systemd/system/vuln-lab.service
+/opt/vuln-lab/root-notes.txt
+
+=== World-writable dirs (top 30) ===
+/run/lock
+
+=== Files owned by current user in odd locations ===

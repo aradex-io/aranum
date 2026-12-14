@@ -1,0 +1,2 @@
+== APT writable-config + hooks check ==
+[+] /etc/apt/sources.list WRITABLE — could redirect to attacker repo

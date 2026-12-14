@@ -1,0 +1,7 @@
+== io_uring availability check ==
+  Kernel: 6.8.0-149-generic
+  /proc/sys/kernel/io_uring_disabled: 0
+  io_uring_setup symbol present in /proc/kallsyms
+  io_uring compiled/available (by kernel version): yes
+[+] HIGH: io_uring reachable to current user — known CVE surface
+  Check kernel against: CVE-2022-1786, CVE-2022-29582, CVE-2023-2598, CVE-2024-0582.

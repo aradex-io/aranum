@@ -1,0 +1,44 @@
+== aranum host posture (linux) ==
+POSTURE|LIN-OS-RELEASE|INFO|os=Ubuntu 22.04.5 LTS kernel=6.8.0-149-generic
+POSTURE|LIN-PKG-SECUPDATES|PASS|no pending upgrades in apt cache (cache not refreshed)
+POSTURE|LIN-PKG-AUTOUPDATE|WARN|APT::Periodic::Unattended-Upgrade not enabled
+POSTURE|LIN-REBOOT-REQUIRED|PASS|no reboot-required flag
+POSTURE|LIN-SYSCTL-PTRACE|PASS|kernel.yama.ptrace_scope=1
+POSTURE|LIN-SYSCTL-KPTR|PASS|kernel.kptr_restrict=1
+POSTURE|LIN-SYSCTL-DMESG|PASS|kernel.dmesg_restrict=1
+POSTURE|LIN-SYSCTL-BPF|PASS|kernel.unprivileged_bpf_disabled=2
+POSTURE|LIN-SYSCTL-USERNS|WARN|unprivileged userns allowed (clone=1 max=256073)
+POSTURE|LIN-SYSCTL-ASLR|PASS|kernel.randomize_va_space=2
+POSTURE|LIN-SYSCTL-SUIDDUMP|PASS|fs.suid_dumpable=0
+POSTURE|LIN-SYSCTL-PROTLINKS|PASS|protected_symlinks=1 protected_hardlinks=1
+POSTURE|LIN-SYSCTL-PERF|WARN|kernel.perf_event_paranoid=1
+POSTURE|LIN-SYSCTL-IPFWD|WARN|net.ipv4.ip_forward=1
+POSTURE|LIN-LSM-MAC|PASS|apparmor enabled
+POSTURE|LIN-FIREWALL|ERR|no firewall service active; raw ruleset needs root
+POSTURE|LIN-SSH-ROOTLOGIN|NA|no sshd_config
+POSTURE|LIN-SSH-PASSAUTH|NA|no sshd_config
+POSTURE|LIN-SSH-EMPTYPW|NA|no sshd_config
+POSTURE|LIN-SSH-X11|NA|no sshd_config
+POSTURE|LIN-SSH-MAXAUTH|NA|no sshd_config
+POSTURE|LIN-SSH-CIPHERS|NA|no sshd_config
+POSTURE|LIN-SSH-HOSTKEY-PERMS|NA|no ssh host keys
+POSTURE|LIN-ACCT-UID0|PASS|only root has uid 0
+POSTURE|LIN-ACCT-EMPTYPW|ERR|/etc/shadow not readable (run as root)
+POSTURE|LIN-ACCT-NOPASSWD|ERR|sudoers not readable (run as root)
+POSTURE|LIN-ACCT-ADMINS|INFO|sudo=(none)
+POSTURE|LIN-ACCT-UMASK|PASS|UMASK 022
+POSTURE|LIN-ACCT-AGING|WARN|PASS_MAX_DAYS 99999
+POSTURE|LIN-FILE-SHADOW|PASS|shadow 640
+POSTURE|LIN-FILE-PASSWD|PASS|passwd 644
+POSTURE|LIN-MNT-TMP|WARN|/tmp is not a separate mount
+POSTURE|LIN-MNT-SHM|PASS|/dev/shm rw,nosuid,nodev,noexec,relatime,size=65536k,inode64
+POSTURE|LIN-PATH-WW|PASS|no world-writable PATH directories
+POSTURE|LIN-CRON-PERMS|PASS|cron paths not world-writable
+POSTURE|LIN-LOG-AUDITD|WARN|auditd not active
+POSTURE|LIN-LOG-SYSLOG|WARN|no syslog daemon and journald not persistent (Storage=auto)
+POSTURE|LIN-TIME-SYNC|WARN|no time sync service active
+POSTURE|LIN-BOOT-SECUREBOOT|INFO|legacy BIOS boot (no EFI)
+POSTURE|LIN-SVC-FAILED|NA|systemctl unavailable
+POSTURE|LIN-CTR-DOCKERSOCK|NA|no docker socket
+POSTURE|LIN-AD-JOINED|INFO|not joined
+POSTURE|LIN-AD-KEYTAB|NA|no host keytab

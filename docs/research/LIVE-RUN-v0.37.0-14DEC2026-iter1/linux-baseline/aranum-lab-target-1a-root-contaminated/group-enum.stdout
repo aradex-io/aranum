@@ -1,0 +1,6 @@
+Groups: root
+
+
+=== /etc/group entries with our user / 'sudo' / 'wheel' ===
+root:x:0:
+sudo:x:27:

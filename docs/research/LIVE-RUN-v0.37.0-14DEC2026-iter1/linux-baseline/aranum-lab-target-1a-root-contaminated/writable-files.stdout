@@ -1,0 +1,151 @@
+=== /etc sensitive ===
+[1;32m[+] WRITABLE:[0m /etc/passwd
+[1;32m[+] WRITABLE:[0m /etc/shadow
+[1;32m[+] WRITABLE:[0m /etc/sudoers
+[1;32m[+] WRITABLE:[0m /etc/sudoers.d/README
+[1;32m[+] WRITABLE:[0m /etc/pam.d/chfn
+[1;32m[+] WRITABLE:[0m /etc/pam.d/chpasswd
+[1;32m[+] WRITABLE:[0m /etc/pam.d/chsh
+[1;32m[+] WRITABLE:[0m /etc/pam.d/common-account
+[1;32m[+] WRITABLE:[0m /etc/pam.d/common-auth
+[1;32m[+] WRITABLE:[0m /etc/pam.d/common-password
+[1;32m[+] WRITABLE:[0m /etc/pam.d/common-session
+[1;32m[+] WRITABLE:[0m /etc/pam.d/common-session-noninteractive
+[1;32m[+] WRITABLE:[0m /etc/pam.d/login
+[1;32m[+] WRITABLE:[0m /etc/pam.d/newusers
+[1;32m[+] WRITABLE:[0m /etc/pam.d/other
+[1;32m[+] WRITABLE:[0m /etc/pam.d/passwd
+[1;32m[+] WRITABLE:[0m /etc/pam.d/runuser
+[1;32m[+] WRITABLE:[0m /etc/pam.d/runuser-l
+[1;32m[+] WRITABLE:[0m /etc/pam.d/su
+[1;32m[+] WRITABLE:[0m /etc/pam.d/su-l
+[1;32m[+] WRITABLE:[0m /etc/pam.d/sudo
+[1;32m[+] WRITABLE:[0m /etc/pam.d/sudo-i
+[1;32m[+] WRITABLE:[0m /etc/profile
+[1;32m[+] WRITABLE:[0m /etc/bash.bashrc
+[1;32m[+] WRITABLE:[0m /etc/environment
+[1;32m[+] WRITABLE:[0m /etc/ld.so.conf
+[1;32m[+] WRITABLE:[0m /etc/ld.so.conf.d
+[1;32m[+] WRITABLE:[0m /etc/ld.so.conf.d/libc.conf
+[1;32m[+] WRITABLE:[0m /etc/ld.so.conf.d/x86_64-linux-gnu.conf
+
+=== /etc/systemd unit + drop-in files ===
+/etc/systemd/system/timers.target.wants/dpkg-db-backup.timer
+/etc/systemd/system/timers.target.wants/e2scrub_all.timer
+/etc/systemd/system/timers.target.wants/apt-daily.timer
+/etc/systemd/system/timers.target.wants/motd-news.timer
+/etc/systemd/system/timers.target.wants/apt-daily-upgrade.timer
+/etc/systemd/system/timers.target.wants/fstrim.timer
+/etc/systemd/system/multi-user.target.wants/e2scrub_reap.service
+/etc/systemd/system/multi-user.target.wants/postgresql.service
+/etc/systemd/system/vuln-lab.service
+/etc/systemd/system/sudo.service
+/usr/lib/systemd/system/motd-news.service
+/usr/lib/systemd/system/apt-daily-upgrade.service
+/usr/lib/systemd/system/dpkg-db-backup.timer
+/usr/lib/systemd/system/e2scrub_all.timer
+/usr/lib/systemd/system/apt-daily.timer
+/usr/lib/systemd/system/motd-news.timer
+/usr/lib/systemd/system/fstrim.service
+/usr/lib/systemd/system/e2scrub_all.service
+/usr/lib/systemd/system/apt-daily-upgrade.timer
+/usr/lib/systemd/system/dpkg-db-backup.service
+/usr/lib/systemd/system/e2scrub_fail@.service
+/usr/lib/systemd/system/apt-daily.service
+/usr/lib/systemd/system/e2scrub_reap.service
+/usr/lib/systemd/system/e2scrub@.service
+/usr/lib/systemd/system/fstrim.timer
+/usr/lib/systemd/system/pg_basebackup@.service
+/usr/lib/systemd/system/pg_basebackup@.timer
+/usr/lib/systemd/system/pg_dump@.timer
+/usr/lib/systemd/system/postgresql@.service
+/usr/lib/systemd/system/postgresql.service
+/usr/lib/systemd/system/pg_compresswal@.service
+/usr/lib/systemd/system/pg_dump@.service
+/usr/lib/systemd/system/pg_compresswal@.timer
+/usr/lib/systemd/system/pg_receivewal@.service
+--- writable ExecStart=/EnvironmentFile= targets of root units ---
+[1;32m[+] WRITABLE unit target:[0m /bin/echo
+[1;32m[+] WRITABLE unit target:[0m /bin/true
+[1;32m[+] WRITABLE unit target:[0m /etc/update-motd.d/50-motd-news
+[1;32m[+] WRITABLE unit target:[0m /sbin/e2scrub
+[1;32m[+] WRITABLE unit target:[0m /sbin/e2scrub_all
+[1;32m[+] WRITABLE unit target:[0m /sbin/fstrim
+[1;32m[+] WRITABLE unit target:[0m /usr/bin/pg_backupcluster
+[1;32m[+] WRITABLE unit target:[0m /usr/bin/pg_ctlcluster
+[1;32m[+] WRITABLE unit target:[0m /usr/lib/apt/apt-helper
+[1;32m[+] WRITABLE unit target:[0m /usr/lib/apt/apt.systemd.daily
+[1;32m[+] WRITABLE unit target:[0m /usr/lib/x86_64-linux-gnu/e2fsprogs/e2scrub_fail
+[1;32m[+] WRITABLE unit target:[0m /usr/libexec/dpkg/dpkg-db-backup
+
+=== Init scripts ===
+/etc/init.d/hwclock.sh
+/etc/init.d/procps
+/etc/init.d/postgresql
+
+=== Writable dirs in PATH ===
+[1;32m[+] WRITABLE PATH dir:[0m /usr/local/sbin
+[1;32m[+] WRITABLE PATH dir:[0m /usr/local/bin
+[1;32m[+] WRITABLE PATH dir:[0m /usr/sbin
+[1;32m[+] WRITABLE PATH dir:[0m /usr/bin
+[1;32m[+] WRITABLE PATH dir:[0m /sbin
+[1;32m[+] WRITABLE PATH dir:[0m /bin
+
+=== World-writable files in /etc, /opt, /usr/local, /srv (top 50) ===
+/etc/systemd/system/vuln-lab.service
+/opt/vuln-lab/root-notes.txt
+
+=== World-writable dirs (top 30) ===
+/run/lock
+
+=== Files owned by current user in odd locations ===
+/etc
+/etc/profile
+/etc/profile.d
+/etc/profile.d/01-locale-fix.sh
+/etc/profile.d/gawk.sh
+/etc/profile.d/gawk.csh
+/etc/environment
+/etc/debian_version
+/etc/gshadow
+/etc/rc0.d
+/etc/rc0.d/K01postgresql
+/etc/bindresvport.blacklist
+/etc/cloud
+/etc/cloud/build.info
+/etc/rcS.d
+/etc/rcS.d/S01procps
+/etc/apt
+/etc/apt/sources.list.d
+/etc/apt/auth.conf.d
+/etc/apt/preferences.d
+/etc/apt/apt.conf.d
+/etc/apt/apt.conf.d/docker-disable-periodic-update
+/etc/apt/apt.conf.d/docker-gzip-indexes
+/etc/apt/apt.conf.d/docker-autoremove-suggests
+/etc/apt/apt.conf.d/docker-no-languages
+/etc/apt/apt.conf.d/70debconf
+/etc/apt/apt.conf.d/01-vendor-ubuntu
+/etc/apt/apt.conf.d/docker-clean
+/etc/apt/apt.conf.d/01autoremove
+/etc/apt/apt.conf.d/02autoremove-postgresql
+/etc/apt/sources.list
+/etc/apt/keyrings
+/etc/apt/trusted.gpg.d
+/etc/apt/trusted.gpg.d/ubuntu-keyring-2012-cdimage.gpg
+/etc/apt/trusted.gpg.d/ubuntu-keyring-2018-archive.gpg
+/etc/cron.d
+/etc/cron.d/e2scrub_all
+/etc/passwd
+/etc/alternatives
+/etc/alternatives/which
+/etc/alternatives/awk
+/etc/alternatives/rmt
+/etc/alternatives/pager
+/etc/alternatives/nawk
+/etc/alternatives/README
+/etc/alternatives/DISCARD.7.gz
+/etc/alternatives/WITH.7.gz
+/etc/alternatives/UPDATE.7.gz
+/etc/alternatives/CREATE_OPERATOR.7.gz
+/etc/alternatives/DROP_ROUTINE.7.gz

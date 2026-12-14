@@ -1,0 +1,21 @@
+=== sudo version ===
+Sudo version 1.9.9
+Configure options: --build=x86_64-linux-gnu --prefix=/usr --includedir=${prefix}/include --mandir=${prefix}/share/man --infodir=${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=${prefix}/lib/x86_64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking -v --with-all-insults --with-pam --with-pam-login --with-fqdn --with-logging=syslog --with-logfac=authpriv --with-env-editor --with-editor=/usr/bin/editor --with-exampledir=/usr/share/doc/sudo/examples --with-timeout=15 --with-password-timeout=0 --with-passprompt=[sudo] password for %p:  --disable-root-mailer --with-sendmail=/usr/sbin/sendmail --with-rundir=/run/sudo --with-sssd --with-sssd-lib=/usr/lib/x86_64-linux-gnu --enable-zlib=system --with-selinux --with-linux-audit --enable-tmpfiles.d=yes --without-lecture --with-tty-tickets --enable-admin-flag
+Sudoers policy plugin version 1.9.9
+Parsed: 1.9.9
+[!!] CVE-2023-22809 (sudoedit env-var escape) candidate
+[!!] CVE-2025-32462 (sudo --host rule leak) candidate
+  (version-based signals — a distro may have backported the fix without bumping the version; confirm the package revision)
+
+=== sudo -l (no password) ===
+Matching Defaults entries for root on aranum-lab-target:
+    env_reset, mail_badpass, secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin\:/snap/bin, use_pty
+
+User root may run the following commands on aranum-lab-target:
+    (ALL : ALL) ALL
+
+=== Flags ===
+
+=== GTFOBins matches in allowed commands ===
+
+=== Wildcards / scripts in sudo allowed list (review for arg injection) ===

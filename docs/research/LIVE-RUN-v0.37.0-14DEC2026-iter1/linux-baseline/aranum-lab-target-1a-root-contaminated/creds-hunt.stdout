@@ -1,0 +1,211 @@
+=== High-value files by name ===
+/etc/ssl/certs/ssl-cert-snakeoil.pem
+/home/labuser/.aws/credentials
+
+=== History files ===
+
+=== Greppable text files in /etc /opt /var/www /home /root /tmp /srv /usr/local /var/log (top 200 hits) ===
+/etc/nsswitch.conf:passwd:         files
+/etc/debconf.conf:#BindPasswd: secret
+/etc/ssl/openssl.cnf:# input_password = secret
+/etc/ssl/openssl.cnf:# output_password = secret
+/etc/ssl/openssl.cnf:challengePassword		= A challenge password
+/etc/ssl/openssl.cnf:secret = pass:insta # can be used for both client and server side
+/etc/ssl/openssl.cnf:secret = $insta::secret # pass:insta
+/etc/ssl/openssl.cnf:secret = # disable PBM
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/enum-vault.sh:      curl -H "X-Vault-Token: <token>" http://<ip>:8200/v1/sys/mounts
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/enum-vault.sh:      curl -H "X-Vault-Token: <token>" http://<ip>:8200/v1/<path>?list=true
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/ssh-key-triage.py:def _paramiko_load(path: Path, password: Optional[str]):
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/ssh-key-triage.py:            return cls.from_private_key_file(str(path), password=password)
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/enum-http.sh:    if "<configuration" in low and ("<system.web" in low or "<appsettings" in low or "<connectionstrings" in low):
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/harvest.py:    rb"\A-----BEGIN (?:OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----\r?\n"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/harvest.py:def _validate_secret(kind: str, secret: bytes) -> Optional[str]:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/harvest.py:    if not secret:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/harvest.py:        if len(secret) > MAX_PASSWORD_BYTES or b"\x00" in secret:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/harvest.py:        secret = base64.b64decode(secret_b64, validate=True)
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/harvest.py:    record, secret = parsed
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/harvest.py:            token = os.urandom(16).hex()
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/harvest.py:def _secret_ref(kind: str, secret: bytes, keys_dir: Path) -> str:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/harvest.py:                secret = base64.b64decode(ref[7:], validate=True)
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/harvest.py:            record, secret = parsed
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/auto-enum.sh:        safe_token = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/iterative-enum.sh:            printf 'password=%s\n' "$PASS"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/finding-kb.json:          "cmd": "printf 'User-Name = \"aranum-audit-nonexistent\"\\nUser-Password = \"invalid-audit-value\"\\n' | radclient -x -r 1 -t 3 <host>:<port> auth <pass>"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/finding-kb.json:          "cmd": "printf 'User-Name = \"aranum-audit-nonexistent\"\\nUser-Password = \"invalid-audit-value\"\\n' | radclient -x -r 1 -t 3 <host>:<port> auth <pass>"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/report.py:def _looks_like_ip(token: str) -> bool:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/report.py:    (re.compile(r"DefaultPassword=", re.I),                                     "critical"),
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/report.py:    (re.compile(r"(?:password|passwd|secret|api[_-]?key|token=)\s*[=:]\s*\S{4,}", re.I), "medium"),
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/report.py:    (re.compile(r"GPP cpassword= in ", re.I),                                     "critical"),
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/report.py:        # The whole run is an opaque token: any membership difference changes it,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:    token = uuid.uuid4().hex
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:    secret: str = field(repr=False)
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:def _credential_id(auth_scope: str, account: str, kind: str, secret: str) -> str:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:def _make_credential(*, user: str, auth_scope: str, kind: str, secret: str,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:    if not normalized_user or not normalized_account or not secret:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:        secret=secret,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:def operator_credentials(*, user: str = "", password: Optional[str] = None,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:    if password:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:                             secret=password, domain=domain))
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:            key_secret = key_path.read_text(encoding="utf-8")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:                             secret=key_secret, key_path=str(key_path), domain=domain))
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:                             secret=nthash.lower(), domain=domain))
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:            _selector, row_user, row_secret = parts
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:                                     secret=value.lower(), domain=domain))
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:                    key_secret = key_path.read_text(encoding="utf-8")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:                                     secret=key_secret, key_path=str(key_path), domain=domain))
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:                                     secret=row_secret, domain=domain))
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:        secret = record.get("secret")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:        if not isinstance(secret, str) or not secret:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/sweep.py:            secret=secret,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/enum-postgres.sh:    log "psql trust-auth probe (PGPASSWORD='')"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/enum-postgres.sh:            PGPASSWORD='' PGCONNECT_TIMEOUT=5 \
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/enum-postgres.sh:            PGPASSWORD="$ENUM_PASS" PGCONNECT_TIMEOUT=5 \
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/bulk-enum-windows.py:def _ssh_mode(key: Optional[str], password: Optional[str]) -> str:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/bulk-enum-windows.py:    if key and password:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/bulk-enum-windows.py:    if password:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/bulk-enum-windows.py:def build_ssh_argv(target: Target, *, user: str, key: Optional[str], password: Optional[str],
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/bulk-enum-windows.py:def _winrm_run(target: Target, script_text: str, *, password: str, auth: str,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/bulk-enum-windows.py:def _smb_admin_run(target: Target, script_text: str, *, password: str,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/bulk-enum-windows.py:            password=args.password or "",
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/bulk-enum-windows.py:        password = args.password or None
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/bulk-enum-windows.py:            target, user=target.user, key=key, password=password,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/bulk-enum-windows.py:        needs_password = mode in ("PASS", "KEY_THEN_PASS")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/bulk-enum-windows.py:        if needs_password:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/bulk-enum-windows.py:        if not args.password:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/bulk-enum-windows.py:            target, script_text, password=args.password, timeout=args.connect_timeout,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/bulk-enum-windows.py:    if args.use_smb_admin and not args.password:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/enum-ajp.sh:  * Check for connector requireSecret=true (Tomcat 9.0.31+ / 8.5.51+) — absent
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/enum-kubernetes.sh:# Optional bearer token (e.g. captured service-account token)
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/enum-kubernetes.sh:K8S_TOKEN="${K8S_TOKEN:-}"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/enum-kubernetes.sh:    without a Bearer token, you have cluster reconnaissance.
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/enum-kubernetes.sh:  * If you have a Bearer token (captured SA token, kubeconfig, etc.), set
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/local-enum.py:    if cred.password:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/local-enum.py:    password: Optional[str] = None
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/local-enum.py:    """`<host|*> <user> <secret>` per line. secret: an existing file = SSH key,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/local-enum.py:        sel, user, secret = parts
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/local-enum.py:            c.password = secret
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/local-enum.py:            merged.password = merged.password or c.password
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/local-enum.py:    return Cred(user=spec.user or default.user, password=default.password, key=default.key,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/local-enum.py:        if pw == "winrm" and not cred.password:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/local-enum.py:    if cred.password:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/local-enum.py:    if cred.password:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/local-enum.py:    if cred.password:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/local-enum.py:        default = Cred(user=args.user, password=args.password, key=args.key,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/enum-mysql.sh:            timeout 10 mysql -h "$ip" -P "$port" -u "$ENUM_USER" --password="$ENUM_PASS" \
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/enum-radius.sh:def _encrypt_password(password: bytes, secret: bytes, authenticator: bytes) -> bytes:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/enum-radius.sh:    secret = b""  # unknown shared-secret; garbage-encrypt password
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/network/enum-radius.sh:    password = b"aratool-probe-pw"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows.py:            W._winrm_run(target, "probe", password="pw", auth="ntlm",
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows.py:        args = mock.Mock(password="pw", auth="ntlm", tls=False, connect_timeout=10,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows.py:                target, payload, password="pw", auth="ntlm", tls=False,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows.py:                target, payload, password="pw", auth="ntlm", tls=False,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows.py:                target, payload, password="pw", auth="ntlm", tls=False,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows.py:                target, "Write-Output ok", password="pw", auth="ntlm",
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows.py:        args = mock.Mock(password="pw", auth="ntlm", tls=False, connect_timeout=10,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows.py:        args = mock.Mock(password="bad", auth="ntlm", tls=False, connect_timeout=10,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows.py:            rc, _out, err = W._smb_admin_run(tgt, "small", password="p", timeout=10)
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows.py:            rc, _out, err = W._smb_admin_run(tgt, "X" * 20000, password="p", timeout=10)
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows.py:            rc, out, _err = W._smb_admin_run(tgt, "Write-Output hi", password="pw", timeout=10)
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_phase1_hardening.py:            secret = Path(d) / "leak" / "secret.txt"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_report_dashboard.py:            secret = Path(td) / "secret.txt"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/smoke.sh:          {'JOB-TOKEN':'1'},{'JOB-TOKEN':'2'},{'Authorization':'Bearer z'}]:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_ssh_triage.py:    def _probe_args(self, key: str, passwd: str) -> list[str]:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_specialist_semantics_r3.py:                      origin="https://attacker.invalid", token="", bearer="",
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_specialist_semantics_r3.py:                      job_token="", header=None)
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_specialist_semantics_r3.py:                      variables=None, batch=2, raw_response=True, token="", bearer="",
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_specialist_semantics_r3.py:                      cookie="", job_token="", header=None)
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_specialist_semantics_r3.py:                                  expect_field=None, origin="https://attacker.invalid", token="",
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_specialist_semantics_r3.py:                                  bearer="", job_token="", header=None)
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_specialist_semantics_r3.py:            {"header": ["X-CSRF-Token: csrf-fixture"]},
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_specialist_semantics_r3.py:            {"header": ["authorization: Bearer custom-fixture"]},
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_specialist_semantics_r3.py:            {"header": ["private-token: custom-fixture"]},
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_specialist_semantics_r3.py:            {"header": ["job-token: custom-fixture"]},
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_sweep_fix3.py:        user=user, password="Operator-Secret!", domain="CORP",
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_sweep_fix3.py:        reset=False, user="operator", password="Operator-Secret!", key=None,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_sweep_recursion.py:def _credential(user: str, secret: str):
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_sweep_recursion.py:        user=user, password=secret, domain="CORP", auth_scope="domain"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:            keyf.write_text("-----BEGIN OPENSSH PRIVATE KEY-----\n")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:        default = le.Cred(user="def", password="dpw")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:        rows = [("192.0.2.11", le.Cred(user="root", password="rpw"))]
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:        cred = le.Cred(user="root", password="pw")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:        cred = le.Cred(user="admin", password="pw")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:        cred = le.Cred(user="admin", password="pw")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:        cred = le.Cred(user="admin", password="pw")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:        cred = le.Cred(user="admin", password="pw")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:        cred = le.Cred(user="admin", password="pw")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:        cred = le.Cred(user="admin", password="pw")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:        cred = le.Cred(user="admin", password="pw")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:        cred = le.Cred(user="admin", password="pw")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:        cred = le.Cred(user="admin", password="pw")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:            hp = le.HostPlan(spec, le.Cred(user="admin", password="pw"))
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:            le.run_windows_engine([hp], le.Cred(user="admin", password="pw"),
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:            hp = le.HostPlan(spec, le.Cred(user="admin", password="pw"))
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:            le.run_windows_engine([hp], le.Cred(user="admin", password="pw"),
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:        cred = le.Cred(user="admin", password="pw")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:        cred = le.Cred(user="admin", password="pw")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:                               le.Cred(user="a", password="pw")) for i in range(n_hosts)]
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:            le.run_windows_engine(grp, le.Cred(user="a", password="pw"),
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_local_access.py:            hp = le.HostPlan(spec, le.Cred(user="admin", password="pw"))
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_report.py:            (artifact / "linenum.txt").write_text("user ALL=(ALL) NOPASSWD: ALL\n")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_r1_remediation.py:            token = f"TOKEN_{i}"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_auth_context.py:    cred = LOCAL.Cred(user="alice", password="pw", domain="LAB.INVALID")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_auth_context.py:    shaped = LOCAL.Cred(user=r"HOST\admin", password="pw", domain="WORKSTATION")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_auth_context.py:    cred = LOCAL.Cred(user="alice", password="pw", domain="LAB.INVALID")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_linux_auth.py:def _run(tmp_path, *, key=False, password=False, shim_rc=0, shim_stderr="",
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_linux_auth.py:        keyfile.write_text("-----BEGIN OPENSSH PRIVATE KEY-----\nfake\n")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_linux_auth.py:    if password:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_linux_auth.py:    proc, _ssh_lines, sshpass_lines, _ = _run(tmp_path, password=True)
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_linux_auth.py:    proc, _ssh_lines, sshpass_lines, _ = _run(tmp_path, key=True, password=True)
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_linux_auth.py:        "SHIM_STDOUT": "tuser ALL=(ALL) NOPASSWD: ALL",
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/fixtures/bulk-enum/win-old-rdp/winenum.txt:C:\Users\jay\Documents\notes.txt:42:dev_password=Hunter2!
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/fixtures/bulk-enum/app03/linenum.txt:mysql -uadmin -p PASSWORD=Hunter2! < dump.sql
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/fixtures/bulk-enum/web01/linenum.txt:    (ALL) NOPASSWD: /usr/bin/find
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/fixtures/ad-signals/gpp-cpassword/gpp_groups_dump.txt:[+] GPP cpassword= in \\lab.local\SYSVOL\lab.local\Policies\{GUID}\Machine\Preferences\Groups\Groups.xml — value: edBSHOwhZLTjt/QS9FeIcJ83mjWA98gw9guKOhJOdcqh+ZGMeXOsQbCpZ3xUjTLfCuNH8pG5aSVYdYw/NglVmQ==
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/fixtures/multi-protocol-fixture-v2-server.py:        # Keep the list short: one entry {api_key: 18, min: 0, max: 3}
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_linux_battery.py:    password = segments["password-scrape"]
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_linux_battery.py:secret = "Direct|Pass!"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows_transports.py:        password=None, key=None, auth="ntlm", tls=False, connect_timeout=10,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows_transports.py:                                      password=None, ssh_port=22, connect_timeout=10,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows_transports.py:        argv, mode = W.build_ssh_argv(self._tgt(), user="alice", key=None, password=None,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows_transports.py:        argv, mode = W.build_ssh_argv(self._tgt(), user="alice", key=None, password="hunter2",
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows_transports.py:                                      password="hunter2", ssh_port=22, connect_timeout=10,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows_transports.py:        argv, _mode = W.build_ssh_argv(self._tgt(), user="alice", key=None, password=None,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows_transports.py:        argv, _mode = W.build_ssh_argv(self._tgt(), user="alice", key=None, password=None,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows_transports.py:            tgt, user="alice", key=None, password=None, ssh_port=2222,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows_transports.py:            rc, out, _err = W._smb_admin_run(tgt, script_text, password="pw", timeout=10)
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows_transports.py:        args = _args(password="hunter2", output=tempfile.mkdtemp())
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_bulk_enum_windows_transports.py:        args = _args(password="hunter2", output=tempfile.mkdtemp())
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/fp-server.py:            b"Set-Cookie: vault_token=FAKE-NOT-REAL; Path=/\r\n"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_sweep_resume.py:def _credential(user="operator", secret="Operator-Secret!"):
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_sweep_resume.py:        user=user, password=secret, domain="CORP",
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_harvest.py:def _record(secret: str | bytes, **updates) -> dict:
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_harvest.py:        "-----BEGIN OPENSSH PRIVATE KEY-----\n"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_harvest.py:    log_password = "Log|Pass!"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_harvest.py:    service_password = "Config|Pass"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_harvest.py:        f"PASSWORD={orphan}\n",
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_harvest.py:        b"-----BEGIN OPENSSH PRIVATE KEY-----\n"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_harvest.py:        "-----BEGIN OPENSSH PRIVATE KEY-----\n"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_harvest.py:    malformed_secret = base64.b64encode(b"Malformed|Pass!")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_harvest.py:    odd_name_secret = base64.b64encode(b"OddName|Pass!")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_harvest.py:    control_name_secret = base64.b64encode(b"ControlName|Pass!")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_harvest.py:    secret = "Mutation|Pass!"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_wrap_collector.sh:      export ARANUM_RESULT_FD=7 ARANUM_WRAPPER_HOST=ignored.example FOO_SECRET=hunter2 LD_PRELOAD=/nonexistent.so BASH_ENV=/nonexistent
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_echo_dedup.py:        self.assertEqual(len(out), 2, "same path, different secret = different facts")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_ad_signals.py:            "GPP cpassword= match must classify CRITICAL")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/fp-harness.sh:# X-Grafana-Version / Set-Cookie: vault_token=... headers but no real endpoints.
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_sweep.py:    secret = "test-only-secret"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_sweep.py:        secret="Operator-Secret!", domain="essos.local")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_gql_internals.py:        canonical = G.cache_key(self.URL, {"Authorization": "Bearer P1"})
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_gql_internals.py:        custom_case = G.cache_key(self.URL, {"aUtHoRiZaTiOn": "Bearer P1"})
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_gql_internals.py:        other = G.cache_key(self.URL, {"authorization": "Bearer P2"})
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_gql_internals.py:        self.assertEqual(G.parse_kv_args(["token=abc=def=="]),
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_host_posture.py:    assert got["LIN-ACCT-EMPTYPW"] == ("FAIL", "empty password: alice")
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/aranumtoolkit/tests/test_host_posture.py:function Get-ItemProperty { param($LiteralPath,$Name,$ErrorAction) [pscustomobject]@{ AutoAdminLogon='1'; DefaultPassword='S3cretValue!' } }
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/standalones/activemq/activemq-queues.sh:    if grep -oEi 'glpat-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|sk_(test|live)_[A-Za-z0-9]{16,}|xox[bp]-[A-Za-z0-9-]{10,}|eyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]+|"password"\s*:\s*"[^"]{6,}|"token"\s*:\s*"[^"]{16,}|"api[_-]?key"\s*:\s*"[^"]{16,}|postgres://[^@]+:[^@]+@|BEGIN .*PRIVATE KEY' \
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/standalones/passwords/password-scrape.sh:#      AWS_SECRET_ACCESS_KEY, ...), provider API keys/tokens (AWS AKIA, GitHub ghp_,
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/standalones/passwords/password-scrape.sh:    local category="$1" file="$2" line_no="$3" token="$4"
+/opt/aranum/.claude/worktrees/agent-ab794eb2ccbaac224/standalones/passwords/password-scrape.sh:    local src secret="$token" principal="" user="" scope="unknown" bound=false host=""
+
+=== Cloud-provider credentials ===
+
+=== Kubernetes contexts ===

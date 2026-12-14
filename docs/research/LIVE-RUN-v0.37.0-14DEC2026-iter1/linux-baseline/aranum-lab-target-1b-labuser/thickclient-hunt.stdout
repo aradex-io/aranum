@@ -1,0 +1,23 @@
+
+===[ THICK-CLIENT APP INVENTORY ]===
+[+] THICKCLIENT-APP: vuln-lab — installed under /opt
+
+===[ SSH / SFTP CLIENT MATERIAL ]===
+[+] THICKCLIENT-SSHKEY-AT-REST: /home/labuser/.ssh/id_ed25519 — private key (unencrypted); feed to ssh-key-triage.py
+
+===[ VPN PROFILES ]===
+
+===[ DATABASE CLIENT CREDENTIALS ]===
+
+===[ BROWSER SAVED-LOGIN STORES (presence only) ]===
+
+===[ KEYRINGS / SECRET STORES ]===
+
+===[ ELECTRON APPS ]===
+
+===[ CUSTOM .desktop LAUNCHERS ]===
+
+===[ HARDCODED SECRETS IN APP CONFIG (~/.config, dotfiles) ]===
+
+===[ DONE ]===
+Read-only thick-client sweep complete. Feed THICKCLIENT-SSHKEY-AT-REST keys to ssh-key-triage.py; decrypt browser/DB/keyring stores operator-side only.
