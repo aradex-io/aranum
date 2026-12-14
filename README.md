@@ -777,6 +777,12 @@ aranum run scan.gnmap --local --creds creds.txt -report  # auto-enum + access la
   would refuse) starts no wrapper and is listed in `host-enum-warnings.json` as `host_slug_invalid`.
   The wrapper never inherits `ARANUM_IMDS_PROBE`, `ARANUM_ALLOW_DOMAIN_READS` or
   `ARANUM_WRITE_ENABLED` from your shell.
+- **Opt-in gates for the `--self` collectors.** `--imds-probe` (sets `ARANUM_IMDS_PROBE=1`),
+  `--allow-domain-reads` (`ARANUM_ALLOW_DOMAIN_READS=1`) and `--write` (`ARANUM_WRITE_ENABLED=1`)
+  open a lane a collector keeps shut by default. Each is refused without the master gate `--unsafe`
+  (exit 2 with the usage text), so `--self --unsafe --imds-probe` is the only way to set one, and only
+  the gates you name reach the wrapper. Targets reached over ssh or winrm are not run through the
+  wrapper yet, so a gate does not apply to them and local-enum says so.
 - **The compact probe refuses, it never truncates.** It carries the framing helpers,
   `whoami /priv`, and as many verbatim host checks as fit the method's command ceiling
   (measured: wmiexec 2, smbexec 1, psexec 0 — psexec's ceiling is too small for even the

@@ -103,6 +103,7 @@ _LOCAL_ENUM_VALUE_FLAGS = {
 _LOCAL_ENUM_BOOL_FLAGS = {
     "--local", "--self", "--use-smb-admin", "--winrm-stage", "--ad", "--desktop-ok",
     "--vnc-automate", "--tls", "--with-battery",
+    "--unsafe", "--write", "--imds-probe", "--allow-domain-reads",
 }
 # Passed to BOTH auto-enum and local-enum when `run --local` is used.
 _LOCAL_SHARED_VALUE_FLAGS = {"-u", "--user", "-p", "--password", "--pass",

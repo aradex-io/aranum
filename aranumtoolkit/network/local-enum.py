@@ -28,6 +28,11 @@ standalones/Invoke-WrappedCollector.ps1), so each one leaves a BEGIN/RESULT reco
 and an entry in _meta.json["invocations"] (docs/adr/ADR-008 and its addenda). Each collector's
 deadline comes from standalones/timeouts.json; --timeout-s overrides it.
 
+Three opt-in gates let a --self collector do more than the default lane: --write
+(ARANUM_WRITE_ENABLED=1), --imds-probe (ARANUM_IMDS_PROBE=1) and --allow-domain-reads
+(ARANUM_ALLOW_DOMAIN_READS=1). Each is refused without the master gate --unsafe (exit 2, usage
+text), and the wrapper's environment never inherits any of the three from your shell.
+
 EXEC CAVEAT (ADR-007 section 9): the exec methods write to the target through
 their own mechanism (output file on ADMIN$; a service + batch file; an uploaded
 service binary + service) and remove it themselves. They run only with BOTH
@@ -1166,6 +1171,12 @@ WRAPPER_ENV_SCRUB = frozenset({
     "ARANUM_WRAPPER_HOST",
     "ARANUM_IMDS_PROBE", "ARANUM_ALLOW_DOMAIN_READS", "ARANUM_WRITE_ENABLED",
 })
+# The gates an operator can open, as (flag, argparse dest, environment variable). Each also needs --unsafe.
+GATE_FLAGS = (
+    ("--write", "write", "ARANUM_WRITE_ENABLED"),
+    ("--imds-probe", "imds_probe", "ARANUM_IMDS_PROBE"),
+    ("--allow-domain-reads", "allow_domain_reads", "ARANUM_ALLOW_DOMAIN_READS"),
+)
 
 _RESERVED_DEVICE_NAMES = frozenset({
     "con", "nul", "aux", "prn",
@@ -1305,8 +1316,20 @@ def collector_slug(script: Path, default: str) -> str:
     return stem if TIMEOUTS.SLUG_RE.match(stem) else default
 
 
-def _wrapper_env(run_dir: Path, inv: str) -> dict:
+def _gate_env(args) -> dict:
+    """The gate variables the operator opened on the command line: a gate flag counts only together with
+    --unsafe, and only as a real True (never a truthy stand-in for a missing option)."""
+    if getattr(args, "unsafe", False) is not True:
+        return {}
+    return {var: "1" for _flag, attr, var in GATE_FLAGS if getattr(args, attr, False) is True}
+
+
+def _wrapper_env(run_dir: Path, inv: str, gates: Optional[dict] = None) -> dict:
+    """The environment a wrapper starts with: the ambient one minus the control plane and the gates (an
+    operator's shell never opens a gate), plus exactly the gates the command line opened, plus the driver's
+    own run dir and invocation id, which nothing else can override."""
     env = {k: v for k, v in os.environ.items() if k not in WRAPPER_ENV_SCRUB}
+    env.update(gates or {})
     env["ARANUM_RUN_DIR"] = str(run_dir)
     env["ARANUM_INVOCATION_ID"] = inv
     return env
@@ -1346,7 +1369,7 @@ def _wrapper_argv(osn: str, ps: Optional[str], host: str, job: WrapJob, secs: in
 
 def run_wrapped_host(out: Path, root: Path, osn: str, host: str, jobs: list, *, registry,
                      timeout_s: Optional[int] = None, budget: int = 0, ps: Optional[str] = None,
-                     persist=None) -> Optional[dict]:
+                     persist=None, gate_env: Optional[dict] = None) -> Optional[dict]:
     """Run `jobs` for `host`, one wrapper at a time, under OUT/<os>/<host-slug>/.
 
     Mints every invocation before the first wrapper starts and hands the list to `persist` (so
@@ -1390,7 +1413,7 @@ def run_wrapped_host(out: Path, root: Path, osn: str, host: str, jobs: list, *, 
                 entry["started_at"] = now_iso()
                 rc, _so, se, _to = run_bounded(
                     _wrapper_argv(osn, ps, host, job, secs), timeout=secs + WRAP_OUTER_GRACE_S,
-                    env=_wrapper_env(root, entry["invocation_id"]))
+                    env=_wrapper_env(root, entry["invocation_id"], gate_env))
             errf.write(f"== {job.label} rc={rc} ==\n".encode())
             errf.write(se.encode("utf-8", "replace"))
             errf.flush()
@@ -1498,7 +1521,8 @@ def run_self_scan(out: Path, args, default: Cred, registry=None) -> int:
 
     run = run_wrapped_host(out, root, osn, SELF_HOST, _self_scan_jobs(osn, args),
                            registry=registry, timeout_s=getattr(args, "timeout_s", None),
-                           budget=args.host_timeout, ps=ps, persist=persist)
+                           budget=args.host_timeout, ps=ps, persist=persist,
+                           gate_env=_gate_env(args))
     if run is None:                     # unreachable for "localhost"; the sweep would go on regardless
         return 0
     status, reason, rc = _self_scan_verdict(run["entries"], run["clamped"])
@@ -1666,6 +1690,19 @@ def build_parser() -> argparse.ArgumentParser:
                      help="append the read-only Linux battery and harvest readable artifacts")
     tun.add_argument("--dry-run", action="store_true", help="print the PLAN rows, open nothing")
     tun.add_argument("--propagation-cell", action="store_true", help=argparse.SUPPRESS)
+    gate = ap.add_argument_group(
+        "opt-in gates (the --self collectors; each of the three needs --unsafe, and none is ever "
+        "taken from your shell environment)")
+    gate.add_argument("--unsafe", action="store_true",
+                      help="master gate: required with --write, --imds-probe and --allow-domain-reads")
+    gate.add_argument("--write", action="store_true",
+                      help="let a collector that probes by writing do so (ARANUM_WRITE_ENABLED=1)")
+    gate.add_argument("--imds-probe", action="store_true",
+                      help="let a collector query the cloud instance-metadata endpoint "
+                           "(ARANUM_IMDS_PROBE=1)")
+    gate.add_argument("--allow-domain-reads", action="store_true",
+                      help="let a collector read from the domain controller / SYSVOL "
+                           "(ARANUM_ALLOW_DOMAIN_READS=1)")
     ap.add_argument("-o", "--output", required=True, help="results dir (bulk layout)")
     return ap
 
@@ -1702,7 +1739,15 @@ def resolve_allowed(transport: str, *, self_scan: bool, win_exec: Optional[str],
 
 
 def main(argv: Optional[list] = None) -> int:
-    args = build_parser().parse_args(argv)
+    ap = build_parser()
+    args = ap.parse_args(argv)
+    opened = [flag for flag, attr, _var in GATE_FLAGS if getattr(args, attr)]
+    if opened and not args.unsafe:
+        ap.error(f"{', '.join(opened)} requires --unsafe (the master gate for a lane that writes to "
+                 "a target or reaches beyond it)")
+    if opened and not args.self_scan:
+        warn(f"{', '.join(opened)} reach only the --self collectors in this release; targets reached "
+             "over ssh or winrm are not run through the wrapper, so the gate does not apply to them")
     try:
         if not (args.targets or args.from_inventory or args.self_scan):
             raise UsageError("nothing to do: pass --targets, --from-inventory, and/or --self")
