@@ -1,0 +1,12 @@
+WINRM                    192.168.56.12   5985   MEEREEN          [*] Windows 10 / Server 2016 Build 14393 (name:MEEREEN) (domain:essos.local) 
+WINRM                    192.168.56.12   5985   MEEREEN          [+] essos.local\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.12   5985   MEEREEN          === Modifiable service binaries ===
+WINRM                    192.168.56.12   5985   MEEREEN          [+] VBoxService | binary=C:\Windows\System32\VBoxService.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          === Modifiable service registry keys (non-privileged principals only) ===
+WINRM                    192.168.56.12   5985   MEEREEN          [none] no non-privileged-principal grant on service registry keys
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          === Service DACL (ACE parse — low-priv principal grants only) ===
+WINRM                    192.168.56.12   5985   MEEREEN          [+] MapsBroker grants WP to AU (mask=LCRPWP)
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RmSvc grants WP to BU (mask=CCLCSWRPWPDTLOCRRC)

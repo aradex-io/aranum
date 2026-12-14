@@ -1,0 +1,24 @@
+WINRM                    192.168.56.11   5985   WINTERFELL       [*] Windows 10 / Server 2019 Build 17763 (name:WINTERFELL) (domain:north.sevenkingdoms.local) 
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] north.sevenkingdoms.local\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.11   5985   WINTERFELL       === Exploitable token privileges (vs GTFOBins-equivalent list) ===
+WINRM                    192.168.56.11   5985   WINTERFELL       [ENABLED] SeSecurityPrivilege
+WINRM                    192.168.56.11   5985   WINTERFELL               Read/clear Security event log
+WINRM                    192.168.56.11   5985   WINTERFELL       [ENABLED] SeTakeOwnershipPrivilege
+WINRM                    192.168.56.11   5985   WINTERFELL               Take ownership of files, then grant rights -> overwrite EXEs
+WINRM                    192.168.56.11   5985   WINTERFELL       [ENABLED] SeLoadDriverPrivilege
+WINRM                    192.168.56.11   5985   WINTERFELL               Load arbitrary kernel driver -> BYOVD (Capcom, RTCore64, dbutil)
+WINRM                    192.168.56.11   5985   WINTERFELL       [ENABLED] SeBackupPrivilege
+WINRM                    192.168.56.11   5985   WINTERFELL               Read SYSTEM/SAM/SECURITY hives -> offline secretsdump
+WINRM                    192.168.56.11   5985   WINTERFELL       [ENABLED] SeRestorePrivilege
+WINRM                    192.168.56.11   5985   WINTERFELL               Write to protected registry keys -> persistence / hive injection
+WINRM                    192.168.56.11   5985   WINTERFELL       [ENABLED] SeShutdownPrivilege
+WINRM                    192.168.56.11   5985   WINTERFELL               Trigger reboot - useful for racing service-recovery / patch testing
+WINRM                    192.168.56.11   5985   WINTERFELL       [ENABLED] SeDebugPrivilege
+WINRM                    192.168.56.11   5985   WINTERFELL               OpenProcess on any process -> dump LSASS / inject SYSTEM proc
+WINRM                    192.168.56.11   5985   WINTERFELL       [ENABLED] SeChangeNotifyPrivilege
+WINRM                    192.168.56.11   5985   WINTERFELL               (bypass traverse checking - every account has this; not a privesc)
+WINRM                    192.168.56.11   5985   WINTERFELL       [ENABLED] SeManageVolumePrivilege
+WINRM                    192.168.56.11   5985   WINTERFELL               Set ACLs on root of any volume -> write to C:\ then DLL hijack
+WINRM                    192.168.56.11   5985   WINTERFELL       [ENABLED] SeImpersonatePrivilege
+WINRM                    192.168.56.11   5985   WINTERFELL               Potato family: JuicyPotato/PrintSpoofer/RoguePotato/GodPotato -> SYSTEM

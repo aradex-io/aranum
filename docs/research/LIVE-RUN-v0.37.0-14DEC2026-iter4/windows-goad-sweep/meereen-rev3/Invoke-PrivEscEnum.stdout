@@ -1,0 +1,770 @@
+WINRM                    192.168.56.12   5985   MEEREEN          [*] Windows 10 / Server 2016 Build 14393 (name:MEEREEN) (domain:essos.local) 
+WINRM                    192.168.56.12   5985   MEEREEN          [+] essos.local\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.12   5985   MEEREEN          OS:           Microsoft Windows Server 2016 Standard Evaluation [10.0.14393 build 14393]
+WINRM                    192.168.56.12   5985   MEEREEN          Architecture: 64-bit
+WINRM                    192.168.56.12   5985   MEEREEN          Hostname:     MEEREEN
+WINRM                    192.168.56.12   5985   MEEREEN          Domain:       ESSOS
+WINRM                    192.168.56.12   5985   MEEREEN          Install date: 11/23/2026 10:13:52
+WINRM                    192.168.56.12   5985   MEEREEN          Last boot:    12/13/2026 21:52:23
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          HotFixID  Description     InstalledOn
+WINRM                    192.168.56.12   5985   MEEREEN          --------  -----------     -----------
+WINRM                    192.168.56.12   5985   MEEREEN          KB4049065 Update          12/15/2017 12:00:00 AM
+WINRM                    192.168.56.12   5985   MEEREEN          KB4053579 Security Update 12/15/2017 12:00:00 AM
+WINRM                    192.168.56.12   5985   MEEREEN          KB3211320 Update          1/7/2017 12:00:00 AM
+WINRM                    192.168.56.12   5985   MEEREEN          KB3192137 Update          9/12/2016 12:00:00 AM
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          User:        vagrant
+WINRM                    192.168.56.12   5985   MEEREEN          Domain:      ESSOS
+WINRM                    192.168.56.12   5985   MEEREEN          User Profile: C:\Users\vagrant
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          USER INFORMATION
+WINRM                    192.168.56.12   5985   MEEREEN          ----------------
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          User Name     SID
+WINRM                    192.168.56.12   5985   MEEREEN          ============= ==============================================
+WINRM                    192.168.56.12   5985   MEEREEN          essos\vagrant S-1-5-21-3141986798-3229427832-2994660490-1000
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          GROUP INFORMATION
+WINRM                    192.168.56.12   5985   MEEREEN          -----------------
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          Group Name                                 Type             SID          Attributes
+WINRM                    192.168.56.12   5985   MEEREEN          ========================================== ================ ============ ===============================================================
+WINRM                    192.168.56.12   5985   MEEREEN          Everyone                                   Well-known group S-1-1-0      Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.12   5985   MEEREEN          BUILTIN\Administrators                     Alias            S-1-5-32-544 Mandatory group, Enabled by default, Enabled group, Group owner
+WINRM                    192.168.56.12   5985   MEEREEN          BUILTIN\Users                              Alias            S-1-5-32-545 Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.12   5985   MEEREEN          BUILTIN\Pre-Windows 2000 Compatible Access Alias            S-1-5-32-554 Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.12   5985   MEEREEN          NT AUTHORITY\NETWORK                       Well-known group S-1-5-2      Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.12   5985   MEEREEN          NT AUTHORITY\Authenticated Users           Well-known group S-1-5-11     Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.12   5985   MEEREEN          NT AUTHORITY\This Organization             Well-known group S-1-5-15     Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.12   5985   MEEREEN          NT AUTHORITY\NTLM Authentication           Well-known group S-1-5-64-10  Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.12   5985   MEEREEN          Mandatory Label\High Mandatory Level       Label            S-1-16-12288
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          PRIVILEGES INFORMATION
+WINRM                    192.168.56.12   5985   MEEREEN          ----------------------
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          Privilege Name                            Description                                                        State
+WINRM                    192.168.56.12   5985   MEEREEN          ========================================= ================================================================== =======
+WINRM                    192.168.56.12   5985   MEEREEN          SeIncreaseQuotaPrivilege                  Adjust memory quotas for a process                                 Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeMachineAccountPrivilege                 Add workstations to domain                                         Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeSecurityPrivilege                       Manage auditing and security log                                   Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeTakeOwnershipPrivilege                  Take ownership of files or other objects                           Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeLoadDriverPrivilege                     Load and unload device drivers                                     Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeSystemProfilePrivilege                  Profile system performance                                         Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeSystemtimePrivilege                     Change the system time                                             Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeProfileSingleProcessPrivilege           Profile single process                                             Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeIncreaseBasePriorityPrivilege           Increase scheduling priority                                       Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeCreatePagefilePrivilege                 Create a pagefile                                                  Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeBackupPrivilege                         Back up files and directories                                      Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeRestorePrivilege                        Restore files and directories                                      Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeShutdownPrivilege                       Shut down the system                                               Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeDebugPrivilege                          Debug programs                                                     Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeSystemEnvironmentPrivilege              Modify firmware environment values                                 Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeChangeNotifyPrivilege                   Bypass traverse checking                                           Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeRemoteShutdownPrivilege                 Force shutdown from a remote system                                Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeUndockPrivilege                         Remove computer from docking station                               Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeEnableDelegationPrivilege               Enable computer and user accounts to be trusted for delegation     Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeManageVolumePrivilege                   Perform volume maintenance tasks                                   Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeImpersonatePrivilege                    Impersonate a client after authentication                          Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeCreateGlobalPrivilege                   Create global objects                                              Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeIncreaseWorkingSetPrivilege             Increase a process working set                                     Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeTimeZonePrivilege                       Change the time zone                                               Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeCreateSymbolicLinkPrivilege             Create symbolic links                                              Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          SeDelegateSessionUserImpersonatePrivilege Obtain an impersonation token for another user in the same session Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          USER CLAIMS INFORMATION
+WINRM                    192.168.56.12   5985   MEEREEN          -----------------------
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          User claims unknown.
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          Kerberos support for Dynamic Access Control on this device has been disabled.
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\Active Directory Rights Management Services Client\AD RMS Rights Policy Template Management (Manual) ->
+WINRM                    192.168.56.12   5985   MEEREEN          [LOCAL SERVICE] \Microsoft\Windows\AppID\EDP Policy Manager ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\Application Experience\StartupAppTask -> %windir%\system32\rundll32.exe Startupscan.dll,SusRunTask
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\ApplicationData\appuriverifierdaily -> %windir%\system32\AppHostRegistrationVerifier.exe
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\ApplicationData\appuriverifierinstall -> %windir%\system32\AppHostRegistrationVerifier.exe
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\CertificateServicesClient\UserTask ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\CertificateServicesClient\UserTask-Roam ->
+WINRM                    192.168.56.12   5985   MEEREEN          [LOCAL SERVICE] \Microsoft\Windows\Customer Experience Improvement Program\KernelCeipTask ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\Device Setup\Metadata Refresh ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\Diagnosis\Scheduled ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\DiskCleanup\SilentCleanup -> %windir%\system32\cleanmgr.exe /autoclean /d %systemdrive%
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\DiskFootprint\StorageSense ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\EDP\EDP App Launch Task ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\EDP\EDP Auth Task ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\LanguageComponentsInstaller\Installation ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\License Manager\TempSignedLicenseExchange ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\Location\Notifications -> %windir%\System32\LocationNotificationWindows.exe
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\Location\WindowsActionDialog -> %windir%\System32\WindowsActionDialog.exe
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\Maintenance\WinSAT ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\Maps\MapsToastTask ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\NetTrace\GatherNetworkInfo -> %windir%\system32\gatherNetworkInfo.vbs
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\Plug and Play\Device Install Reboot Required ->
+WINRM                    192.168.56.12   5985   MEEREEN          [LOCAL SERVICE] \Microsoft\Windows\Ras\MobilityManager ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\RecoveryEnvironment\VerifyWinRE ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\Server Manager\ServerManager -> %windir%\system32\ServerManagerLauncher.exe
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\SettingSync\BackgroundUploadTask ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\SettingSync\BackupTask ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\SettingSync\NetworkStateChangeTask ->
+WINRM                    192.168.56.12   5985   MEEREEN          [LOCAL SERVICE] \Microsoft\Windows\Shell\IndexerAutomaticMaintenance ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\Task Manager\Interactive ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\TextServicesFramework\MsCtfMonitor ->
+WINRM                    192.168.56.12   5985   MEEREEN          [LOCAL SERVICE] \Microsoft\Windows\Time Synchronization\ForceSynchronizeTime ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\WDI\ResolutionHost ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\WindowsUpdate\Automatic App Update ->
+WINRM                    192.168.56.12   5985   MEEREEN          [] \Microsoft\Windows\Wininet\CacheTask ->
+WINRM                    192.168.56.12   5985   MEEREEN          HKLM =  | HKCU =
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          Currently stored credentials:
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          * NONE *
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN              Directory: C:\Users\vagrant\AppData\Local\Microsoft\Credentials
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          Mode          LastWriteTime Length Name
+WINRM                    192.168.56.12   5985   MEEREEN          ----          ------------- ------ ----
+WINRM                    192.168.56.12   5985   MEEREEN          -a-hs- 11/23/2026  10:14 AM  11088 DFBE70A7E5CC19A398EBF1B96859CE5D
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          Id      : 2412
+WINRM                    192.168.56.12   5985   MEEREEN          Handles : 900
+WINRM                    192.168.56.12   5985   MEEREEN          CPU     : 222.0625
+WINRM                    192.168.56.12   5985   MEEREEN          SI      : 0
+WINRM                    192.168.56.12   5985   MEEREEN          Name    : MsMpEng
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          Windows IP Configuration
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN             Host Name . . . . . . . . . . . . : meereen
+WINRM                    192.168.56.12   5985   MEEREEN             Primary Dns Suffix  . . . . . . . : essos.local
+WINRM                    192.168.56.12   5985   MEEREEN             Node Type . . . . . . . . . . . . : Hybrid
+WINRM                    192.168.56.12   5985   MEEREEN             IP Routing Enabled. . . . . . . . : No
+WINRM                    192.168.56.12   5985   MEEREEN             WINS Proxy Enabled. . . . . . . . : No
+WINRM                    192.168.56.12   5985   MEEREEN             DNS Suffix Search List. . . . . . : essos.local
+WINRM                    192.168.56.12   5985   MEEREEN                                                 net0
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          Ethernet adapter Ethernet:
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN             Connection-specific DNS Suffix  . : net0
+WINRM                    192.168.56.12   5985   MEEREEN             Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter
+WINRM                    192.168.56.12   5985   MEEREEN             Physical Address. . . . . . . . . : 08-00-27-D8-D0-5D
+WINRM                    192.168.56.12   5985   MEEREEN             DHCP Enabled. . . . . . . . . . . : Yes
+WINRM                    192.168.56.12   5985   MEEREEN             Autoconfiguration Enabled . . . . : Yes
+WINRM                    192.168.56.12   5985   MEEREEN             IPv6 Address. . . . . . . . . . . : fd17:625c:f037:2:8ddf:5763:738a:ba0a(Preferred)
+WINRM                    192.168.56.12   5985   MEEREEN             Link-local IPv6 Address . . . . . : fe80::8ddf:5763:738a:ba0a%6(Preferred)
+WINRM                    192.168.56.12   5985   MEEREEN             IPv4 Address. . . . . . . . . . . : 10.0.2.15(Preferred)
+WINRM                    192.168.56.12   5985   MEEREEN             Subnet Mask . . . . . . . . . . . : 255.255.255.0
+WINRM                    192.168.56.12   5985   MEEREEN             Lease Obtained. . . . . . . . . . : Sunday, December 13, 2026 9:52:37 PM
+WINRM                    192.168.56.12   5985   MEEREEN             Lease Expires . . . . . . . . . . : Monday, December 14, 2026 9:52:37 PM
+WINRM                    192.168.56.12   5985   MEEREEN             Default Gateway . . . . . . . . . : fe80::2%6
+WINRM                    192.168.56.12   5985   MEEREEN                                                 10.0.2.2
+WINRM                    192.168.56.12   5985   MEEREEN             DHCP Server . . . . . . . . . . . : 10.0.2.2
+WINRM                    192.168.56.12   5985   MEEREEN             DHCPv6 IAID . . . . . . . . . . . : 50855975
+WINRM                    192.168.56.12   5985   MEEREEN             DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-96-3A-6C-08-00-27-D8-D0-5D
+WINRM                    192.168.56.12   5985   MEEREEN             DNS Servers . . . . . . . . . . . : ::1
+WINRM                    192.168.56.12   5985   MEEREEN                                                 127.0.0.1
+WINRM                    192.168.56.12   5985   MEEREEN             NetBIOS over Tcpip. . . . . . . . : Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          Ethernet adapter Ethernet 2:
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN             Connection-specific DNS Suffix  . :
+WINRM                    192.168.56.12   5985   MEEREEN             Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter #2
+WINRM                    192.168.56.12   5985   MEEREEN             Physical Address. . . . . . . . . : 08-00-27-9D-5F-99
+WINRM                    192.168.56.12   5985   MEEREEN             DHCP Enabled. . . . . . . . . . . : No
+WINRM                    192.168.56.12   5985   MEEREEN             Autoconfiguration Enabled . . . . : Yes
+WINRM                    192.168.56.12   5985   MEEREEN             Link-local IPv6 Address . . . . . : fe80::adf5:1c2d:a6f9:8e8%3(Preferred)
+WINRM                    192.168.56.12   5985   MEEREEN             IPv4 Address. . . . . . . . . . . : 192.168.56.12(Preferred)
+WINRM                    192.168.56.12   5985   MEEREEN             Subnet Mask . . . . . . . . . . . : 255.255.255.0
+WINRM                    192.168.56.12   5985   MEEREEN             Default Gateway . . . . . . . . . :
+WINRM                    192.168.56.12   5985   MEEREEN             DHCPv6 IAID . . . . . . . . . . . : 67633191
+WINRM                    192.168.56.12   5985   MEEREEN             DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-96-3A-6C-08-00-27-D8-D0-5D
+WINRM                    192.168.56.12   5985   MEEREEN             DNS Servers . . . . . . . . . . . : ::1
+WINRM                    192.168.56.12   5985   MEEREEN                                                 127.0.0.1
+WINRM                    192.168.56.12   5985   MEEREEN             NetBIOS over Tcpip. . . . . . . . : Enabled
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          Tunnel adapter isatap.net0:
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN             Media State . . . . . . . . . . . : Media disconnected
+WINRM                    192.168.56.12   5985   MEEREEN             Connection-specific DNS Suffix  . : net0
+WINRM                    192.168.56.12   5985   MEEREEN             Description . . . . . . . . . . . : Microsoft ISATAP Adapter
+WINRM                    192.168.56.12   5985   MEEREEN             Physical Address. . . . . . . . . : 00-00-00-00-00-00-00-E0
+WINRM                    192.168.56.12   5985   MEEREEN             DHCP Enabled. . . . . . . . . . . : No
+WINRM                    192.168.56.12   5985   MEEREEN             Autoconfiguration Enabled . . . . : Yes
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          Tunnel adapter isatap.{112D46C5-69E0-413E-BCFB-35CE3FF535D2}:
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN             Media State . . . . . . . . . . . : Media disconnected
+WINRM                    192.168.56.12   5985   MEEREEN             Connection-specific DNS Suffix  . :
+WINRM                    192.168.56.12   5985   MEEREEN             Description . . . . . . . . . . . : Microsoft ISATAP Adapter #2
+WINRM                    192.168.56.12   5985   MEEREEN             Physical Address. . . . . . . . . : 00-00-00-00-00-00-00-E0
+WINRM                    192.168.56.12   5985   MEEREEN             DHCP Enabled. . . . . . . . . . . : No
+WINRM                    192.168.56.12   5985   MEEREEN             Autoconfiguration Enabled . . . . : Yes
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 5
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:88             0.0.0.0:0              LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 6
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       792
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 7
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:389            0.0.0.0:0              LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 8
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:445            0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 9
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:464            0.0.0.0:0              LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 10
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:593            0.0.0.0:0              LISTENING       792
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 11
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:636            0.0.0.0:0              LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 12
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:3268           0.0.0.0:0              LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 13
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:3269           0.0.0.0:0              LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 14
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:3389           0.0.0.0:0              LISTENING       924
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 15
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:5985           0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 16
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:5986           0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 17
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:9389           0.0.0.0:0              LISTENING       2328
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 18
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:47001          0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 19
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:49664          0.0.0.0:0              LISTENING       432
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 20
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:49665          0.0.0.0:0              LISTENING       444
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 21
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:49666          0.0.0.0:0              LISTENING       1028
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 22
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:49667          0.0.0.0:0              LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 23
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:49671          0.0.0.0:0              LISTENING       1864
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 24
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:49678          0.0.0.0:0              LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 25
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:49679          0.0.0.0:0              LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 26
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:49681          0.0.0.0:0              LISTENING       2256
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 27
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:49684          0.0.0.0:0              LISTENING       560
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 28
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:49694          0.0.0.0:0              LISTENING       2388
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 29
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    0.0.0.0:49723          0.0.0.0:0              LISTENING       2400
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 30
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    10.0.2.15:139          0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 31
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    127.0.0.1:53           0.0.0.0:0              LISTENING       2388
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 32
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    192.168.56.12:53       0.0.0.0:0              LISTENING       2388
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 33
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    192.168.56.12:139      0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 54
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:88                [::]:0                 LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 55
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:135               [::]:0                 LISTENING       792
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 56
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:389               [::]:0                 LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 57
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:445               [::]:0                 LISTENING       4
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 58
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:464               [::]:0                 LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 59
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:593               [::]:0                 LISTENING       792
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 60
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:636               [::]:0                 LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 61
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:3268              [::]:0                 LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 62
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:3269              [::]:0                 LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 63
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:3389              [::]:0                 LISTENING       924
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 64
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:5985              [::]:0                 LISTENING       4
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 65
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:5986              [::]:0                 LISTENING       4
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 66
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:9389              [::]:0                 LISTENING       2328
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 67
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:47001             [::]:0                 LISTENING       4
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 68
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:49664             [::]:0                 LISTENING       432
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 69
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:49665             [::]:0                 LISTENING       444
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 70
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:49666             [::]:0                 LISTENING       1028
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 71
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:49667             [::]:0                 LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 72
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:49671             [::]:0                 LISTENING       1864
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 73
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:49678             [::]:0                 LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 74
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:49679             [::]:0                 LISTENING       576
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 75
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:49681             [::]:0                 LISTENING       2256
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 76
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:49684             [::]:0                 LISTENING       560
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 77
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:49694             [::]:0                 LISTENING       2388
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 78
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::]:49723             [::]:0                 LISTENING       2400
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          IgnoreCase : True
+WINRM                    192.168.56.12   5985   MEEREEN          LineNumber : 79
+WINRM                    192.168.56.12   5985   MEEREEN          Line       :   TCP    [::1]:53               [::]:0                 LISTENING       2388
+WINRM                    192.168.56.12   5985   MEEREEN          Filename   : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Path       : InputStream
+WINRM                    192.168.56.12   5985   MEEREEN          Pattern    : LISTENING
+WINRM                    192.168.56.12   5985   MEEREEN          Context    :
+WINRM                    192.168.56.12   5985   MEEREEN          Matches    : {0}
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          Share name   Resource                        Remark
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          -------------------------------------------------------------------------------
+WINRM                    192.168.56.12   5985   MEEREEN          C$           C:\                             Default share
+WINRM                    192.168.56.12   5985   MEEREEN          IPC$                                         Remote IPC
+WINRM                    192.168.56.12   5985   MEEREEN          ADMIN$       C:\Windows                      Remote Admin
+WINRM                    192.168.56.12   5985   MEEREEN          NETLOGON     C:\Windows\SYSVOL\sysvol\essos.local\SCRIPTS
+WINRM                    192.168.56.12   5985   MEEREEN                                                       Logon server share
+WINRM                    192.168.56.12   5985   MEEREEN          SYSVOL       C:\Windows\SYSVOL\sysvol        Logon server share
+WINRM                    192.168.56.12   5985   MEEREEN          The command completed successfully.
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          

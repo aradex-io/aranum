@@ -1,0 +1,423 @@
+WINRM                    192.168.56.23   5985   BRAAVOS          [*] Windows 10 / Server 2016 Build 14393 (name:BRAAVOS) (domain:essos.local) 
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] BRAAVOS\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\Active Directory Rights Management Services Client\AD RMS Rights Policy Template
+WINRM                    192.168.56.23   5985   BRAAVOS                     Management (Manual)
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\AppID\EDP Policy Manager
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    : LOCAL SERVICE
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : ServiceAccount
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\Application Experience\StartupAppTask
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  : %windir%\system32\rundll32.exe
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     : Startupscan.dll,SusRunTask
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\ApplicationData\appuriverifierdaily
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  : %windir%\system32\AppHostRegistrationVerifier.exe
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\ApplicationData\appuriverifierinstall
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  : %windir%\system32\AppHostRegistrationVerifier.exe
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\CertificateServicesClient\UserTask
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\CertificateServicesClient\UserTask-Roam
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\Customer Experience Improvement Program\KernelCeipTask
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    : LOCAL SERVICE
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : ServiceAccount
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\Device Setup\Metadata Refresh
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\Diagnosis\Scheduled
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Highest
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\DiskCleanup\SilentCleanup
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Highest
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  : %windir%\system32\cleanmgr.exe
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     : /autoclean /d %systemdrive%
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\DiskFootprint\StorageSense
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Highest
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\EDP\EDP App Launch Task
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\EDP\EDP Auth Task
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\LanguageComponentsInstaller\Installation
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\License Manager\TempSignedLicenseExchange
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Highest
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\Location\Notifications
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  : %windir%\System32\LocationNotificationWindows.exe
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\Location\WindowsActionDialog
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  : %windir%\System32\WindowsActionDialog.exe
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\Maintenance\WinSAT
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Highest
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\Maps\MapsToastTask
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\NetTrace\GatherNetworkInfo
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Highest
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  : %windir%\system32\gatherNetworkInfo.vbs
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\Plug and Play\Device Install Reboot Required
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Highest
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\Ras\MobilityManager
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    : LOCAL SERVICE
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : ServiceAccount
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\RecoveryEnvironment\VerifyWinRE
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Highest
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\Server Manager\ServerManager
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  : %windir%\system32\ServerManagerLauncher.exe
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\SettingSync\BackgroundUploadTask
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\SettingSync\BackupTask
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\SettingSync\NetworkStateChangeTask
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\Shell\IndexerAutomaticMaintenance
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    : LOCAL SERVICE
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : ServiceAccount
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\Task Manager\Interactive
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\TextServicesFramework\MsCtfMonitor
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\Time Synchronization\ForceSynchronizeTime
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    : LOCAL SERVICE
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : ServiceAccount
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Highest
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\WDI\ResolutionHost
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Highest
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\WindowsUpdate\Automatic App Update
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Task     : \Microsoft\Windows\Wininet\CacheTask
+WINRM                    192.168.56.23   5985   BRAAVOS          RunAs    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Logon    : Group
+WINRM                    192.168.56.23   5985   BRAAVOS          RunLevel : Limited
+WINRM                    192.168.56.23   5985   BRAAVOS          Execute  :
+WINRM                    192.168.56.23   5985   BRAAVOS          Args     :
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable : False
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          

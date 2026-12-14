@@ -1,0 +1,31 @@
+WINRM                    192.168.56.11   5985   WINTERFELL       [*] Windows 10 / Server 2019 Build 17763 (name:WINTERFELL) (domain:north.sevenkingdoms.local) 
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] north.sevenkingdoms.local\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.11   5985   WINTERFELL       === Modifiable service binaries ===
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MDCoreSvc | binary=C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MpDefenderCoreService.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] VBoxService | binary=C:\Windows\System32\VBoxService.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WdNisSvc | binary=C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\NisSrv.exe | granted-to=BUILTIN\Administrators | runas=NT AUTHORITY\LocalService
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WinDefend | binary=C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MsMpEng.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.11   5985   WINTERFELL       
+WINRM                    192.168.56.11   5985   WINTERFELL       === Modifiable service registry keys (non-privileged principals only) ===
+WINRM                    192.168.56.11   5985   WINTERFELL       [none] no non-privileged-principal grant on service registry keys
+WINRM                    192.168.56.11   5985   WINTERFELL       
+WINRM                    192.168.56.11   5985   WINTERFELL       === Service DACL (ACE parse — low-priv principal grants only) ===
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ConsentUxUserSvc_3f71f grants WP to IU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ConsentUxUserSvc_3f71f grants WP to AU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DevicePickerUserSvc_3f71f grants WP to IU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DevicePickerUserSvc_3f71f grants WP to AU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DevicesFlowUserSvc_3f71f grants WP to IU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DevicesFlowUserSvc_3f71f grants WP to AU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MapsBroker grants WP to AU (mask=LCRPWP)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PimIndexMaintenanceSvc_3f71f grants WP to IU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PimIndexMaintenanceSvc_3f71f grants WP to AU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PrintWorkflowUserSvc_3f71f grants WP to IU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PrintWorkflowUserSvc_3f71f grants WP to AU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RmSvc grants WP to BU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UnistoreSvc_3f71f grants WP to IU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UnistoreSvc_3f71f grants WP to AU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UserDataSvc_3f71f grants WP to IU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UserDataSvc_3f71f grants WP to AU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WpnUserService_3f71f grants WP to IU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WpnUserService_3f71f grants WP to AU (mask=CCLCSWRPWPDTLOCRRC)

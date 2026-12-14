@@ -1,0 +1,10 @@
+WINRM                    192.168.56.11   5985   WINTERFELL       [*] Windows 10 / Server 2019 Build 17763 (name:WINTERFELL) (domain:north.sevenkingdoms.local) 
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] north.sevenkingdoms.local\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.11   5985   WINTERFELL       Pipes enumerated: 34
+WINRM                    192.168.56.11   5985   WINTERFELL       
+WINRM                    192.168.56.11   5985   WINTERFELL       
+WINRM                    192.168.56.11   5985   WINTERFELL       Writable pipes (to current user / Everyone / Auth Users): 1
+WINRM                    192.168.56.11   5985   WINTERFELL       Operator next step:
+WINRM                    192.168.56.11   5985   WINTERFELL         - Connect to the pipe and check the server's identity (Get-NamedPipeServerInstance / Sysinternals pipelist.exe -accepteula).
+WINRM                    192.168.56.11   5985   WINTERFELL         - If SYSTEM-owned + you have SeImpersonate, RoguePotato/PrintSpoofer-class chains apply.
