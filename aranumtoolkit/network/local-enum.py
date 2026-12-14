@@ -1254,19 +1254,65 @@ def record_driver_warning(out: Path, host: str, kind: str, reason: str) -> None:
         write_json_atomic(path, {"schema": WARNINGS_SCHEMA, "warnings": items})
 
 
+def _wrapper_pid_alive(scratch: Path) -> bool:
+    """True iff `scratch/wrapper.pid` names a process that is still alive. The wrapper writes the
+    file at startup (ADDENDUM-01 §3.5); its absence means 'ran before the pidfile feature or already
+    cleaned up its own scratch', so the directory is safe to remove."""
+    try:
+        pid = int((scratch / "wrapper.pid").read_text().strip())
+    except (OSError, ValueError):
+        return False
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+    return True
+
+
 def sweep_wrap_dirs(out: Path) -> int:
     """Remove `.wrap-*` per-invocation scratch directories a killed wrapper left under OUT/<os>/;
-    they hold collector I/O and are never evidence. Returns how many were removed."""
+    they hold collector I/O and are never evidence. Returns how many were removed.
+
+    S1-R B2 fix: never remove a scratch dir whose wrapper is still alive, else the final sweep can
+    race the still-live watchdog and leave the collector unkillable. A dir with no pidfile is
+    orphan-from-a-prior-run and safe to remove."""
     removed = 0
     for osn in ("linux", "windows"):
         root = out / osn
         if not root.is_dir():
             continue
         for p in root.glob(".wrap-*"):
-            if p.is_dir() and not p.is_symlink():
-                shutil.rmtree(p, ignore_errors=True)
-                removed += 1
+            if not (p.is_dir() and not p.is_symlink()):
+                continue
+            if _wrapper_pid_alive(p):
+                continue
+            shutil.rmtree(p, ignore_errors=True)
+            removed += 1
     return removed
+
+
+def _wait_for_wrap_drain(out: Path, deadline_s: float = 10.0) -> int:
+    """Wait up to `deadline_s` seconds for every `.wrap-*` under OUT/<os>/ to lose its live wrapper
+    PID. Returns the number of live wrappers that were still alive at the deadline (0 = clean
+    drain). Used after a wrapper exits with missing_result / wrapper_crashed to let the orphan
+    watchdog finish its arbitration before the next wrapper on the same host opens its segment."""
+    t_end = time.time() + deadline_s
+    while True:
+        live = 0
+        for osn in ("linux", "windows"):
+            root = out / osn
+            if not root.is_dir():
+                continue
+            for p in root.glob(".wrap-*"):
+                if p.is_dir() and not p.is_symlink() and _wrapper_pid_alive(p):
+                    live += 1
+        if live == 0 or time.time() >= t_end:
+            return live
+        time.sleep(0.1)
 
 
 def mint_invocation(host: str, collector: str) -> dict:
@@ -1414,10 +1460,20 @@ def run_wrapped_host(out: Path, root: Path, osn: str, host: str, jobs: list, *, 
                 rc, _so, se, _to = run_bounded(
                     _wrapper_argv(osn, ps, host, job, secs), timeout=secs + WRAP_OUTER_GRACE_S,
                     env=_wrapper_env(root, entry["invocation_id"], gate_env))
+                apply_result(entry, find_result(sidecar, entry["invocation_id"]), rc)
+                # S1-R B2 fix: if the wrapper went down without a RESULT
+                # (wrapper_crashed / missing_result), it may have left an
+                # orphan watchdog + collector tree racing the next wrapper.
+                # Wait inside the host lock for every live-wrapper scratch
+                # to drain before releasing it, so the next collector on
+                # this host doesn't receive the dying one's output.
+                if entry.get("wrapper_crashed") or entry.get("missing_result"):
+                    stuck = _wait_for_wrap_drain(out, deadline_s=secs + WRAP_OUTER_GRACE_S)
+                    if stuck:
+                        entry["orphan_drain_timeout"] = True
             errf.write(f"== {job.label} rc={rc} ==\n".encode())
             errf.write(se.encode("utf-8", "replace"))
             errf.flush()
-            apply_result(entry, find_result(sidecar, entry["invocation_id"]), rc)
             if persist:
                 persist(entries)
     return {"entries": entries, "clamped": clamped, "stream": stream, "err": err_file}

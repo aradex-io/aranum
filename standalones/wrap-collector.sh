@@ -296,7 +296,19 @@ cleanup() {
     (( cleanup_done )) && return 0
     cleanup_done=1
     local p
-    if (( col_live )) && [[ -n $col_pgid ]] && group_alive "$col_pgid"; then terminate_group "$col_pgid" 1; fi
+    # S1-R B2 fix: if the signal reaches us before the setsid pgrp-form
+    # window populated `col_pgid`, we still have `col_pid`. Kill it
+    # directly so a TERM/KILL at that window cannot leave the collector
+    # alive after the wrapper exits.
+    if (( col_live )); then
+        if [[ -n $col_pgid ]] && group_alive "$col_pgid"; then
+            terminate_group "$col_pgid" 1
+        elif [[ -n $col_pid ]] && kill -0 "$col_pid" 2>/dev/null; then
+            kill -TERM "$col_pid" 2>/dev/null
+            sleep "$TICK"
+            kill -KILL "$col_pid" 2>/dev/null
+        fi
+    fi
     [[ -n $wd_pid ]] && kill -KILL "$wd_pid" 2>/dev/null
     for p in "${pump_pids[@]:-}"; do [[ -n $p ]] && kill -KILL "$p" 2>/dev/null; done
     exec 10>&- 11>&- 3>&-
@@ -353,6 +365,11 @@ fi
 
 # ---------------------------------------------------------------- allocate per-invocation scratch
 d=$(mktemp -d -- "$ARANUM_RUN_DIR/.wrap-$slug.XXXXXX" 2>/dev/null) || { d=""; diag_err scratch_alloc_failed "mktemp -d in run dir"; exit "$EX_WRAPPER"; }
+# S1-R B2 fix: wrapper writes its own pid into the scratch dir so the
+# driver's `sweep_wrap_dirs` can tell "orphan from an earlier run"
+# (safe to remove) from "live wrapper" (removing arb/ would race the
+# watchdog and leave the collector alive).
+printf '%s\n' "$$" > "$d/wrapper.pid" 2>/dev/null || true
 for f in out.fifo err.fifo out.cnt err.cnt out.n err.n wd.fifo; do
     mkfifo -m 600 -- "$d/$f" 2>/dev/null || { diag_err scratch_alloc_failed "mkfifo $f"; exit "$EX_WRAPPER"; }
 done
