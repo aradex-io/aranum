@@ -107,8 +107,15 @@ def found(c, needle: str) -> list:
     return [f for f in c.findings if needle in f["line"]]
 
 
+def rejections(c) -> list:
+    """The warnings about a record that was rejected. missing_begin / missing_result come from the manifest
+    completeness check, which test_host_enum_warnings.py covers."""
+    return [w for w in (c.host_enum or {}).get("warnings", [])
+            if w["kind"] not in ("missing_begin", "missing_result")]
+
+
 def kinds(c) -> list:
-    return sorted(w["kind"] for w in (c.host_enum or {}).get("warnings", []))
+    return sorted(w["kind"] for w in rejections(c))
 
 
 def results(c) -> list:
@@ -358,7 +365,7 @@ class TestWindowsJoin(_Tmp):
                        begin("posture", INV_B), begin("evil", FAKE), result("evil", FAKE)])
         self.assertEqual(results(c), [])
         self.assertEqual(kinds(c), ["duplicate_begin", "forged_result", "forged_result", "unknown_invocation"])
-        by_inv = sorted((w["invocation_id"], w["kind"]) for w in c.host_enum["warnings"])
+        by_inv = sorted((w["invocation_id"], w["kind"]) for w in rejections(c))
         # a known inv is a repeat (duplicate_begin); one the manifest does not hold is unknown_invocation
         self.assertEqual(by_inv, sorted([(INV_A, "forged_result"), (INV_B, "duplicate_begin"),
                                          (FAKE, "forged_result"), (FAKE, "unknown_invocation")]))

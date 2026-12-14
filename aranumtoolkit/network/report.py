@@ -1244,11 +1244,19 @@ class Redactor:
                 except ValueError:
                     if key not in host_set:
                         return raw
-            if key not in self._map:
-                self._counter += 1
-                self._map[key] = f"<TARGET-{self._counter}>"
-            return self._map[key]
+            return self.token(raw)
         return self._target_re().sub(_sub, text)
+
+    def token(self, raw: str) -> str:
+        """The stable <TARGET-N> for one exact identity. For a name the host pattern cannot be trusted to find
+        (a malformed host such as `name.`, which has no word boundary after it)."""
+        if not self.enable:
+            return raw
+        key = raw.lower()
+        if key not in self._map:
+            self._counter += 1
+            self._map[key] = f"<TARGET-{self._counter}>"
+        return self._map[key]
 
 
 # ---------------------------------------------------- bulk-enum severity rules
@@ -2874,6 +2882,46 @@ def _new_host_enum_sink() -> dict:
     return {"results": [], "warnings": []}
 
 
+_HE_DRIVER_FILE = "host-enum-warnings.json"
+_HE_DRIVER_SCHEMA = "aranum-host-enum-warnings/1"
+_HE_DRIVER_KINDS = ("host_slug_invalid",)
+
+
+def _driver_host_enum_warnings(out_dir: Path) -> "list[dict]":
+    """Warnings local-enum.py recorded in OUT/host-enum-warnings.json for a host that never got a directory
+    (ADDENDUM-02 s3.7: an unusable host slug spawns no wrapper, so no manifest holds it). Only the kinds the
+    driver can write are accepted; a missing, unreadable or foreign file yields nothing."""
+    try:
+        doc = json.loads((out_dir / _HE_DRIVER_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    items = doc.get("warnings") if isinstance(doc, dict) and doc.get("schema") == _HE_DRIVER_SCHEMA else None
+    if not isinstance(items, list):
+        return []
+    return [{"host": item["host"], "kind": item["kind"], "warning": item["kind"], "reason": item["reason"],
+             "collector": "", "invocation_id": "", "evidence_path": _HE_DRIVER_FILE}
+            for item in items
+            if isinstance(item, dict) and item.get("kind") in _HE_DRIVER_KINDS
+            and isinstance(item.get("host"), str) and isinstance(item.get("reason"), str)]
+
+
+def _redact_host_enum(summary: dict, redactor: "Redactor") -> None:
+    """--redact for summary.host_enum_results / host_enum_warnings (ADR-008 X-3): the host, the evidence path
+    and the reason are target identity. A host_slug_invalid reason quotes a slug derived from the host, which
+    the known-host match cannot be trusted to find, so its detail is dropped and only the cause kept."""
+    for key in ("host_enum_results", "host_enum_warnings"):
+        for rec in summary.get(key, []):
+            # a host_slug_invalid host is malformed by definition, so it is replaced by exact match
+            rec["host"] = (redactor.token(rec["host"]) if rec.get("kind") == "host_slug_invalid"
+                           else redactor(rec["host"]))
+            rec["evidence_path"] = redactor(rec["evidence_path"])
+            if "reason" in rec:
+                reason = rec["reason"]
+                if rec.get("kind") == "host_slug_invalid" and ": " in reason:
+                    reason = reason.split(": ", 1)[0] + ": <redacted>"
+                rec["reason"] = redactor(reason)
+
+
 def _host_enum_manifest(meta_obj: dict) -> "tuple[dict, list] | None":
     """The `invocations[]` manifest as ({invocation_id: entry}, [invocation_id in manifest order]), or None
     when the host has none (a bulk-engine host: no wrapper ran, no record means anything)."""
@@ -2917,7 +2965,8 @@ class _HostEnumRecords:
 
     # ------------------------------------------------------------------ rejection bookkeeping
     def _warn(self, kind: str, reason: str, path: str, inv: str = "", collector: str = "") -> None:
-        self.warnings.append({"host": self.host, "kind": kind, "reason": reason,
+        # ADDENDUM-01 s3.3 names the discriminator `kind`, ADDENDUM-02 s3.7 `warning`; both carry the same value
+        self.warnings.append({"host": self.host, "kind": kind, "warning": kind, "reason": reason,
                               "collector": collector, "invocation_id": inv, "evidence_path": path})
 
     # ------------------------------------------------------------------ records
@@ -3027,6 +3076,22 @@ class _HostEnumRecords:
                 self._lookalike(line, path)
                 continue
             yield line, current
+
+    def completeness(self, path: str) -> None:
+        """ADDENDUM-01 s3.3 parser obligations 3 and 4: every manifest entry should have left one accepted BEGIN
+        and one accepted RESULT. `path` is where those records were expected. An entry the driver marked
+        `not_run` (a host budget ran out before it was started) is accounted for by the manifest itself, so it
+        is not a missing record."""
+        for inv in self.order:
+            entry = self.manifest[inv]
+            if entry.get("not_run") is True:
+                continue
+            if inv not in self.begins:
+                self._warn("missing_begin", "no accepted BEGIN record for a manifest invocation",
+                           path, inv, entry["collector"])
+            if inv not in self.results:
+                self._warn("missing_result", "no accepted RESULT record for a manifest invocation",
+                           path, inv, entry["collector"])
 
     # ------------------------------------------------------------------ output
     def attribute(self, finding: dict, inv: "str | None") -> dict:
@@ -3195,6 +3260,11 @@ def walk_findings_bulk(
                 ), identity)
                 yield records.attribute(finding, inv) if records else finding
         if records is not None and host_enum is not None:
+            # the records live in the Windows sidecar or the Linux stream; a host that got neither is
+            # reported against its own directory
+            expected = next((p for p in (host_dir / _HE_SIDECAR, host_dir / "linenum.txt") if p.is_file()),
+                            host_dir)
+            records.completeness(str(expected.relative_to(rel_base)))
             host_enum["results"].extend(records.result_objects())
             host_enum["warnings"].extend(records.warnings)
 
@@ -3944,7 +4014,19 @@ def collect(out_dir: Path, rules, service_metadata: "dict | None" = None,
 
     This is the single collection path. `report.main` and
     `report-dashboard.build_index` both call it; neither detects bulk layout or
-    walks findings on its own."""
+    walks findings on its own. The driver's own host-enum warnings (OUT/host-enum-warnings.json) are added
+    here, whatever the layout: a run where every host slug was rejected has no host directory to walk."""
+    collection = _collect_tree(out_dir, rules, service_metadata, diagnostics=diagnostics)
+    driver = _driver_host_enum_warnings(out_dir)
+    if not driver:
+        return collection
+    sink = collection.host_enum or _new_host_enum_sink()
+    return collection._replace(host_enum={"results": sink["results"], "warnings": sink["warnings"] + driver})
+
+
+def _collect_tree(out_dir: Path, rules, service_metadata: "dict | None" = None,
+                  *, diagnostics: "list[dict] | None" = None) -> Collection:
+    """The layout-specific walk behind collect()."""
     diags = diagnostics if diagnostics is not None else []
     if service_metadata is None:
         service_metadata = _load_service_metadata(out_dir)
@@ -4059,11 +4141,14 @@ def main() -> int:
         # A host that reported only PASS/INFO posture was still assessed; it
         # must be a known host (it also seeds --redact for posture.json).
         summary["hosts"] = sorted(set(summary["hosts"]) | set(posture["hosts"]))
-    # ADR-008 (ADDENDUM-01 s3.6): wrapper results live under `summary`, which the findings-2 envelope leaves
-    # open; a top-level key would fail its additionalProperties:false. Emitted only when there are any.
+    # ADR-008 (ADDENDUM-01 s3.6): wrapper results and warnings live under `summary`, which the findings-2
+    # envelope leaves open; a top-level key would fail its additionalProperties:false. Each is emitted only
+    # when there is something in it. A warning is never a report_diagnostic: it must not make the run partial.
     host_enum = collection.host_enum or {}
     if host_enum.get("results"):
-        summary["host_enum_results"] = host_enum["results"]
+        summary["host_enum_results"] = [dict(r) for r in host_enum["results"]]
+    if host_enum.get("warnings"):
+        summary["host_enum_warnings"] = [dict(w) for w in host_enum["warnings"]]
     # S3 — a quarantined POSTURE line is a data-quality diagnostic, not a
     # failed collection: it is reported but does not mark the run partial.
     partial_diagnostics = [d for d in report_diagnostics if d.get("type") != "posture_quarantine"]
@@ -4118,6 +4203,9 @@ def main() -> int:
                                  + [str(item.get("host", "")) for item in auth_outcomes]
                                  + [str(host) for host in summary.get("sweep", {}).get(
                                      "discovered", [])]
+                                 + [str(rec.get("host", "")) for key in ("host_enum_results",
+                                                                          "host_enum_warnings")
+                                    for rec in summary.get(key, [])]
                                  + outcome_identities)
         for f in findings_json["findings"]:
             f["host"] = redactor(f["host"])
@@ -4149,6 +4237,7 @@ def main() -> int:
             findings_json["summary"][field] = [redactor(h) for h in summary.get(field, [])]
         for record in findings_json["summary"].get("coverage", []):
             record["host"] = redactor(str(record.get("host", "")))
+        _redact_host_enum(findings_json["summary"], redactor)
         sweep_summary = findings_json["summary"].get("sweep")
         if isinstance(sweep_summary, dict):
             for field in ("owned", "discovered", "rediscovery_rejected"):
