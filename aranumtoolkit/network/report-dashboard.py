@@ -1083,6 +1083,9 @@ def build_index(out_dir: Path, bulk: bool, rules_path: Path | None) -> dict:
         "posture": posture_hosts,
         "domains": domains,
         "domain_membership": _domain_membership(posture_hosts, domains),
+        # ADR-008: the collector wrapper's accepted RESULT records, as report.py read them (empty for a host
+        # that was not run through the wrapper). Only data.json carries them for now.
+        "host_enum_results": [dict(r) for r in (collection.host_enum or {}).get("results", [])],
         "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
 
@@ -2863,6 +2866,10 @@ def export_data_json(model: dict) -> str:
         ],
         "guidance": model.get("guidance", []),
     }
+    # ADR-008 (ADDENDUM-01 s3.6): the wrapper results ride in `summary`, as in findings.json, and only when
+    # there are any; data.json gains no top-level key.
+    if model.get("host_enum_results"):
+        payload["summary"]["host_enum_results"] = model["host_enum_results"]
     return json.dumps(payload, indent=2, sort_keys=True)
 
 
