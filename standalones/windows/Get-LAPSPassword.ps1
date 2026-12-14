@@ -44,7 +44,7 @@ try {
     }
 } catch {
     Write-Host "[!] Cannot resolve current domain context: $($_.Exception.Message)" -ForegroundColor Red
-    exit 1
+    exit 77   # not applicable here; the wrapper records skipped_not_applicable (ADR-008 ADDENDUM-02 s3.9-5)
 }
 
 "Domain controller: $DomainController"

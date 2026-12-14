@@ -60,3 +60,21 @@ scripts avoid that by staying ASCII-only).
 | `enum.bat` | No-PowerShell batch enumeration for when PS is blocked. |
 
 All `Get-*` / `Invoke-*` scripts carry comment-based help — run `Get-Help .\Script.ps1 -Full`.
+
+## Exit codes
+
+When a collector runs under `standalones/Invoke-WrappedCollector.ps1`, its exit code decides the `status`
+in the `[RESULT]` record: `0` is `completed` (including "nothing found" and a measured negative), `77` is
+`skipped_not_applicable` (the check does not apply to this host, so no verdict was produced), and any other
+code is `error`.
+
+Collectors that exit `77`, and when:
+
+| Collector | Exits 77 when |
+| --- | --- |
+| `Get-ADCSMisconfig.ps1` | the AD `RootDSE` cannot be read (not domain-joined, or no LDAP reach), or the Certificate Templates container cannot be read |
+| `Get-LAPSPassword.ps1` | the current domain context cannot be resolved (not domain-joined) |
+| `Get-PrintNightmare.ps1` | the Print Spooler service is not present |
+
+The first two used to exit `1` on these paths and `Get-PrintNightmare.ps1` exited `0`, so the wrapper recorded
+`error` and `completed` respectively for a host the check simply does not apply to.
