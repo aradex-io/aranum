@@ -9,6 +9,9 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+### Added
+- `linux/wrap-collector.sh`: added the per-collector wrapper (`standalones/wrap-collector.sh --host <host> <slug> <timeout-secs> -- <collector> [args...]`) that runs one enumeration collector under a watchdog and writes the `[COLLECTOR-BEGIN]` / `[RESULT]` envelope (ADR-008 ADDENDUM-02 section 3.1) into the single per-host `linenum.txt` stream, with exact stdout/stderr byte counts, a scrubbed child environment, and process-tree cleanup.
+
 ## [v0.36.31] — 2026-12-13
 
 Stop-hook #27 closure. **Real work, not a reframe** — v0.36.30 was
