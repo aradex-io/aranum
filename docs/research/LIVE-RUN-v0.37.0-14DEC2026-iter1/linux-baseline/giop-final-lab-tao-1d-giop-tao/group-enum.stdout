@@ -1,0 +1,17 @@
+Groups: ubuntu adm dialout cdrom floppy sudo audio dip video plugdev
+
+[1;32m[+] adm[0m — read /var/log/auth.log, /var/log/syslog — creds in plain-text rare but valuable
+[1;32m[+] video[0m — cat /dev/fb0 > /tmp/screen.raw — screen capture (info disclosure)
+
+=== /etc/group entries with our user / 'sudo' / 'wheel' ===
+root:x:0:
+adm:x:4:ubuntu
+dialout:x:20:ubuntu
+cdrom:x:24:ubuntu
+floppy:x:25:ubuntu
+sudo:x:27:ubuntu
+audio:x:29:ubuntu
+dip:x:30:ubuntu
+video:x:44:ubuntu
+plugdev:x:46:ubuntu
+ubuntu:x:1000:

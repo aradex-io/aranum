@@ -1,0 +1,65 @@
+=== /etc sensitive ===
+
+=== /etc/systemd unit + drop-in files ===
+--- writable ExecStart=/EnvironmentFile= targets of root units ---
+
+=== Init scripts ===
+
+=== Writable dirs in PATH ===
+
+=== World-writable files in /etc, /opt, /usr/local, /srv (top 50) ===
+
+=== World-writable dirs (top 30) ===
+/run/lock
+
+=== Files owned by current user in odd locations ===
+/opt/ACE_wrappers/html/Stats/Stats.css
+/opt/ACE_wrappers/html/Stats/footprint.shtml
+/opt/ACE_wrappers/html/Stats/img.html
+/opt/ACE_wrappers/html/Stats/index.shtml
+/opt/ACE_wrappers/html/Stats/footer.html
+/opt/ACE_wrappers/html/Stats/simple_footprint.shtml
+/opt/ACE_wrappers/html/Stats/performance.shtml
+/opt/ACE_wrappers/html/Stats/detailed_footprint.shtml
+/opt/ACE_wrappers/html/Stats/index.html
+/opt/ACE_wrappers/html/Stats/configuration.shtml
+/opt/ACE_wrappers/html/Stats/detailed_performance.shtml
+/opt/ACE_wrappers/html/Stats/navigation.html
+/opt/ACE_wrappers/html/index.html
+/opt/ACE_wrappers/html/README
+/opt/ACE_wrappers/html/doxygen.css
+/opt/ACE_wrappers/include/makeinclude/platform_vxworks6.6.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_macosx_mountainlion.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_lynxos.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_macosx_iOS.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_macosx_elcapitan.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_mingw32.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_g++_common.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_gnuwin32_common.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_macosx_common.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_linux_clang.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_win32_icc.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_macosx_yosemite.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_integrity_ghs.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_android.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_macosx_monterey.GNU
+/opt/ACE_wrappers/include/makeinclude/macros.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_macosx_sierra.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_tandem.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_vxworks6.9.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_vxworks.GNU
+/opt/ACE_wrappers/include/makeinclude/rules.nolocal.GNU
+/opt/ACE_wrappers/include/makeinclude/wrapper_macros.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_cygwin32.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_macosx_tiger.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_linux_common.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_macosx_lion.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_linux_pgi.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_macosx_mavericks.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_freebsd.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_macosx_leopard.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_macosx_mojave.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_openbsd.GNU
+/opt/ACE_wrappers/include/makeinclude/rules.nested.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_macosx_snowleopard.GNU
+/opt/ACE_wrappers/include/makeinclude/platform_macosx.GNU

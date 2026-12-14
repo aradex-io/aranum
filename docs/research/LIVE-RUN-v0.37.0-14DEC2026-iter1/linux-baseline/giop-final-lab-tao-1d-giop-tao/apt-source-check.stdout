@@ -1,0 +1,2 @@
+== APT writable-config + hooks check ==
+  No writable apt config / hook surface to current user.

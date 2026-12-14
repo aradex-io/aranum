@@ -1,0 +1,20 @@
+== sysctl hardening ==
+  [ok] /proc/sys/kernel/yama/ptrace_scope=1
+  [ok] /proc/sys/kernel/dmesg_restrict=1
+  [ok] /proc/sys/kernel/kptr_restrict=1
+[!] HARDENING: perf_event_paranoid<2 — perf subsystem exposed to unprivileged users (value=1)
+  [ok] /proc/sys/kernel/unprivileged_bpf_disabled=2
+[!] HARDENING: kexec_load_disabled=0 — kexec permitted (value=0)
+  [ok] /proc/sys/kernel/randomize_va_space=2
+  [ok] /proc/sys/fs/protected_symlinks=1
+  [ok] /proc/sys/fs/protected_hardlinks=1
+  [ok] /proc/sys/fs/protected_fifos=1
+  [ok] /proc/sys/fs/protected_regular=2
+  [ok] /proc/sys/fs/suid_dumpable=0
+
+== LSM / MAC posture ==
+  /sys/kernel/security/lsm unreadable (LSM state unknown)
+  self MAC context: docker-default (enforce)
+
+== /proc mount hardening (hidepid) ==
+[!] HARDENING: /proc mounted without hidepid — other users' process cmdlines/env are visible

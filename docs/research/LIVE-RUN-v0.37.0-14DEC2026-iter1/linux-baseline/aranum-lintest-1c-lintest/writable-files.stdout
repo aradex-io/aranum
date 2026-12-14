@@ -1,0 +1,21 @@
+=== /etc sensitive ===
+
+=== /etc/systemd unit + drop-in files ===
+/usr/lib/systemd/system/cryptdisks.service
+/usr/lib/systemd/system/cryptdisks-early.service
+/usr/lib/systemd/system/rcS.service
+/usr/lib/systemd/system/x11-common.service
+/usr/lib/systemd/system/rc.service
+/usr/lib/systemd/system/hwclock.service
+--- writable ExecStart=/EnvironmentFile= targets of root units ---
+
+=== Init scripts ===
+
+=== Writable dirs in PATH ===
+
+=== World-writable files in /etc, /opt, /usr/local, /srv (top 50) ===
+
+=== World-writable dirs (top 30) ===
+/run/lock
+
+=== Files owned by current user in odd locations ===

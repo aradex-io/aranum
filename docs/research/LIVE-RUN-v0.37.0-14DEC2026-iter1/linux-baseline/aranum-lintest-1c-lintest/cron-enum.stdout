@@ -1,0 +1,28 @@
+=== /etc/crontab ===
+
+=== /etc/cron.d/* ===
+--- /etc/cron.d/e2scrub_all ---
+30 3 * * 0 root test -e /run/systemd/system || SERVICE_MODE=1 /usr/lib/x86_64-linux-gnu/e2fsprogs/e2scrub_all_cron
+10 3 * * * root test -e /run/systemd/system || SERVICE_MODE=1 /sbin/e2scrub_all -A -r
+
+=== /etc/cron.{hourly,daily,weekly,monthly} ===
+/etc/cron.daily:
+total 20
+drwxr-xr-x 2 root root 4096 Nov 14 14:11 .
+drwxr-xr-x 1 root root 4096 Dec 10 21:14 ..
+-rwxr-xr-x 1 root root 1478 Apr  8  2022 apt-compat
+-rwxr-xr-x 1 root root  123 Dec  5  2021 dpkg
+
+=== /var/spool/cron/* (per-user) ===
+
+=== Anacron ===
+
+=== Writable scripts referenced by cron ===
+
+=== Writable files in cron.{daily,hourly,weekly,monthly} (root-run) ===
+
+=== at jobs + cron/at access control ===
+
+=== cron command wildcard-injection candidates ===
+
+=== systemd timers (modern cron) ===

@@ -1,0 +1,2 @@
+== cloud metadata (IMDS) reachability ==
+  169.254.169.254 not reachable — likely not a cloud host (or IMDS firewalled).

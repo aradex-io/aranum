@@ -1,0 +1,42 @@
+=== Search Roots ===
+/etc
+/opt
+/srv
+/var/log
+/home
+/root
+/usr/local
+
+=== High-Value Filenames ===
+/home/op/.ssh/id_ed25519.pub
+/home/op/.ssh/id_ed25519
+
+=== Credential-Like Content (grep -Ilr + samples) ===
+--- /etc/nsswitch.conf
+7:passwd:         files systemd
+--- /etc/ssl/openssl.cnf
+153:# input_password = secret
+154:# output_password = secret
+197:challengePassword		= A challenge password
+352:secret = pass:insta # can be used for both client and server side
+366:secret = $insta::secret # pass:insta
+
+=== Keyboard-Walk / Weak-Password Content ===
+--- /etc/debconf.conf
+14:# World-readable, and accepts everything but passwords.
+18:Reject-Type: password
+21:# Not world readable (the default), and accepts only passwords.
+22:Name: passwords
+27:Accept-Type: password
+--- /etc/ssl/openssl.cnf
+152:# Passwords for private keys if not present they will be prompted for
+153:# input_password = secret
+154:# output_password = secret
+197:challengePassword		= A challenge password
+198:challengePassword_min		= 4
+
+=== Service Files With ExecStart / Credentials Context ===
+
+=== Shell / DB / Language History Hits ===
+
+=== Cloud / Kubernetes Config Presence ===

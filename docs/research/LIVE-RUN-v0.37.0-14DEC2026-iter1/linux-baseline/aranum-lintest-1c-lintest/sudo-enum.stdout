@@ -1,0 +1,6 @@
+=== sudo version ===
+Parsed: 
+(could not parse sudo version — skipping CVE signals)
+
+=== sudo -l (no password) ===
+(sudo -l requires password — try sudo -l after auth)

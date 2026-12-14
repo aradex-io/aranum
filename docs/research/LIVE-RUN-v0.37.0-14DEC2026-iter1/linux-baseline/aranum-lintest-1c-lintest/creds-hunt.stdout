@@ -1,0 +1,17 @@
+=== High-value files by name ===
+
+=== History files ===
+
+=== Greppable text files in /etc /opt /var/www /home /root /tmp /srv /usr/local /var/log (top 200 hits) ===
+/etc/nsswitch.conf:passwd:         files systemd
+/etc/debconf.conf:#BindPasswd: secret
+/etc/ssl/openssl.cnf:# input_password = secret
+/etc/ssl/openssl.cnf:# output_password = secret
+/etc/ssl/openssl.cnf:challengePassword		= A challenge password
+/etc/ssl/openssl.cnf:secret = pass:insta # can be used for both client and server side
+/etc/ssl/openssl.cnf:secret = $insta::secret # pass:insta
+/etc/ssl/openssl.cnf:secret = # disable PBM
+
+=== Cloud-provider credentials ===
+
+=== Kubernetes contexts ===

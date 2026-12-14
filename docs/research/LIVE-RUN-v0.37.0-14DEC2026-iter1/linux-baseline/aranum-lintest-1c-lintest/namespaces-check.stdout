@@ -1,0 +1,6 @@
+== Unprivileged user-namespace creation check ==
+  Kernel: 6.8.0-149-generic
+  /proc/sys/kernel/unprivileged_userns_clone: 1
+  /proc/sys/user/max_user_namespaces: 256073
+  /proc/sys/kernel/apparmor_restrict_unprivileged_userns: 0
+  unshare -rU failed — userns creation is blocked for current user.

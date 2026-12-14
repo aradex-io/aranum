@@ -1,0 +1,12 @@
+== CVE-2023-4911 Looney Tunables check ==
+  glibc version: 2.35  (package revision: 2.35-0ubuntu3.18)
+[+] HIGH: glibc 2.35 in vulnerable window 2.34-2.38 — Looney Tunables candidate
+  Version-only signal — CONFIRM the distro patch revision (2.35-0ubuntu3.18): most distros
+  backported the fix without bumping the upstream version, so this may already be patched.
+  Setuid binaries that link libc.so are the targets. Check for sudo/su/passwd:
+    setuid: /usr/bin/su
+    setuid: /usr/bin/passwd
+    setuid: /usr/bin/mount
+    setuid: /usr/bin/chsh
+  PoC: github.com/leesh3288/CVE-2023-4911
+  ASLR: 2 (0=off, 1=partial, 2=full)

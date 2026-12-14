@@ -1,0 +1,6 @@
+== CVE-2023-0386 overlayfs uid/gid mapping check ==
+  Kernel: 6.8.0-149-generic
+  unprivileged_userns_clone: 1 (1=allowed, 0=blocked)
+  overlayfs module: NOT loaded — not directly exploitable from this host.
+[?] Kernel 6.8.0-149-generic not in the well-documented Ubuntu HWE vulnerable ranges.
+  Check distro changelog for backport status (PoC: github.com/xkaneiki/CVE-2023-0386).

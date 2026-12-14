@@ -1,0 +1,56 @@
+[+] Inside container, runtime: docker
+
+=== /proc/1/cgroup ===
+0::/
+
+=== Capabilities ===
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	00000000a80425fb
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	2
+
+=== Privileged? ===
+CapEff=0000000000000000 (limited)
+
+=== Sockets / sensitive mounts ===
+
+=== Mounts (filtered) ===
+overlay on / type overlay (rw,relatime,lowerdir=/mnt/goad-ssd/docker-data/overlay2/l/5CI5IT5BTCPIZCJHQJAKFN7I42:/mnt/goad-ssd/docker-data/overlay2/l/UFKGMCGCGYNMLC3WSGS6KUFHSR:/mnt/goad-ssd/docker-data/overlay2/l/XQPPTTOVJBXITVXN4WNC7CPR6R:/mnt/goad-ssd/docker-data/overlay2/l/P5JO3STFLNVE54YQ5XO7LFCLMP:/mnt/goad-ssd/docker-data/overlay2/l/WBG6BJ74QKEWUU7CZ3D3Z3IPYK:/mnt/goad-ssd/docker-data/overlay2/l/4TXC324ROXPKZ5OHVIWN33HMNX:/mnt/goad-ssd/docker-data/overlay2/l/TR5YATG6MDWMAIZRVKDK7UJVGQ:/mnt/goad-ssd/docker-data/overlay2/l/4AWIJXDMUVVEZOTWM7WJGL6743,upperdir=/mnt/goad-ssd/docker-data/overlay2/161cbafedc72df09c600c57c22728bfa1f4c7db0746f7209ead2352ff55ba2a5/diff,workdir=/mnt/goad-ssd/docker-data/overlay2/161cbafedc72df09c600c57c22728bfa1f4c7db0746f7209ead2352ff55ba2a5/work,nouserxattr)
+proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
+sysfs on /sys type sysfs (ro,nosuid,nodev,noexec,relatime)
+cgroup on /sys/fs/cgroup type cgroup2 (ro,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot)
+proc on /proc/bus type proc (ro,nosuid,nodev,noexec,relatime)
+proc on /proc/fs type proc (ro,nosuid,nodev,noexec,relatime)
+proc on /proc/irq type proc (ro,nosuid,nodev,noexec,relatime)
+proc on /proc/sys type proc (ro,nosuid,nodev,noexec,relatime)
+proc on /proc/sysrq-trigger type proc (ro,nosuid,nodev,noexec,relatime)
+tmpfs on /proc/acpi type tmpfs (ro,relatime,inode64)
+tmpfs on /proc/asound type tmpfs (ro,relatime,inode64)
+tmpfs on /proc/interrupts type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
+tmpfs on /proc/kcore type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
+tmpfs on /proc/keys type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
+tmpfs on /proc/latency_stats type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
+tmpfs on /proc/scsi type tmpfs (ro,relatime,inode64)
+tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
+tmpfs on /sys/devices/virtual/powercap type tmpfs (ro,relatime,inode64)
+tmpfs on /sys/firmware type tmpfs (ro,relatime,inode64)
+tmpfs on /sys/devices/system/cpu/cpu0/thermal_throttle type tmpfs (ro,relatime,inode64)
+tmpfs on /sys/devices/system/cpu/cpu1/thermal_throttle type tmpfs (ro,relatime,inode64)
+tmpfs on /sys/devices/system/cpu/cpu2/thermal_throttle type tmpfs (ro,relatime,inode64)
+tmpfs on /sys/devices/system/cpu/cpu3/thermal_throttle type tmpfs (ro,relatime,inode64)
+tmpfs on /sys/devices/system/cpu/cpu4/thermal_throttle type tmpfs (ro,relatime,inode64)
+tmpfs on /sys/devices/system/cpu/cpu5/thermal_throttle type tmpfs (ro,relatime,inode64)
+tmpfs on /sys/devices/system/cpu/cpu6/thermal_throttle type tmpfs (ro,relatime,inode64)
+tmpfs on /sys/devices/system/cpu/cpu7/thermal_throttle type tmpfs (ro,relatime,inode64)
+tmpfs on /sys/devices/system/cpu/cpu8/thermal_throttle type tmpfs (ro,relatime,inode64)
+tmpfs on /sys/devices/system/cpu/cpu9/thermal_throttle type tmpfs (ro,relatime,inode64)
+tmpfs on /sys/devices/system/cpu/cpu10/thermal_throttle type tmpfs (ro,relatime,inode64)
+
+=== /dev sanity ===
+
+=== Service account tokens (Kubernetes) ===
+
+=== Escape candidates ===

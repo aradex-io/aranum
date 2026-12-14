@@ -1,0 +1,4 @@
+== CVE-2023-4911 Looney Tunables check ==
+  glibc version: 2.39  (package revision: 2.39-0ubuntu8.12)
+  glibc 2.39 outside vulnerable window 2.34-2.38 — not Looney-vulnerable.
+  ASLR: 2 (0=off, 1=partial, 2=full)

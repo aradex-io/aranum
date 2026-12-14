@@ -1,0 +1,159 @@
+=== Search Roots ===
+/etc
+/opt
+/srv
+/var/log
+/home
+/root
+/usr/local
+
+=== High-Value Filenames ===
+/etc/gnutls/config
+/opt/ACE_wrappers/TAO/orbsvcs/DevGuideExamples/Security/SecurityUnawareApp/client_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/DevGuideExamples/Security/SecurityUnawareApp/server_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/DevGuideExamples/Security/SecurityUnawareApp/cacert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/DevGuideExamples/Security/SecurityUnawareApp/server_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/DevGuideExamples/Security/SecurityUnawareApp/client_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/DevGuideExamples/Security/ParticipatingApp/client_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/DevGuideExamples/Security/ParticipatingApp/server_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/DevGuideExamples/Security/ParticipatingApp/cacert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/DevGuideExamples/Security/ParticipatingApp/server_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/DevGuideExamples/Security/ParticipatingApp/client_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/DevGuideExamples/Security/PolicyControllingApp/client_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/DevGuideExamples/Security/PolicyControllingApp/server_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/DevGuideExamples/Security/PolicyControllingApp/cacert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/DevGuideExamples/Security/PolicyControllingApp/server_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/DevGuideExamples/Security/PolicyControllingApp/client_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/MT_SSLIOP/server_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/MT_SSLIOP/server_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Null_Cipher/client_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Null_Cipher/server_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Null_Cipher/cacert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Null_Cipher/server_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Null_Cipher/client_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Bug_2908_Regression/client_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Bug_2908_Regression/server_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Bug_2908_Regression/cacert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Bug_2908_Regression/server_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Bug_2908_Regression/client_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/mixed_security_test/client_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/mixed_security_test/server_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/mixed_security_test/cacert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/mixed_security_test/server_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/mixed_security_test/client_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Callback/client_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Callback/server_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Callback/cacert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Callback/server_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Callback/client_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/BiDirectional/ssl/client-cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/BiDirectional/ssl/server-cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/BiDirectional/ssl/ca.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/BiDirectional/ssl/client-key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/BiDirectional/ssl/server-key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/cert/client_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/cert/san.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/cert/server_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/cert/pwTestPass_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/cert/cacert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/cert/server_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/cert/client_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/cert/DOCCA/newcerts/1001.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/cert/DOCCA/newcerts/1000.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/cert/DOCCA/cacert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/cert/DOCCA/private/cakey.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/ssliop_corbaloc/client_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/ssliop_corbaloc/server_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/ssliop_corbaloc/cacert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/ssliop_corbaloc/server_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/ssliop_corbaloc/client_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/ssliop_CSD/clientkey.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/ssliop_CSD/cacert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/ssliop_CSD/serverkey.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/ssliop_CSD/servercert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/ssliop_CSD/clientcert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Big_Request/client_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Big_Request/server_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Big_Request/cacert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Big_Request/server_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Big_Request/client_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Bug_3418_Regression/client_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Bug_3418_Regression/client_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Crash_Test/client_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Crash_Test/server_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Crash_Test/cacert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Crash_Test/server_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Crash_Test/client_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Secure_Invocation/client_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Secure_Invocation/server_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Secure_Invocation/cacert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Secure_Invocation/server_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Secure_Invocation/client_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/MT_BiDir_SSL/ssl/client-cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/MT_BiDir_SSL/ssl/server-cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/MT_BiDir_SSL/ssl/ca.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/MT_BiDir_SSL/ssl/client-key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/MT_BiDir_SSL/ssl/server-key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/MT_IIOP_SSL/server_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/MT_IIOP_SSL/server_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Bug_1107_Regression/client_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Bug_1107_Regression/server_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Bug_1107_Regression/cacert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Bug_1107_Regression/server_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Bug_1107_Regression/client_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/examples/Security/Send_File/client_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/examples/Security/Send_File/server_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/examples/Security/Send_File/cacert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/examples/Security/Send_File/server_key.pem
+/opt/ACE_wrappers/TAO/orbsvcs/examples/Security/Send_File/client_key_nopasswd.pem
+/opt/ACE_wrappers/TAO/orbsvcs/examples/Security/Send_File/client_cert.pem
+/opt/ACE_wrappers/TAO/orbsvcs/examples/Security/Send_File/server_key_nopasswd.pem
+/opt/ACE_wrappers/TAO/tests/ORB_Local_Config/Bug_1459/server_cert.pem
+/opt/ACE_wrappers/TAO/tests/ORB_Local_Config/Bug_1459/server_key.pem
+/opt/ACE_wrappers/TAO/tests/objref_comparison_test/server_cert.pem
+/opt/ACE_wrappers/TAO/tests/objref_comparison_test/server_key.pem
+/opt/ACE_wrappers/apps/JAWS/stress_testing/config
+/opt/ACE_wrappers/tests/SSL/key.pem
+/opt/ACE_wrappers/tests/SSL/dummy.pem
+/opt/ACE_wrappers/examples/IPC_SAP/SSL_SAP/key.pem
+/opt/ACE_wrappers/examples/IPC_SAP/SSL_SAP/dummy.pem
+
+=== Credential-Like Content (grep -Ilr + samples) ===
+--- /etc/nsswitch.conf
+7:passwd:         files
+--- /etc/ssl/openssl.cnf
+152:# input_password = secret
+153:# output_password = secret
+196:challengePassword		= A challenge password
+351:secret = pass:insta # can be used for both client and server side
+365:secret = $insta::secret # pass:insta
+--- /opt/ACE_wrappers/TAO/orbsvcs/ImplRepo_Service/repository.xml
+7:  <Activators name="MYHOST" token="1610927480" ior="IOR:010000002b00000049444c3a496d706c656d656e746174696f6e5265706f7369746f72792f416374697661746f723a312e300000010000000000000090000000010102cd150000004a555354414c49454e2e6f63697765622e636f6d00cd1f083900000014010f004e555000000017000000000100000000496d525f416374697661746f7200000000000100000054414f496d52416374697661746f7200000002000000000000000800000001cdcdcd004f4154010000001400000001cdcdcd01000100000000000901010000000000"/>
+
+=== Keyboard-Walk / Weak-Password Content ===
+--- /etc/security/pwhistory.conf
+1:# Configuration for remembering the last passwords used by a user.
+7:# root account's passwords are also remembered.
+11:# Number of passwords to remember.
+15:# Number of times to prompt for the password.
+19:# The directory where the last passwords are kept.
+--- /etc/debconf.conf
+14:# World-readable, and accepts everything but passwords.
+18:Reject-Type: password
+21:# Not world readable (the default), and accepts only passwords.
+22:Name: passwords
+27:Accept-Type: password
+--- /etc/ssl/openssl.cnf
+151:# Passwords for private keys if not present they will be prompted for
+152:# input_password = secret
+153:# output_password = secret
+196:challengePassword		= A challenge password
+197:challengePassword_min		= 4
+--- /opt/ACE_wrappers/TAO/orbsvcs/tests/Security/Secure_Invocation/server_user_pw.conf
+2:dynamic SSLIOP_Factory Service_Object * TAO_SSLIOP:_make_TAO_SSLIOP_Protocol_Factory() "-SSLAuthenticate SERVER_AND_CLIENT -SSLPrivateKey PEM:../cert/pwTestPass_key.pem -SSLCertificate PEM:../cert/san.pem -SSLPassword 'prompt:enter private key password' -SSLCAfile PEM:cacert.pem"
+
+=== Service Files With ExecStart / Credentials Context ===
+
+=== Shell / DB / Language History Hits ===
+
+=== Cloud / Kubernetes Config Presence ===
