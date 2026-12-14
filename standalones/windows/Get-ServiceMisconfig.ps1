@@ -82,15 +82,57 @@ Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Services' -ErrorAction SilentlyCon
 if ($regHits -eq 0) { "[none] no modifiable service registry keys found" }
 
 ""
-"=== Service DACL (sc.exe sdshow) - non-builtin services ==="
+# F-W-02: proper DACL-only ACE parse. The previous substring match on
+# 'WD|BU|AU' matched every default service's SACL ('S:(AU;FA;...;;;WD)'
+# is on every default service) and emitted hundreds of false-positive
+# rows per host. Now: parse the DACL (D:...) portion only, iterate ACEs,
+# and emit only when a dangerous service right is granted to a principal
+# an unprivileged user can be in.
+#
+# Dangerous service-ACE access-mask codes:
+#   WP=SERVICE_CHANGE_CONFIG  DC=SERVICE_DELETE
+#   WD=WRITE_DAC              WO=WRITE_OWNER
+#   GA=GENERIC_ALL            FA=FILE/FULL ACCESS  SD=STANDARD_DELETE
+# Low-priv-reachable principals we care about:
+#   WD=World, AU=Authenticated Users, BU=Built-in Users, IU=Interactive,
+#   NU=Network Users. Not SY (SYSTEM), BA (Built-in Admins), LS/NS/SO
+#   (service accounts) — those are already-privileged.
+$DANGEROUS_RIGHTS = @('WP','DC','WD','WO','GA','FA','SD')
+$LOW_PRIV_PRINCIPALS = @('WD','AU','BU','IU','NU')
+
+function Get-DaclAces([string]$sddl) {
+    if ([string]::IsNullOrWhiteSpace($sddl)) { return @() }
+    $dIdx = $sddl.IndexOf('D:')
+    if ($dIdx -lt 0) { return @() }
+    $dacl = $sddl.Substring($dIdx)
+    $sIdx = $dacl.IndexOf('S:')
+    if ($sIdx -ge 0) { $dacl = $dacl.Substring(0, $sIdx) }
+    $out = @()
+    foreach ($m in [regex]::Matches($dacl, '\(([^)]+)\)')) {
+        $parts = $m.Groups[1].Value -split ';'
+        if ($parts.Count -lt 6) { continue }
+        if ($parts[0] -ne 'A' -and $parts[0] -ne 'OA') { continue }
+        $out += @{ mask = $parts[2]; principal = $parts[5] }
+    }
+    return $out
+}
+
+"=== Service DACL (ACE parse — low-priv principal grants only) ==="
 $sddlHits = 0
 Get-Service | Where-Object { $_.Status -ne $null } | ForEach-Object {
-    $name = $_.Name
-    $sd = & sc.exe sdshow $name 2>$null
-    if ($sd -match 'WD' -or $sd -match 'BU' -or $sd -match 'AU') {
-        # Crude flag - WD=World, BU=Built-in Users, AU=Authenticated Users in SDDL
+    $svc = $_.Name
+    $sd = (& sc.exe sdshow $svc 2>$null) -join ''
+    foreach ($ace in Get-DaclAces $sd) {
+        if ($LOW_PRIV_PRINCIPALS -notcontains $ace.principal) { continue }
+        $granted = @()
+        foreach ($r in $DANGEROUS_RIGHTS) {
+            if ($ace.mask -match $r) { $granted += $r }
+        }
+        if ($granted.Count -eq 0) { continue }
         $sddlHits++
-        "[?] $name SDDL contains broad principal: $sd"
+        "[+] $svc grants $($granted -join ',') to $($ace.principal) (mask=$($ace.mask))"
     }
 }
-if ($sddlHits -eq 0) { "[none] no non-builtin services with broad-principal SDDL found" }
+if ($sddlHits -eq 0) {
+    "[none] no service DACL grants dangerous rights to a low-privilege principal"
+}
