@@ -1,0 +1,12 @@
+WINRM                    192.168.56.11   5985   WINTERFELL       [*] Windows 10 / Server 2019 Build 17763 (name:WINTERFELL) (domain:north.sevenkingdoms.local) 
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] north.sevenkingdoms.local\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.11   5985   WINTERFELL       
+WINRM                    192.168.56.11   5985   WINTERFELL       Currently stored credentials:
+WINRM                    192.168.56.11   5985   WINTERFELL       
+WINRM                    192.168.56.11   5985   WINTERFELL       * NONE *
+WINRM                    192.168.56.11   5985   WINTERFELL       
+WINRM                    192.168.56.11   5985   WINTERFELL       C:\Windows\Panther\Unattend.xml:24:            <AutoLogon>
+WINRM                    192.168.56.11   5985   WINTERFELL       C:\Windows\Panther\Unattend.xml:25:                <Password>*SENSITIVE*DATA*DELETED*</Password>
+WINRM                    192.168.56.11   5985   WINTERFELL       C:\Windows\Panther\Unattend.xml:29:            </AutoLogon>
+WINRM                    192.168.56.11   5985   WINTERFELL       

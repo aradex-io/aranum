@@ -15,10 +15,12 @@ $hkcu = (Get-ItemProperty 'HKCU:\SOFTWARE\Policies\Microsoft\Windows\Installer' 
 "HKLM\...\Installer\AlwaysInstallElevated = $hklm"
 "HKCU\...\Installer\AlwaysInstallElevated = $hkcu"
 
+# F-W-01: emit to the output stream, not the host stream. Write-Host writes
+# to the Information stream, which is silently dropped by nxc / evil-winrm.
 if ($hklm -eq 1 -and $hkcu -eq 1) {
-    Write-Host "[+] AlwaysInstallElevated ENABLED - any MSI runs SYSTEM" -ForegroundColor Green
+    "[+] AlwaysInstallElevated ENABLED - any MSI runs SYSTEM"
 } elseif ($hklm -eq 1 -xor $hkcu -eq 1) {
-    Write-Host "[-] Only one key set; both required" -ForegroundColor Yellow
+    "[-] Only one key set; both required"
 } else {
-    Write-Host "[-] Not exploitable" -ForegroundColor DarkGray
+    "[-] Not exploitable"
 }

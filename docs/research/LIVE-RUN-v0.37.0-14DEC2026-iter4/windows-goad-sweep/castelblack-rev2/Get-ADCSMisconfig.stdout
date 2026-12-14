@@ -1,0 +1,9 @@
+WINRM                    192.168.56.22   5985   CASTELBLACK      [*] Windows 10 / Server 2019 Build 17763 (name:CASTELBLACK) (domain:north.sevenkingdoms.local) 
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] CASTELBLACK\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.22   5985   CASTELBLACK      Search: LDAP://CN=Certificate Templates,CN=Public Key Services,CN=Services,
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      ESC1 vulnerable: 0
+WINRM                    192.168.56.22   5985   CASTELBLACK      ESC2 vulnerable: 0
+WINRM                    192.168.56.22   5985   CASTELBLACK      ESC4 vulnerable: 0

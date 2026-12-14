@@ -1,0 +1,10 @@
+WINRM                    192.168.56.23   5985   BRAAVOS          [*] Windows 10 / Server 2016 Build 14393 (name:BRAAVOS) (domain:essos.local) 
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] BRAAVOS\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.23   5985   BRAAVOS          Pipes enumerated: 31
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Writable pipes (to current user / Everyone / Auth Users): 1
+WINRM                    192.168.56.23   5985   BRAAVOS          Operator next step:
+WINRM                    192.168.56.23   5985   BRAAVOS            - Connect to the pipe and check the server's identity (Get-NamedPipeServerInstance / Sysinternals pipelist.exe -accepteula).
+WINRM                    192.168.56.23   5985   BRAAVOS            - If SYSTEM-owned + you have SeImpersonate, RoguePotato/PrintSpoofer-class chains apply.

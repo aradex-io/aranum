@@ -1,0 +1,9 @@
+WINRM                    192.168.56.23   5985   BRAAVOS          [*] Windows 10 / Server 2016 Build 14393 (name:BRAAVOS) (domain:essos.local) 
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] BRAAVOS\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.23   5985   BRAAVOS          Search: LDAP://CN=Certificate Templates,CN=Public Key Services,CN=Services,
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          ESC1 vulnerable: 0
+WINRM                    192.168.56.23   5985   BRAAVOS          ESC2 vulnerable: 0
+WINRM                    192.168.56.23   5985   BRAAVOS          ESC4 vulnerable: 0

@@ -1,0 +1,36 @@
+WINRM                    192.168.56.22   5985   CASTELBLACK      [*] Windows 10 / Server 2019 Build 17763 (name:CASTELBLACK) (domain:north.sevenkingdoms.local) 
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] CASTELBLACK\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.22   5985   CASTELBLACK      === Modifiable service binaries ===
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] MDCoreSvc | binary=C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MpDefenderCoreService.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] MSSQL$SQLEXPRESS | binary=c:\Program Files\Microsoft SQL Server\MSSQL15.SQLEXPRESS\MSSQL\Binn\sqlservr.exe | granted-to=BUILTIN\Administrators | runas=north.sevenkingdoms.local\sql_svc
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] SQLAgent$SQLEXPRESS | binary=c:\Program Files\Microsoft SQL Server\MSSQL15.SQLEXPRESS\MSSQL\Binn\SQLAGENT.EXE | granted-to=BUILTIN\Administrators | runas=NT AUTHORITY\NETWORKSERVICE
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] SQLBrowser | binary=c:\Program Files (x86)\Microsoft SQL Server\90\Shared\sqlbrowser.exe | granted-to=BUILTIN\Administrators | runas=NT AUTHORITY\LOCALSERVICE
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] SQLTELEMETRY$SQLEXPRESS | binary=c:\Program Files\Microsoft SQL Server\MSSQL15.SQLEXPRESS\MSSQL\Binn\sqlceip.exe | granted-to=BUILTIN\Administrators | runas=NT Service\SQLTELEMETRY$SQLEXPRESS
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] SQLWriter | binary=c:\Program Files\Microsoft SQL Server\90\Shared\sqlwriter.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] VBoxService | binary=C:\Windows\System32\VBoxService.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] WdNisSvc | binary=C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\NisSrv.exe | granted-to=BUILTIN\Administrators | runas=NT AUTHORITY\LocalService
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] WinDefend | binary=C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MsMpEng.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      === Modifiable service registry keys (non-privileged principals only) ===
+WINRM                    192.168.56.22   5985   CASTELBLACK      [none] no non-privileged-principal grant on service registry keys
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      === Service DACL (ACE parse — low-priv principal grants only) ===
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] ConsentUxUserSvc_4b122 grants WP to IU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] ConsentUxUserSvc_4b122 grants WP to AU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] DevicePickerUserSvc_4b122 grants WP to IU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] DevicePickerUserSvc_4b122 grants WP to AU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] DevicesFlowUserSvc_4b122 grants WP to IU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] DevicesFlowUserSvc_4b122 grants WP to AU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] MapsBroker grants WP to AU (mask=LCRPWP)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] PimIndexMaintenanceSvc_4b122 grants WP to IU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] PimIndexMaintenanceSvc_4b122 grants WP to AU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] PrintWorkflowUserSvc_4b122 grants WP to IU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] PrintWorkflowUserSvc_4b122 grants WP to AU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] RmSvc grants WP to BU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] UnistoreSvc_4b122 grants WP to IU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] UnistoreSvc_4b122 grants WP to AU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] UserDataSvc_4b122 grants WP to IU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] UserDataSvc_4b122 grants WP to AU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] WpnUserService_4b122 grants WP to IU (mask=CCLCSWRPWPDTLOCRRC)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] WpnUserService_4b122 grants WP to AU (mask=CCLCSWRPWPDTLOCRRC)

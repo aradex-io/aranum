@@ -7,7 +7,15 @@
 [CmdletBinding()]
 param()
 
+# F-W-01: emit to the output stream, not the host stream. Write-Host writes
+# to the Information stream, which is silently dropped by nxc / evil-winrm
+# and most WinRM-based sweep transports — so a credentialed remote sweep
+# sees ZERO rows regardless of what the enumeration found. Everything goes
+# through implicit emission now, which survives both local interactive use
+# (shown in the console) and remoting.
 $ident = [Security.Principal.WindowsIdentity]::GetCurrent()
+"=== Scheduled tasks running as privileged principals ==="
+$hits = 0
 
 function Test-CanWriteFile($p) {
     if (-not $p -or -not (Test-Path $p)) { return $false }
@@ -49,11 +57,16 @@ Get-ScheduledTask | ForEach-Object {
             Writable = $writable
         }
         if ($principal -match 'SYSTEM|Administrators|NETWORK SERVICE' -and $writable) {
-            Write-Host "[+] WRITABLE+PRIVILEGED: $($obj | Out-String)" -ForegroundColor Green
+            $hits++
+            "[+] WRITABLE+PRIVILEGED: $($obj | Out-String)"
         } elseif ($principal -match 'SYSTEM|Administrators|NETWORK SERVICE') {
-            Write-Host "[*] PRIVILEGED: $($obj | Out-String)" -ForegroundColor Yellow
+            $hits++
+            "[*] PRIVILEGED: $($obj | Out-String)"
         } else {
-            $obj | Format-List
+            $obj | Format-List | Out-String
         }
     }
+}
+if ($hits -eq 0) {
+    "[none] no privileged scheduled tasks surfaced"
 }

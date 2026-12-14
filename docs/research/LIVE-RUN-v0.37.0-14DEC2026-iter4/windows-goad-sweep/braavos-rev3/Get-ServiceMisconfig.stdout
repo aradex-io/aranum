@@ -1,0 +1,20 @@
+WINRM                    192.168.56.23   5985   BRAAVOS          [*] Windows 10 / Server 2016 Build 14393 (name:BRAAVOS) (domain:essos.local) 
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] BRAAVOS\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.23   5985   BRAAVOS          === Modifiable service binaries ===
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MDCoreSvc | binary=C:\ProgramData\Microsoft\Windows Defender\platform\4.18.26100.4-0\MpDefenderCoreService.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MSSQL$SQLEXPRESS | binary=c:\Program Files\Microsoft SQL Server\MSSQL15.SQLEXPRESS\MSSQL\Binn\sqlservr.exe | granted-to=BUILTIN\Administrators | runas=essos.local\sql_svc
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SQLAgent$SQLEXPRESS | binary=c:\Program Files\Microsoft SQL Server\MSSQL15.SQLEXPRESS\MSSQL\Binn\SQLAGENT.EXE | granted-to=BUILTIN\Administrators | runas=NT AUTHORITY\NETWORKSERVICE
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SQLBrowser | binary=c:\Program Files (x86)\Microsoft SQL Server\90\Shared\sqlbrowser.exe | granted-to=BUILTIN\Administrators | runas=NT AUTHORITY\LOCALSERVICE
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SQLTELEMETRY$SQLEXPRESS | binary=c:\Program Files\Microsoft SQL Server\MSSQL15.SQLEXPRESS\MSSQL\Binn\sqlceip.exe | granted-to=BUILTIN\Administrators | runas=NT Service\SQLTELEMETRY$SQLEXPRESS
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SQLWriter | binary=c:\Program Files\Microsoft SQL Server\90\Shared\sqlwriter.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] VBoxService | binary=C:\Windows\System32\VBoxService.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WdNisSvc | binary=C:\ProgramData\Microsoft\Windows Defender\platform\4.18.26100.4-0\NisSrv.exe | granted-to=BUILTIN\Administrators | runas=NT AUTHORITY\LocalService
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WinDefend | binary=C:\ProgramData\Microsoft\Windows Defender\platform\4.18.26100.4-0\MsMpEng.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          === Modifiable service registry keys (non-privileged principals only) ===
+WINRM                    192.168.56.23   5985   BRAAVOS          [none] no non-privileged-principal grant on service registry keys
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          === Service DACL (ACE parse — low-priv principal grants only) ===
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MapsBroker grants WP to AU (mask=LCRPWP)
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RmSvc grants WP to BU (mask=CCLCSWRPWPDTLOCRRC)
