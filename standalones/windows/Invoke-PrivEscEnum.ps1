@@ -196,12 +196,19 @@ Sub "Unattended install files"
 }
 
 Sub "Group Policy Preferences (Groups.xml, Services.xml, ...)"
+# ADDENDUM-01 §4 gate: SYSVOL is a domain network share. Walk only
+# when ARANUM_ALLOW_DOMAIN_READS is opened; always include the local
+# Group Policy History cache.
 $gppRoots = @('C:\ProgramData\Microsoft\Group Policy\History')
-$sysvolRoot = Get-SysvolRoot
-if ($sysvolRoot) {
-    $gppRoots = @($sysvolRoot) + $gppRoots
+if ($env:ARANUM_ALLOW_DOMAIN_READS -eq '1') {
+    $sysvolRoot = Get-SysvolRoot
+    if ($sysvolRoot) {
+        $gppRoots = @($sysvolRoot) + $gppRoots
+    } else {
+        Miss "SYSVOL search skipped: no joined-domain DNS/NetBIOS name is available"
+    }
 } else {
-    Miss "SYSVOL search skipped: no joined-domain DNS/NetBIOS name is available"
+    Miss "SYSVOL search skipped: ARANUM_ALLOW_DOMAIN_READS gate not opened (local GPP cache still searched)"
 }
 $gppRoots | ForEach-Object {
     if (Test-Path $_) {
@@ -216,15 +223,41 @@ if ($al.DefaultPassword) { Hit "DefaultUserName=$($al.DefaultUserName) DefaultPa
 
 # ---------- 7. WRITABLE PATH ----------
 Section "WRITABLE PATH DIRECTORIES"
-$ident = [Security.Principal.WindowsIdentity]::GetCurrent()
-foreach ($d in $env:Path -split ';') {
-    if (-not $d -or -not (Test-Path $d)) { continue }
-    try {
-        $tmp = Join-Path $d (".write_test_" + [Guid]::NewGuid().ToString())
-        [IO.File]::WriteAllText($tmp, 'x')
-        Remove-Item $tmp -Force
-        Hit "WRITABLE: $d"
-    } catch {}
+# OPSEC §9.1 gate: this section writes a .write_test_<guid> probe into every
+# PATH directory to detect write access. Even on a self-scan that counts as a
+# target write, so it only runs when ARANUM_WRITE_ENABLED is opened. Without
+# the gate we fall back to an ACL-based check (Get-Acl + principal lookup),
+# which infers writability without modifying the filesystem.
+if ($env:ARANUM_WRITE_ENABLED -eq '1') {
+    foreach ($d in $env:Path -split ';') {
+        if (-not $d -or -not (Test-Path $d)) { continue }
+        try {
+            $tmp = Join-Path $d (".write_test_" + [Guid]::NewGuid().ToString())
+            [IO.File]::WriteAllText($tmp, 'x')
+            Remove-Item $tmp -Force
+            Hit "WRITABLE: $d"
+        } catch {}
+    }
+} else {
+    Miss "ARANUM_WRITE_ENABLED gate not opened — using read-only ACL check (no probe files)"
+    $ident = [Security.Principal.WindowsIdentity]::GetCurrent()
+    $mySids = @($ident.User.Value) + ($ident.Groups | ForEach-Object { $_.Value })
+    foreach ($d in $env:Path -split ';') {
+        if (-not $d -or -not (Test-Path $d)) { continue }
+        try {
+            $acl = Get-Acl $d -ErrorAction Stop
+            foreach ($a in $acl.Access) {
+                if ($a.AccessControlType -ne 'Allow') { continue }
+                if ($a.FileSystemRights -notmatch 'Write|Modify|FullControl') { continue }
+                try { $sid = (New-Object Security.Principal.NTAccount($a.IdentityReference)).Translate([Security.Principal.SecurityIdentifier]).Value }
+                catch { continue }
+                if ($mySids -contains $sid) {
+                    Hit "WRITABLE: $d (ACL-inferred; granted-to=$($a.IdentityReference))"
+                    break
+                }
+            }
+        } catch {}
+    }
 }
 
 # ---------- 8. AV / EDR ----------
@@ -304,9 +337,15 @@ if (Test-Path 'C:\Windows\CCM' -PathType Container) {
 } else { Miss "No SCCM client (C:\Windows\CCM absent)" }
 
 # ---------- 15. DOMAIN-JOINED AD DEPTH (applicability-gated, pure ADSI) ----------
+# ADDENDUM-01 §4 gate: LDAP lookups go to a DC over the network. Walk only
+# when ARANUM_ALLOW_DOMAIN_READS is opened; otherwise record the posture and
+# skip the queries.
 $domainJoined = $false
 try { $domainJoined = (Get-WmiObject Win32_ComputerSystem -ErrorAction Stop).PartOfDomain } catch {}
-if ($domainJoined) {
+if ($domainJoined -and $env:ARANUM_ALLOW_DOMAIN_READS -ne '1') {
+    Section "AD DEPTH (domain-joined)"
+    Miss "ARANUM_ALLOW_DOMAIN_READS gate not opened — LDAP RootDSE / MachineAccountQuota / LAPS queries skipped (no DC packets sent)"
+} elseif ($domainJoined) {
     Section "AD DEPTH (domain-joined)"
     if ($lm -ne 'FullLanguage') {
         Miss "Constrained Language Mode - [ADSI] AD-depth checks skipped; run the standalone Get-*.ps1 or route via WinRM with FullLanguage"
