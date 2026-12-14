@@ -3079,19 +3079,34 @@ class _HostEnumRecords:
 
     def completeness(self, path: str) -> None:
         """ADDENDUM-01 s3.3 parser obligations 3 and 4: every manifest entry should have left one accepted BEGIN
-        and one accepted RESULT. `path` is where those records were expected. An entry the driver marked
-        `not_run` (a host budget ran out before it was started) is accounted for by the manifest itself, so it
-        is not a missing record."""
+        and one accepted RESULT. `path` is where those records were expected.
+
+        S1-R fix: a `not_run: true` entry is not silently exempt. ADDENDUM-01 requires visible
+        accounting for EVERY manifest invocation, including ones the driver clamped before launching
+        the wrapper. We emit a distinct `not_run_without_records` warning in that case so the auditor
+        sees exactly what happened without us pretending the two conditions are the same."""
         for inv in self.order:
             entry = self.manifest[inv]
-            if entry.get("not_run") is True:
-                continue
+            not_run = entry.get("not_run") is True
             if inv not in self.begins:
-                self._warn("missing_begin", "no accepted BEGIN record for a manifest invocation",
-                           path, inv, entry["collector"])
+                if not_run:
+                    self._warn("not_run_without_records",
+                               "manifest invocation clamped before launch: no BEGIN record expected",
+                               path, inv, entry["collector"])
+                else:
+                    self._warn("missing_begin", "no accepted BEGIN record for a manifest invocation",
+                               path, inv, entry["collector"])
             if inv not in self.results:
-                self._warn("missing_result", "no accepted RESULT record for a manifest invocation",
-                           path, inv, entry["collector"])
+                if not_run:
+                    # If completeness already emitted the clamped-before-launch note for BEGIN,
+                    # don't emit it again for RESULT — one warning per not_run entry is enough.
+                    if inv in self.begins:
+                        self._warn("not_run_without_records",
+                                   "manifest invocation clamped before completion: no RESULT record expected",
+                                   path, inv, entry["collector"])
+                else:
+                    self._warn("missing_result", "no accepted RESULT record for a manifest invocation",
+                               path, inv, entry["collector"])
 
     # ------------------------------------------------------------------ output
     def attribute(self, finding: dict, inv: "str | None") -> dict:
