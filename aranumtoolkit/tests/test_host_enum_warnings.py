@@ -137,11 +137,18 @@ class TestCompleteness(_Tmp):
         self.assertEqual(kinds(c), ["missing_begin", "missing_result"])
         self.assertEqual({(w["collector"], w["invocation_id"]) for w in warnings(c)}, {("creds", INV_C)})
 
-    def test_an_entry_the_driver_never_started_is_not_a_missing_record(self):
-        # a host budget cut the sweep short: the driver marked the rest not_run, so nothing was bypassed
+    def test_an_entry_the_driver_never_started_gets_a_distinct_warning(self):
+        # S1-R Codex: ADDENDUM-01 requires every manifest invocation be visibly accounted for.
+        # A not_run entry (host budget clamped the launch) was previously silently exempt, which
+        # Codex ruled was a silent contract divergence. It now surfaces as a distinct
+        # `not_run_without_records` warning instead of the ambiguous `missing_begin`/`missing_result`
+        # pair, so the auditor can tell the two conditions apart without us hiding the second one.
         c = self.host(segment("posture", INV_A, QUIET),
                       [entry("posture", INV_A), entry("privesc", INV_B, status="error", not_run=True)])
-        self.assertEqual(warnings(c), [])
+        ws = warnings(c)
+        self.assertEqual(kinds(c), ["not_run_without_records"])
+        self.assertEqual(ws[0]["invocation_id"], INV_B)
+        self.assertEqual(ws[0]["collector"], "privesc")
 
     def test_a_rejected_result_leaves_its_invocation_missing_both_records(self):
         c = self.host([result("posture", INV_A)], [entry("posture", INV_A)])
