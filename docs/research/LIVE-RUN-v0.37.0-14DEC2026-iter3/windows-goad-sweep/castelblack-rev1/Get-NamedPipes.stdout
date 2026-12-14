@@ -1,0 +1,7 @@
+WINRM                    192.168.56.22   5985   CASTELBLACK      [*] Windows 10 / Server 2019 Build 17763 (name:CASTELBLACK) (domain:north.sevenkingdoms.local) 
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] CASTELBLACK\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pipes enumerated: 37
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable pipes (to current user / Everyone / Auth Users): 0

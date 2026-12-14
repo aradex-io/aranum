@@ -1,0 +1,7 @@
+WINRM                    192.168.56.10   5985   KINGSLANDING     [*] Windows 10 / Server 2019 Build 17763 (name:KINGSLANDING) (domain:sevenkingdoms.local) 
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] sevenkingdoms.local\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.10   5985   KINGSLANDING     Pipes enumerated: 35
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     Writable pipes (to current user / Everyone / Auth Users): 0

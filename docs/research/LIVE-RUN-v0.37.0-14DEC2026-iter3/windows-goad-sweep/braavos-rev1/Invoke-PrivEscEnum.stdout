@@ -1,0 +1,619 @@
+WINRM                    192.168.56.23   5985   BRAAVOS          [*] Windows 10 / Server 2016 Build 14393 (name:BRAAVOS) (domain:essos.local) 
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] BRAAVOS\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.23   5985   BRAAVOS          OS:           Microsoft Windows Server 2016 Standard Evaluation [10.0.14393 build 14393]
+WINRM                    192.168.56.23   5985   BRAAVOS          Architecture: 64-bit
+WINRM                    192.168.56.23   5985   BRAAVOS          Hostname:     BRAAVOS
+WINRM                    192.168.56.23   5985   BRAAVOS          Domain:       BRAAVOS
+WINRM                    192.168.56.23   5985   BRAAVOS          Install date: 11/23/2026 10:41:09
+WINRM                    192.168.56.23   5985   BRAAVOS          Last boot:    12/13/2026 21:52:24
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          HotFixID  Description     InstalledOn
+WINRM                    192.168.56.23   5985   BRAAVOS          --------  -----------     -----------
+WINRM                    192.168.56.23   5985   BRAAVOS          KB4485447 Security Update 2/14/2019 12:00:00 AM
+WINRM                    192.168.56.23   5985   BRAAVOS          KB4487026 Security Update 2/14/2019 12:00:00 AM
+WINRM                    192.168.56.23   5985   BRAAVOS          KB3211320 Update          1/7/2017 12:00:00 AM
+WINRM                    192.168.56.23   5985   BRAAVOS          KB3192137 Update          9/12/2016 12:00:00 AM
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          User:        vagrant
+WINRM                    192.168.56.23   5985   BRAAVOS          Domain:      BRAAVOS
+WINRM                    192.168.56.23   5985   BRAAVOS          User Profile: C:\Users\vagrant
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          USER INFORMATION
+WINRM                    192.168.56.23   5985   BRAAVOS          ----------------
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          User Name       SID
+WINRM                    192.168.56.23   5985   BRAAVOS          =============== ==============================================
+WINRM                    192.168.56.23   5985   BRAAVOS          braavos\vagrant S-1-5-21-1904951505-1922564919-3906336094-1000
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          GROUP INFORMATION
+WINRM                    192.168.56.23   5985   BRAAVOS          -----------------
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Group Name                                                    Type             SID          Attributes
+WINRM                    192.168.56.23   5985   BRAAVOS          ============================================================= ================ ============ ===============================================================
+WINRM                    192.168.56.23   5985   BRAAVOS          Everyone                                                      Well-known group S-1-1-0      Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.23   5985   BRAAVOS          NT AUTHORITY\Local account and member of Administrators group Well-known group S-1-5-114    Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.23   5985   BRAAVOS          BUILTIN\Administrators                                        Alias            S-1-5-32-544 Mandatory group, Enabled by default, Enabled group, Group owner
+WINRM                    192.168.56.23   5985   BRAAVOS          BUILTIN\Users                                                 Alias            S-1-5-32-545 Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.23   5985   BRAAVOS          BUILTIN\Certificate Service DCOM Access                       Alias            S-1-5-32-574 Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.23   5985   BRAAVOS          NT AUTHORITY\NETWORK                                          Well-known group S-1-5-2      Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.23   5985   BRAAVOS          NT AUTHORITY\Authenticated Users                              Well-known group S-1-5-11     Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.23   5985   BRAAVOS          NT AUTHORITY\This Organization                                Well-known group S-1-5-15     Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.23   5985   BRAAVOS          NT AUTHORITY\Local account                                    Well-known group S-1-5-113    Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.23   5985   BRAAVOS          NT AUTHORITY\NTLM Authentication                              Well-known group S-1-5-64-10  Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.23   5985   BRAAVOS          Mandatory Label\High Mandatory Level                          Label            S-1-16-12288
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          PRIVILEGES INFORMATION
+WINRM                    192.168.56.23   5985   BRAAVOS          ----------------------
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Privilege Name                            Description                                                        State
+WINRM                    192.168.56.23   5985   BRAAVOS          ========================================= ================================================================== =======
+WINRM                    192.168.56.23   5985   BRAAVOS          SeIncreaseQuotaPrivilege                  Adjust memory quotas for a process                                 Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeSecurityPrivilege                       Manage auditing and security log                                   Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeTakeOwnershipPrivilege                  Take ownership of files or other objects                           Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeLoadDriverPrivilege                     Load and unload device drivers                                     Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeSystemProfilePrivilege                  Profile system performance                                         Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeSystemtimePrivilege                     Change the system time                                             Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeProfileSingleProcessPrivilege           Profile single process                                             Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeIncreaseBasePriorityPrivilege           Increase scheduling priority                                       Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeCreatePagefilePrivilege                 Create a pagefile                                                  Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeBackupPrivilege                         Back up files and directories                                      Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeRestorePrivilege                        Restore files and directories                                      Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeShutdownPrivilege                       Shut down the system                                               Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeDebugPrivilege                          Debug programs                                                     Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeSystemEnvironmentPrivilege              Modify firmware environment values                                 Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeChangeNotifyPrivilege                   Bypass traverse checking                                           Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeRemoteShutdownPrivilege                 Force shutdown from a remote system                                Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeUndockPrivilege                         Remove computer from docking station                               Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeManageVolumePrivilege                   Perform volume maintenance tasks                                   Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeImpersonatePrivilege                    Impersonate a client after authentication                          Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeCreateGlobalPrivilege                   Create global objects                                              Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeIncreaseWorkingSetPrivilege             Increase a process working set                                     Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeTimeZonePrivilege                       Change the time zone                                               Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeCreateSymbolicLinkPrivilege             Create symbolic links                                              Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          SeDelegateSessionUserImpersonatePrivilege Obtain an impersonation token for another user in the same session Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          USER CLAIMS INFORMATION
+WINRM                    192.168.56.23   5985   BRAAVOS          -----------------------
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          User claims unknown.
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Kerberos support for Dynamic Access Control on this device has been disabled.
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\Active Directory Rights Management Services Client\AD RMS Rights Policy Template Management (Manual) ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [LOCAL SERVICE] \Microsoft\Windows\AppID\EDP Policy Manager ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\Application Experience\StartupAppTask -> %windir%\system32\rundll32.exe Startupscan.dll,SusRunTask
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\ApplicationData\appuriverifierdaily -> %windir%\system32\AppHostRegistrationVerifier.exe
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\ApplicationData\appuriverifierinstall -> %windir%\system32\AppHostRegistrationVerifier.exe
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\CertificateServicesClient\UserTask ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\CertificateServicesClient\UserTask-Roam ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [LOCAL SERVICE] \Microsoft\Windows\Customer Experience Improvement Program\KernelCeipTask ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\Device Setup\Metadata Refresh ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\Diagnosis\Scheduled ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\DiskCleanup\SilentCleanup -> %windir%\system32\cleanmgr.exe /autoclean /d %systemdrive%
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\DiskFootprint\StorageSense ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\EDP\EDP App Launch Task ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\EDP\EDP Auth Task ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\LanguageComponentsInstaller\Installation ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\License Manager\TempSignedLicenseExchange ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\Location\Notifications -> %windir%\System32\LocationNotificationWindows.exe
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\Location\WindowsActionDialog -> %windir%\System32\WindowsActionDialog.exe
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\Maintenance\WinSAT ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\Maps\MapsToastTask ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\NetTrace\GatherNetworkInfo -> %windir%\system32\gatherNetworkInfo.vbs
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\Plug and Play\Device Install Reboot Required ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [LOCAL SERVICE] \Microsoft\Windows\Ras\MobilityManager ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\RecoveryEnvironment\VerifyWinRE ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\Server Manager\ServerManager -> %windir%\system32\ServerManagerLauncher.exe
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\SettingSync\BackgroundUploadTask ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\SettingSync\BackupTask ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\SettingSync\NetworkStateChangeTask ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [LOCAL SERVICE] \Microsoft\Windows\Shell\IndexerAutomaticMaintenance ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\Task Manager\Interactive ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\TextServicesFramework\MsCtfMonitor ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [LOCAL SERVICE] \Microsoft\Windows\Time Synchronization\ForceSynchronizeTime ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\WDI\ResolutionHost ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\WindowsUpdate\Automatic App Update ->
+WINRM                    192.168.56.23   5985   BRAAVOS          [] \Microsoft\Windows\Wininet\CacheTask ->
+WINRM                    192.168.56.23   5985   BRAAVOS          HKLM =  | HKCU =
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Currently stored credentials:
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          * NONE *
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS              Directory: C:\Users\vagrant\AppData\Local\Microsoft\Credentials
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Mode          LastWriteTime Length Name
+WINRM                    192.168.56.23   5985   BRAAVOS          ----          ------------- ------ ----
+WINRM                    192.168.56.23   5985   BRAAVOS          -a-hs- 11/23/2026  10:41 AM  11088 DFBE70A7E5CC19A398EBF1B96859CE5D
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Id      : 2080
+WINRM                    192.168.56.23   5985   BRAAVOS          Handles : 1083
+WINRM                    192.168.56.23   5985   BRAAVOS          CPU     : 78.6875
+WINRM                    192.168.56.23   5985   BRAAVOS          SI      : 0
+WINRM                    192.168.56.23   5985   BRAAVOS          Name    : MsMpEng
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Windows IP Configuration
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS             Host Name . . . . . . . . . . . . : braavos
+WINRM                    192.168.56.23   5985   BRAAVOS             Primary Dns Suffix  . . . . . . . : essos.local
+WINRM                    192.168.56.23   5985   BRAAVOS             Node Type . . . . . . . . . . . . : Hybrid
+WINRM                    192.168.56.23   5985   BRAAVOS             IP Routing Enabled. . . . . . . . : No
+WINRM                    192.168.56.23   5985   BRAAVOS             WINS Proxy Enabled. . . . . . . . : No
+WINRM                    192.168.56.23   5985   BRAAVOS             DNS Suffix Search List. . . . . . : essos.local
+WINRM                    192.168.56.23   5985   BRAAVOS                                                 net0
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Ethernet adapter Ethernet 2:
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS             Connection-specific DNS Suffix  . :
+WINRM                    192.168.56.23   5985   BRAAVOS             Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter #2
+WINRM                    192.168.56.23   5985   BRAAVOS             Physical Address. . . . . . . . . : 08-00-27-D0-BC-47
+WINRM                    192.168.56.23   5985   BRAAVOS             DHCP Enabled. . . . . . . . . . . : No
+WINRM                    192.168.56.23   5985   BRAAVOS             Autoconfiguration Enabled . . . . : Yes
+WINRM                    192.168.56.23   5985   BRAAVOS             Link-local IPv6 Address . . . . . : fe80::8d3d:7573:8f91:41b%6(Preferred)
+WINRM                    192.168.56.23   5985   BRAAVOS             IPv4 Address. . . . . . . . . . . : 192.168.56.23(Preferred)
+WINRM                    192.168.56.23   5985   BRAAVOS             Subnet Mask . . . . . . . . . . . : 255.255.255.0
+WINRM                    192.168.56.23   5985   BRAAVOS             Default Gateway . . . . . . . . . :
+WINRM                    192.168.56.23   5985   BRAAVOS             DHCPv6 IAID . . . . . . . . . . . : 67633191
+WINRM                    192.168.56.23   5985   BRAAVOS             DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-96-B1-43-08-00-27-A0-7F-87
+WINRM                    192.168.56.23   5985   BRAAVOS             DNS Servers . . . . . . . . . . . : 192.168.56.12
+WINRM                    192.168.56.23   5985   BRAAVOS             NetBIOS over Tcpip. . . . . . . . : Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Ethernet adapter Ethernet:
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS             Connection-specific DNS Suffix  . : net0
+WINRM                    192.168.56.23   5985   BRAAVOS             Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter
+WINRM                    192.168.56.23   5985   BRAAVOS             Physical Address. . . . . . . . . : 08-00-27-A0-7F-87
+WINRM                    192.168.56.23   5985   BRAAVOS             DHCP Enabled. . . . . . . . . . . : Yes
+WINRM                    192.168.56.23   5985   BRAAVOS             Autoconfiguration Enabled . . . . : Yes
+WINRM                    192.168.56.23   5985   BRAAVOS             IPv6 Address. . . . . . . . . . . : fd17:625c:f037:2:4500:88ca:a782:f618(Preferred)
+WINRM                    192.168.56.23   5985   BRAAVOS             Link-local IPv6 Address . . . . . : fe80::4500:88ca:a782:f618%2(Preferred)
+WINRM                    192.168.56.23   5985   BRAAVOS             IPv4 Address. . . . . . . . . . . : 10.0.2.15(Preferred)
+WINRM                    192.168.56.23   5985   BRAAVOS             Subnet Mask . . . . . . . . . . . : 255.255.255.0
+WINRM                    192.168.56.23   5985   BRAAVOS             Lease Obtained. . . . . . . . . . : Thursday, November 6, 1890 11:24:21 PM
+WINRM                    192.168.56.23   5985   BRAAVOS             Lease Expires . . . . . . . . . . : Monday, December 14, 2026 9:52:38 PM
+WINRM                    192.168.56.23   5985   BRAAVOS             Default Gateway . . . . . . . . . : fe80::2%2
+WINRM                    192.168.56.23   5985   BRAAVOS                                                 10.0.2.2
+WINRM                    192.168.56.23   5985   BRAAVOS             DHCP Server . . . . . . . . . . . : 10.0.2.2
+WINRM                    192.168.56.23   5985   BRAAVOS             DHCPv6 IAID . . . . . . . . . . . : 50855975
+WINRM                    192.168.56.23   5985   BRAAVOS             DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-96-B1-43-08-00-27-A0-7F-87
+WINRM                    192.168.56.23   5985   BRAAVOS             DNS Servers . . . . . . . . . . . : 10.0.2.3
+WINRM                    192.168.56.23   5985   BRAAVOS             NetBIOS over Tcpip. . . . . . . . : Enabled
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Tunnel adapter isatap.net0:
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS             Media State . . . . . . . . . . . : Media disconnected
+WINRM                    192.168.56.23   5985   BRAAVOS             Connection-specific DNS Suffix  . : net0
+WINRM                    192.168.56.23   5985   BRAAVOS             Description . . . . . . . . . . . : Microsoft ISATAP Adapter
+WINRM                    192.168.56.23   5985   BRAAVOS             Physical Address. . . . . . . . . : 00-00-00-00-00-00-00-E0
+WINRM                    192.168.56.23   5985   BRAAVOS             DHCP Enabled. . . . . . . . . . . : No
+WINRM                    192.168.56.23   5985   BRAAVOS             Autoconfiguration Enabled . . . . : Yes
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Tunnel adapter isatap.{CE9745F1-8780-431F-ADF6-067455FC4746}:
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS             Media State . . . . . . . . . . . : Media disconnected
+WINRM                    192.168.56.23   5985   BRAAVOS             Connection-specific DNS Suffix  . :
+WINRM                    192.168.56.23   5985   BRAAVOS             Description . . . . . . . . . . . : Microsoft ISATAP Adapter #2
+WINRM                    192.168.56.23   5985   BRAAVOS             Physical Address. . . . . . . . . : 00-00-00-00-00-00-00-E0
+WINRM                    192.168.56.23   5985   BRAAVOS             DHCP Enabled. . . . . . . . . . . : No
+WINRM                    192.168.56.23   5985   BRAAVOS             Autoconfiguration Enabled . . . . : Yes
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 5
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:80             0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 6
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       744
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 7
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:445            0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 8
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:1433           0.0.0.0:0              LISTENING       1268
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 9
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:3389           0.0.0.0:0              LISTENING       920
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 10
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:5985           0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 11
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:5986           0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 12
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:47001          0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 13
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:49664          0.0.0.0:0              LISTENING       468
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 14
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:49665          0.0.0.0:0              LISTENING       344
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 15
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:49666          0.0.0.0:0              LISTENING       784
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 16
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:49667          0.0.0.0:0              LISTENING       784
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 17
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:49668          0.0.0.0:0              LISTENING       604
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 18
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:49669          0.0.0.0:0              LISTENING       1928
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 19
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:49670          0.0.0.0:0              LISTENING       1816
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 20
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:49671          0.0.0.0:0              LISTENING       596
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 21
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:49672          0.0.0.0:0              LISTENING       604
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 22
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:49753          0.0.0.0:0              LISTENING       2004
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 23
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    0.0.0.0:49857          0.0.0.0:0              LISTENING       1268
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 24
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    10.0.2.15:139          0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 26
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    192.168.56.23:139      0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 52
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:80                [::]:0                 LISTENING       4
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 53
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:135               [::]:0                 LISTENING       744
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 54
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:445               [::]:0                 LISTENING       4
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 55
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:1433              [::]:0                 LISTENING       1268
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 56
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:3389              [::]:0                 LISTENING       920
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 57
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:5985              [::]:0                 LISTENING       4
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 58
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:5986              [::]:0                 LISTENING       4
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 59
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:47001             [::]:0                 LISTENING       4
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 60
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:49664             [::]:0                 LISTENING       468
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 61
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:49665             [::]:0                 LISTENING       344
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 62
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:49666             [::]:0                 LISTENING       784
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 63
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:49667             [::]:0                 LISTENING       784
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 64
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:49668             [::]:0                 LISTENING       604
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 65
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:49669             [::]:0                 LISTENING       1928
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 66
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:49670             [::]:0                 LISTENING       1816
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 67
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:49671             [::]:0                 LISTENING       596
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 68
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:49672             [::]:0                 LISTENING       604
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 69
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:49753             [::]:0                 LISTENING       2004
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          IgnoreCase : True
+WINRM                    192.168.56.23   5985   BRAAVOS          LineNumber : 70
+WINRM                    192.168.56.23   5985   BRAAVOS          Line       :   TCP    [::]:49857             [::]:0                 LISTENING       1268
+WINRM                    192.168.56.23   5985   BRAAVOS          Filename   : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Path       : InputStream
+WINRM                    192.168.56.23   5985   BRAAVOS          Pattern    : LISTENING
+WINRM                    192.168.56.23   5985   BRAAVOS          Context    :
+WINRM                    192.168.56.23   5985   BRAAVOS          Matches    : {0}
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          Share name   Resource                        Remark
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          -------------------------------------------------------------------------------
+WINRM                    192.168.56.23   5985   BRAAVOS          IPC$                                         Remote IPC
+WINRM                    192.168.56.23   5985   BRAAVOS          C$           C:\                             Default share
+WINRM                    192.168.56.23   5985   BRAAVOS          ADMIN$       C:\Windows                      Remote Admin
+WINRM                    192.168.56.23   5985   BRAAVOS          all          C:\shares\all                   Basic RW share for all
+WINRM                    192.168.56.23   5985   BRAAVOS          CertEnroll   C:\Windows\system32\CertSrv\CertEnroll
+WINRM                    192.168.56.23   5985   BRAAVOS                                                       Active Directory Certificate Se...
+WINRM                    192.168.56.23   5985   BRAAVOS          public       C:\shares\public                Basic Read share for all domain...
+WINRM                    192.168.56.23   5985   BRAAVOS          The command completed successfully.
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          

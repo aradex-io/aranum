@@ -1,0 +1,751 @@
+WINRM                    192.168.56.12   5985   MEEREEN          [*] Windows 10 / Server 2016 Build 14393 (name:MEEREEN) (domain:essos.local) 
+WINRM                    192.168.56.12   5985   MEEREEN          [+] essos.local\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.12   5985   MEEREEN          === Modifiable service binaries ===
+WINRM                    192.168.56.12   5985   MEEREEN          [+] VBoxService | binary=C:\Windows\System32\VBoxService.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          === Modifiable service registry keys ===
+WINRM                    192.168.56.12   5985   MEEREEN          [+] .NET CLR Data granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] .NET CLR Networking granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] .NET CLR Networking 4.0.0.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] .NET Data Provider for Oracle granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] .NET Data Provider for SqlServer granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] .NET Memory Cache 4.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] .NETFramework granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] 1394ohci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] 3ware granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ACPI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AcpiDev granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] acpiex granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] acpipagr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AcpiPmi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] acpitime granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ADOVMPPackage granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ADP80XX granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] adsi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ADWS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AFD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ahcache granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AJRouter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ALG granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AmdK8 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AmdPPM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] amdsata granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] amdsbs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] amdxata granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AppID granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AppIDSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Appinfo granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] applockerfltr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AppMgmt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AppReadiness granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AppVClient granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AppvStrm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AppvVemgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AppvVfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AppXSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] arcsas granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AsyncMac granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] atapi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AudioEndpointBuilder granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Audiosrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] AxInstSV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] b06bdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] BasicDisplay granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] BasicRender granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] BattC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] bcmfn granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] bcmfn2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Beep granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] bfadfcoei granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] bfadi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] BFE granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] BITS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] bowser granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] BrokerInfrastructure granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] BrokerInfrastructure granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Browser granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] BTHPORT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] bthserv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] buttonconverter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] bxfcoe granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] bxois granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] CapImg granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] cdfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] CDPSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] CDPUserSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] cdrom granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] CertPropSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] cht4iscsi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] cht4vbd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] CLFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ClipSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] clreg granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] clr_optimization_v4.0.30319_32 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] clr_optimization_v4.0.30319_64 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] CmBatt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] CNG granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] cnghwassist granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] CompositeBus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] COMSysApp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] condrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] CoreMessagingRegistrar granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] CoreUI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] crypt32 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] CryptSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] CSC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] CscService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] dam granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] DCLocator granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] DcpSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] defragsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] DeviceAssociationService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] DeviceInstall granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] DevQueryBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Dfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Dfsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] DfsDriver granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] DFSR granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] DfsrRo granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Dhcp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] diagnosticshub.standardcollector.service granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] DiagTrack granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] DirectoryServices granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Disk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] DmEnrollmentSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] dmvsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] dmwappushservice granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] DNS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Dnscache granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Dnscache granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] dot3svc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] DsmSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] DsRoleSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] DsSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] DXGKrnl granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] E1G60 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Eaphost granted SetValue, CreateSubKey, ReadKey to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Eaphost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ebdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] EFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] EhStorClass granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] EhStorTcgDrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] elxfcoe granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] elxstor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] embeddedmode granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] EntAppSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ErrDev granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ESENT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] EventLog granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] EventSystem granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] exfat granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] fastfat granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] fcvsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] fdc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] fdPHost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] FDResPub granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] FileCrypt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] FileInfo granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Filetrace granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] flpydisk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] FltMgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] FontCache granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] FrameServer granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] FsDepends granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Fs_Rec granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] gencounter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] genericusbfn granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] GPIOClx0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] GpuEnergyDrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] HDAudBus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] HidBatt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] HidBth granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] hidinterrupt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] hidserv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] HidUsb granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] HomeGroupListener granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] HpSAMD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] HTTP granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] HvHost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] hvservice granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] hwpolicy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] hyperkbd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] i8042prt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] iaLPSSi_GPIO granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] iaLPSSi_I2C granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] iaStorAV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] iaStorV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ibbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] icssvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] IKEEXT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] IndirectKmd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] inetaccs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] intelide granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] intelpep granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] intelppm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] iorate granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] IpFilterDriver granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] iphlpsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] IPMIDRV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] IPNAT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] IPsecGW granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] isapnp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] iScsiPrt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] IsmServ granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] kbdclass granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] kbdhid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Kdc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] kdnic granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] KdsSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] KeyIso granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] KPSSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] KSecDD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] KSecPkg granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ksthunk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] KtmRm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] LanmanServer granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] LanmanWorkstation granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ldap granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] lfsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] LicenseManager granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] lltdio granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] lltdsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] lmhosts granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Lsa granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] LSI_SAS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] LSI_SAS2i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] LSI_SAS3i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] LSI_SSS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] LSM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] luafv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] MapsBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] megasas granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] megasas2i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] megasr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] mlx4_bus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] MMCSS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Modem granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] monitor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] mouclass granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] mouhid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] mountmgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] mpsdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] MpsSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] mrxsmb granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] mrxsmb10 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] mrxsmb20 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] MsBridge granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] MSDTC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] MSDTC Bridge 4.0.0.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Msfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] msgpiowin32 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] mshidkmdf granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] mshidumdf granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] msisadrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] MSiSCSI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] msiserver granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] MsLbfoProvider granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] MsLldp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] MsRPC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] MSSCNTRS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] mssmbios granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] MTConfig granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Mup granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] mvumis granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] napagent granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NcaSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NcbService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ndfltr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NDIS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NdisCap granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NdisImPlatform granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NdisTapi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Ndisuio granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NdisVirtualBus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NdisWan granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ndiswanlegacy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ndproxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NetBIOS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NetbiosSmb granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NetBT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Netlogon granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Netman granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] netprofm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NetSetupSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NetTcpPortSharing granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] netvscvfpp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NgcCtnrSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NgcSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NlaSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Npfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] npsvctrig granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] nsi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] nsiproxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NTDS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NtFrs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] NTFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Null granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] nvraid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] nvstor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] OneSyncSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Parport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] partmgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] PcaSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] pci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] pciide granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] pcmcia granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] pcw granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] pdc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] PEAUTH granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] percsas2i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] percsas3i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] PerfDisk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] PerfHost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] PerfNet granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] PerfOS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] PerfProc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] PhoneSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] PimIndexMaintenanceSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] pla granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] PlugPlay granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] PolicyAgent granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] PortProxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Power granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] PptpMiniport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] PrintNotify granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Processor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ProfSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Psched granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ql2300i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ql40xx2i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] qlfcoei granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] QWAVE granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] QWAVEdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RasAcd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RasAgileVpn granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RasAuto granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RasGre granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Rasl2tp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RasMan granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RasPppoe granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RasSstp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] rdbss granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RDMANDK granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] rdpbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RDPDR granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RDPNP granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RDPUDD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RdpVideoMiniport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ReFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ReFSv1 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RegFilter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RemoteAccess granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RemoteRegistry granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RmSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RpcEptMapper granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RpcLocator granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] RSoPProv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] rspndr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] s3cap granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] sacdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] sacsvr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] sbp2port granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SCardSvr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ScDeviceEnum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] scfilter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Schedule granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] scmbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] scmdisk0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SCPolicySvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] sdbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] sdstor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] seclogon granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SENS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SensorDataService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SensorService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SensrSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SerCx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SerCx2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Serenum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Serial granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] sermouse granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SessionEnv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] sfloppy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SharedAccess granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ShellHWDetection granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SiSRaid2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SiSRaid4 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] smbdirect granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] smphost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SMSvcHost 4.0.0.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SNMPTRAP granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] spaceport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SpbCx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Spooler granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] sppsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] srv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] srv2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] srvnet granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SSDPSRV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SstpSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] StateRepository granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] stexstor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] stisvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] storahci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] storflt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] stornvme granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] storqosflt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] StorSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] storufs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] storvsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] svsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] swenum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] swprv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Synth3dVsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SysMain granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SystemEventsBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] SystemEventsBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] TabletInputService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] TapiSrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Tcpip granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Tcpip6 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] TCPIP6TUNNEL granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] tcpipreg granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] TCPIPTUNNEL granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] tdx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] terminpt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] TermService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Themes granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] TieringEngineService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] tiledatamodelsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] TimeBrokerSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] TimeBrokerSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] TPM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] TSDDD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] TsUsbFlt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] TsUsbGD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] tsusbhub granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] tunnel granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] tzautoupdate granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UALSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UASPStor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UcmCx0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UcmTcpciCx0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UcmUcsi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Ucx01000 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UdeCx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] udfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UEFI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UevAgentDriver granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UevAgentService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Ufx01000 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UfxChipidea granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ufxsynopsys granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UGatherer granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UGTHRSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UI0Detect granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] umbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UmPass granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UmRdpService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UnistoreSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] upnphost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UrsChipidea granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UrsCx01000 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UrsSynopsys granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] usbccgp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] usbehci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] usbhub granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] USBHUB3 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] usbohci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] usbprint granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] usbser granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] USBSTOR granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] usbuhci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] USBXHCI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UserDataSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UserManager granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] UsoSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] VaultSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] VBoxGuest granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] VBoxMouse granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] VBoxService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] VBoxSF granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] VBoxVideoW8 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] vdrvroot granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] vds granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] VerifierExt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] vhdmp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] vhf granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] vmbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] VMBusHID granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] vmgid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] vmicguestinterface granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] vmicheartbeat granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] vmickvpexchange granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] vmicrdv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] vmicshutdown granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] vmictimesync granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] vmicvmsession granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] vmicvss granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] volmgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] volmgrx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] volsnap granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] volume granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] vpci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] vsmraid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] VSS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] VSTXRAID granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] vwifibus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] W32Time granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WacomPen granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WalletService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] wanarp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] wanarpv6 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WbioSrvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] wcifs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Wcmsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] wcncsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] wcnfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WdBoot granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Wdf01000 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WdFilter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WdNisDrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WdNisSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Wecsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WEPHOSTSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] wercplsupport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WerSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WFPLWFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WiaRpc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WIMMount granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WinDefend granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Windows Workflow Foundation 4.0.0.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WindowsTrustedRT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WindowsTrustedRTProxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WinHttpAutoProxySvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WinMad granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Winmgmt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WinNat granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WinRM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Winsock granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WinSock2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WINUSB granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WinVerbs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] wisvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WlanSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] wlidsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WmiAcpi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WmiApRpl granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] wmiApSrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Wof granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] workerdd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WPDBusEnum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WpdUpFltr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WpnService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WpnUserService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] ws2ifsl granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WSearch granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WSearchIdxPi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] wuauserv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WudfPf granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] WUDFRd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] wudfsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] XblAuthManager granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] XblGameSave granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] xboxgip granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] xinputhid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          [+] xmlprov granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          === Service DACL (sc.exe sdshow) - non-builtin services ===
+WINRM                    192.168.56.12   5985   MEEREEN          [?] ADWS SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] AJRouter SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] ALG SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] AppIDSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] Appinfo SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] AppMgmt SDDL contains broad principal:  D:(A;;CCLCSWLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLO;;;IU)(A;;CCLCSWLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] AppReadiness SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] AppVClient SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] AppXSvc SDDL contains broad principal:  D:(A;;LCRP;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] AudioEndpointBuilder SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] Audiosrv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLORC;;;AC)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] AxInstSV SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] BFE SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] BITS SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] BrokerInfrastructure SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCRPLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] Browser SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)(A;;CCLCSWRPWPDTLOCRRC;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] bthserv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] CDPSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] CertPropSvc SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RPWP;;;S-1-5-80-446051430-1559341753-4161941529-1950928533-810483104)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] ClipSVC SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;LCRPLO;;;AC)(A;;CCLCSWRPLOCRRC;;;SU)(A;;LCRP;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] COMSysApp SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] CryptSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;SO)(A;;CCLCSWLORC;;;AC)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] CscService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] DcomLaunch SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] DcpSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] defragsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] DeviceAssociationService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] DeviceInstall SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] DevQueryBroker SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] Dfs SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)(A;;CCLCSWRPWPDTLOCRRC;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] DFSR SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] Dhcp SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;NO)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;S-1-2-1)(A;;CCLCSWRPWPDTLOCRRC;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] diagnosticshub.standardcollector.service SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] DiagTrack SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] DmEnrollmentSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] dmwappushservice SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LCRP;;;AC)(A;;LCRP;;;IU)(A;;LCRP;;;AU)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] DNS SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] Dnscache SDDL contains broad principal:  D:(A;CI;CCLCSWRPLOCRRC;;;BU)(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;CI;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWLOCRRC;;;IU)(A;CI;CCLCSWLORC;;;NS)(A;CI;CCLCSWLORC;;;LS)(A;CI;CCLCSWDTLORC;;;NO)(A;CI;CCLCSWDTLOCRRC;;;S-1-5-80-2940520708-3855866260-481812779-327648279-1710889582)(A;CI;CCLCSWRPLOCRRC;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] dot3svc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] DPS SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] DsmSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RP;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] DsRoleSvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWLORC;;;BO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] DsSvc SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LCRP;;;WD)(A;;LCRP;;;AC)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] Eaphost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] EFS SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;LCRP;;;AU)(A;;LCRP;;;AC)S:(AU;SAFA;DCSDWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] embeddedmode SDDL contains broad principal:  D:(A;;LCRP;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] EntAppSvc SDDL contains broad principal:  D:(A;;LCRP;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] EventLog SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;LCLO;;;AC)S:(AU;SA;DCRPWPDTCRSDWDWO;;;WD)(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] EventSystem SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] fdPHost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] FDResPub SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;NO)S:AI(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] FontCache SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RP;;;IU)(A;;RP;;;SU)(A;;CCLCSWRPLOCRRC;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] FrameServer SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] gpsvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;DCSDWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] hidserv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] HvHost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] icssvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;LCRP;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] IKEEXT SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] iphlpsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] IsmServ SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] Kdc SDDL contains broad principal:  D:(A;OICI;CCLCSWLORC;;;WD)(A;OICI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;OICI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;OICI;CCLCSWRPLO;;;IU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] KdsSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] KeyIso SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] KPSSVC SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] KtmRm SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;S-1-2-0)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLORC;;;AU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCLCSWLORC;;;S-1-5-80-2818357584-3387065753-4000393942-342927828-138088443)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] LanmanServer SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] LanmanWorkstation SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] lfsvc SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LCRP;;;S-1-15-3-1024-2158456844-3754929254-744589270-3611187126-2481208986-30837703-3416168463-2437063433)(A;;LCRP;;;IU)(A;;LCRP;;;S-1-5-32-2158456844-3754929254-744589270-3611187126-2481208986-30837703-3416168463-2437063433)(XA;;LCRPWP;;;S-1-15-3-1024-3842824567-178914259-466740046-159386189-4235713590-3349026085-1947878110-3889710422;(!(WIN://ISMULTISESSIONSKU)))(XA;;LCRPWP;;;IU;(!(WIN://ISMULTISESSIONSKU)))(XA;;LCRPWP;;;S-1-5-32-3842824567-178914259-466740046-159386189-4235713590-3349026085-1947878110-3889710422;(!(WIN://ISMULTISESSIONSKU)))
+WINRM                    192.168.56.12   5985   MEEREEN          [?] LicenseManager SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] lltdsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] lmhosts SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] LSM SDDL contains broad principal:  D:(A;;CCLCSW;;;AU)(A;;CCDCLCSWRPWPDTLOSDRCWDWO;;;SY)(A;;CCLCSWLORC;;;BA)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] MapsBroker SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LCRPWP;;;AU)(A;;LCRPWP;;;AC)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] MpsSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCRP;;;S-1-5-80-2006800713-1441093265-249754844-3404434343-1444102779)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] MSDTC SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;S-1-2-0)(A;;CCDCLCSWRPWPDTLORC;;;SY)(A;;CCDCLCSWRPWPDTLOSDRCWDWO;;;BA)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWLORC;;;AU)(A;;CCLCSWRPLORC;;;SU)(A;;CCLCSWLORC;;;S-1-5-80-3960419045-2460139048-4046793004-1809597027-2250574426)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] MSiSCSI SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] msiserver SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] NcaSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] NcbService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] Netlogon SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] Netman SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] netprofm SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] NetSetupSvc SDDL contains broad principal:  D:(A;;CCLCSWRP;;;NS)(A;;CCLCSWRP;;;LS)(A;;CCLCSWRP;;;AC)(A;;CCLCSWRP;;;BU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWRP;;;NO)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] NetTcpPortSharing SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)(A;;LCRP;;;IU)(A;;LCRP;;;SU)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] NgcCtnrSvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCLORC;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] NgcSvc SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPLORCWDWO;;;BA)(A;;CCLCLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] NlaSvc SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPRC;;;S-1-5-80-3141615172-2057878085-1754447212-2405740020-3916490453)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] nsi SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] NTDS SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWLORC;;;BO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] NtFrs SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] PcaSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] PerfHost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] PhoneSvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;LCRP;;;WD)(A;;LCRP;;;AC)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] pla SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCR;;;SO)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCRPLOCR;;;WD)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] PlugPlay SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] PolicyAgent SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] Power SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] PrintNotify SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] ProfSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] QWAVE SDDL contains broad principal:  D:(A;;CCLCSWRPLO;;;IU)(A;;CCLCSWRPLO;;;NS)(A;;CCLCSWRPLO;;;UD)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] RasAuto SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] RasMan SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;S-1-15-3-1024-1068037383-729401668-2768096886-125909118-1680096985-174794564-3112554050-3241210738)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] RemoteAccess SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] RemoteRegistry SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] RmSvc SDDL contains broad principal:  D:(A;CI;CCLCSWRPWPDTLOCRRC;;;LS)(A;CI;CCDCLCSWRPWPDTLOCRRC;;;SY)(A;CI;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;CI;CCLCSWRPWPDTLOCRRC;;;BU)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] RpcEptMapper SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCRPLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] RpcLocator SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] RpcSs SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] RSoPProv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)(A;;CCLCSWRPWPLOSDRC;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] sacsvr SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] SamSs SDDL contains broad principal:  D:(A;;CCLCSWLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLO;;;IU)(A;;CCLCSWLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] SCardSvr SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] ScDeviceEnum SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RPWP;;;S-1-5-80-3993802144-2555107232-3516638766-2735499450-3275915967)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] Schedule SDDL contains broad principal:  D:(A;;CCLCSWLORC;;;AU)(A;;CCLCSWRPDTLOCRRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWLORC;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] SCPolicySvc SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] seclogon SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPDTLOCRRC;;;IU)(A;;CCLCSWDTLOCRRC;;;SU)(A;;CCLCSWRPDTLOCRRC;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] SENS SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCR;;;SO)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;LCLORC;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] SensorDataService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] SensorService SDDL contains broad principal:  D:(A;;LCRPCR;;;AC)(A;;LCRPCR;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] SensrSvc SDDL contains broad principal:  D:(A;;LCRPCR;;;AC)(A;;LCRPCR;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] SessionEnv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RPWP;;;S-1-5-80-446051430-1559341753-4161941529-1950928533-810483104)(A;;RPWP;;;S-1-5-80-4130899010-3337817248-2959896732-3640118089-1866760602)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] SharedAccess SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWRPWPLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-5-80-3935728946-315639613-922904133-3250794525-491832002)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] ShellHWDetection SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] smphost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCRP;;;AU)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;S-1-5-32-582)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] SNMPTRAP SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] Spooler SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCRRC;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] sppsvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;LCRPLO;;;AC)(A;;CCLCSWRPLOCRRC;;;SU)(A;;LCRP;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] SSDPSRV SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPLORC;;;SO)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWRPWPDTLOCRRC;;;LS)(A;;CCLCSWRPWPDTLOCRRC;;;NS)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] SstpSvc SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;NO)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPLOCRRC;;;S-1-15-3-1024-1068037383-729401668-2768096886-125909118-1680096985-174794564-3112554050-3241210738)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] StateRepository SDDL contains broad principal:  D:(A;;LCRP;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] stisvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] StorSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] svsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] swprv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] SysMain SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] SystemEventsBroker SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCRPLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] TabletInputService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RP;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] TapiSrv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] TermService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] Themes SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] TieringEngineService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] tiledatamodelsvc SDDL contains broad principal:  D:(A;;LCRP;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] TimeBrokerSvc SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCRPLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] TrkWks SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] TrustedInstaller SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] tzautoupdate SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] UALSVC SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] UevAgentService SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] UI0Detect SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] UmRdpService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RPWP;;;S-1-5-80-446051430-1559341753-4161941529-1950928533-810483104)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] upnphost SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPLORC;;;SO)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWRPWPDTLOCRRC;;;LS)(A;;CCLCSWRPWPDTLOCRRC;;;NS)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] UserManager SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] UsoSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] VaultSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CR;;;AU)(A;;LCRP;;;NS)(A;;LCRP;;;LS)(A;;LCRP;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] VBoxService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] vds SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)(A;;RPWPDT;;;BO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] vmicguestinterface SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] vmicheartbeat SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] vmickvpexchange SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] vmicrdv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] vmicshutdown SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] vmictimesync SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] vmicvmsession SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] vmicvss SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] VSS SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] W32Time SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPLOCRRC;;;LS)(A;;CCSWWPLORC;;;LS)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] WalletService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] WbioSrvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)(A;;CCLCRP;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] Wcmsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] WdiServiceHost SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-5-80-2970612574-78537857-698502321-558674196-1451644582)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] WdiSystemHost SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-5-80-2970612574-78537857-698502321-558674196-1451644582)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] WdNisSvc SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;BU)(A;;CCLCSWRPLOCRRC;;;SY)(A;;CCLCSWRPLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-1913148863-3492339771-4165695881-2087618961-4109116736)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] Wecsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] WEPHOSTSVC SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] wercplsupport SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] WerSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] WiaRpc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPLOCRRC;;;S-1-5-80-3182985763-1431228038-2757062859-428472846-3914011746)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] WinDefend SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;BU)(A;;CCLCSWRPLOCRRC;;;SY)(A;;CCLCSWRPLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-1913148863-3492339771-4165695881-2087618961-4109116736)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] WinHttpAutoProxySvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;AU)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;LCRPLO;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] Winmgmt SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] WinRM SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] wisvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] wlidsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] WLMS SDDL contains broad principal:  D:P(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;CI;CCLCSWLORC;;;BA)(A;CI;CCLCSWLORC;;;BU)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] wmiApSrv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] WPDBusEnum SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] WpnService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] WSearch SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] wuauserv SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] wudfsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLORC;;;IU)(A;;CCLCSWLORC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] XblAuthManager SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.12   5985   MEEREEN          [?] XblGameSave SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)

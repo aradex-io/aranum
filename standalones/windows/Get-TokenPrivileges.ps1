@@ -21,14 +21,25 @@ $exploitable = @{
     'SeChangeNotifyPrivilege'       = '(bypass traverse checking - every account has this; not a privesc)'
 }
 
+# F-W-01: emit to the output stream, not the host stream. Write-Host writes
+# to the Information stream, which is silently dropped by nxc/evil-winrm and
+# most WinRM-based sweep transports — so an operator running this script
+# over a credentialed remote sweep sees NOTHING, not even a "no hits" line.
+# Everything goes through implicit emission ("string") now, which survives
+# both local interactive use (shown in the console) and remoting.
 $out = whoami /priv
+"=== Exploitable token privileges (vs GTFOBins-equivalent list) ==="
+$matched = 0
 $out | ForEach-Object {
     foreach ($p in $exploitable.Keys) {
         if ($_ -match $p) {
+            $matched++
             $state = if ($_ -match 'Enabled') { 'ENABLED' } else { 'disabled' }
-            $color = if ($state -eq 'ENABLED') { 'Green' } else { 'Yellow' }
-            Write-Host "[$state] $p" -ForegroundColor $color
-            Write-Host "        $($exploitable[$p])"
+            "[$state] $p"
+            "        $($exploitable[$p])"
         }
     }
+}
+if ($matched -eq 0) {
+    "[none] no exploitable privileges enabled on the current token"
 }

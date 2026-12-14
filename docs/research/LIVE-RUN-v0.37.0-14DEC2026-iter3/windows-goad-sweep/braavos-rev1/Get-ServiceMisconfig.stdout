@@ -1,0 +1,777 @@
+WINRM                    192.168.56.23   5985   BRAAVOS          [*] Windows 10 / Server 2016 Build 14393 (name:BRAAVOS) (domain:essos.local) 
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] BRAAVOS\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.23   5985   BRAAVOS          === Modifiable service binaries ===
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MDCoreSvc | binary=C:\ProgramData\Microsoft\Windows Defender\platform\4.18.26100.4-0\MpDefenderCoreService.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MSSQL$SQLEXPRESS | binary=c:\Program Files\Microsoft SQL Server\MSSQL15.SQLEXPRESS\MSSQL\Binn\sqlservr.exe | granted-to=BUILTIN\Administrators | runas=essos.local\sql_svc
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SQLAgent$SQLEXPRESS | binary=c:\Program Files\Microsoft SQL Server\MSSQL15.SQLEXPRESS\MSSQL\Binn\SQLAGENT.EXE | granted-to=BUILTIN\Administrators | runas=NT AUTHORITY\NETWORKSERVICE
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SQLBrowser | binary=c:\Program Files (x86)\Microsoft SQL Server\90\Shared\sqlbrowser.exe | granted-to=BUILTIN\Administrators | runas=NT AUTHORITY\LOCALSERVICE
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SQLTELEMETRY$SQLEXPRESS | binary=c:\Program Files\Microsoft SQL Server\MSSQL15.SQLEXPRESS\MSSQL\Binn\sqlceip.exe | granted-to=BUILTIN\Administrators | runas=NT Service\SQLTELEMETRY$SQLEXPRESS
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SQLWriter | binary=c:\Program Files\Microsoft SQL Server\90\Shared\sqlwriter.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] VBoxService | binary=C:\Windows\System32\VBoxService.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WdNisSvc | binary=C:\ProgramData\Microsoft\Windows Defender\platform\4.18.26100.4-0\NisSrv.exe | granted-to=BUILTIN\Administrators | runas=NT AUTHORITY\LocalService
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WinDefend | binary=C:\ProgramData\Microsoft\Windows Defender\platform\4.18.26100.4-0\MsMpEng.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          === Modifiable service registry keys ===
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] .NET CLR Data granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] .NET CLR Networking granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] .NET CLR Networking 4.0.0.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] .NET Data Provider for Oracle granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] .NET Data Provider for SqlServer granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] .NET Memory Cache 4.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] .NETFramework granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] 1394ohci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] 3ware granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ACPI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AcpiDev granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] acpiex granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] acpipagr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AcpiPmi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] acpitime granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ADOVMPPackage granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ADP80XX granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] adsi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AFD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ahcache granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AJRouter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ALG granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AmdK8 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AmdPPM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] amdsata granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] amdsbs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] amdxata granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AppHostSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AppID granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AppIDSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Appinfo granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] applockerfltr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AppMgmt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AppReadiness granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AppVClient granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AppvStrm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AppvVemgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AppvVfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AppXSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] arcsas granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ASP granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ASP.NET granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ASP.NET_4.0.30319 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] aspnet_state granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AsyncMac granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] atapi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AudioEndpointBuilder granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Audiosrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] AxInstSV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] b06bdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] BasicDisplay granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] BasicRender granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] BattC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] bcmfn granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] bcmfn2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Beep granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] bfadfcoei granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] bfadi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] BFE granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] BITS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] bowser granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] BrokerInfrastructure granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] BrokerInfrastructure granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Browser granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] BTHPORT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] bthserv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] buttonconverter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] bxfcoe granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] bxois granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] CapImg granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] cdfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] CDPSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] CDPUserSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] cdrom granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] CertPropSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] CertSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] cht4iscsi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] cht4vbd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] CLFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ClipSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] clreg granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] clr_optimization_v4.0.30319_32 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] clr_optimization_v4.0.30319_64 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] CmBatt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] CNG granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] cnghwassist granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] CompositeBus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] COMSysApp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] condrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] CoreMessagingRegistrar granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] CoreUI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] crypt32 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] CryptSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] CSC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] CscService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] dam granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] DCLocator granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] DcpSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] defragsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] DeviceAssociationService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] DeviceInstall granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] DevQueryBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Dfsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Dhcp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] diagnosticshub.standardcollector.service granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] DiagTrack granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Disk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] DmEnrollmentSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] dmvsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] dmwappushservice granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Dnscache granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Dnscache granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] dot3svc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] DsmSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] DsSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] DXGKrnl granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] E1G60 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Eaphost granted SetValue, CreateSubKey, ReadKey to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Eaphost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ebdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] EFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] EhStorClass granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] EhStorTcgDrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] elxfcoe granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] elxstor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] embeddedmode granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] EntAppSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ErrDev granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ESENT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] EventLog granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] EventSystem granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] exfat granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] fastfat granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] fcvsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] fdc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] fdPHost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] FDResPub granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] FileCrypt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] FileInfo granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Filetrace granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] flpydisk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] FltMgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] FontCache granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] FrameServer granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] FsDepends granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Fs_Rec granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] gencounter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] genericusbfn granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] GPIOClx0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] GpuEnergyDrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] HDAudBus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] HidBatt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] HidBth granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] hidinterrupt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] hidserv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] HidUsb granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] HomeGroupListener granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] HpSAMD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] HTTP granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] HvHost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] hvservice granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] hwpolicy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] hyperkbd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] i8042prt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] iaLPSSi_GPIO granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] iaLPSSi_I2C granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] iaStorAV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] iaStorV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ibbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] icssvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] IISADMIN granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] IKEEXT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] IndirectKmd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] inetaccs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] InetInfo granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] intelide granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] intelpep granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] intelppm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] iorate granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] IpFilterDriver granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] iphlpsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] IPMIDRV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] IPNAT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] IPsecGW granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] isapnp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] iScsiPrt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] kbdclass granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] kbdhid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] kdnic granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] KeyIso granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] KPSSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] KSecDD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] KSecPkg granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] KslD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ksthunk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] KtmRm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] LanmanServer granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] LanmanWorkstation granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ldap granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] lfsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] LicenseManager granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] lltdio granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] lltdsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] lmhosts granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Lsa granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] LSI_SAS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] LSI_SAS2i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] LSI_SAS3i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] LSI_SSS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] LSM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] luafv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MapsBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MDCoreSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] megasas granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] megasas2i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] megasr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] mlx4_bus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MMCSS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Modem granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] monitor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] mouclass granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] mouhid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] mountmgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] mpsdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MpsSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MRxDAV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] mrxsmb granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] mrxsmb10 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] mrxsmb20 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MsBridge granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MSDTC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MSDTC Bridge 4.0.0.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Msfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] msgpiowin32 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] mshidkmdf granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] mshidumdf granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] msisadrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MSiSCSI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] msiserver granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MsLbfoProvider granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MsLldp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MsRPC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MSSCNTRS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] mssmbios granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MSSQL$SQLEXPRESS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] MTConfig granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Mup granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] mvumis granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] napagent granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NcaSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NcbService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ndfltr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NDIS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NdisCap granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NdisImPlatform granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NdisTapi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Ndisuio granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NdisVirtualBus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NdisWan granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ndiswanlegacy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ndproxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NetBIOS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NetbiosSmb granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NetBT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Netlogon granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Netman granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] netprofm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NetSetupSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NetTcpPortSharing granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] netvscvfpp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NgcCtnrSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NgcSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NlaSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Npfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] npsvctrig granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] nsi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] nsiproxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NTDS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] NTFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Null granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] nvraid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] nvstor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] OCSPISAPIExtension granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] OcspSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] OneSyncSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Parport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] partmgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] PcaSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] pci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] pciide granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] pcmcia granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] pcw granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] pdc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] PEAUTH granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] percsas2i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] percsas3i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] PerfDisk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] PerfHost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] PerfNet granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] PerfOS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] PerfProc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] PhoneSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] PimIndexMaintenanceSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] pla granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] PlugPlay granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] PolicyAgent granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] PortProxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Power granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] PptpMiniport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] PrintNotify granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Processor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ProfSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Psched granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ql2300i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ql40xx2i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] qlfcoei granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] QWAVE granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] QWAVEdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RasAcd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RasAgileVpn granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RasAuto granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RasGre granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Rasl2tp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RasMan granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RasPppoe granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RasSstp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] rdbss granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RDMANDK granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] rdpbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RDPDR granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RDPNP granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RDPUDD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RdpVideoMiniport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ReFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ReFSv1 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RegFilter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RemoteAccess granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RemoteRegistry granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RmSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RpcEptMapper granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RpcLocator granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RsFx0600 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] RSoPProv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] rspndr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] s3cap granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] sacdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] sacsvr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] sbp2port granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SCardSvr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ScDeviceEnum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] scfilter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Schedule granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] scmbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] scmdisk0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SCPolicySvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] sdbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] sdstor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] seclogon granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SENS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SensorDataService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SensorService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SensrSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SerCx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SerCx2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Serenum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Serial granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] sermouse granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SessionEnv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] sfloppy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SharedAccess granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ShellHWDetection granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SiSRaid2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SiSRaid4 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] smbdirect granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] smphost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SMSvcHost 4.0.0.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SNMP granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SNMPTRAP granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] spaceport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SpbCx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Spooler granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] sppsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SQLAgent$SQLEXPRESS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SQLBrowser granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SQLTELEMETRY$SQLEXPRESS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SQLWriter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] srv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] srv2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] srvnet granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SSDPSRV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SstpSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] StateRepository granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] stexstor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] stisvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] storahci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] storflt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] stornvme granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] storqosflt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] StorSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] storufs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] storvsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] svsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] swenum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] swprv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Synth3dVsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SysMain granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SystemEventsBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] SystemEventsBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] TabletInputService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] TapiSrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Tcpip granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Tcpip6 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] TCPIP6TUNNEL granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] tcpipreg granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] TCPIPTUNNEL granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] tdx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] terminpt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] TermService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Themes granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] TieringEngineService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] tiledatamodelsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] TimeBrokerSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] TimeBrokerSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] TPM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] TSDDD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] TsUsbFlt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] TsUsbGD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] tsusbhub granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] tunnel granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] tzautoupdate granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UALSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UASPStor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UcmCx0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UcmTcpciCx0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UcmUcsi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Ucx01000 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UdeCx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] udfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UEFI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UevAgentDriver granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UevAgentService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Ufx01000 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UfxChipidea granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ufxsynopsys granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UGatherer granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UGTHRSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UI0Detect granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] umbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UmPass granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UmRdpService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UnistoreSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] upnphost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UrsChipidea granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UrsCx01000 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UrsSynopsys granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] usbccgp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] usbehci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] usbhub granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] USBHUB3 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] usbohci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] usbprint granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] usbser granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] USBSTOR granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] usbuhci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] USBXHCI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UserDataSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UserManager granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] UsoSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] VaultSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] VBoxGuest granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] VBoxMouse granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] VBoxService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] VBoxSF granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] VBoxVideoW8 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] vdrvroot granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] vds granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] VerifierExt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] vhdmp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] vhf granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] vmbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] VMBusHID granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] vmgid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] vmicguestinterface granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] vmicheartbeat granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] vmickvpexchange granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] vmicrdv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] vmicshutdown granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] vmictimesync granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] vmicvmsession granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] vmicvss granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] volmgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] volmgrx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] volsnap granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] volume granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] vpci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] vsmraid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] VSS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] VSTXRAID granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] vwifibus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] W32Time granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] w3logsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] W3SVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WacomPen granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WalletService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] wanarp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] wanarpv6 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WAS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WbioSrvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] wcifs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Wcmsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] wcncsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] wcnfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WdAiNisDrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WdBoot granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Wdf01000 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WdFilter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WdNisDrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WdNisSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WebClient granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Wecsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WEPHOSTSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] wercplsupport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WerSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WFPLWFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WiaRpc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WIMMount granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WinDefend granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Windows Workflow Foundation 4.0.0.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WindowsTrustedRT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WindowsTrustedRTProxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WinHttpAutoProxySvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WinMad granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Winmgmt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WinNat granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WinRM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Winsock granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WinSock2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WINUSB granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WinVerbs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] wisvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WlanSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] wlidsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WmiAcpi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WmiApRpl granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] wmiApSrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Wof granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] workerdd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WPDBusEnum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WpdUpFltr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WpnService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WpnUserService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] ws2ifsl granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WSearch granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WSearchIdxPi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] wuauserv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WudfPf granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] WUDFRd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] wudfsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] XblAuthManager granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] XblGameSave granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] xboxgip granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] xinputhid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] xmlprov granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.23   5985   BRAAVOS          
+WINRM                    192.168.56.23   5985   BRAAVOS          === Service DACL (sc.exe sdshow) - non-builtin services ===
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] AJRouter SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] ALG SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] AppHostSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] AppIDSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] Appinfo SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] AppMgmt SDDL contains broad principal:  D:(A;;CCLCSWLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLO;;;IU)(A;;CCLCSWLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] AppReadiness SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] AppVClient SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] AppXSvc SDDL contains broad principal:  D:(A;;LCRP;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] aspnet_state SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] AudioEndpointBuilder SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] Audiosrv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLORC;;;AC)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] AxInstSV SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] BFE SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] BITS SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] BrokerInfrastructure SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCRPLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] Browser SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] bthserv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] CDPSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] CertPropSvc SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RPWP;;;S-1-5-80-446051430-1559341753-4161941529-1950928533-810483104)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] CertSvc SDDL contains broad principal:  D:(A;OICI;CCLCSWLOCR;;;AU)(A;OICI;CCLCSWRPWPDTLOCR;;;SY)(A;OICI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;OICI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)(A;;RPWP;;;BA)(A;;RPWP;;;DA)(A;;RPWP;;;S-1-5-21-3141986798-3229427832-2994660490-519)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] ClipSVC SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;LCRPLO;;;AC)(A;;CCLCSWRPLOCRRC;;;SU)(A;;LCRP;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] COMSysApp SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] CryptSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;SO)(A;;CCLCSWLORC;;;AC)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] CscService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] DcomLaunch SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] DcpSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] defragsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] DeviceAssociationService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] DeviceInstall SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] DevQueryBroker SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] Dhcp SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;NO)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;S-1-2-1)(A;;CCLCSWRPWPDTLOCRRC;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] diagnosticshub.standardcollector.service SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] DiagTrack SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] DmEnrollmentSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] dmwappushservice SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LCRP;;;AC)(A;;LCRP;;;IU)(A;;LCRP;;;AU)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] Dnscache SDDL contains broad principal:  D:(A;CI;CCLCSWRPLOCRRC;;;BU)(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;CI;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWLOCRRC;;;IU)(A;CI;CCLCSWLORC;;;NS)(A;CI;CCLCSWLORC;;;LS)(A;CI;CCLCSWDTLORC;;;NO)(A;CI;CCLCSWDTLOCRRC;;;S-1-5-80-2940520708-3855866260-481812779-327648279-1710889582)(A;CI;CCLCSWRPLOCRRC;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] dot3svc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] DPS SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] DsmSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RP;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] DsSvc SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LCRP;;;WD)(A;;LCRP;;;AC)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] Eaphost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] EFS SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;LCRP;;;AU)(A;;LCRP;;;AC)S:(AU;SAFA;DCSDWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] embeddedmode SDDL contains broad principal:  D:(A;;LCRP;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] EntAppSvc SDDL contains broad principal:  D:(A;;LCRP;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] EventLog SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;LCLO;;;AC)S:(AU;SA;DCRPWPDTCRSDWDWO;;;WD)(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] EventSystem SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] fdPHost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] FDResPub SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;NO)S:AI(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] FontCache SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RP;;;IU)(A;;RP;;;SU)(A;;CCLCSWRPLOCRRC;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] FrameServer SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] gpsvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;DCSDWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] hidserv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] HvHost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] icssvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;LCRP;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] IISADMIN SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] IKEEXT SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] iphlpsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] KeyIso SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] KPSSVC SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] KtmRm SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;S-1-2-0)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLORC;;;AU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCLCSWLORC;;;S-1-5-80-2818357584-3387065753-4000393942-342927828-138088443)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] LanmanServer SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] LanmanWorkstation SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] lfsvc SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LCRP;;;S-1-15-3-1024-2158456844-3754929254-744589270-3611187126-2481208986-30837703-3416168463-2437063433)(A;;LCRP;;;IU)(A;;LCRP;;;S-1-5-32-2158456844-3754929254-744589270-3611187126-2481208986-30837703-3416168463-2437063433)(XA;;LCRPWP;;;S-1-15-3-1024-3842824567-178914259-466740046-159386189-4235713590-3349026085-1947878110-3889710422;(!(WIN://ISMULTISESSIONSKU)))(XA;;LCRPWP;;;IU;(!(WIN://ISMULTISESSIONSKU)))(XA;;LCRPWP;;;S-1-5-32-3842824567-178914259-466740046-159386189-4235713590-3349026085-1947878110-3889710422;(!(WIN://ISMULTISESSIONSKU)))
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] LicenseManager SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] lltdsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] lmhosts SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] LSM SDDL contains broad principal:  D:(A;;CCLCSW;;;AU)(A;;CCDCLCSWRPWPDTLOSDRCWDWO;;;SY)(A;;CCLCSWLORC;;;BA)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] MapsBroker SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LCRPWP;;;AU)(A;;LCRPWP;;;AC)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] MDCoreSvc SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;BU)(A;;CCLCSWRPLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-1913148863-3492339771-4165695881-2087618961-4109116736)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-30551196-2029750602-3680353947-2336859763-523537544)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] MpsSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCRP;;;S-1-5-80-2006800713-1441093265-249754844-3404434343-1444102779)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] MSDTC SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;S-1-2-0)(A;;CCDCLCSWRPWPDTLORC;;;SY)(A;;CCDCLCSWRPWPDTLOSDRCWDWO;;;BA)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWLORC;;;AU)(A;;CCLCSWRPLORC;;;SU)(A;;CCLCSWLORC;;;S-1-5-80-3960419045-2460139048-4046793004-1809597027-2250574426)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] MSiSCSI SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] msiserver SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] MSSQL$SQLEXPRESS SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] NcaSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] NcbService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] Netlogon SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] Netman SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] netprofm SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] NetSetupSvc SDDL contains broad principal:  D:(A;;CCLCSWRP;;;NS)(A;;CCLCSWRP;;;LS)(A;;CCLCSWRP;;;AC)(A;;CCLCSWRP;;;BU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWRP;;;NO)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] NetTcpPortSharing SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)(A;;LCRP;;;IU)(A;;LCRP;;;SU)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] NgcCtnrSvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCLORC;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] NgcSvc SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPLORCWDWO;;;BA)(A;;CCLCLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] NlaSvc SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPRC;;;S-1-5-80-3141615172-2057878085-1754447212-2405740020-3916490453)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] nsi SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] OcspSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;PU)S:(AU;SAFA;RPWP;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] PcaSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] PerfHost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] PhoneSvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;LCRP;;;WD)(A;;LCRP;;;AC)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] pla SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCR;;;SO)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCRPLOCR;;;WD)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] PlugPlay SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] PolicyAgent SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] Power SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] PrintNotify SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] ProfSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] QWAVE SDDL contains broad principal:  D:(A;;CCLCSWRPLO;;;IU)(A;;CCLCSWRPLO;;;NS)(A;;CCLCSWRPLO;;;UD)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] RasAuto SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] RasMan SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;S-1-15-3-1024-1068037383-729401668-2768096886-125909118-1680096985-174794564-3112554050-3241210738)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] RemoteAccess SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] RemoteRegistry SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] RmSvc SDDL contains broad principal:  D:(A;CI;CCLCSWRPWPDTLOCRRC;;;LS)(A;CI;CCDCLCSWRPWPDTLOCRRC;;;SY)(A;CI;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;CI;CCLCSWRPWPDTLOCRRC;;;BU)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] RpcEptMapper SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCRPLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] RpcLocator SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] RpcSs SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] RSoPProv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)(A;;CCLCSWRPWPLOSDRC;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] sacsvr SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SamSs SDDL contains broad principal:  D:(A;;CCLCSWLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLO;;;IU)(A;;CCLCSWLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SCardSvr SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] ScDeviceEnum SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RPWP;;;S-1-5-80-3993802144-2555107232-3516638766-2735499450-3275915967)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] Schedule SDDL contains broad principal:  D:(A;;CCLCSWLORC;;;AU)(A;;CCLCSWRPDTLOCRRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWLORC;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SCPolicySvc SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] seclogon SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPDTLOCRRC;;;IU)(A;;CCLCSWDTLOCRRC;;;SU)(A;;CCLCSWRPDTLOCRRC;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SENS SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCR;;;SO)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;LCLORC;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SensorDataService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SensorService SDDL contains broad principal:  D:(A;;LCRPCR;;;AC)(A;;LCRPCR;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SensrSvc SDDL contains broad principal:  D:(A;;LCRPCR;;;AC)(A;;LCRPCR;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SessionEnv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RPWP;;;S-1-5-80-446051430-1559341753-4161941529-1950928533-810483104)(A;;RPWP;;;S-1-5-80-4130899010-3337817248-2959896732-3640118089-1866760602)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SharedAccess SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWRPWPLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-5-80-3935728946-315639613-922904133-3250794525-491832002)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] ShellHWDetection SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] smphost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCRP;;;AU)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;S-1-5-32-582)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SNMPTRAP SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] Spooler SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCRRC;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] sppsvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;LCRPLO;;;AC)(A;;CCLCSWRPLOCRRC;;;SU)(A;;LCRP;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SQLAgent$SQLEXPRESS SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SQLBrowser SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SQLTELEMETRY$SQLEXPRESS SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SQLWriter SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCRPRC;;;S-1-5-80-3880006512-4290199581-1648723128-3569869737-3631323133)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SSDPSRV SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPLORC;;;SO)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWRPWPDTLOCRRC;;;LS)(A;;CCLCSWRPWPDTLOCRRC;;;NS)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SstpSvc SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;NO)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPLOCRRC;;;S-1-15-3-1024-1068037383-729401668-2768096886-125909118-1680096985-174794564-3112554050-3241210738)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] StateRepository SDDL contains broad principal:  D:(A;;LCRP;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] stisvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] StorSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] svsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] swprv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SysMain SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] SystemEventsBroker SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCRPLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] TabletInputService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RP;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] TapiSrv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] TermService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] Themes SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] TieringEngineService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] tiledatamodelsvc SDDL contains broad principal:  D:(A;;LCRP;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] TimeBrokerSvc SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCRPLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] TrkWks SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] TrustedInstaller SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] tzautoupdate SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] UALSVC SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] UevAgentService SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] UI0Detect SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] UmRdpService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RPWP;;;S-1-5-80-446051430-1559341753-4161941529-1950928533-810483104)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] upnphost SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPLORC;;;SO)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWRPWPDTLOCRRC;;;LS)(A;;CCLCSWRPWPDTLOCRRC;;;NS)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] UserManager SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] UsoSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] VaultSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CR;;;AU)(A;;LCRP;;;NS)(A;;LCRP;;;LS)(A;;LCRP;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] VBoxService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] vds SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)(A;;RPWPDT;;;BO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] vmicguestinterface SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] vmicheartbeat SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] vmickvpexchange SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] vmicrdv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] vmicshutdown SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] vmictimesync SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] vmicvmsession SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] vmicvss SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] VSS SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] W32Time SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPLOCRRC;;;LS)(A;;CCSWWPLORC;;;LS)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] w3logsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] W3SVC SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] WalletService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] WAS SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] WbioSrvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)(A;;CCLCRP;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] Wcmsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] WdiServiceHost SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-5-80-2970612574-78537857-698502321-558674196-1451644582)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] WdiSystemHost SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-5-80-2970612574-78537857-698502321-558674196-1451644582)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] WdNisSvc SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;BU)(A;;CCLCSWRPLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-1913148863-3492339771-4165695881-2087618961-4109116736)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-30551196-2029750602-3680353947-2336859763-523537544)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] WebClient SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] Wecsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] WEPHOSTSVC SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] wercplsupport SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] WerSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] WiaRpc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPLOCRRC;;;S-1-5-80-3182985763-1431228038-2757062859-428472846-3914011746)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] WinDefend SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;BU)(A;;CCLCSWRPLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-1913148863-3492339771-4165695881-2087618961-4109116736)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-30551196-2029750602-3680353947-2336859763-523537544)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] WinHttpAutoProxySvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;AU)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;LCRPLO;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] Winmgmt SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] WinRM SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] wisvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] wlidsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] WLMS SDDL contains broad principal:  D:P(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;CI;CCLCSWLORC;;;BA)(A;CI;CCLCSWLORC;;;BU)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] wmiApSrv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] WPDBusEnum SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] WpnService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] WSearch SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] wuauserv SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] wudfsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLORC;;;IU)(A;;CCLCSWLORC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] XblAuthManager SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.23   5985   BRAAVOS          [?] XblGameSave SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)

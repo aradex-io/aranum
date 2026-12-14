@@ -1,0 +1,24 @@
+WINRM                    192.168.56.22   5985   CASTELBLACK      [*] Windows 10 / Server 2019 Build 17763 (name:CASTELBLACK) (domain:north.sevenkingdoms.local) 
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] CASTELBLACK\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.22   5985   CASTELBLACK      === Exploitable token privileges (vs GTFOBins-equivalent list) ===
+WINRM                    192.168.56.22   5985   CASTELBLACK      [ENABLED] SeSecurityPrivilege
+WINRM                    192.168.56.22   5985   CASTELBLACK              Read/clear Security event log
+WINRM                    192.168.56.22   5985   CASTELBLACK      [ENABLED] SeTakeOwnershipPrivilege
+WINRM                    192.168.56.22   5985   CASTELBLACK              Take ownership of files, then grant rights -> overwrite EXEs
+WINRM                    192.168.56.22   5985   CASTELBLACK      [ENABLED] SeLoadDriverPrivilege
+WINRM                    192.168.56.22   5985   CASTELBLACK              Load arbitrary kernel driver -> BYOVD (Capcom, RTCore64, dbutil)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [ENABLED] SeBackupPrivilege
+WINRM                    192.168.56.22   5985   CASTELBLACK              Read SYSTEM/SAM/SECURITY hives -> offline secretsdump
+WINRM                    192.168.56.22   5985   CASTELBLACK      [ENABLED] SeRestorePrivilege
+WINRM                    192.168.56.22   5985   CASTELBLACK              Write to protected registry keys -> persistence / hive injection
+WINRM                    192.168.56.22   5985   CASTELBLACK      [ENABLED] SeShutdownPrivilege
+WINRM                    192.168.56.22   5985   CASTELBLACK              Trigger reboot - useful for racing service-recovery / patch testing
+WINRM                    192.168.56.22   5985   CASTELBLACK      [ENABLED] SeDebugPrivilege
+WINRM                    192.168.56.22   5985   CASTELBLACK              OpenProcess on any process -> dump LSASS / inject SYSTEM proc
+WINRM                    192.168.56.22   5985   CASTELBLACK      [ENABLED] SeChangeNotifyPrivilege
+WINRM                    192.168.56.22   5985   CASTELBLACK              (bypass traverse checking - every account has this; not a privesc)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [ENABLED] SeManageVolumePrivilege
+WINRM                    192.168.56.22   5985   CASTELBLACK              Set ACLs on root of any volume -> write to C:\ then DLL hijack
+WINRM                    192.168.56.22   5985   CASTELBLACK      [ENABLED] SeImpersonatePrivilege
+WINRM                    192.168.56.22   5985   CASTELBLACK              Potato family: JuicyPotato/PrintSpoofer/RoguePotato/GodPotato -> SYSTEM

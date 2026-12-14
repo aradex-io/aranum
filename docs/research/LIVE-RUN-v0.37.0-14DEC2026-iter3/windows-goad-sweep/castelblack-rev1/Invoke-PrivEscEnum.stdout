@@ -1,0 +1,1137 @@
+WINRM                    192.168.56.22   5985   CASTELBLACK      [*] Windows 10 / Server 2019 Build 17763 (name:CASTELBLACK) (domain:north.sevenkingdoms.local) 
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] CASTELBLACK\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.22   5985   CASTELBLACK      OS:           Microsoft Windows Server 2019 Datacenter Evaluation [10.0.17763 build 17763]
+WINRM                    192.168.56.22   5985   CASTELBLACK      Architecture: 64-bit
+WINRM                    192.168.56.22   5985   CASTELBLACK      Hostname:     CASTELBLACK
+WINRM                    192.168.56.22   5985   CASTELBLACK      Domain:       CASTELBLACK
+WINRM                    192.168.56.22   5985   CASTELBLACK      Install date: 11/23/2026 10:29:09
+WINRM                    192.168.56.22   5985   CASTELBLACK      Last boot:    12/13/2026 21:52:24
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      HotFixID  Description     InstalledOn
+WINRM                    192.168.56.22   5985   CASTELBLACK      --------  -----------     -----------
+WINRM                    192.168.56.22   5985   CASTELBLACK      KB5143582 Security Update 12/11/2026 12:00:00 AM
+WINRM                    192.168.56.22   5985   CASTELBLACK      KB5137290 Update          12/9/2026 12:00:00 AM
+WINRM                    192.168.56.22   5985   CASTELBLACK      KB5134639 Security Update 12/8/2026 12:00:00 AM
+WINRM                    192.168.56.22   5985   CASTELBLACK      KB5131084 Security Update 11/25/2026 12:00:00 AM
+WINRM                    192.168.56.22   5985   CASTELBLACK      KB5122875 Security Update 11/24/2026 12:00:00 AM
+WINRM                    192.168.56.22   5985   CASTELBLACK      KB4589208 Update          5/12/2021 12:00:00 AM
+WINRM                    192.168.56.22   5985   CASTELBLACK      KB5003243 Security Update 5/12/2021 12:00:00 AM
+WINRM                    192.168.56.22   5985   CASTELBLACK      KB4580325 Security Update 5/12/2021 12:00:00 AM
+WINRM                    192.168.56.22   5985   CASTELBLACK      KB4577586 Update          5/12/2021 12:00:00 AM
+WINRM                    192.168.56.22   5985   CASTELBLACK      KB4535680 Security Update 5/12/2021 12:00:00 AM
+WINRM                    192.168.56.22   5985   CASTELBLACK      KB4512577 Security Update 9/7/2019 12:00:00 AM
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      User:        vagrant
+WINRM                    192.168.56.22   5985   CASTELBLACK      Domain:      CASTELBLACK
+WINRM                    192.168.56.22   5985   CASTELBLACK      User Profile: C:\Users\vagrant
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      USER INFORMATION
+WINRM                    192.168.56.22   5985   CASTELBLACK      ----------------
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      User Name           SID
+WINRM                    192.168.56.22   5985   CASTELBLACK      =================== ==============================================
+WINRM                    192.168.56.22   5985   CASTELBLACK      castelblack\vagrant S-1-5-21-1419148679-1750450379-2898965930-1000
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      GROUP INFORMATION
+WINRM                    192.168.56.22   5985   CASTELBLACK      -----------------
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Group Name                                                    Type             SID          Attributes
+WINRM                    192.168.56.22   5985   CASTELBLACK      ============================================================= ================ ============ ===============================================================
+WINRM                    192.168.56.22   5985   CASTELBLACK      Everyone                                                      Well-known group S-1-1-0      Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.22   5985   CASTELBLACK      NT AUTHORITY\Local account and member of Administrators group Well-known group S-1-5-114    Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.22   5985   CASTELBLACK      BUILTIN\Administrators                                        Alias            S-1-5-32-544 Mandatory group, Enabled by default, Enabled group, Group owner
+WINRM                    192.168.56.22   5985   CASTELBLACK      BUILTIN\Users                                                 Alias            S-1-5-32-545 Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.22   5985   CASTELBLACK      NT AUTHORITY\NETWORK                                          Well-known group S-1-5-2      Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.22   5985   CASTELBLACK      NT AUTHORITY\Authenticated Users                              Well-known group S-1-5-11     Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.22   5985   CASTELBLACK      NT AUTHORITY\This Organization                                Well-known group S-1-5-15     Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.22   5985   CASTELBLACK      NT AUTHORITY\Local account                                    Well-known group S-1-5-113    Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.22   5985   CASTELBLACK      NT AUTHORITY\NTLM Authentication                              Well-known group S-1-5-64-10  Mandatory group, Enabled by default, Enabled group
+WINRM                    192.168.56.22   5985   CASTELBLACK      Mandatory Label\High Mandatory Level                          Label            S-1-16-12288
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      PRIVILEGES INFORMATION
+WINRM                    192.168.56.22   5985   CASTELBLACK      ----------------------
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Privilege Name                            Description                                                        State
+WINRM                    192.168.56.22   5985   CASTELBLACK      ========================================= ================================================================== =======
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeIncreaseQuotaPrivilege                  Adjust memory quotas for a process                                 Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeSecurityPrivilege                       Manage auditing and security log                                   Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeTakeOwnershipPrivilege                  Take ownership of files or other objects                           Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeLoadDriverPrivilege                     Load and unload device drivers                                     Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeSystemProfilePrivilege                  Profile system performance                                         Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeSystemtimePrivilege                     Change the system time                                             Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeProfileSingleProcessPrivilege           Profile single process                                             Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeIncreaseBasePriorityPrivilege           Increase scheduling priority                                       Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeCreatePagefilePrivilege                 Create a pagefile                                                  Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeBackupPrivilege                         Back up files and directories                                      Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeRestorePrivilege                        Restore files and directories                                      Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeShutdownPrivilege                       Shut down the system                                               Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeDebugPrivilege                          Debug programs                                                     Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeSystemEnvironmentPrivilege              Modify firmware environment values                                 Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeChangeNotifyPrivilege                   Bypass traverse checking                                           Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeRemoteShutdownPrivilege                 Force shutdown from a remote system                                Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeUndockPrivilege                         Remove computer from docking station                               Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeManageVolumePrivilege                   Perform volume maintenance tasks                                   Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeImpersonatePrivilege                    Impersonate a client after authentication                          Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeCreateGlobalPrivilege                   Create global objects                                              Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeIncreaseWorkingSetPrivilege             Increase a process working set                                     Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeTimeZonePrivilege                       Change the time zone                                               Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeCreateSymbolicLinkPrivilege             Create symbolic links                                              Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      SeDelegateSessionUserImpersonatePrivilege Obtain an impersonation token for another user in the same session Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      USER CLAIMS INFORMATION
+WINRM                    192.168.56.22   5985   CASTELBLACK      -----------------------
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      User claims unknown.
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Kerberos support for Dynamic Access Control on this device has been disabled.
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\Active Directory Rights Management Services Client\AD RMS Rights Policy Template Management (Manual) ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [LOCAL SERVICE] \Microsoft\Windows\AppID\EDP Policy Manager ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\Application Experience\StartupAppTask -> %windir%\system32\rundll32.exe Startupscan.dll,SusRunTask
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\ApplicationData\appuriverifierdaily -> %windir%\system32\AppHostRegistrationVerifier.exe
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\ApplicationData\appuriverifierinstall -> %windir%\system32\AppHostRegistrationVerifier.exe
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\BitLocker\BitLocker Encrypt All Drives ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\BitLocker\BitLocker MDM policy Refresh ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\CertificateServicesClient\UserTask ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\CertificateServicesClient\UserTask-Roam ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\Device Setup\Metadata Refresh ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\Diagnosis\Scheduled ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\DiskCleanup\SilentCleanup -> %windir%\system32\cleanmgr.exe /autoclean /d %systemdrive%
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\DiskFootprint\StorageSense ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\EDP\EDP App Launch Task ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\EDP\EDP Auth Task ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\EDP\EDP Inaccessible Credentials Task ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\EDP\StorageCardEncryption Task ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\InstallService\ScanForUpdatesAsUser ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\LanguageComponentsInstaller\Installation ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\License Manager\TempSignedLicenseExchange ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\Location\Notifications -> %windir%\System32\LocationNotificationWindows.exe
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\Location\WindowsActionDialog -> %windir%\System32\WindowsActionDialog.exe
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\Maintenance\WinSAT ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\Maps\MapsToastTask ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\NetTrace\GatherNetworkInfo -> %windir%\system32\gatherNetworkInfo.vbs
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\Plug and Play\Device Install Reboot Required ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [LOCAL SERVICE] \Microsoft\Windows\Ras\MobilityManager ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\RecoveryEnvironment\VerifyWinRE ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\Server Manager\ServerManager -> %windir%\system32\ServerManagerLauncher.exe
+WINRM                    192.168.56.22   5985   CASTELBLACK      [LOCAL SERVICE] \Microsoft\Windows\Shell\IndexerAutomaticMaintenance ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\Speech\HeadsetButtonPress -> %windir%\system32\speech_onecore\common\SpeechRuntime.exe StartedFromTask
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\Task Manager\Interactive ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\TextServicesFramework\MsCtfMonitor ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [LOCAL SERVICE] \Microsoft\Windows\Time Synchronization\ForceSynchronizeTime ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [LOCAL SERVICE] \Microsoft\Windows\Time Synchronization\SynchronizeTime -> %windir%\system32\sc.exe start w32time task_started
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\WDI\ResolutionHost ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\Windows Media Sharing\UpdateLibrary -> "%ProgramFiles%\Windows Media Player\wmpnscfg.exe"
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\WindowsColorSystem\Calibration Loader ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      [] \Microsoft\Windows\Wininet\CacheTask ->
+WINRM                    192.168.56.22   5985   CASTELBLACK      HKLM =  | HKCU =
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Currently stored credentials:
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      * NONE *
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK          Directory: C:\Users\vagrant\AppData\Local\Microsoft\Credentials
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Mode          LastWriteTime Length Name
+WINRM                    192.168.56.22   5985   CASTELBLACK      ----          ------------- ------ ----
+WINRM                    192.168.56.22   5985   CASTELBLACK      -a-hs- 11/23/2026  10:29 AM  11120 DFBE70A7E5CC19A398EBF1B96859CE5D
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Id      : 2304
+WINRM                    192.168.56.22   5985   CASTELBLACK      Handles : 623
+WINRM                    192.168.56.22   5985   CASTELBLACK      CPU     : 219.859375
+WINRM                    192.168.56.22   5985   CASTELBLACK      SI      : 0
+WINRM                    192.168.56.22   5985   CASTELBLACK      Name    : MsMpEng
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Windows IP Configuration
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK         Host Name . . . . . . . . . . . . : castelblack
+WINRM                    192.168.56.22   5985   CASTELBLACK         Primary Dns Suffix  . . . . . . . : north.sevenkingdoms.local
+WINRM                    192.168.56.22   5985   CASTELBLACK         Node Type . . . . . . . . . . . . : Hybrid
+WINRM                    192.168.56.22   5985   CASTELBLACK         IP Routing Enabled. . . . . . . . : No
+WINRM                    192.168.56.22   5985   CASTELBLACK         WINS Proxy Enabled. . . . . . . . : No
+WINRM                    192.168.56.22   5985   CASTELBLACK         DNS Suffix Search List. . . . . . : north.sevenkingdoms.local
+WINRM                    192.168.56.22   5985   CASTELBLACK                                             net0
+WINRM                    192.168.56.22   5985   CASTELBLACK                                             sevenkingdoms.local
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Ethernet adapter Ethernet 2:
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK         Connection-specific DNS Suffix  . :
+WINRM                    192.168.56.22   5985   CASTELBLACK         Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter #2
+WINRM                    192.168.56.22   5985   CASTELBLACK         Physical Address. . . . . . . . . : 08-00-27-5F-5D-09
+WINRM                    192.168.56.22   5985   CASTELBLACK         DHCP Enabled. . . . . . . . . . . : No
+WINRM                    192.168.56.22   5985   CASTELBLACK         Autoconfiguration Enabled . . . . : Yes
+WINRM                    192.168.56.22   5985   CASTELBLACK         Link-local IPv6 Address . . . . . : fe80::b82d:7eec:ec2b:a3d4%5(Preferred)
+WINRM                    192.168.56.22   5985   CASTELBLACK         IPv4 Address. . . . . . . . . . . : 192.168.56.22(Preferred)
+WINRM                    192.168.56.22   5985   CASTELBLACK         Subnet Mask . . . . . . . . . . . : 255.255.255.0
+WINRM                    192.168.56.22   5985   CASTELBLACK         Default Gateway . . . . . . . . . :
+WINRM                    192.168.56.22   5985   CASTELBLACK         DHCPv6 IAID . . . . . . . . . . . : 117964839
+WINRM                    192.168.56.22   5985   CASTELBLACK         DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-96-A0-55-08-00-27-7A-A2-FC
+WINRM                    192.168.56.22   5985   CASTELBLACK         DNS Servers . . . . . . . . . . . : 192.168.56.11
+WINRM                    192.168.56.22   5985   CASTELBLACK         NetBIOS over Tcpip. . . . . . . . : Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Ethernet adapter Ethernet:
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK         Connection-specific DNS Suffix  . : net0
+WINRM                    192.168.56.22   5985   CASTELBLACK         Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter
+WINRM                    192.168.56.22   5985   CASTELBLACK         Physical Address. . . . . . . . . : 08-00-27-7A-A2-FC
+WINRM                    192.168.56.22   5985   CASTELBLACK         DHCP Enabled. . . . . . . . . . . : Yes
+WINRM                    192.168.56.22   5985   CASTELBLACK         Autoconfiguration Enabled . . . . : Yes
+WINRM                    192.168.56.22   5985   CASTELBLACK         IPv6 Address. . . . . . . . . . . : fd17:625c:f037:2:828e:d916:fef6:e5f9(Preferred)
+WINRM                    192.168.56.22   5985   CASTELBLACK         Link-local IPv6 Address . . . . . : fe80::a557:bb43:bd8a:f17%7(Preferred)
+WINRM                    192.168.56.22   5985   CASTELBLACK         IPv4 Address. . . . . . . . . . . : 10.0.2.15(Preferred)
+WINRM                    192.168.56.22   5985   CASTELBLACK         Subnet Mask . . . . . . . . . . . : 255.255.255.0
+WINRM                    192.168.56.22   5985   CASTELBLACK         Lease Obtained. . . . . . . . . . : Sunday, December 13, 2026 9:52:43 PM
+WINRM                    192.168.56.22   5985   CASTELBLACK         Lease Expires . . . . . . . . . . : Monday, December 14, 2026 9:52:43 PM
+WINRM                    192.168.56.22   5985   CASTELBLACK         Default Gateway . . . . . . . . . : fe80::2%7
+WINRM                    192.168.56.22   5985   CASTELBLACK                                             10.0.2.2
+WINRM                    192.168.56.22   5985   CASTELBLACK         DHCP Server . . . . . . . . . . . : 10.0.2.2
+WINRM                    192.168.56.22   5985   CASTELBLACK         DHCPv6 IAID . . . . . . . . . . . : 101187623
+WINRM                    192.168.56.22   5985   CASTELBLACK         DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-96-A0-55-08-00-27-7A-A2-FC
+WINRM                    192.168.56.22   5985   CASTELBLACK         DNS Servers . . . . . . . . . . . : 10.0.2.3
+WINRM                    192.168.56.22   5985   CASTELBLACK         NetBIOS over Tcpip. . . . . . . . : Enabled
+WINRM                    192.168.56.22   5985   CASTELBLACK         Connection-specific DNS Suffix Search List :
+WINRM                    192.168.56.22   5985   CASTELBLACK                                             net0
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 5
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:80             0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 6
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       896
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 7
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:445            0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 8
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:1433           0.0.0.0:0              LISTENING       3812
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 9
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:3389           0.0.0.0:0              LISTENING       352
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 10
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:5985           0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 11
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:5986           0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 12
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:47001          0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 13
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:49664          0.0.0.0:0              LISTENING       488
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 14
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:49665          0.0.0.0:0              LISTENING       1208
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 15
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:49666          0.0.0.0:0              LISTENING       1700
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 16
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:49667          0.0.0.0:0              LISTENING       2288
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 17
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:49668          0.0.0.0:0              LISTENING       636
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 18
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:49669          0.0.0.0:0              LISTENING       2668
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 19
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:49670          0.0.0.0:0              LISTENING       2480
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 20
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:49671          0.0.0.0:0              LISTENING       636
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 21
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:49674          0.0.0.0:0              LISTENING       628
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 22
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    0.0.0.0:49811          0.0.0.0:0              LISTENING       3812
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 23
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    10.0.2.15:139          0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 26
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    192.168.56.22:139      0.0.0.0:0              LISTENING       4
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 51
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:80                [::]:0                 LISTENING       4
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 52
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:135               [::]:0                 LISTENING       896
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 53
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:445               [::]:0                 LISTENING       4
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 54
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:1433              [::]:0                 LISTENING       3812
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 55
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:3389              [::]:0                 LISTENING       352
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 56
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:5985              [::]:0                 LISTENING       4
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 57
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:5986              [::]:0                 LISTENING       4
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 58
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:47001             [::]:0                 LISTENING       4
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 59
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:49664             [::]:0                 LISTENING       488
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 60
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:49665             [::]:0                 LISTENING       1208
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 61
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:49666             [::]:0                 LISTENING       1700
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 62
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:49667             [::]:0                 LISTENING       2288
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 63
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:49668             [::]:0                 LISTENING       636
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 64
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:49669             [::]:0                 LISTENING       2668
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 65
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:49670             [::]:0                 LISTENING       2480
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 66
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:49671             [::]:0                 LISTENING       636
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 67
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:49674             [::]:0                 LISTENING       628
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      IgnoreCase : True
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 68
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :   TCP    [::]:49811             [::]:0                 LISTENING       3812
+WINRM                    192.168.56.22   5985   CASTELBLACK      Filename   : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : InputStream
+WINRM                    192.168.56.22   5985   CASTELBLACK      Pattern    : LISTENING
+WINRM                    192.168.56.22   5985   CASTELBLACK      Context    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Matches    : {0}
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Share name   Resource                        Remark
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      -------------------------------------------------------------------------------
+WINRM                    192.168.56.22   5985   CASTELBLACK      IPC$                                         Remote IPC
+WINRM                    192.168.56.22   5985   CASTELBLACK      C$           C:\                             Default share
+WINRM                    192.168.56.22   5985   CASTELBLACK      ADMIN$       C:\Windows                      Remote Admin
+WINRM                    192.168.56.22   5985   CASTELBLACK      all          C:\shares\all                   Basic RW share for all
+WINRM                    192.168.56.22   5985   CASTELBLACK      public       C:\shares\public                Basic Read share for all domain...
+WINRM                    192.168.56.22   5985   CASTELBLACK      The command completed successfully.
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 12
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="Microsoft.CodeAnalysis" publicKeyToken="31bf3856ad364e35"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 18
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="Microsoft.CodeAnalysis.CSharp" publicKeyToken="31bf3856ad364e35"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 24
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="Microsoft.CodeAnalysis.VisualBasic" publicKeyToken="31bf3856ad364e35"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 30
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Collections.Immutable" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 36
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Console" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 42
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Diagnostics.FileVersionInfo" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 48
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Diagnostics.StackTrace" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 54
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.Compression" publicKeyToken="b77a5c561934e089" culture="neutral"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 60
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.FileSystem" publicKeyToken="b03f5f7f11d50a3a" culture="neutral"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 66
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.FileSystem.Primitives" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 72
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.Pipes" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 78
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Reflection.Metadata" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 84
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Threading.Thread" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 90
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Security.Cryptography.Primitives" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 96
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Security.Principal.Windows" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 102
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.ValueTuple" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 108
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Xml.ReaderWriter" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 114
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.Compression" publicKeyToken="b77a5c561934e089" culture="neutral"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 120
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.FileSystem.Primitives" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 126
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Xml.XPath.XDocument" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 132
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Security.Cryptography.Primitives" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 138
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.FileSystem" publicKeyToken="b03f5f7f11d50a3a" culture="neutral"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 10
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="Microsoft.CodeAnalysis" publicKeyToken="31bf3856ad364e35"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 16
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="Microsoft.CodeAnalysis.CSharp" publicKeyToken="31bf3856ad364e35"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 22
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="Microsoft.CodeAnalysis.VisualBasic" publicKeyToken="31bf3856ad364e35"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 28
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Collections.Immutable" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 34
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Console" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 40
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Diagnostics.FileVersionInfo" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 46
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Diagnostics.StackTrace" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 52
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.Compression" publicKeyToken="b77a5c561934e089" culture="neutral"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 58
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.FileSystem" publicKeyToken="b03f5f7f11d50a3a" culture="neutral"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 64
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.FileSystem.Primitives" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 70
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.Pipes" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 76
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Reflection.Metadata" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 82
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Threading.Thread" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 88
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Security.Cryptography.Primitives" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 94
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Security.Principal.Windows" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 100
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.ValueTuple" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 106
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Xml.ReaderWriter" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 112
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.FileSystem" publicKeyToken="b03f5f7f11d50a3a" culture="neutral"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 118
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Xml.XPath.XDocument" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 124
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Console" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 130
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Security.Cryptography.Primitives" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 136
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.FileSystem.Primitives" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 142
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.Compression" publicKeyToken="b77a5c561934e089" culture="neutral"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\csi.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 148
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Diagnostics.StackTrace" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 12
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="Microsoft.CodeAnalysis" publicKeyToken="31bf3856ad364e35"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 18
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="Microsoft.CodeAnalysis.CSharp" publicKeyToken="31bf3856ad364e35"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 24
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="Microsoft.CodeAnalysis.VisualBasic" publicKeyToken="31bf3856ad364e35"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 30
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Collections.Immutable" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 36
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Console" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 42
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Diagnostics.FileVersionInfo" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 48
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Diagnostics.StackTrace" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 54
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.Compression" publicKeyToken="b77a5c561934e089" culture="neutral"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 60
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.FileSystem" publicKeyToken="b03f5f7f11d50a3a" culture="neutral"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 66
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.FileSystem.Primitives" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 72
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.Pipes" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 78
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Reflection.Metadata" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 84
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Threading.Thread" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 90
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Security.Cryptography.Primitives" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 96
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Security.Principal.Windows" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 102
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.ValueTuple" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 108
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Xml.ReaderWriter" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 114
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.Compression" publicKeyToken="b77a5c561934e089" culture="neutral"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 120
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.FileSystem.Primitives" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 126
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Xml.XPath.XDocument" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 132
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Security.Cryptography.Primitives" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\vbc.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 138
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.FileSystem" publicKeyToken="b03f5f7f11d50a3a" culture="neutral"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 12
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="Microsoft.CodeAnalysis" publicKeyToken="31bf3856ad364e35"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 18
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="Microsoft.CodeAnalysis.CSharp" publicKeyToken="31bf3856ad364e35"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 24
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="Microsoft.CodeAnalysis.VisualBasic" publicKeyToken="31bf3856ad364e35"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 30
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Collections.Immutable" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 36
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Console" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 42
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Diagnostics.FileVersionInfo" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 48
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Diagnostics.StackTrace" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 54
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.Compression" publicKeyToken="b77a5c561934e089" culture="neutral"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 60
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.FileSystem" publicKeyToken="b03f5f7f11d50a3a" culture="neutral"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 66
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.FileSystem.Primitives" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 72
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.Pipes" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 78
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Reflection.Metadata" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 84
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Threading.Thread" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 90
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Security.Cryptography.Primitives" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 96
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Security.Principal.Windows" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 102
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.ValueTuple" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 108
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Xml.ReaderWriter" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 114
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.Compression" publicKeyToken="b77a5c561934e089" culture="neutral"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 120
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.FileSystem.Primitives" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 126
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Xml.XPath.XDocument" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 132
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.Security.Cryptography.Primitives" publicKeyToken="b03f5f7f11d50a3a"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   culture="neutral" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\bin\roslyn\VBCSCompiler.exe.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 138
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :         <assemblyIdentity name="System.IO.FileSystem" publicKeyToken="b03f5f7f11d50a3a" culture="neutral"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\Web.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 13
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :       <compiler language="c#;cs;csharp" extension=".cs"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   type="Microsoft.CodeDom.Providers.DotNetCompilerPlatform.CSharpCodeProvider,
+WINRM                    192.168.56.22   5985   CASTELBLACK                   Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=2.0.1.0, Culture=neutral,
+WINRM                    192.168.56.22   5985   CASTELBLACK                   PublicKeyToken=31bf3856ad364e35" warningLevel="4" compilerOptions="/langversion:default
+WINRM                    192.168.56.22   5985   CASTELBLACK                   /nowarn:1659;1699;1701" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Path       : C:\inetpub\wwwroot\Web.config
+WINRM                    192.168.56.22   5985   CASTELBLACK      LineNumber : 14
+WINRM                    192.168.56.22   5985   CASTELBLACK      Line       :       <compiler language="vb;vbs;visualbasic;vbscript" extension=".vb"
+WINRM                    192.168.56.22   5985   CASTELBLACK                   type="Microsoft.CodeDom.Providers.DotNetCompilerPlatform.VBCodeProvider,
+WINRM                    192.168.56.22   5985   CASTELBLACK                   Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=2.0.1.0, Culture=neutral,
+WINRM                    192.168.56.22   5985   CASTELBLACK                   PublicKeyToken=31bf3856ad364e35" warningLevel="4" compilerOptions="/langversion:default /nowarn:41008
+WINRM                    192.168.56.22   5985   CASTELBLACK                   /define:_MYTYPE=\&quot;Web\&quot; /optionInfer+" />
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      

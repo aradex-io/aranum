@@ -42,18 +42,29 @@ function Get-ServiceExecutablePath([string]$CommandLine) {
 
 if ($LibraryOnly) { return }
 
-Write-Host "=== Modifiable service binaries ===" -ForegroundColor Cyan
+# F-W-01-c: emit to Output stream so output survives WinRM remoting. The
+# three sections previously used Write-Host (Information stream), which
+# nxc / evil-winrm drop silently — a sweep against a box with modifiable
+# service binaries, SetValue service keys, OR broad SDDL principals got
+# zero findings in the operator log.
+
+"=== Modifiable service binaries ==="
+$binHits = 0
 Get-CimInstance Win32_Service | ForEach-Object {
     $exe = Get-ServiceExecutablePath $_.PathName
     if ($exe -and (Test-Path $exe)) {
         $r = Test-CanWrite $exe
         if ($r[0]) {
-            Write-Host "[+] $($_.Name) | binary=$exe | granted-to=$($r[1]) | runas=$($_.StartName)" -ForegroundColor Green
+            $binHits++
+            "[+] $($_.Name) | binary=$exe | granted-to=$($r[1]) | runas=$($_.StartName)"
         }
     }
 }
+if ($binHits -eq 0) { "[none] no modifiable service binaries found" }
 
-Write-Host "`n=== Modifiable service registry keys ===" -ForegroundColor Cyan
+""
+"=== Modifiable service registry keys ==="
+$regHits = 0
 Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Services' -ErrorAction SilentlyContinue | ForEach-Object {
     $key = $_.PSPath
     try { $acl = Get-Acl -Path $key -ErrorAction Stop } catch { return }
@@ -63,17 +74,23 @@ Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Services' -ErrorAction SilentlyCon
         try { $sid = (New-Object Security.Principal.NTAccount($a.IdentityReference)).Translate([Security.Principal.SecurityIdentifier]).Value }
         catch { continue }
         if ($mySids -contains $sid) {
-            Write-Host "[+] $($_.PSChildName) granted $($a.RegistryRights) to $($a.IdentityReference)" -ForegroundColor Green
+            $regHits++
+            "[+] $($_.PSChildName) granted $($a.RegistryRights) to $($a.IdentityReference)"
         }
     }
 }
+if ($regHits -eq 0) { "[none] no modifiable service registry keys found" }
 
-Write-Host "`n=== Service DACL (sc.exe sdshow) - non-builtin services ===" -ForegroundColor Cyan
+""
+"=== Service DACL (sc.exe sdshow) - non-builtin services ==="
+$sddlHits = 0
 Get-Service | Where-Object { $_.Status -ne $null } | ForEach-Object {
     $name = $_.Name
     $sd = & sc.exe sdshow $name 2>$null
     if ($sd -match 'WD' -or $sd -match 'BU' -or $sd -match 'AU') {
         # Crude flag - WD=World, BU=Built-in Users, AU=Authenticated Users in SDDL
-        Write-Host "[?] $name SDDL contains broad principal: $sd" -ForegroundColor Yellow
+        $sddlHits++
+        "[?] $name SDDL contains broad principal: $sd"
     }
 }
+if ($sddlHits -eq 0) { "[none] no non-builtin services with broad-principal SDDL found" }

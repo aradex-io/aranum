@@ -1,0 +1,60 @@
+WINRM                    192.168.56.10   5985   KINGSLANDING     [*] Windows 10 / Server 2019 Build 17763 (name:KINGSLANDING) (domain:sevenkingdoms.local) 
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] sevenkingdoms.local\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.10   5985   KINGSLANDING     == aranum host posture (windows) ==
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-OS-BUILD|INFO|os=Microsoft Windows Server 2019 Datacenter Evaluation build=17763.1935 role=dc
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-PATCH-AGE|FAIL|newest hotfix 2021-05-12 age_days=2042
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-FW-DOMAIN|WARN|disabled (local)
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-FW-PRIVATE|WARN|disabled (local)
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-FW-PUBLIC|FAIL|disabled (local)
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-DEF-RTP|PASS|real-time protection on
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-DEF-TAMPER|WARN|tamper protection off
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-DEF-SIGAGE|PASS|signature age 0 days
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-BITLOCKER|ERR|BitLocker state not readable without elevation
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-SECUREBOOT|INFO|legacy BIOS or Secure Boot state key absent
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-SMB-V1|PASS|SMB1 server driver absent or disabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-SMB-SRVSIGN|PASS|RequireSecuritySignature=1 (registry)
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-SMB-CLISIGN|WARN|RequireSecuritySignature=0 (registry)
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-NR-LLMNR|FAIL|LLMNR not disabled by policy (EnableMulticast=unset)
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-NR-NBTNS|WARN|2 of 2 IP adapters with NetBIOS not disabled
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-NR-WPAD|WARN|WPAD discovery possible (WinHttpAutoProxySvc Start=3)
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-LDAP-CLISIGN|WARN|LDAPClientIntegrity=1
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-ANON-RESTRICT|PASS|RestrictAnonymousSAM=1 RestrictAnonymous=0 EveryoneIncludesAnonymous=0
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-PS-V2|WARN|PowerShell 2.0 engine installed
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-PS-SBLOG|WARN|script-block logging not enabled by policy
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-PS-TRANSCRIPT|WARN|transcription not enabled by policy
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-PS-LANGMODE|INFO|LanguageMode=FullLanguage
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-RDP-ENABLED|INFO|RDP enabled (fDenyTSConnections=0)
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-RDP-NLA|PASS|NLA required
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-CRED-RUNASPPL|WARN|RunAsPPL=unset
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-CRED-CREDGUARD|WARN|Credential Guard not running
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-CRED-WDIGEST|PASS|UseLogonCredential=unset
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-CRED-LMCOMPAT|WARN|LmCompatibilityLevel unset (default 3)
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-CRED-NOLMHASH|PASS|NoLMHash=1
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-CRED-CACHEDLOGONS|WARN|CachedLogonsCount=10
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-UAC-LUA|PASS|EnableLUA=1
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-UAC-CONSENT|PASS|ConsentPromptBehaviorAdmin=5
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-UAC-LATFP|WARN|LocalAccountTokenFilterPolicy=1
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-AIE|PASS|HKLM=unset HKCU=unset
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-ACCT-ADMINS|ERR|check failed: Group S-1-5-32-544 was not found.
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-ACCT-GUEST|NA|no local Guest account (domain controller?)
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-AUTOLOGON|PASS|no AutoLogon configured
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-LAPS|WARN|no LAPS policy
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-SVC-SPOOLER|WARN|Spooler running on a domain controller
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-WINRM-HTTP|FAIL|AllowUnencrypted=1
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|WIN-DOMAIN-JOINED|INFO|domain=sevenkingdoms.local role=dc
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|AD-PWPOL-MINLEN|NA|ad checks not requested
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|AD-PWPOL-LOCKOUT|NA|ad checks not requested
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|AD-PWPOL-MAXAGE|NA|ad checks not requested
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|AD-KRBTGT-AGE|NA|ad checks not requested
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|AD-KERBEROASTABLE|NA|ad checks not requested
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|AD-ASREP|NA|ad checks not requested
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|AD-UNCONSTRAINED|NA|ad checks not requested
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|AD-ADMINCOUNT|NA|ad checks not requested
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|AD-DA-MEMBERS|NA|ad checks not requested
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|AD-PROTECTED-USERS|NA|ad checks not requested
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|AD-MAQ|NA|ad checks not requested
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|AD-FUNC-LEVEL|NA|ad checks not requested
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|AD-LDAP-SIGNING|NA|ad checks not requested
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|AD-TRUSTS|NA|ad checks not requested
+WINRM                    192.168.56.10   5985   KINGSLANDING     POSTURE|AD-LAPS-SCHEMA|NA|ad checks not requested

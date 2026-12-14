@@ -1,0 +1,10 @@
+WINRM                    192.168.56.23   5985   BRAAVOS          [*] Windows 10 / Server 2016 Build 14393 (name:BRAAVOS) (domain:essos.local) 
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] BRAAVOS\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.23   5985   BRAAVOS          Spooler: Running
+WINRM                    192.168.56.23   5985   BRAAVOS            -> Run: PrintSpoofer.exe -c 'cmd /c whoami > C:\Windows\Temp\who.txt'
+WINRM                    192.168.56.23   5985   BRAAVOS          DCOM applications enumerable: 377
+WINRM                    192.168.56.23   5985   BRAAVOS          WebClient (WebDAV): Stopped
+WINRM                    192.168.56.23   5985   BRAAVOS          This script ONLY enumerates local preconditions. Per CLAUDE.md section 9 invariant 1
+WINRM                    192.168.56.23   5985   BRAAVOS          and the REVIEW-001 section 2.7 design note, it does NOT fire any coercion chain.
+WINRM                    192.168.56.23   5985   BRAAVOS          The operator runs the actual chain via PrintSpoofer.exe / GodPotato.exe / etc.

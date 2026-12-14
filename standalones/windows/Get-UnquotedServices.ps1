@@ -46,6 +46,11 @@ function Get-UnquotedLoaderCandidates([string]$CommandLine) {
 
 if ($LibraryOnly) { return }
 
+# F-W-01-b: emit to Output stream (implicit) rather than the Information
+# stream (Write-Host), which nxc / evil-winrm / most WinRM transports drop
+# silently. Previously this script emitted ZERO findings over remoting.
+"=== Unquoted service paths ==="
+$hits = 0
 Get-CimInstance Win32_Service | ForEach-Object {
     $p = $_.PathName
     if (-not $p) { return }
@@ -54,16 +59,20 @@ Get-CimInstance Win32_Service | ForEach-Object {
     $exe = Get-ServiceExecutablePath $p
     if ($p -match '^[A-Za-z]:\\Windows\\System32\\') { return }   # ignore signed builtins
 
-    Write-Host "[!] $($_.Name)" -ForegroundColor Yellow
-    Write-Host "    Path : $p"
-    Write-Host "    Start: $($_.StartMode)   State: $($_.State)   Account: $($_.StartName)"
+    $hits++
+    "[!] $($_.Name)"
+    "    Path : $p"
+    "    Start: $($_.StartMode)   State: $($_.State)   Account: $($_.StartName)"
 
     foreach ($candidate in Get-UnquotedLoaderCandidates $p) {
         $parent = Split-Path -Parent $candidate
         $writable = Test-Writable $parent
-        Write-Host "    Candidate: $candidate"
+        "    Candidate: $candidate"
         if ($writable) {
-            Write-Host "    [+] WRITABLE CANDIDATE PARENT: $parent" -ForegroundColor Green
+            "    [+] WRITABLE CANDIDATE PARENT: $parent"
         }
     }
+}
+if ($hits -eq 0) {
+    "[none] no non-System32 unquoted service paths with embedded spaces found"
 }
