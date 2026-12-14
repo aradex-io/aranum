@@ -1,0 +1,2 @@
+[+] complete private key: /home/labuser/.ssh/id_ed25519 (bound=true)
+[?] partial private key: /home/labuser/.ssh/truncated_key (BEGIN without END — truncated or corrupted, not emitted)

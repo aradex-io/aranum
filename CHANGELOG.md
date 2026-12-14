@@ -9,6 +9,20 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+### Fixed
+
+- `standalones/linux/capabilities-enum.sh` (F-08): emits `[HONEST-SKIP]` marker + rc 0 when `getcap` is missing instead of hard-exiting rc 1 with a bare error message. Dumps current-process Cap bits from `/proc/self/status` as a fallback since those are readable without libcap. Fixes the collector lane going RED on vanilla ubuntu containers (`aranum-lintest`, `giop-final-lab-tao`) without libcap2-bin. Commit `9f11263`.
+- `standalones/linux/creds-hunt.sh` (F-09): excludes vendor-tutorial / example / test / demo / sample / `/usr/share/doc/` paths from the "High-value files by name" section via case-insensitive `grep -Eiv` applied to both the bare and `--battery-safe` branches. Drops 99/99 FPs on the ACE+TAO CORBA box (`giop-final-lab-tao`) with zero real-secret loss. Operator can lift the filter with `ARANUM_CREDS_INCLUDE_TUTORIALS=1`. Commit `d87a91a`.
+- `standalones/linux/key-harvest.sh` (F-03, codex D-KEY-01): requires a matching `-----END ... PRIVATE KEY-----` marker before promoting a file to "complete private key". Files with BEGIN but no END now emit `[?] partial private key: <path> (BEGIN without END — truncated or corrupted, not emitted)` and do not flow through the harvest-1 record channel. Fixes truncated/corrupted key files being labeled as complete. Commit `3a54098`.
+- `standalones/linux/suid-gtfobins.sh` (F-01 + F-02, codex D-SUID-01 + D-SUID-02): splits SUID (`-perm -4000`) and SGID (`-perm -2000 -not -perm -4000`) into dedicated `=== SUID binaries ===` / `=== SGID binaries ===` sections so GTFObins SUID lookups aren't applied to SGID basenames. In the SUID lane, root-owned basenames NOT on the GTFObins curated list now emit a yellow `[?] unknown-SUID (root-owned)` callout plus three concrete triage commands (`file`, `ltrace -f`, `strings | grep -E 'system|exec|setuid'`), so a custom root-owned SUID binary is no longer indistinguishable from an inert vendor one. Commit `a8fb118`.
+- `standalones/linux/writable-files.sh` (F-04): adds a `=== World-writable files and sockets in /tmp, /var/tmp, /dev/shm, /run, /var/run (top 50) ===` section that scans five additional roots with `\( -type f -o -type s \) -perm -o+w`, filtering benign `/tmp/.X11-unix/*`, `/run/user/*`, `/run/systemd/notify`. Catches world-writable UDS sockets (`/tmp/vuln-lab.sock` L6 plant) and world-rw root-owned IPC endpoints (`/run/postgresql/.s.PGSQL.5432` L8 plant postgres socket) — both previously invisible. Commit `d2dfbf2`.
+
+### Added
+
+- `docs/research/LIVE-RUN-v0.37.0-14DEC2026-iter2-findings.md`: iter-2 bug-fix pass findings. Per-plant hit rate against the plant container rose from 5/9 (56%) to 6/9 (67%); on `giop-final-lab-tao` the creds-hunt FP rate dropped from 99 → 0. §7-immutable artefact; iter-3 writes a successor.
+- `docs/research/LIVE-RUN-v0.37.0-14DEC2026-iter2/plant-rerun/`: re-run outputs of the 5 fixed collectors against the plant container (labuser, no aranum mount).
+- `docs/research/LIVE-RUN-v0.37.0-14DEC2026-iter2/giop-tao-rerun/`: re-run output of `creds-hunt.sh` against `giop-final-lab-tao` to validate F-09.
+
 ## [v0.36.31] — 2026-12-13
 
 Stop-hook #27 closure. **Real work, not a reframe** — v0.36.30 was

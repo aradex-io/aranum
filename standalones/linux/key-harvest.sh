@@ -85,6 +85,14 @@ while IFS= read -r file; do
     size=$(wc -c < "$file" 2>/dev/null) || continue
     (( size > 0 && size <= MAX_BYTES )) || continue
     grep -aqE '^-----BEGIN (OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----\r?$' "$file" 2>/dev/null || continue
+    # F-03: require a matching END marker. The awk block below runs to EOF when
+    # no END is found, which previously let a truncated or corrupted key file
+    # (BEGIN with no END) be labeled "complete private key".
+    grep -aqE '^-----END (OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----\r?$' "$file" 2>/dev/null || {
+        partial_path=$(logical_path "$file")
+        printf '[?] partial private key: %s (BEGIN without END — truncated or corrupted, not emitted)\n' "$partial_path"
+        continue
+    }
     secret_b64=$(
         awk '
             /^-----BEGIN (OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----\r?$/ { capture=1 }

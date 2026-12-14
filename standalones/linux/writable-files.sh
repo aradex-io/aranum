@@ -50,6 +50,22 @@ echo "=== World-writable files in /etc, /opt, /usr/local, /srv (top 50) ==="
 find /etc /opt /usr/local /srv -xdev -type f -perm -o+w 2>/dev/null | head -50
 
 echo
+echo "=== World-writable files and sockets in /tmp, /var/tmp, /dev/shm, /run, /var/run (top 50) ==="
+# F-04: broadened scan roots + socket type. Sensitive IPC endpoints routinely
+# live under /tmp /var/tmp /dev/shm /run /var/run and were missed entirely by
+# the older root-set. A world-writable root-owned socket (mode 666 UDS) is
+# a direct IPC-impersonation primitive; a writable root-owned script in
+# /dev/shm hijacks every root cron that sources it. We include -type s
+# (sockets) alongside -type f. Benign X11 + per-user runtime sockets are
+# filtered out.
+find /tmp /var/tmp /dev/shm /run /var/run -xdev \
+    \( -type f -o -type s \) -perm -o+w \
+    -not -path '/tmp/.X11-unix/*' \
+    -not -path '/run/user/*' \
+    -not -path '/run/systemd/notify' \
+    2>/dev/null | head -50
+
+echo
 echo "=== World-writable dirs (top 30) ==="
 find / -xdev -type d -perm -o+w \( -not -path '/proc/*' -not -path '/sys/*' -not -path '/tmp' -not -path '/var/tmp' -not -path '/dev/shm' \) 2>/dev/null | head -30
 
