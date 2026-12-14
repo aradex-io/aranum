@@ -128,6 +128,17 @@ def test_appended_battery_has_no_target_write_or_network_execution(tmp_path):
     assert "namespaces-check" not in segments
 
 
+# PLAN-007 S1 (ADR-008 section 2.5) deliberately adds explicit exit-status statements (`exit 0` / `exit 77`) to
+# these standalones so the execution-result wrapper can tell "not applicable" from "completed". That is the only
+# change permitted against the ec333ab base: everything else stays byte-identical, and the exit codes themselves
+# are pinned by test_linux_collector_exit_codes.py. A comment explaining such a statement sits on the same line.
+_EXIT_STATUS_LINE = re.compile(rb"^[ \t]*exit[ \t]+(?:0|77)\b.*\n", re.MULTILINE)
+
+
+def _without_exit_status_lines(data: bytes) -> bytes:
+    return _EXIT_STATUS_LINE.sub(b"", data)
+
+
 def test_active_standalones_restored_and_creds_bare_behavior_matches_base(tmp_path):
     for relative in (
         "standalones/linux/imds-check.sh",
@@ -137,7 +148,7 @@ def test_active_standalones_restored_and_creds_bare_behavior_matches_base(tmp_pa
             ["git", "show", f"ec333ab:{relative}"], cwd=REPO,
             capture_output=True, check=True,
         ).stdout
-        assert (REPO / relative).read_bytes() == base
+        assert _without_exit_status_lines((REPO / relative).read_bytes()) == _without_exit_status_lines(base)
 
     base = subprocess.run(
         ["git", "show", "ec333ab:standalones/linux/creds-hunt.sh"], cwd=REPO,

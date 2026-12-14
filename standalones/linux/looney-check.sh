@@ -30,7 +30,7 @@ fi
 
 if [ -z "$VER" ]; then
     printf "%s[?]%s glibc version not detectable — manual check via 'ldd --version'\n" "$C_WARN" "$C_RST"
-    exit 0
+    exit 77   # no version, no verdict; the wrapper records skipped_not_applicable (ADR-008 ADDENDUM-02 s3.9-5)
 fi
 printf "  glibc version: %s  (package revision: %s)\n" "$VER" "$FULLVER"
 

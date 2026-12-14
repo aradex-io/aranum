@@ -12,7 +12,7 @@ printf "%s== APT writable-config + hooks check ==%s\n" "$C_HDR" "$C_RST"
 
 if ! command -v apt-get >/dev/null 2>&1 && [ -z "${ARANUM_APT_ROOT:-}" ]; then
     printf "  apt-get not present — not a Debian/Ubuntu-family system.\n"
-    exit 0
+    exit 77   # not applicable here; the wrapper records skipped_not_applicable (ADR-008 ADDENDUM-02 s3.9-5)
 fi
 
 # Apt hook directories (each runs scripts as root during install/update)

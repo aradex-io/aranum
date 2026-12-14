@@ -708,7 +708,7 @@ for f in standalones/linux/pwnkit-check.sh standalones/linux/looney-check.sh sta
          standalones/linux/io-uring-check.sh standalones/linux/namespaces-check.sh standalones/linux/apt-source-check.sh; do
     bash -n "$f" 2>/dev/null && p "syntax: $f" || f "syntax: $f"
 done
-# Run each one against this host (always exits 0; we just confirm no crash + non-empty output)
+# Run each one against this host (exits 0, or 77 when the check does not apply here; we just confirm no crash + non-empty output)
 for f in standalones/linux/pwnkit-check.sh standalones/linux/looney-check.sh standalones/linux/overlayfs-check.sh \
          standalones/linux/io-uring-check.sh standalones/linux/namespaces-check.sh standalones/linux/apt-source-check.sh; do
     out=$(timeout 15 bash "$f" 2>&1)

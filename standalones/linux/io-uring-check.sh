@@ -69,6 +69,7 @@ printf "  io_uring compiled/available (by kernel version): %s\n" "$present"
 # (which would make the "unprivileged" framing moot).
 if [ "$present" != "yes" ]; then
     printf "  io_uring not present on this kernel (< 5.1) — not an unprivileged surface.\n"
+    exit 77   # not applicable here; the wrapper records skipped_not_applicable (ADR-008 ADDENDUM-02 s3.9-5)
 elif [ "$io_disabled" = "2" ]; then
     printf "  Disabled system-wide by sysctl (=2) — blocked.\n"
 elif [ "$io_disabled" = "1" ]; then

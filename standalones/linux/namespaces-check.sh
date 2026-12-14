@@ -33,4 +33,5 @@ if command -v unshare >/dev/null 2>&1; then
     fi
 else
     printf "%s[?]%s 'unshare' missing — install util-linux to confirm.\n" "$C_WARN" "$C_RST"
+    exit 77   # the probe cannot run here; the wrapper records skipped_not_applicable (ADR-008 ADDENDUM-02 s3.9-5)
 fi
