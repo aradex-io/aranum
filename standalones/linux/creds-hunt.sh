@@ -9,6 +9,11 @@ if [[ "${1:-}" != "--battery-safe" ]]; then
     PATTERNS='pass(word|wd)\s*[=:]|secret\s*[=:]|api[_-]?key\s*[=:]|token\s*[=:]|aws_access_key|aws_secret|connectionstring|bearer\s+[a-z0-9]|BEGIN.*PRIVATE KEY'
 
     echo "=== High-value files by name ==="
+    # Strip vendor-tutorial / example / test paths to kill the .pem-on-CORBA-tree
+    # FP flood (ACE+TAO DevGuideExamples etc). Operator can lift with
+    # ARANUM_CREDS_INCLUDE_TUTORIALS=1 for a scoped sweep.
+    EXCLUDE_RE='/(examples?|test(s|ing)?|tutorial|demo|samples?|devguide[^/]*)/|^/usr/share/doc/'
+    [[ "${ARANUM_CREDS_INCLUDE_TUTORIALS:-0}" = "1" ]] && EXCLUDE_RE='^$'
     find $PATHS -xdev -type f \( \
         -name '*.env'      -o -name '.env'        -o -name '.env.*'        -o \
         -name 'web.config' -o -name 'app.config'  -o -name 'application*'  -o \
@@ -16,7 +21,7 @@ if [[ "${1:-}" != "--battery-safe" ]]; then
         -name '*.pem'      -o -name '*.ppk'       -o -name 'id_rsa*'       -o \
         -name 'credentials' -o -name 'creds*'     -o -name '.npmrc'        -o \
         -name '.netrc'     -o -name '.aws'        -o -name 'config.json'   \
-        \) 2>/dev/null | head -100
+        \) 2>/dev/null | grep -Eiv "$EXCLUDE_RE" | head -100
 
     echo
     echo "=== History files ==="
@@ -132,6 +137,8 @@ if [[ ${#roots[@]} -eq 0 ]]; then
 fi
 
 echo "=== High-value files by name ==="
+EXCLUDE_RE='/(examples?|test(s|ing)?|tutorial|demo|samples?|devguide[^/]*)/|^/usr/share/doc/'
+[[ "${ARANUM_CREDS_INCLUDE_TUTORIALS:-0}" = "1" ]] && EXCLUDE_RE='^$'
 find "${roots[@]}" -xdev -type f \( \
     -name '*.env' -o -name '.env' -o -name '.env.*' -o \
     -name 'web.config' -o -name 'app.config' -o -name 'application*' -o \
@@ -139,7 +146,7 @@ find "${roots[@]}" -xdev -type f \( \
     -name '*.pem' -o -name '*.ppk' -o -name 'id_rsa*' -o \
     -name 'credentials' -o -name 'creds*' -o -name '.npmrc' -o \
     -name '.netrc' -o -name '.aws' -o -name 'config.json' \
-    \) 2>/dev/null | head -n "$MAX_HITS"
+    \) 2>/dev/null | grep -Eiv "$EXCLUDE_RE" | head -n "$MAX_HITS"
 
 echo
 echo "=== History files ==="
