@@ -97,7 +97,7 @@ _AUTO_ENUM_VALUE_FLAGS = {
 # rejects (S4/ADR-007 D6).
 _LOCAL_ENUM_VALUE_FLAGS = {
     "--targets", "--from-inventory", "--creds", "--key", "--transport",
-    "--win-exec", "--host-timeout", "--connect-timeout",
+    "--win-exec", "--host-timeout", "--connect-timeout", "--timeout-s",
     "--linux-script", "--linux-posture-script", "--windows-script",
 }
 _LOCAL_ENUM_BOOL_FLAGS = {

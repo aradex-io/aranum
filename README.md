@@ -765,6 +765,18 @@ aranum run scan.gnmap --local --creds creds.txt -report  # auto-enum + access la
 - **Credentials** are operator-supplied only (`-u`/`-p`/`--key`, or a `--creds` file of
   `<host|*> <user> <secret>` where a secret is an SSH key file, `nt:<hash>`, or a password).
   Discovered credentials are never auto-used.
+- **`--self` collectors run through the wrapper.** Each one goes through
+  `standalones/wrap-collector.sh` (Linux) or `standalones/Invoke-WrappedCollector.ps1` (Windows), so
+  the evidence (`linenum.txt`, or `wrapper-results.log` + `winenum.txt`) carries a BEGIN/RESULT record
+  per collector and `_meta.json["invocations"]` lists every invocation id the driver minted. A
+  collector's status is read from its own RESULT record: exit 77 is `skipped_not_applicable`, any other
+  non-zero exit is `error`, and only the wrapper's deadline gives `timeout`. Deadlines come from
+  `standalones/timeouts.json`; `--timeout-s SECS` (1..86400) overrides them and a non-zero
+  `--host-timeout` still caps the host. `--ad` reaches the Windows posture collector as `-AdChecks`.
+  A host with no usable directory name (a Windows device name such as `CON.txt`, or a host the wrapper
+  would refuse) starts no wrapper and is listed in `host-enum-warnings.json` as `host_slug_invalid`.
+  The wrapper never inherits `ARANUM_IMDS_PROBE`, `ARANUM_ALLOW_DOMAIN_READS` or
+  `ARANUM_WRITE_ENABLED` from your shell.
 - **The compact probe refuses, it never truncates.** It carries the framing helpers,
   `whoami /priv`, and as many verbatim host checks as fit the method's command ceiling
   (measured: wmiexec 2, smbexec 1, psexec 0 — psexec's ceiling is too small for even the

@@ -668,7 +668,8 @@ class TestSelfScanCollectorError(unittest.TestCase):
             out = Path(d)
             missing = str(Path(d) / "does-not-exist.sh")
             args = mock.Mock(host_timeout=0, linux_posture_script=missing,
-                             linux_script=missing, windows_script=None, ad=False)
+                             linux_script=missing, windows_script=None, ad=False,
+                             timeout_s=None)
             rc = le.run_self_scan(out, args, le.Cred())
             self.assertEqual(rc, 0)
             meta = json.loads((out / "linux" / "localhost" / "_meta.json").read_text())
@@ -680,26 +681,26 @@ class TestWindowsSelfScanScriptOverride(unittest.TestCase):
     """#8: the windows self-scan must honor --windows-script, symmetric with the
     linux --linux-script override."""
 
-    def test_windows_script_override_is_read(self):
+    def test_windows_script_override_is_wrapped(self):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d)
             override = Path(d) / "my-privesc.ps1"
             override.write_text("# SENTINEL-OVERRIDE-PRIVESC\n", encoding="utf-8")
-            seen = {}
+            seen = []
 
-            def fake_payload(privesc_src, posture_src, ad=False):
-                seen["privesc_src"] = privesc_src
-                return "payload"
+            def fake_run(argv, **kw):
+                seen.append(list(argv))
+                return (0, "", "", False)
 
-            args = mock.Mock(host_timeout=0, windows_script=str(override), ad=False)
+            args = mock.Mock(host_timeout=0, windows_script=str(override), ad=False,
+                             timeout_s=None)
             with mock.patch.object(le, "_self_scan_os", return_value="windows"), \
                     mock.patch.object(le, "_which_powershell", return_value="pwsh"), \
-                    mock.patch.object(le.WE, "build_posture_payload",
-                                      side_effect=fake_payload), \
-                    mock.patch.object(le, "run_bounded",
-                                      return_value=(0, "", "", False)):
+                    mock.patch.object(le, "run_bounded", side_effect=fake_run):
                 le.run_self_scan(out, args, le.Cred())
-            self.assertIn("SENTINEL-OVERRIDE-PRIVESC", seen["privesc_src"])
+            first = seen[0]
+            self.assertEqual(first[first.index("-CollectorPath") + 1], str(override))
+            self.assertEqual(first[first.index("-File") + 1], str(le.WRAP_WINDOWS))
 
 
 class TestSkippedHostRecord(unittest.TestCase):
