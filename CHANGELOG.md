@@ -27,6 +27,9 @@ See `CLAUDE.md` §6 for the entry style guide.
 - `linux/capabilities-enum.sh`: exits `77` (not applicable) instead of `1` when `getcap` is not installed, so the wrapper records `skipped_not_applicable` rather than `error`; listed in the exit-code table in `standalones/linux/README.md`.
 - `windows/Get-LAPSPassword.ps1`, `windows/Get-ADCSMisconfig.ps1`, `windows/Get-PrintNightmare.ps1`: exit `77` (not applicable) when the domain context or `RootDSE` / Certificate Templates container cannot be read (was `exit 1`) and when the Spooler service is absent (was `exit 0`), so the wrapper records `skipped_not_applicable` instead of `error` / `completed`; documented in `standalones/windows/README.md`.
 
+### Removed
+- `windows/enum.bat`: removed the no-PowerShell batch fallback (`standalones/windows/enum.bat`, ADR-008 ADDENDUM-01 section 3.9): it sat outside the collector wrapper and printed the AutoLogon `DefaultPassword` raw with no slug or exit-code contract; nothing in the repo called it (the only references were README tables, now dropped from `README.md` and `standalones/windows/README.md`), and `Invoke-PrivEscEnum.ps1` already covers the AutoLogon registry check.
+
 ## [v0.36.31] — 2026-12-13
 
 Stop-hook #27 closure. **Real work, not a reframe** — v0.36.30 was

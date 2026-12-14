@@ -22,8 +22,9 @@ no dependencies, no installation, nothing written to the target.
 
 - **Right-click the `.ps1` → "Run with PowerShell"** for a quick default run.
 
-- `enum.bat` needs no PowerShell at all — double-click or run it when PowerShell is blocked
-  or restricted (`enum.bat > out.txt`).
+- There is no longer a batch fallback for hosts where PowerShell is blocked: `enum.bat` was
+  removed (ADR-008 ADDENDUM-01 section 3.9) and `Invoke-PrivEscEnum.ps1` is its replacement,
+  AutoLogon check included.
 
 Do **not** paste raw multi-line script text into an interactive prompt — line-by-line paste
 can misfire on `if { }` blocks. Always run via `-File` (above).
@@ -57,7 +58,6 @@ scripts avoid that by staying ASCII-only).
 | `Get-DPAPIBlobs.ps1` | Locate DPAPI-protected blobs (presence only — no decryption). |
 | `Get-StoredCreds.ps1` | Stored / cached credential enumeration. |
 | `Get-ThickClientEnum.ps1` | Thick-client credential-at-rest: PuTTY / WinSCP / RDP / VPN / browser / Electron. |
-| `enum.bat` | No-PowerShell batch enumeration for when PS is blocked. |
 
 All `Get-*` / `Invoke-*` scripts carry comment-based help — run `Get-Help .\Script.ps1 -Full`.
 
