@@ -1,0 +1,471 @@
+WINRM                    192.168.56.22   5985   CASTELBLACK      [*] Windows 10 / Server 2019 Build 17763 (name:CASTELBLACK) (domain:north.sevenkingdoms.local) 
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] CASTELBLACK\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Active Directory Rights Management Services Client\AD RMS Rights Policy Template
+WINRM                    192.168.56.22   5985   CASTELBLACK                 Management (Manual)
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\AppID\EDP Policy Manager
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    : LOCAL SERVICE
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : ServiceAccount
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Application Experience\StartupAppTask
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  : %windir%\system32\rundll32.exe
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     : Startupscan.dll,SusRunTask
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\ApplicationData\appuriverifierdaily
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  : %windir%\system32\AppHostRegistrationVerifier.exe
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\ApplicationData\appuriverifierinstall
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  : %windir%\system32\AppHostRegistrationVerifier.exe
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\BitLocker\BitLocker Encrypt All Drives
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\BitLocker\BitLocker MDM policy Refresh
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\CertificateServicesClient\UserTask
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\CertificateServicesClient\UserTask-Roam
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Device Setup\Metadata Refresh
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Diagnosis\Scheduled
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Highest
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\DiskCleanup\SilentCleanup
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Highest
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  : %windir%\system32\cleanmgr.exe
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     : /autoclean /d %systemdrive%
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\DiskFootprint\StorageSense
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Highest
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\EDP\EDP App Launch Task
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\EDP\EDP Auth Task
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\EDP\EDP Inaccessible Credentials Task
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\EDP\StorageCardEncryption Task
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\InstallService\ScanForUpdatesAsUser
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\LanguageComponentsInstaller\Installation
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\License Manager\TempSignedLicenseExchange
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Highest
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Location\Notifications
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  : %windir%\System32\LocationNotificationWindows.exe
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Location\WindowsActionDialog
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  : %windir%\System32\WindowsActionDialog.exe
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Maintenance\WinSAT
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Highest
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Maps\MapsToastTask
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\NetTrace\GatherNetworkInfo
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Highest
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  : %windir%\system32\gatherNetworkInfo.vbs
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Plug and Play\Device Install Reboot Required
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Highest
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Ras\MobilityManager
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    : LOCAL SERVICE
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : ServiceAccount
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\RecoveryEnvironment\VerifyWinRE
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Highest
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Server Manager\ServerManager
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  : %windir%\system32\ServerManagerLauncher.exe
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Shell\IndexerAutomaticMaintenance
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    : LOCAL SERVICE
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : ServiceAccount
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Speech\HeadsetButtonPress
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  : %windir%\system32\speech_onecore\common\SpeechRuntime.exe
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     : StartedFromTask
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Task Manager\Interactive
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\TextServicesFramework\MsCtfMonitor
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Time Synchronization\ForceSynchronizeTime
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    : LOCAL SERVICE
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : ServiceAccount
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Highest
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Time Synchronization\SynchronizeTime
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    : LOCAL SERVICE
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : ServiceAccount
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Highest
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  : %windir%\system32\sc.exe
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     : start w32time task_started
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\WDI\ResolutionHost
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Highest
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Windows Media Sharing\UpdateLibrary
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  : "%ProgramFiles%\Windows Media Player\wmpnscfg.exe"
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\WindowsColorSystem\Calibration Loader
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      Task     : \Microsoft\Windows\Wininet\CacheTask
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunAs    :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Logon    : Group
+WINRM                    192.168.56.22   5985   CASTELBLACK      RunLevel : Limited
+WINRM                    192.168.56.22   5985   CASTELBLACK      Execute  :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Args     :
+WINRM                    192.168.56.22   5985   CASTELBLACK      Writable : False
+WINRM                    192.168.56.22   5985   CASTELBLACK      
+WINRM                    192.168.56.22   5985   CASTELBLACK      

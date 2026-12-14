@@ -1,0 +1,836 @@
+WINRM                    192.168.56.10   5985   KINGSLANDING     [*] Windows 10 / Server 2019 Build 17763 (name:KINGSLANDING) (domain:sevenkingdoms.local) 
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] sevenkingdoms.local\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.10   5985   KINGSLANDING     === Modifiable service binaries ===
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MDCoreSvc | binary=C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MpDefenderCoreService.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] VBoxService | binary=C:\Windows\System32\VBoxService.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WdNisSvc | binary=C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\NisSrv.exe | granted-to=BUILTIN\Administrators | runas=NT AUTHORITY\LocalService
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WinDefend | binary=C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MsMpEng.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     === Modifiable service registry keys ===
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] .NET CLR Data granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] .NET CLR Networking granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] .NET CLR Networking 4.0.0.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] .NET Data Provider for Oracle granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] .NET Data Provider for SqlServer granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] .NET Memory Cache 4.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] .NETFramework granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] 1394ohci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] 3ware granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ACPI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AcpiDev granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] acpiex granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] acpipagr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AcpiPmi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] acpitime granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ADOVMPPackage granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ADP80XX granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] adsi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ADWS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AFD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] afunix granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ahcache granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AJRouter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ALG granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AmdK8 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AmdPPM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] amdsata granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] amdsbs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] amdxata granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AppHostSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AppID granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AppIDSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Appinfo granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] applockerfltr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AppMgmt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AppReadiness granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AppVClient granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AppvStrm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AppvVemgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AppvVfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AppXSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] arcsas granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ASP granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ASP.NET granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ASP.NET_4.0.30319 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] aspnet_state granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AsyncMac granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] atapi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AudioEndpointBuilder granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Audiosrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] AxInstSV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] b06bdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] bam granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] BasicDisplay granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] BasicRender granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] BattC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] bcmfn2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Beep granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] bfadfcoei granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] bfadi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] BFE granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] bindflt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] BITS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] bowser granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] BrokerInfrastructure granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] BrokerInfrastructure granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] BTAGService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] BthAvctpSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] BthEnum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] BthLEEnum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] BthMini granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] BTHPORT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] bthserv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] BTHUSB granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] bttflt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] buttonconverter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] bxfcoe granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] bxois granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] camsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] CapImg granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] CaptureService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] cbdhsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] cdfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] CDPSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] CDPUserSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] cdrom granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] CertPropSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] CertSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] cht4iscsi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] cht4vbd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] CldFlt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] CLFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ClipSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] clr_optimization_v4.0.30319_32 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] clr_optimization_v4.0.30319_64 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] CmBatt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] CNG granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] cnghwassist granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] CompositeBus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] COMSysApp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] condrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ConsentUxUserSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] CoreMessagingRegistrar granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] CoreUI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] crypt32 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] CryptSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] CSC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] CscService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] dam granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] DCLocator granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] defragsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] DeviceAssociationService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] DeviceInstall granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] DevicePickerUserSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] DevicesFlowUserSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] DevQueryBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Dfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Dfsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] DfsDriver granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] DFSR granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] DfsrRo granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Dhcp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] diagnosticshub.standardcollector.service granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] DiagTrack granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Disk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] DmEnrollmentSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] dmvsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] dmwappushservice granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] DNS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Dnscache granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Dnscache granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] DoSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] dot3svc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] drmkaud granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] DsmSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] DsRoleSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] DsSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] DXGKrnl granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] E1G60 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Eaphost granted SetValue, CreateSubKey, ReadKey to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Eaphost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ebdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] EFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] EhStorClass granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] EhStorTcgDrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] elxfcoe granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] elxstor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] embeddedmode granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] EntAppSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ErrDev granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ESENT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] EventLog granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] EventSystem granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] exfat granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] fastfat granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] fcvsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] fdc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] fdPHost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] FDResPub granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] FileCrypt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] FileInfo granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Filetrace granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] flpydisk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] FltMgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] FontCache granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] FrameServer granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] FsDepends granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Fs_Rec granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] gencounter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] genericusbfn granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] GPIOClx0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] GraphicsPerfSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] HDAudBus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] HidBatt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] hidinterrupt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] hidserv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] HidUsb granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] HomeGroupListener granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] HpSAMD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] HTTP granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] hvcrash granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] HvHost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] hvservice granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] HwNClx0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] hwpolicy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] hyperkbd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] HyperVideo granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] i8042prt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] iaLPSSi_GPIO granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] iaLPSSi_I2C granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] iaStorAVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] iaStorV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ibbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] icssvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] IISADMIN granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] IKEEXT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] IndirectKmd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] inetaccs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] InetInfo granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] InstallService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] intelide granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] intelpep granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] intelppm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] iorate granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] IpFilterDriver granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] iphlpsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] IPMIDRV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] IPNAT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] IPsecGW granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] IPT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] isapnp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] iScsiPrt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] IsmServ granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ItSas35i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] kbdclass granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] kbdhid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Kdc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] kdnic granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] KdsSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] KeyIso granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] KPSSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] KSecDD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] KSecPkg granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] KslD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ksthunk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] KtmRm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] LanmanServer granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] LanmanWorkstation granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ldap granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] lfsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] LicenseManager granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] lltdio granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] lltdsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] lmhosts granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Lsa granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] LSI_SAS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] LSI_SAS2i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] LSI_SAS3i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] LSI_SSS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] LSM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] luafv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MapsBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] mausbhost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] mausbip granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MDCoreSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] megasas granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] megasas2i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] megasas35i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] megasr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Microsoft_Bluetooth_AvrcpTransport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] mlx4_bus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MMCSS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Modem granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] monitor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] mouclass granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] mouhid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] mountmgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] mpsdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] mpssvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] mrxsmb granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] mrxsmb20 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MsBridge granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MSDTC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MSDTC Bridge 4.0.0.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Msfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] msgpiowin32 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] mshidkmdf granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] mshidumdf granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] msisadrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MSiSCSI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] msiserver granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MSKSSRV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MsLbfoProvider granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MsLldp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MSPCLOCK granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MSPQM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MsRPC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MSSCNTRS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MsSecFlt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] mssmbios granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MSTEE granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] MTConfig granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Mup granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] mvumis granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] napagent granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NcaSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NcbService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ndfltr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NDIS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NdisCap granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NdisImPlatform granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NdisTapi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Ndisuio granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NdisVirtualBus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NdisWan granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ndiswanlegacy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ndproxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NetAdapterCx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NetBIOS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NetbiosSmb granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NetBT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Netlogon granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Netman granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] netprofm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NetSetupSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NetTcpPortSharing granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] netvsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NgcCtnrSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NgcSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NlaSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Npfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] npsvctrig granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] nsi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] nsiproxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NTDS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] NtFrs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Ntfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Null granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] nvdimm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] nvraid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] nvstor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] OCSPISAPIExtension granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] OcspSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Parport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] partmgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PcaSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] pci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] pciide granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] pcmcia granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] pcw granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] pdc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PEAUTH granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] percsas2i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] percsas3i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PerfDisk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PerfHost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PerfNet granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PerfOS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PerfProc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PhoneSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PimIndexMaintenanceSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PktMon granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] pla granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PlugPlay granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] pmem granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PNPMEM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PolicyAgent granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PortProxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Power granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PptpMiniport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PrintNotify granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PrintWorkflowUserSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Processor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ProfSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Psched granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] PushToInstall granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] qebdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] qefcoe granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] qeois granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ql2300i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ql40xx2i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] qlfcoei granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] QWAVE granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] QWAVEdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Ramdisk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RasAcd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RasAgileVpn granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RasAuto granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RasGre granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Rasl2tp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RasMan granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RasPppoe granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RasSstp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] rdbss granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RDMANDK granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] rdpbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RDPDR granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RDPNP granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RDPUDD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RdpVideoMiniport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ReFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ReFSv1 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RemoteAccess granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RemoteRegistry granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RFCOMM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] rhproxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RmSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RpcEptMapper granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RpcLocator granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] RSoPProv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] rspndr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] s3cap granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] sacdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] sacsvr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] sbp2port granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SCardSvr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ScDeviceEnum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] scfilter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Schedule granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] scmbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SCPolicySvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] sdbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SDFRd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] sdstor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] seclogon granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SecurityHealthService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SEMgrSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SENS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Sense granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SensorDataService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SensorService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SensrSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SerCx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SerCx2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Serenum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Serial granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] sermouse granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SessionEnv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] sfloppy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SgrmAgent granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SgrmBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SharedAccess granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ShellHWDetection granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] shpamsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SiSRaid2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SiSRaid4 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SmartPqi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SmartSAMD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] smbdirect granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] smphost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SMSvcHost 4.0.0.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SNMP granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SNMPTRAP granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] spaceport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SpbCx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Spooler granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] sppsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] srv2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] srvnet granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SSDPSRV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ssh-agent granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SstpSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] StateRepository granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] stexstor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] stisvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] storahci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] storflt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] stornvme granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] storqosflt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] StorSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] storufs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] storvsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] svsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] swenum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] swprv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Synth3dVsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SysMain granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SystemEventsBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] SystemEventsBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] TabletInputService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] tapisrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Tcpip granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Tcpip6 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] TCPIP6TUNNEL granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] tcpipreg granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] TCPIPTUNNEL granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] tdx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] terminpt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] TermService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Themes granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] TieringEngineService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] TimeBrokerSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] TimeBrokerSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] TokenBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] TPM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] TSDDD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] TsUsbFlt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] TsUsbGD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] tsusbhub granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] tunnel granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] tzautoupdate granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UALSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UASPStor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UcmCx0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UcmTcpciCx0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UcmUcsi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UcmUcsiAcpiClient granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UcmUcsiCx0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Ucx01000 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UdeCx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] udfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UEFI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UevAgentDriver granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UevAgentService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Ufx01000 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UfxChipidea granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ufxsynopsys granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UGatherer granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UGTHRSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] umbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UmPass granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UmRdpService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UnistoreSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] upnphost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UrsChipidea granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UrsCx01000 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UrsSynopsys granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] usbccgp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] usbehci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] usbhub granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] USBHUB3 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] usbohci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] usbprint granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] usbser granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] USBSTOR granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] usbuhci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] USBXHCI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UserDataSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UserManager granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] UsoSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] VaultSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] VBoxGuest granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] VBoxMouse granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] VBoxService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] VBoxSF granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] VBoxWddm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] vdrvroot granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] vds granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] VerifierExt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] vhdmp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] vhf granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] vmbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] VMBusHID granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] vmgid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] vmicguestinterface granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] vmicheartbeat granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] vmickvpexchange granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] vmicrdv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] vmicshutdown granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] vmictimesync granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] vmicvmsession granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] vmicvss granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] volmgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] volmgrx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] volsnap granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] volume granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] vpci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] vsmraid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] VSS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] VSTXRAID granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] vwifibus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] W32Time granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] w3logsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] W3SVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WaaSMedicSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WacomPen granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WalletService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] wanarp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] wanarpv6 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WarpJITSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WAS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WbioSrvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] wcifs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Wcmsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] wcnfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WdAiNisDrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WdBoot granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Wdf01000 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WdFilter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WdmCompanionFilter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WdNisDrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WdNisSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Wecsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WEPHOSTSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] wercplsupport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WerSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WFPLWFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WiaRpc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WIMMount granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WinDefend granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Windows Workflow Foundation 4.0.0.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WindowsTrustedRT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WindowsTrustedRTProxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WinHttpAutoProxySvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WinMad granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Winmgmt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WinNat granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WinQuic granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WinRM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Winsock granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WinSock2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WINUSB granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WinVerbs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] wisvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WlanSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] wlidsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WmiAcpi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WmiApRpl granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] wmiApSrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WMPNetworkSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Wof granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] workerdd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WPDBusEnum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WpdUpFltr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WpnService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WpnUserService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] ws2ifsl granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WSearch granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WSearchIdxPi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] wuauserv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WudfPf granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] WUDFRd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] xmlprov granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.10   5985   KINGSLANDING     
+WINRM                    192.168.56.10   5985   KINGSLANDING     === Service DACL (sc.exe sdshow) - non-builtin services ===
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] ADWS SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] AJRouter SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] ALG SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] AppHostSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] AppIDSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] Appinfo SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] AppMgmt SDDL contains broad principal:  D:(A;;CCLCSWLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLO;;;IU)(A;;CCLCSWLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] AppReadiness SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] AppVClient SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] AppXSvc SDDL contains broad principal:  D:(A;;LCRP;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] aspnet_state SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] AudioEndpointBuilder SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] Audiosrv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLORC;;;AC)(A;;CCLCSWLORC;;;S-1-15-3-1024-1692970155-4054893335-185714091-3362601943-3526593181-1159816984-2199008581-497492991)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] AxInstSV SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] BFE SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPLORCWDWO;;;SY)(A;;CCLCSWRPLORCWDWO;;;BA)(A;;CCLCLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] BITS SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] BrokerInfrastructure SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCRPLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] BTAGService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] BthAvctpSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] bthserv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] camsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] CDPSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] CertPropSvc SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RPWP;;;S-1-5-80-446051430-1559341753-4161941529-1950928533-810483104)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] CertSvc SDDL contains broad principal:  D:(A;OICI;CCLCSWLOCR;;;AU)(A;OICI;CCLCSWRPWPDTLOCR;;;SY)(A;OICI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;OICI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)(A;;RPWP;;;BA)(A;;RPWP;;;DA)(A;;RPWP;;;S-1-5-21-4107109638-2007564207-3613947950-519)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] ClipSVC SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;LCRPLO;;;AC)(A;;CCLCSWRPLOCRRC;;;SU)(A;;LCRP;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] COMSysApp SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] CryptSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;SO)(A;;CCLCSWLORC;;;AC)(A;;CCLCSWLORC;;;S-1-15-3-1024-3203351429-2120443784-2872670797-1918958302-2829055647-4275794519-765664414-2751773334)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] CscService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] DcomLaunch SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] defragsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] DeviceAssociationService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] DeviceInstall SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] DevQueryBroker SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] Dfs SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)(A;;CCLCSWRPWPDTLOCRRC;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] DFSR SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] Dhcp SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;NO)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;S-1-2-1)(A;;CCLCSWRPWPDTLOCRRC;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] diagnosticshub.standardcollector.service SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] DiagTrack SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] DmEnrollmentSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] dmwappushservice SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LCRP;;;AC)(A;;LCRP;;;IU)(A;;LCRP;;;AU)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] DNS SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] Dnscache SDDL contains broad principal:  D:(A;CI;CCLCSWRPLORC;;;BU)(A;CI;CCLCSWRPDTLORC;;;BA)(A;CI;CCLCSWRPDTLORC;;;SY)(A;;CCLCSWRPLORC;;;IU)(A;CI;CCLCSWRPLORC;;;NS)(A;CI;CCLCSWRPLORC;;;LS)(A;CI;CCLCSWRPDTLORC;;;NO)(A;CI;CCLCSWDTLOCRRC;;;S-1-5-80-2940520708-3855866260-481812779-327648279-1710889582)(A;CI;CCLCSWRPLORC;;;AC)(A;CI;CCLCSWRPLORC;;;S-1-15-3-1)(A;CI;CCLCSWRPLORC;;;S-1-15-3-2)(A;CI;CCLCSWRPLORC;;;S-1-15-3-3)S:(AU;FA;CCLCSWRPDTLORC;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] DoSvc SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;DCRC;;;S-1-5-80-3055155277-3816794035-3994065555-2874236192-2193176987)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] dot3svc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] DPS SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] DsmSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RP;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] DsRoleSvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWLORC;;;BO)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] DsSvc SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LCRP;;;WD)(A;;LCRP;;;AC)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] Eaphost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] EFS SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;LCRP;;;AU)(A;;LCRP;;;AC)S:(AU;SAFA;DCSDWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] embeddedmode SDDL contains broad principal:  D:(A;;LCRP;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] EntAppSvc SDDL contains broad principal:  D:(A;;LCRP;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] EventLog SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;LCLO;;;AC)S:(AU;SA;DCRPWPDTCRSDWDWO;;;WD)(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] EventSystem SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] fdPHost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] FDResPub SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;NO)S:AI(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] FontCache SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RP;;;IU)(A;;RP;;;SU)(A;;CCLCSWRPLOCRRC;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] FrameServer SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] gpsvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;DCSDWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] GraphicsPerfSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] hidserv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] HvHost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] icssvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;LCRP;;;WD)(A;;CCLCSWRPLOCRRC;;;S-1-15-2-155514346-2573954481-755741238-1654018636-1233331829-3075935687-2861478708)(A;;CCLCSWRPLOCRRC;;;S-1-15-2-1121366727-2517420131-1100342901-1044639592-4216533239-371662368-2140263060)(A;;CCLCSWRPLOCRRC;;;S-1-15-2-2543942650-389403887-2808249486-612059083-208952635-835677591-2189227231)(A;;CCLCSWRPLOCRRC;;;S-1-15-2-3801529221-2855318152-1555692692-2306892612-2338533892-3542301781-2904385964)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] IISADMIN SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] IKEEXT SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] InstallService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] iphlpsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] IsmServ SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] Kdc SDDL contains broad principal:  D:(A;OICI;CCLCSWLORC;;;WD)(A;OICI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;OICI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;OICI;CCLCSWRPLO;;;IU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] KdsSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] KeyIso SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] KPSSVC SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] KtmRm SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;S-1-2-0)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLORC;;;AU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCLCSWLORC;;;S-1-5-80-2818357584-3387065753-4000393942-342927828-138088443)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] LanmanServer SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] LanmanWorkstation SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] lfsvc SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LCRP;;;S-1-15-3-1024-2158456844-3754929254-744589270-3611187126-2481208986-30837703-3416168463-2437063433)(A;;LCRP;;;IU)(A;;LCRP;;;S-1-5-32-2158456844-3754929254-744589270-3611187126-2481208986-30837703-3416168463-2437063433)(XA;;LCRPWP;;;S-1-15-3-1024-3842824567-178914259-466740046-159386189-4235713590-3349026085-1947878110-3889710422;(!(WIN://ISMULTISESSIONSKU)))(XA;;LCRPWP;;;IU;(!(WIN://ISMULTISESSIONSKU)))(XA;;LCRPWP;;;S-1-5-32-3842824567-178914259-466740046-159386189-4235713590-3349026085-1947878110-3889710422;(!(WIN://ISMULTISESSIONSKU)))
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] LicenseManager SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] lltdsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] lmhosts SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] LSM SDDL contains broad principal:  D:(A;;CCLCSW;;;AU)(A;;CCDCLCSWRPWPDTLOSDRCWDWO;;;SY)(A;;CCLCSWLORC;;;BA)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] MapsBroker SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LCRPWP;;;AU)(A;;LCRPWP;;;AC)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] MDCoreSvc SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;BU)(A;;CCLCSWRPLOCRRC;;;SY)(A;;CCLCSWRPLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-1913148863-3492339771-4165695881-2087618961-4109116736)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-30551196-2029750602-3680353947-2336859763-523537544)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] mpssvc SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPLORCWDWO;;;SY)(A;;CCLCSWRPLORCWDWO;;;BA)(A;;CCLCLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] MSDTC SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;S-1-2-0)(A;;CCDCLCSWRPWPDTLORC;;;SY)(A;;CCDCLCSWRPWPDTLOSDRCWDWO;;;BA)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWLORC;;;AU)(A;;CCLCSWRPLORC;;;SU)(A;;CCLCSWLORC;;;S-1-5-80-3960419045-2460139048-4046793004-1809597027-2250574426)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] MSiSCSI SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] msiserver SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] NcaSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] NcbService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] Netlogon SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] Netman SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] netprofm SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] NetSetupSvc SDDL contains broad principal:  D:(A;;CCLCSWRP;;;NS)(A;;CCLCSWRP;;;LS)(A;;CCLCSWRP;;;AC)(A;;CCLCSWRP;;;BU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWRP;;;NO)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] NetTcpPortSharing SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)(A;;LCRP;;;IU)(A;;LCRP;;;SU)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] NgcCtnrSvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCLORC;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] NgcSvc SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPLORCWDWO;;;BA)(A;;CCLCLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] NlaSvc SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPRC;;;S-1-5-80-3141615172-2057878085-1754447212-2405740020-3916490453)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] nsi SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] NTDS SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWLORC;;;BO)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] NtFrs SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] OcspSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;PU)S:(AU;SAFA;RPWP;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] PcaSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] PerfHost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] PhoneSvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;LCRP;;;WD)(A;;LCRP;;;AC)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] pla SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCR;;;SO)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCRPLOCR;;;WD)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] PlugPlay SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] PolicyAgent SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] Power SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] PrintNotify SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] ProfSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] PushToInstall SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] QWAVE SDDL contains broad principal:  D:(A;;CCLCSWRPLO;;;IU)(A;;CCLCSWRPLO;;;NS)(A;;CCLCSWRPLO;;;UD)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] RasAuto SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] RasMan SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;S-1-15-3-1024-1068037383-729401668-2768096886-125909118-1680096985-174794564-3112554050-3241210738)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] RemoteAccess SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] RemoteRegistry SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] RmSvc SDDL contains broad principal:  D:(A;CI;CCLCSWRPWPDTLOCRRC;;;LS)(A;CI;CCDCLCSWRPWPDTLOCRRC;;;SY)(A;CI;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;CI;CCLCSWRPWPDTLOCRRC;;;BU)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] RpcEptMapper SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCRPLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] RpcLocator SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] RpcSs SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] RSoPProv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)(A;;CCLCSWRPWPLOSDRC;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] sacsvr SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] SamSs SDDL contains broad principal:  D:(A;;CCLCSWLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLO;;;IU)(A;;CCLCSWLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] SCardSvr SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] ScDeviceEnum SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RPWP;;;S-1-5-80-3993802144-2555107232-3516638766-2735499450-3275915967)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] Schedule SDDL contains broad principal:  D:(A;;CCLCSWLORC;;;AU)(A;;CCLCSWRPDTLOCRRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWLORC;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] SCPolicySvc SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] seclogon SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPDTLOCRRC;;;IU)(A;;CCLCSWDTLOCRRC;;;SU)(A;;CCLCSWRPDTLOCRRC;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] SecurityHealthService SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;BU)(A;;CCLCSWRPLOCRRC;;;SY)(A;;CCLCSWRPLOCRRC;;;BA)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWRPLORC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-5-80-1601830629-990752416-3372939810-977361409-3075122917)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-259296475-4084429506-1152984619-38739575-565535606)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] SEMgrSvc SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LC;;;AC)(A;;LC;;;IU)(A;;LC;;;AU)(XA;;RPWP;;;S-1-15-3-1024-2169237947-275284851-3876357460-1273727642-1157490466-1177376558-883687086-945396102;(!(WIN://ISMULTISESSIONSKU)))(XA;;RPWP;;;IU;(!(WIN://ISMULTISESSIONSKU)))(XA;;RPWP;;;S-1-5-32-2169237947-275284851-3876357460-1273727642-1157490466-1177376558-883687086-945396102;(!(WIN://ISMULTISESSIONSKU)))
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] SENS SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCR;;;SO)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;LCLORC;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] Sense SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;OICIIO;GA;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] SensorDataService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] SensorService SDDL contains broad principal:  D:(A;;LCRPCR;;;AC)(A;;LCRPCR;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] SensrSvc SDDL contains broad principal:  D:(A;;LCRPCR;;;AC)(A;;LCRPCR;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] SessionEnv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RPWP;;;S-1-5-80-446051430-1559341753-4161941529-1950928533-810483104)(A;;RPWP;;;S-1-5-80-4130899010-3337817248-2959896732-3640118089-1866760602)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] SgrmBroker SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] SharedAccess SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWRPWPLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-5-80-3935728946-315639613-922904133-3250794525-491832002)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] ShellHWDetection SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] shpamsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] smphost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCRP;;;AU)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;S-1-5-32-582)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] SNMPTRAP SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] Spooler SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCRRC;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] sppsvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;LCRPLO;;;AC)(A;;CCLCSWRPLOCRRC;;;SU)(A;;LCRP;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] SSDPSRV SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPLORC;;;SO)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWRPWPDTLOCRRC;;;LS)(A;;CCLCSWRPWPDTLOCRRC;;;NS)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] ssh-agent SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RP;;;AU)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] SstpSvc SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;NO)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPLOCRRC;;;S-1-15-3-1024-1068037383-729401668-2768096886-125909118-1680096985-174794564-3112554050-3241210738)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] StateRepository SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;LCRP;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] stisvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] StorSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] svsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] swprv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] SysMain SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] SystemEventsBroker SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCRPLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] TabletInputService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RP;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] tapisrv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] TermService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] Themes SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] TieringEngineService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] TimeBrokerSvc SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCRPLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] TokenBroker SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] TrkWks SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] TrustedInstaller SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] tzautoupdate SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] UALSVC SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] UevAgentService SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] UmRdpService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RPWP;;;S-1-5-80-446051430-1559341753-4161941529-1950928533-810483104)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] upnphost SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPLORC;;;SO)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWRPWPDTLOCRRC;;;LS)(A;;CCLCSWRPWPDTLOCRRC;;;NS)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] UserManager SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] UsoSvc SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] VaultSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CR;;;AU)(A;;LCRP;;;NS)(A;;LCRP;;;LS)(A;;LCRP;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] VBoxService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] vds SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)(A;;RPWPDT;;;BO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] vmicguestinterface SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] vmicheartbeat SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] vmickvpexchange SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] vmicrdv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] vmicshutdown SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] vmictimesync SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] vmicvmsession SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] vmicvss SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] VSS SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] W32Time SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPLOCRRC;;;LS)(A;;CCSWWPLORC;;;LS)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-3169285310-278349998-1452333686-3865143136-4212226833)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] w3logsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] W3SVC SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WaaSMedicSvc SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WalletService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WarpJITSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WAS SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WbioSrvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)(A;;CCLCRP;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] Wcmsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WdiServiceHost SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-5-80-2970612574-78537857-698502321-558674196-1451644582)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WdiSystemHost SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-5-80-2970612574-78537857-698502321-558674196-1451644582)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WdNisSvc SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;BU)(A;;CCLCSWRPLOCRRC;;;SY)(A;;CCLCSWRPLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-1913148863-3492339771-4165695881-2087618961-4109116736)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-30551196-2029750602-3680353947-2336859763-523537544)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] Wecsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WEPHOSTSVC SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] wercplsupport SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WerSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WiaRpc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPLOCRRC;;;S-1-5-80-3182985763-1431228038-2757062859-428472846-3914011746)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WinDefend SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;BU)(A;;CCLCSWRPLOCRRC;;;SY)(A;;CCLCSWRPLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-1913148863-3492339771-4165695881-2087618961-4109116736)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-30551196-2029750602-3680353947-2336859763-523537544)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WinHttpAutoProxySvc SDDL contains broad principal:  D:(A;;CCLCSWRPLOSDRC;;;SY)(A;;CCLCSWRPLOSDRC;;;BA)(A;;CCLCSWRPLORC;;;AU)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWRPLORC;;;SU)(A;;LCRPLO;;;AC)(A;;LCRPLO;;;S-1-15-3-1)(A;;LCRPLO;;;S-1-15-3-2)(A;;LCRPLO;;;S-1-15-3-3)S:(AU;FA;CCLCSWRPLOSDRC;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] Winmgmt SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WinRM SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] wisvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] wlidsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WLMS SDDL contains broad principal:  D:P(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;CI;CCLCSWLORC;;;BA)(A;CI;CCLCSWLORC;;;BU)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] wmiApSrv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WMPNetworkSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WPDBusEnum SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WpnService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] WSearch SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [?] wuauserv SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)

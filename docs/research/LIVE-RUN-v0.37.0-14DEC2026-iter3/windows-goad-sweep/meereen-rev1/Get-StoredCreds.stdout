@@ -1,0 +1,12 @@
+WINRM                    192.168.56.12   5985   MEEREEN          [*] Windows 10 / Server 2016 Build 14393 (name:MEEREEN) (domain:essos.local) 
+WINRM                    192.168.56.12   5985   MEEREEN          [+] essos.local\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.12   5985   MEEREEN          [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          Currently stored credentials:
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          * NONE *
+WINRM                    192.168.56.12   5985   MEEREEN          
+WINRM                    192.168.56.12   5985   MEEREEN          C:\Windows\Panther\Unattend.xml:24:            <AutoLogon>
+WINRM                    192.168.56.12   5985   MEEREEN          C:\Windows\Panther\Unattend.xml:25:                <Password>*SENSITIVE*DATA*DELETED*</Password>
+WINRM                    192.168.56.12   5985   MEEREEN          C:\Windows\Panther\Unattend.xml:29:            </AutoLogon>
+WINRM                    192.168.56.12   5985   MEEREEN          

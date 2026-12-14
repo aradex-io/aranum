@@ -1,0 +1,836 @@
+WINRM                    192.168.56.11   5985   WINTERFELL       [*] Windows 10 / Server 2019 Build 17763 (name:WINTERFELL) (domain:north.sevenkingdoms.local) 
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] north.sevenkingdoms.local\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.11   5985   WINTERFELL       === Modifiable service binaries ===
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MDCoreSvc | binary=C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MpDefenderCoreService.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] VBoxService | binary=C:\Windows\System32\VBoxService.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WdNisSvc | binary=C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\NisSrv.exe | granted-to=BUILTIN\Administrators | runas=NT AUTHORITY\LocalService
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WinDefend | binary=C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MsMpEng.exe | granted-to=BUILTIN\Administrators | runas=LocalSystem
+WINRM                    192.168.56.11   5985   WINTERFELL       
+WINRM                    192.168.56.11   5985   WINTERFELL       === Modifiable service registry keys ===
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] .NET CLR Data granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] .NET CLR Networking granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] .NET CLR Networking 4.0.0.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] .NET Data Provider for Oracle granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] .NET Data Provider for SqlServer granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] .NET Memory Cache 4.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] .NETFramework granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] 1394ohci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] 3ware granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ACPI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AcpiDev granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] acpiex granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] acpipagr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AcpiPmi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] acpitime granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ADOVMPPackage granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ADP80XX granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] adsi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ADWS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AFD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] afunix granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ahcache granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AJRouter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ALG granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AmdK8 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AmdPPM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] amdsata granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] amdsbs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] amdxata granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AppID granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AppIDSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Appinfo granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] applockerfltr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AppMgmt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AppReadiness granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AppVClient granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AppvStrm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AppvVemgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AppvVfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AppXSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] arcsas granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AsyncMac granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] atapi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AudioEndpointBuilder granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Audiosrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] AxInstSV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] b06bdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] bam granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] BasicDisplay granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] BasicRender granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] BattC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] bcmfn2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Beep granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] bfadfcoei granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] bfadi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] BFE granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] bindflt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] BITS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] bowser granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] BrokerInfrastructure granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] BrokerInfrastructure granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] BTAGService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] BthAvctpSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] BthEnum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] BthLEEnum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] BthMini granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] BTHPORT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] bthserv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] BTHUSB granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] bttflt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] buttonconverter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] bxfcoe granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] bxois granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] camsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] CapImg granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] CaptureService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] CaptureService_3f71f granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] cbdhsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] cbdhsvc_3f71f granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] cdfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] CDPSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] CDPUserSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] CDPUserSvc_3f71f granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] cdrom granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] CertPropSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] cht4iscsi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] cht4vbd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] CldFlt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] CLFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ClipSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] clr_optimization_v4.0.30319_32 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] clr_optimization_v4.0.30319_64 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] CmBatt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] CNG granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] cnghwassist granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] CompositeBus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] COMSysApp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] condrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ConsentUxUserSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ConsentUxUserSvc_3f71f granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] CoreMessagingRegistrar granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] CoreUI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] crypt32 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] CryptSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] CSC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] CscService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] dam granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DCLocator granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] defragsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DeviceAssociationService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DeviceInstall granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DevicePickerUserSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DevicePickerUserSvc_3f71f granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DevicesFlowUserSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DevicesFlowUserSvc_3f71f granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DevQueryBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Dfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Dfsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DfsDriver granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DFSR granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DfsrRo granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Dhcp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] diagnosticshub.standardcollector.service granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DiagTrack granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Disk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DmEnrollmentSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] dmvsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] dmwappushservice granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DNS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Dnscache granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Dnscache granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DoSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] dot3svc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] drmkaud granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DsmSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DsRoleSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DsSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] DXGKrnl granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] E1G60 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Eaphost granted SetValue, CreateSubKey, ReadKey to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Eaphost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ebdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] EFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] EhStorClass granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] EhStorTcgDrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] elxfcoe granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] elxstor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] embeddedmode granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] EntAppSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ErrDev granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ESENT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] EventLog granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] EventSystem granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] exfat granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] fastfat granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] fcvsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] fdc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] fdPHost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] FDResPub granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] FileCrypt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] FileInfo granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Filetrace granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] flpydisk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] FltMgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] FontCache granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] FrameServer granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] FsDepends granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Fs_Rec granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] gencounter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] genericusbfn granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] GPIOClx0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] GraphicsPerfSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] HDAudBus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] HidBatt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] hidinterrupt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] hidserv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] HidUsb granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] HomeGroupListener granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] HpSAMD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] HTTP granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] hvcrash granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] HvHost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] hvservice granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] HwNClx0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] hwpolicy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] hyperkbd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] HyperVideo granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] i8042prt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] iaLPSSi_GPIO granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] iaLPSSi_I2C granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] iaStorAVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] iaStorV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ibbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] icssvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] IKEEXT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] IndirectKmd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] inetaccs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] InstallService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] intelide granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] intelpep granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] intelppm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] iorate granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] IpFilterDriver granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] iphlpsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] IPMIDRV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] IPNAT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] IPsecGW granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] IPT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] isapnp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] iScsiPrt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] IsmServ granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ItSas35i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] kbdclass granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] kbdhid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Kdc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] kdnic granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] KdsSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] KeyIso granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] KPSSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] KSecDD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] KSecPkg granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] KslD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ksthunk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] KtmRm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] LanmanServer granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] LanmanWorkstation granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ldap granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] lfsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] LicenseManager granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] lltdio granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] lltdsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] lmhosts granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Lsa granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] LSI_SAS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] LSI_SAS2i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] LSI_SAS3i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] LSI_SSS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] LSM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] luafv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MapsBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] mausbhost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] mausbip granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MDCoreSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] megasas granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] megasas2i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] megasas35i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] megasr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Microsoft_Bluetooth_AvrcpTransport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] mlx4_bus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MMCSS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Modem granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] monitor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] mouclass granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] mouhid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] mountmgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] mpsdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] mpssvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] mrxsmb granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] mrxsmb20 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MsBridge granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MSDTC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MSDTC Bridge 4.0.0.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Msfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] msgpiowin32 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] mshidkmdf granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] mshidumdf granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] msisadrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MSiSCSI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] msiserver granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MSKSSRV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MsLbfoProvider granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MsLldp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MSPCLOCK granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MSPQM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MsRPC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MSSCNTRS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MsSecFlt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] mssmbios granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MSTEE granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] MTConfig granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Mup granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] mvumis granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] napagent granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NcaSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NcbService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ndfltr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NDIS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NdisCap granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NdisImPlatform granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NdisTapi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Ndisuio granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NdisVirtualBus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NdisWan granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ndiswanlegacy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ndproxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NetAdapterCx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NetBIOS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NetbiosSmb granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NetBT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Netlogon granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Netman granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] netprofm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NetSetupSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NetTcpPortSharing granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] netvsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NgcCtnrSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NgcSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NlaSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Npfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] npsvctrig granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] nsi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] nsiproxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NTDS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] NtFrs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Ntfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Null granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] nvdimm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] nvraid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] nvstor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Parport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] partmgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PcaSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] pci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] pciide granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] pcmcia granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] pcw granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] pdc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PEAUTH granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] percsas2i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] percsas3i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PerfDisk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PerfHost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PerfNet granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PerfOS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PerfProc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PhoneSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PimIndexMaintenanceSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PimIndexMaintenanceSvc_3f71f granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PktMon granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] pla granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PlugPlay granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] pmem granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PNPMEM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PolicyAgent granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PortProxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Power granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PptpMiniport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PrintNotify granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PrintWorkflowUserSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PrintWorkflowUserSvc_3f71f granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Processor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ProfSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Psched granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] PushToInstall granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] qebdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] qefcoe granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] qeois granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ql2300i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ql40xx2i granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] qlfcoei granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] QWAVE granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] QWAVEdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Ramdisk granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RasAcd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RasAgileVpn granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RasAuto granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RasGre granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Rasl2tp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RasMan granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RasPppoe granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RasSstp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] rdbss granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RDMANDK granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] rdpbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RDPDR granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RDPNP granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RDPUDD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RdpVideoMiniport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ReFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ReFSv1 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RemoteAccess granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RemoteRegistry granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RFCOMM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] rhproxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RmSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RpcEptMapper granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RpcLocator granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] RSoPProv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] rspndr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] s3cap granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] sacdrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] sacsvr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] sbp2port granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SCardSvr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ScDeviceEnum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] scfilter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Schedule granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] scmbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SCPolicySvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] sdbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SDFRd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] sdstor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] seclogon granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SecurityHealthService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SEMgrSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SENS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Sense granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SensorDataService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SensorService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SensrSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SerCx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SerCx2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Serenum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Serial granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] sermouse granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SessionEnv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] sfloppy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SgrmAgent granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SgrmBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SharedAccess granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ShellHWDetection granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] shpamsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SiSRaid2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SiSRaid4 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SmartPqi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SmartSAMD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] smbdirect granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] smphost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SMSvcHost 4.0.0.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SNMPTRAP granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] spaceport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SpbCx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Spooler granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] sppsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] srv2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] srvnet granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SSDPSRV granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ssh-agent granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SstpSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] StateRepository granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] stexstor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] stisvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] storahci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] storflt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] stornvme granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] storqosflt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] StorSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] storufs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] storvsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] svsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] swenum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] swprv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Synth3dVsc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SysMain granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SystemEventsBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] SystemEventsBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] TabletInputService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] tapisrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Tcpip granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Tcpip6 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] TCPIP6TUNNEL granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] tcpipreg granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] TCPIPTUNNEL granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] tdx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] terminpt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] TermService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Themes granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] TieringEngineService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] TimeBrokerSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] TimeBrokerSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] TokenBroker granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] TPM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] TSDDD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] TsUsbFlt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] TsUsbGD granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] tsusbhub granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] tunnel granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] tzautoupdate granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UALSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UASPStor granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UcmCx0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UcmTcpciCx0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UcmUcsi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UcmUcsiAcpiClient granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UcmUcsiCx0101 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Ucx01000 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UdeCx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] udfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UEFI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UevAgentDriver granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UevAgentService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Ufx01000 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UfxChipidea granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ufxsynopsys granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UGatherer granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UGTHRSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] umbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UmPass granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UmRdpService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UnistoreSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UnistoreSvc_3f71f granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] upnphost granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UrsChipidea granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UrsCx01000 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UrsSynopsys granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] usbccgp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] usbehci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] usbhub granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] USBHUB3 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] usbohci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] usbprint granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] usbser granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] USBSTOR granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] usbuhci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] USBXHCI granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UserDataSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UserDataSvc_3f71f granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UserManager granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] UsoSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] VaultSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] VBoxGuest granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] VBoxMouse granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] VBoxService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] VBoxSF granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] VBoxWddm granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] vdrvroot granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] vds granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] VerifierExt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] vhdmp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] vhf granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] vmbus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] VMBusHID granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] vmgid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] vmicguestinterface granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] vmicheartbeat granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] vmickvpexchange granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] vmicrdv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] vmicshutdown granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] vmictimesync granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] vmicvmsession granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] vmicvss granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] volmgr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] volmgrx granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] volsnap granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] volume granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] vpci granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] vsmraid granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] VSS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] VSTXRAID granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] vwifibus granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] W32Time granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WaaSMedicSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WacomPen granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WalletService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] wanarp granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] wanarpv6 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WarpJITSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WbioSrvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] wcifs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Wcmsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] wcnfs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WdAiNisDrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WdBoot granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Wdf01000 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WdFilter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WdmCompanionFilter granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WdNisDrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WdNisSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Wecsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WEPHOSTSVC granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] wercplsupport granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WerSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WFPLWFS granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WiaRpc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WIMMount granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WinDefend granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Windows Workflow Foundation 4.0.0.0 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WindowsTrustedRT granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WindowsTrustedRTProxy granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WinHttpAutoProxySvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WinMad granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Winmgmt granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WinNat granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WinQuic granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WinRM granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Winsock granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WinSock2 granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WINUSB granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WinVerbs granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] wisvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WlanSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] wlidsvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WmiAcpi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WmiApRpl granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] wmiApSrv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WMPNetworkSvc granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] Wof granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] workerdd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WPDBusEnum granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WpdUpFltr granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WpnService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WpnUserService granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WpnUserService_3f71f granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] ws2ifsl granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WSearch granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WSearchIdxPi granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] wuauserv granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WudfPf granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] WUDFRd granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       [+] xmlprov granted FullControl to BUILTIN\Administrators
+WINRM                    192.168.56.11   5985   WINTERFELL       
+WINRM                    192.168.56.11   5985   WINTERFELL       === Service DACL (sc.exe sdshow) - non-builtin services ===
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] ADWS SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] AJRouter SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] ALG SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] AppIDSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] Appinfo SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] AppMgmt SDDL contains broad principal:  D:(A;;CCLCSWLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLO;;;IU)(A;;CCLCSWLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] AppReadiness SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] AppVClient SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] AppXSvc SDDL contains broad principal:  D:(A;;LCRP;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] AudioEndpointBuilder SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] Audiosrv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLORC;;;AC)(A;;CCLCSWLORC;;;S-1-15-3-1024-1692970155-4054893335-185714091-3362601943-3526593181-1159816984-2199008581-497492991)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] AxInstSV SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] BFE SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPLORCWDWO;;;SY)(A;;CCLCSWRPLORCWDWO;;;BA)(A;;CCLCLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] BITS SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] BrokerInfrastructure SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCRPLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] BTAGService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] BthAvctpSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] bthserv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] camsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] CaptureService_3f71f SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] cbdhsvc_3f71f SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] CDPSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] CDPUserSvc_3f71f SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] CertPropSvc SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RPWP;;;S-1-5-80-446051430-1559341753-4161941529-1950928533-810483104)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] ClipSVC SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;LCRPLO;;;AC)(A;;CCLCSWRPLOCRRC;;;SU)(A;;LCRP;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] COMSysApp SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] ConsentUxUserSvc_3f71f SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;IU)(A;;CCLCSWRPWPDTLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] CryptSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;SO)(A;;CCLCSWLORC;;;AC)(A;;CCLCSWLORC;;;S-1-15-3-1024-3203351429-2120443784-2872670797-1918958302-2829055647-4275794519-765664414-2751773334)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] CscService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] DcomLaunch SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] defragsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] DeviceAssociationService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] DeviceInstall SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] DevicePickerUserSvc_3f71f SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCRRC;;;IU)(A;;CCLCSWRPWPDTLOCRRC;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;AC)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-5-21-2702878673-795188819-444038987-2781)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] DevicesFlowUserSvc_3f71f SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCRRC;;;IU)(A;;CCLCSWRPWPDTLOCRRC;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;AC)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-5-21-2702878673-795188819-444038987-2781)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] DevQueryBroker SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] Dfs SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)(A;;CCLCSWRPWPDTLOCRRC;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] DFSR SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] Dhcp SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;NO)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;S-1-2-1)(A;;CCLCSWRPWPDTLOCRRC;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] diagnosticshub.standardcollector.service SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] DiagTrack SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] DmEnrollmentSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] dmwappushservice SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LCRP;;;AC)(A;;LCRP;;;IU)(A;;LCRP;;;AU)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] DNS SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] Dnscache SDDL contains broad principal:  D:(A;CI;CCLCSWRPLORC;;;BU)(A;CI;CCLCSWRPDTLORC;;;BA)(A;CI;CCLCSWRPDTLORC;;;SY)(A;;CCLCSWRPLORC;;;IU)(A;CI;CCLCSWRPLORC;;;NS)(A;CI;CCLCSWRPLORC;;;LS)(A;CI;CCLCSWRPDTLORC;;;NO)(A;CI;CCLCSWDTLOCRRC;;;S-1-5-80-2940520708-3855866260-481812779-327648279-1710889582)(A;CI;CCLCSWRPLORC;;;AC)(A;CI;CCLCSWRPLORC;;;S-1-15-3-1)(A;CI;CCLCSWRPLORC;;;S-1-15-3-2)(A;CI;CCLCSWRPLORC;;;S-1-15-3-3)S:(AU;FA;CCLCSWRPDTLORC;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] DoSvc SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;DCRC;;;S-1-5-80-3055155277-3816794035-3994065555-2874236192-2193176987)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] dot3svc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] DPS SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] DsmSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RP;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] DsRoleSvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWLORC;;;BO)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] DsSvc SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LCRP;;;WD)(A;;LCRP;;;AC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] Eaphost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] EFS SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;LCRP;;;AU)(A;;LCRP;;;AC)S:(AU;SAFA;DCSDWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] embeddedmode SDDL contains broad principal:  D:(A;;LCRP;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] EntAppSvc SDDL contains broad principal:  D:(A;;LCRP;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] EventLog SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;LCLO;;;AC)S:(AU;SA;DCRPWPDTCRSDWDWO;;;WD)(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] EventSystem SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] fdPHost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] FDResPub SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;NO)S:AI(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] FontCache SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RP;;;IU)(A;;RP;;;SU)(A;;CCLCSWRPLOCRRC;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] FrameServer SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] gpsvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;DCSDWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] GraphicsPerfSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] hidserv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] HvHost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] icssvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;LCRP;;;WD)(A;;CCLCSWRPLOCRRC;;;S-1-15-2-155514346-2573954481-755741238-1654018636-1233331829-3075935687-2861478708)(A;;CCLCSWRPLOCRRC;;;S-1-15-2-1121366727-2517420131-1100342901-1044639592-4216533239-371662368-2140263060)(A;;CCLCSWRPLOCRRC;;;S-1-15-2-2543942650-389403887-2808249486-612059083-208952635-835677591-2189227231)(A;;CCLCSWRPLOCRRC;;;S-1-15-2-3801529221-2855318152-1555692692-2306892612-2338533892-3542301781-2904385964)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] IKEEXT SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] InstallService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] iphlpsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] IsmServ SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] Kdc SDDL contains broad principal:  D:(A;OICI;CCLCSWLORC;;;WD)(A;OICI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;OICI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;OICI;CCLCSWRPLO;;;IU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] KdsSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] KeyIso SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] KPSSVC SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] KtmRm SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;S-1-2-0)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLORC;;;AU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCLCSWLORC;;;S-1-5-80-2818357584-3387065753-4000393942-342927828-138088443)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] LanmanServer SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] LanmanWorkstation SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] lfsvc SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LCRP;;;S-1-15-3-1024-2158456844-3754929254-744589270-3611187126-2481208986-30837703-3416168463-2437063433)(A;;LCRP;;;IU)(A;;LCRP;;;S-1-5-32-2158456844-3754929254-744589270-3611187126-2481208986-30837703-3416168463-2437063433)(XA;;LCRPWP;;;S-1-15-3-1024-3842824567-178914259-466740046-159386189-4235713590-3349026085-1947878110-3889710422;(!(WIN://ISMULTISESSIONSKU)))(XA;;LCRPWP;;;IU;(!(WIN://ISMULTISESSIONSKU)))(XA;;LCRPWP;;;S-1-5-32-3842824567-178914259-466740046-159386189-4235713590-3349026085-1947878110-3889710422;(!(WIN://ISMULTISESSIONSKU)))
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] LicenseManager SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] lltdsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] lmhosts SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] LSM SDDL contains broad principal:  D:(A;;CCLCSW;;;AU)(A;;CCDCLCSWRPWPDTLOSDRCWDWO;;;SY)(A;;CCLCSWLORC;;;BA)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] MapsBroker SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LCRPWP;;;AU)(A;;LCRPWP;;;AC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] MDCoreSvc SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;BU)(A;;CCLCSWRPLOCRRC;;;SY)(A;;CCLCSWRPLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-1913148863-3492339771-4165695881-2087618961-4109116736)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-30551196-2029750602-3680353947-2336859763-523537544)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] mpssvc SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPLORCWDWO;;;SY)(A;;CCLCSWRPLORCWDWO;;;BA)(A;;CCLCLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] MSDTC SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;S-1-2-0)(A;;CCDCLCSWRPWPDTLORC;;;SY)(A;;CCDCLCSWRPWPDTLOSDRCWDWO;;;BA)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWLORC;;;AU)(A;;CCLCSWRPLORC;;;SU)(A;;CCLCSWLORC;;;S-1-5-80-3960419045-2460139048-4046793004-1809597027-2250574426)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] MSiSCSI SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] msiserver SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] NcaSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] NcbService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] Netlogon SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] Netman SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] netprofm SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] NetSetupSvc SDDL contains broad principal:  D:(A;;CCLCSWRP;;;NS)(A;;CCLCSWRP;;;LS)(A;;CCLCSWRP;;;AC)(A;;CCLCSWRP;;;BU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWRP;;;NO)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] NetTcpPortSharing SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)(A;;LCRP;;;IU)(A;;LCRP;;;SU)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] NgcCtnrSvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCLORC;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] NgcSvc SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPLORCWDWO;;;BA)(A;;CCLCLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] NlaSvc SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPRC;;;S-1-5-80-3141615172-2057878085-1754447212-2405740020-3916490453)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] nsi SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] NTDS SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWLORC;;;BO)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] NtFrs SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] PcaSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] PerfHost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] PhoneSvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;LCRP;;;WD)(A;;LCRP;;;AC)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] PimIndexMaintenanceSvc_3f71f SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;IU)(A;;CCLCSWRPWPDTLOCRRC;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] pla SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCR;;;SO)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCRPLOCR;;;WD)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] PlugPlay SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] PolicyAgent SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] Power SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] PrintNotify SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] PrintWorkflowUserSvc_3f71f SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;IU)(A;;CCLCSWRPWPDTLOCRRC;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;AC)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-15-3-1024-4044835139-2658482041-3127973164-329287231-3865880861-1938685643-461067658-1087000422)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-5-21-2702878673-795188819-444038987-2781)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] ProfSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] PushToInstall SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] QWAVE SDDL contains broad principal:  D:(A;;CCLCSWRPLO;;;IU)(A;;CCLCSWRPLO;;;NS)(A;;CCLCSWRPLO;;;UD)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] RasAuto SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] RasMan SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;S-1-15-3-1024-1068037383-729401668-2768096886-125909118-1680096985-174794564-3112554050-3241210738)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] RemoteAccess SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] RemoteRegistry SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] RmSvc SDDL contains broad principal:  D:(A;CI;CCLCSWRPWPDTLOCRRC;;;LS)(A;CI;CCDCLCSWRPWPDTLOCRRC;;;SY)(A;CI;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;CI;CCLCSWRPWPDTLOCRRC;;;BU)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] RpcEptMapper SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCRPLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] RpcLocator SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] RpcSs SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] RSoPProv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)(A;;CCLCSWRPWPLOSDRC;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] sacsvr SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] SamSs SDDL contains broad principal:  D:(A;;CCLCSWLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLO;;;IU)(A;;CCLCSWLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] SCardSvr SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] ScDeviceEnum SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RPWP;;;S-1-5-80-3993802144-2555107232-3516638766-2735499450-3275915967)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] Schedule SDDL contains broad principal:  D:(A;;CCLCSWLORC;;;AU)(A;;CCLCSWRPDTLOCRRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCLCSWLORC;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] SCPolicySvc SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] seclogon SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPDTLOCRRC;;;IU)(A;;CCLCSWDTLOCRRC;;;SU)(A;;CCLCSWRPDTLOCRRC;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] SecurityHealthService SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;BU)(A;;CCLCSWRPLOCRRC;;;SY)(A;;CCLCSWRPLOCRRC;;;BA)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWRPLORC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-5-80-1601830629-990752416-3372939810-977361409-3075122917)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-259296475-4084429506-1152984619-38739575-565535606)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] SEMgrSvc SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;LC;;;AC)(A;;LC;;;IU)(A;;LC;;;AU)(XA;;RPWP;;;S-1-15-3-1024-2169237947-275284851-3876357460-1273727642-1157490466-1177376558-883687086-945396102;(!(WIN://ISMULTISESSIONSKU)))(XA;;RPWP;;;IU;(!(WIN://ISMULTISESSIONSKU)))(XA;;RPWP;;;S-1-5-32-2169237947-275284851-3876357460-1273727642-1157490466-1177376558-883687086-945396102;(!(WIN://ISMULTISESSIONSKU)))
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] SENS SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCR;;;SO)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;LCLORC;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] Sense SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;OICIIO;GA;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] SensorDataService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] SensorService SDDL contains broad principal:  D:(A;;LCRPCR;;;AC)(A;;LCRPCR;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] SensrSvc SDDL contains broad principal:  D:(A;;LCRPCR;;;AC)(A;;LCRPCR;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] SessionEnv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RPWP;;;S-1-5-80-446051430-1559341753-4161941529-1950928533-810483104)(A;;RPWP;;;S-1-5-80-4130899010-3337817248-2959896732-3640118089-1866760602)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] SgrmBroker SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] SharedAccess SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWRPWPLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-5-80-3935728946-315639613-922904133-3250794525-491832002)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] ShellHWDetection SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] shpamsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] smphost SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCRP;;;AU)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWLOCRRC;;;S-1-5-32-582)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] SNMPTRAP SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] Spooler SDDL contains broad principal:  D:(A;;CCLCSWLOCRRC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCRRC;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] sppsvc SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;LCRPLO;;;AC)(A;;CCLCSWRPLOCRRC;;;SU)(A;;LCRP;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] SSDPSRV SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPLORC;;;SO)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWRPWPDTLOCRRC;;;LS)(A;;CCLCSWRPWPDTLOCRRC;;;NS)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] ssh-agent SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RP;;;AU)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] SstpSvc SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;NO)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPLOCRRC;;;S-1-15-3-1024-1068037383-729401668-2768096886-125909118-1680096985-174794564-3112554050-3241210738)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] StateRepository SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;LCRP;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] stisvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] StorSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] svsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] swprv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] SysMain SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] SystemEventsBroker SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCRPLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] TabletInputService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RP;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] tapisrv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] TermService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] Themes SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] TieringEngineService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] TimeBrokerSvc SDDL contains broad principal:  D:(A;;CCLCLORC;;;AU)(A;;CCDCLCSWRPWPDTLORCWDWO;;;SY)(A;;CCLCSWRPWPDTLORCWDWO;;;BA)(A;;CCLCRPLO;;;BU)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] TokenBroker SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] TrkWks SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] TrustedInstaller SDDL contains broad principal:  D:(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;SAFA;WDWO;;;BA)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] tzautoupdate SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] UALSVC SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] UevAgentService SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] UmRdpService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;RPWP;;;S-1-5-80-446051430-1559341753-4161941529-1950928533-810483104)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] UnistoreSvc_3f71f SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;IU)(A;;CCLCSWRPWPDTLOCRRC;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] upnphost SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPWPLORC;;;SO)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWRPWPDTLOCRRC;;;LS)(A;;CCLCSWRPWPDTLOCRRC;;;NS)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] UserDataSvc_3f71f SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;IU)(A;;CCLCSWRPWPDTLOCRRC;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] UserManager SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] UsoSvc SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] VaultSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CR;;;AU)(A;;LCRP;;;NS)(A;;LCRP;;;LS)(A;;LCRP;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] VBoxService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] vds SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;AU)(A;;RPWPDT;;;BO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] vmicguestinterface SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] vmicheartbeat SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] vmickvpexchange SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] vmicrdv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] vmicshutdown SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] vmictimesync SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] vmicvmsession SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] vmicvss SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] VSS SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] W32Time SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPLOCRRC;;;LS)(A;;CCSWWPLORC;;;LS)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-3169285310-278349998-1452333686-3865143136-4212226833)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WaaSMedicSvc SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WalletService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WarpJITSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WbioSrvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CR;;;AU)(A;;CCLCRP;;;AC)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] Wcmsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WdiServiceHost SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-5-80-2970612574-78537857-698502321-558674196-1451644582)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WdiSystemHost SDDL contains broad principal:  D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWWPDTLOCRRC;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;S-1-5-80-2970612574-78537857-698502321-558674196-1451644582)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WdNisSvc SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;BU)(A;;CCLCSWRPLOCRRC;;;SY)(A;;CCLCSWRPLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-1913148863-3492339771-4165695881-2087618961-4109116736)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-30551196-2029750602-3680353947-2336859763-523537544)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] Wecsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WEPHOSTSVC SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] wercplsupport SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WerSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WiaRpc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCLCSWRPLOCRRC;;;S-1-5-80-3182985763-1431228038-2757062859-428472846-3914011746)(A;;CR;;;AU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WinDefend SDDL contains broad principal:  D:(A;;CCLCSWRPLOCRRC;;;BU)(A;;CCLCSWRPLOCRRC;;;SY)(A;;CCLCSWRPLOCRRC;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWRPLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-1913148863-3492339771-4165695881-2087618961-4109116736)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-30551196-2029750602-3680353947-2336859763-523537544)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WinHttpAutoProxySvc SDDL contains broad principal:  D:(A;;CCLCSWRPLOSDRC;;;SY)(A;;CCLCSWRPLOSDRC;;;BA)(A;;CCLCSWRPLORC;;;AU)(A;;CCLCSWRPLORC;;;IU)(A;;CCLCSWRPLORC;;;SU)(A;;LCRPLO;;;AC)(A;;LCRPLO;;;S-1-15-3-1)(A;;LCRPLO;;;S-1-15-3-2)(A;;LCRPLO;;;S-1-15-3-3)S:(AU;FA;CCLCSWRPLOSDRC;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] Winmgmt SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WinRM SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] wisvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] wlidsvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WLMS SDDL contains broad principal:  D:P(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)(A;CI;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;CI;CCLCSWLORC;;;BA)(A;CI;CCLCSWLORC;;;BU)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] wmiApSrv SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WMPNetworkSvc SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WPDBusEnum SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WpnService SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WpnUserService_3f71f SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SU)(A;;CCLCSWRPWPDTLOCRRC;;;IU)(A;;CCLCSWRPWPDTLOCRRC;;;AU)(A;;CCLCSWRPWPDTLOCRRC;;;AC)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] WSearch SDDL contains broad principal:  D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SO)S:(AU;FA;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;WD)
+WINRM                    192.168.56.11   5985   WINTERFELL       [?] wuauserv SDDL contains broad principal:  D:(A;;CCLCSWRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)S:(AU;FA;CCDCLCSWRPWPDTLOSDRCWDWO;;;WD)

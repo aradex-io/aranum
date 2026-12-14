@@ -1,0 +1,24 @@
+WINRM                    192.168.56.23   5985   BRAAVOS          [*] Windows 10 / Server 2016 Build 14393 (name:BRAAVOS) (domain:essos.local) 
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] BRAAVOS\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.23   5985   BRAAVOS          [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.23   5985   BRAAVOS          === Exploitable token privileges (vs GTFOBins-equivalent list) ===
+WINRM                    192.168.56.23   5985   BRAAVOS          [ENABLED] SeSecurityPrivilege
+WINRM                    192.168.56.23   5985   BRAAVOS                  Read/clear Security event log
+WINRM                    192.168.56.23   5985   BRAAVOS          [ENABLED] SeTakeOwnershipPrivilege
+WINRM                    192.168.56.23   5985   BRAAVOS                  Take ownership of files, then grant rights -> overwrite EXEs
+WINRM                    192.168.56.23   5985   BRAAVOS          [ENABLED] SeLoadDriverPrivilege
+WINRM                    192.168.56.23   5985   BRAAVOS                  Load arbitrary kernel driver -> BYOVD (Capcom, RTCore64, dbutil)
+WINRM                    192.168.56.23   5985   BRAAVOS          [ENABLED] SeBackupPrivilege
+WINRM                    192.168.56.23   5985   BRAAVOS                  Read SYSTEM/SAM/SECURITY hives -> offline secretsdump
+WINRM                    192.168.56.23   5985   BRAAVOS          [ENABLED] SeRestorePrivilege
+WINRM                    192.168.56.23   5985   BRAAVOS                  Write to protected registry keys -> persistence / hive injection
+WINRM                    192.168.56.23   5985   BRAAVOS          [ENABLED] SeShutdownPrivilege
+WINRM                    192.168.56.23   5985   BRAAVOS                  Trigger reboot - useful for racing service-recovery / patch testing
+WINRM                    192.168.56.23   5985   BRAAVOS          [ENABLED] SeDebugPrivilege
+WINRM                    192.168.56.23   5985   BRAAVOS                  OpenProcess on any process -> dump LSASS / inject SYSTEM proc
+WINRM                    192.168.56.23   5985   BRAAVOS          [ENABLED] SeChangeNotifyPrivilege
+WINRM                    192.168.56.23   5985   BRAAVOS                  (bypass traverse checking - every account has this; not a privesc)
+WINRM                    192.168.56.23   5985   BRAAVOS          [ENABLED] SeManageVolumePrivilege
+WINRM                    192.168.56.23   5985   BRAAVOS                  Set ACLs on root of any volume -> write to C:\ then DLL hijack
+WINRM                    192.168.56.23   5985   BRAAVOS          [ENABLED] SeImpersonatePrivilege
+WINRM                    192.168.56.23   5985   BRAAVOS                  Potato family: JuicyPotato/PrintSpoofer/RoguePotato/GodPotato -> SYSTEM

