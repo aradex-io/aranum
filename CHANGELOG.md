@@ -9,6 +9,35 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+### Added
+- `standalones/linux/internal-listeners.sh`: new collector for internal
+  (loopback + non-public) listeners with high-value-port/UDS tagging
+  (F-05). Closes the L7 (internal admin web) + L8 (internal postgres)
+  plant classes left open after iter-2.
+- `docs/research/LIVE-RUN-v0.37.0-14DEC2026-iter3-findings.md` + per-host
+  GOAD sweep artefacts under
+  `docs/research/LIVE-RUN-v0.37.0-14DEC2026-iter3/windows-goad-sweep/`
+  (kingslanding-rev0-baseline + 5 rev1 host dirs). §7-immutable.
+
+### Fixed
+- `standalones/windows/Get-TokenPrivileges.ps1`: emit to the Output
+  stream (implicit) instead of `Write-Host`, which nxc / evil-winrm
+  silently drop. Previously-silent over WinRM — now surfaces 10 ENABLED
+  exploitable privileges per vagrant-admin GOAD host (F-W-01-a).
+- `standalones/windows/Get-UnquotedServices.ps1`: same output-stream
+  fix + section banner + `[none]` fallback so "ran cleanly, no hits"
+  is distinguishable from "didn't run" (F-W-01-b).
+- `standalones/windows/Get-ServiceMisconfig.ps1`: same output-stream
+  fix across all three sections (binaries, registry keys, SDDL).
+  Note: the §3 (SDDL substring) section is noisy on default Windows
+  servers — F-W-02 (proper SDDL parse) is deferred to iter-4 as
+  orthogonal scope (F-W-01-c).
+- `standalones/windows/Get-WritablePathDirs.ps1`: same output-stream
+  fix + per-entry `[+]` WRITABLE / `[-]` row + summary. Previously
+  silent over WinRM; now surfaces 48 writable PATH observations
+  across 5 GOAD hosts including SQL Server tool directories on
+  castelblack (F-W-01-d).
+
 ## [v0.36.31] — 2026-12-13
 
 Stop-hook #27 closure. **Real work, not a reframe** — v0.36.30 was
