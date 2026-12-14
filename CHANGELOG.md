@@ -11,6 +11,7 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ### Added
 - `linux/wrap-collector.sh`: added the per-collector wrapper (`standalones/wrap-collector.sh --host <host> <slug> <timeout-secs> -- <collector> [args...]`) that runs one enumeration collector under a watchdog and writes the `[COLLECTOR-BEGIN]` / `[RESULT]` envelope (ADR-008 ADDENDUM-02 section 3.1) into the single per-host `linenum.txt` stream, with exact stdout/stderr byte counts, a scrubbed child environment, and process-tree cleanup.
+- `linux/tests/test_wrap_collector.sh`: added the 34-case TAP harness for `standalones/wrap-collector.sh` (`aranumtoolkit/tests/test_wrap_collector.sh`, with the pytest/unittest entry point `test_wrap_collector.py`) covering classification, watchdog and process-tree kill, byte-exact counting, BEGIN/RESULT grammar, env scrub, host-slug parity, HOME validation and sink-failure paths.
 
 ## [v0.36.31] — 2026-12-13
 
