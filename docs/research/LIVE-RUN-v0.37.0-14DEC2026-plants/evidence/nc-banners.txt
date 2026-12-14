@@ -1,0 +1,5 @@
+--- nc -zv 127.0.0.1 8080 5432 ---
+--- psql server_version ---
+14.25 (Ubuntu 14.25-0ubuntu0.22.04.2)
+--- /tmp/vuln-lab.sock read (printf '' | nc -U) ---
+lab-socket v1

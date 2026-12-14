@@ -1,0 +1,14 @@
+--- psql lab_secrets \dt + SELECT ---
+          List of relations
+ Schema |  Name   | Type  |  Owner   
+--------+---------+-------+----------
+ public | secrets | table | postgres
+(1 row)
+
+ user_name |       password        |   source   
+-----------+-----------------------+------------
+ alice     | not-a-real-password-1 | planted-L8
+ bob       | not-a-real-password-2 | planted-L8
+ carol     | not-a-real-password-3 | planted-L8
+(3 rows)
+

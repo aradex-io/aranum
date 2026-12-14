@@ -1,0 +1,56 @@
+  File: /opt/vuln-lab/awk
+  Size: 704984    	Blocks: 1384       IO Block: 4096   regular file
+Device: f5h/245d	Inode: 12452044    Links: 1
+Access: (4755/-rwsr-xr-x)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-12-14 05:33:57.054665982 +0000
+Modify: 2026-12-14 05:33:57.055665987 +0000
+Change: 2026-12-14 05:33:57.060666011 +0000
+ Birth: 2026-12-14 05:33:57.054665982 +0000
+  File: /opt/vuln-lab/find
+  Size: 282088    	Blocks: 552        IO Block: 4096   regular file
+Device: f5h/245d	Inode: 12452042    Links: 1
+Access: (4755/-rwsr-xr-x)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-12-14 05:33:57.046665944 +0000
+Modify: 2026-12-14 05:33:57.047665949 +0000
+Change: 2026-12-14 05:33:57.051665968 +0000
+ Birth: 2026-12-14 05:33:57.046665944 +0000
+  File: /opt/vuln-lab/root-notes.txt
+  Size: 119       	Blocks: 8          IO Block: 4096   regular file
+Device: f5h/245d	Inode: 12452046    Links: 1
+Access: (0666/-rw-rw-rw-)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-12-14 05:33:57.060666011 +0000
+Modify: 2026-12-14 05:33:57.062666021 +0000
+Change: 2026-12-14 05:33:57.067666045 +0000
+ Birth: 2026-12-14 05:33:57.060666011 +0000
+  File: /opt/vuln-lab/strange-helper
+  Size: 16056     	Blocks: 32         IO Block: 4096   regular file
+Device: f5h/245d	Inode: 12452049    Links: 1
+Access: (4755/-rwsr-xr-x)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-12-14 05:33:57.036665896 +0000
+Modify: 2026-12-14 05:33:57.036665896 +0000
+Change: 2026-12-14 05:33:57.043665929 +0000
+ Birth: 2026-12-14 05:33:57.010665771 +0000
+  File: /opt/vuln-lab/www
+  Size: 4096      	Blocks: 8          IO Block: 4096   directory
+Device: f5h/245d	Inode: 12451893    Links: 3
+Access: (0755/drwxr-xr-x)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-12-14 05:33:57.504668145 +0000
+Modify: 2026-12-14 05:33:56.963665545 +0000
+Change: 2026-12-14 05:33:57.484668049 +0000
+ Birth: 2026-12-14 05:33:56.963665545 +0000
+  File: /etc/systemd/system/vuln-lab.service
+  Size: 155       	Blocks: 8          IO Block: 4096   regular file
+Device: f5h/245d	Inode: 12452052    Links: 1
+Access: (0666/-rw-rw-rw-)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-12-14 05:33:57.068666050 +0000
+Modify: 2026-12-14 05:33:57.069666054 +0000
+Change: 2026-12-14 05:33:57.073666073 +0000
+ Birth: 2026-12-14 05:33:57.068666050 +0000
+  File: /tmp/vuln-lab.sock
+  Size: 0         	Blocks: 0          IO Block: 4096   socket
+Device: f5h/245d	Inode: 12452057    Links: 1
+Access: (0666/srw-rw-rw-)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-12-14 05:33:57.111666256 +0000
+Modify: 2026-12-14 05:33:57.111666256 +0000
+Change: 2026-12-14 05:33:57.111666256 +0000
+ Birth: 2026-12-14 05:33:57.111666256 +0000

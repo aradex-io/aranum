@@ -9,6 +9,15 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ## [Unreleased]
 
+### Added
+
+- `docs/research/LIVE-RUN-v0.37.0-14DEC2026-plan.md`: P7-live-validation plan for the host-enum sweep. 8 plants across 5 categories (2 SUID GTFObins + 1 unknown-SUID + 1 root-writable file + 1 root-writable systemd unit + 1 root-writable UNIX socket + 1 internal web admin page + 1 internal unauth postgres), 6 sweep configurations (default / `--unsafe --write` / `--unsafe --imds-probe` / both / custom `ARANUM_RUN_DIR` / pre-seeded AWS-shaped secret for the S2-R silencer test). Oracle: expected collector + expected finding per plant; evidence captured pre-sweep for L7 curl + L8 psql + L1-L6 stat. Container-only (ubuntu:22.04 lab target on docker); zero touch on net0srv.
+- `docs/research/LIVE-RUN-v0.37.0-14DEC2026-plants/Dockerfile`: ubuntu:22.04 base + postgresql-14, gcc, libc6-dev, python3, nc, curl, sudo — reproducible lab target. `labuser` (uid 1500) as the observing non-root identity.
+- `docs/research/LIVE-RUN-v0.37.0-14DEC2026-plants/plant.sh`: idempotent plant builder, hostname-guarded (`aranum-lab-target` only), writes evidence to `/evidence` mount.
+- `docs/research/LIVE-RUN-v0.37.0-14DEC2026-plants/strange-helper.c`: L1 plant source (40 lines, benign SUID helper).
+- `docs/research/LIVE-RUN-v0.37.0-14DEC2026-plants/teardown.sh`: idempotent host-side teardown.
+- `docs/research/LIVE-RUN-v0.37.0-14DEC2026-plants/evidence/`: pre-sweep oracle state — L7 admin-page HTML, L8 psql `\dt` + `SELECT`, SUID ls + stat, listening-port snapshot, F-plant SHA256 (`4161621f84eb03f1802538b88dc11cc51023981ba4f5b57d3f97d3f8c9e371fb`).
+
 ## [v0.36.31] — 2026-12-13
 
 Stop-hook #27 closure. **Real work, not a reframe** — v0.36.30 was

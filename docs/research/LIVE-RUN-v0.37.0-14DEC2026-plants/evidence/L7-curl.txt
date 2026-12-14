@@ -1,0 +1,30 @@
+--- curl 127.0.0.1:8080/ ---
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Directory listing for /</title>
+</head>
+<body>
+<h1>Directory listing for /</h1>
+<hr>
+<ul>
+<li><a href="admin/">admin/</a></li>
+</ul>
+<hr>
+</body>
+</html>
+
+--- curl 127.0.0.1:8080/admin/ ---
+<!doctype html>
+<html lang="en">
+<head><title>Internal Admin Panel — DO NOT EXPOSE</title></head>
+<body>
+<h1>Internal Admin Panel</h1>
+<p>Lab-only. Do not expose. Credentials live in /opt/vuln-lab/root-notes.txt.</p>
+<ul>
+  <li><a href="/admin/users">Users</a></li>
+  <li><a href="/admin/secrets">Secrets</a></li>
+  <li><a href="/admin/restart">Restart service</a></li>
+</ul>
+</body></html>
