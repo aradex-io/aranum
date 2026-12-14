@@ -1809,6 +1809,14 @@ def resolve_allowed(transport: str, *, self_scan: bool, win_exec: Optional[str],
 def main(argv: Optional[list] = None) -> int:
     ap = build_parser()
     args = ap.parse_args(argv)
+    # S1-R B1 fix: `--ad` is a compatibility alias for `--allow-domain-reads`.
+    # The AD-depth lane in Invoke-PrivEscEnum and the Get-ADCSMisconfig /
+    # Get-LAPSPassword collectors all now gate on ARANUM_ALLOW_DOMAIN_READS,
+    # so opening `--ad` without that gate used to route around the gate. Fold
+    # it into the real gate flag and require --unsafe just like the other
+    # gates.
+    if getattr(args, "ad", False) is True:
+        args.allow_domain_reads = True
     opened = [flag for flag, attr, _var in GATE_FLAGS if getattr(args, attr)]
     if opened and not args.unsafe:
         ap.error(f"{', '.join(opened)} requires --unsafe (the master gate for a lane that writes to "
