@@ -65,3 +65,4 @@ if [ "$reachable" = 1 ] && [ "$have_curl" = 1 ]; then
         "http://$AWS_IP/metadata/instance?api-version=2021-02-01" 2>/dev/null)
     [ "$a" = "200" ] && printf "%s[!] Azure IMDS reachable — managed-identity token surface%s\n" "$C_HIT" "$C_RST"
 fi
+exit 0   # ran to completion; a reachable non-Azure endpoint must not exit 1 (ADR-008 s2.5)

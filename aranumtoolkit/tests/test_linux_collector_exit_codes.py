@@ -7,6 +7,8 @@ run, therefore lies in the evidence stream. These tests drive each collector dow
 the code it exits with, and for every N/A path also pin the neighbouring path that must stay a real result.
 
 C6a (ADDENDUM-02 section 3.9-5): eight collectors exit 77 when the check does not apply to the host.
+C6b (ADDENDUM-02 section 3.9-5): four collectors that ended on an incidental `[ test ] && ...` / `grep` / `exit $?`
+and so reported rc 1 on a clean run now end with an explicit `exit 0`.
 
 Hermetic by construction: each run gets a private PATH made of symlinks to the few real tools the script needs
 plus stubs (a `uname` that names a kernel, a `pkexec` that is or is not setuid), so "tool missing" is real and
@@ -377,6 +379,126 @@ class PwnkitCheck(BoxCase):
         cp = self.box.run(self.SCRIPT)
         self.assertRc(cp, 0, "setuid pkexec, polkit 0.105")
         self.assertIn("PwnKit candidate", out(cp))
+
+
+# --------------------------------------------------------------------------------------------------------------
+# C6b: accidental non-zero on a clean run -> explicit exit 0
+# --------------------------------------------------------------------------------------------------------------
+class CredsHuntBare(BoxCase):
+    """Bare creds-hunt ended with `exit $?`, i.e. the status of the last `[ -r file ] && ...` in the Kubernetes loop."""
+
+    SCRIPT = "creds-hunt.sh"
+
+    def _run(self) -> subprocess.CompletedProcess:
+        self.box.tools(["head"])
+        self.box.stub("find", "exit 0")
+        self.box.stub("grep", "exit 1")  # nothing matches anywhere
+        none = str(self.box.fix / "no-such-kubeconfig")
+        # The loop's last candidate is the only one a host could make readable; point it at a path that is not there
+        # so the last test is deterministically false, which is exactly what leaked rc 1.
+        return self.box.run(self.SCRIPT, rewrites=[("/var/lib/kubelet/kubeconfig", none)])
+
+    def test_clean_bare_run_exits_0(self) -> None:
+        cp = self._run()
+        self.assertRc(cp, 0, "bare creds-hunt, nothing readable")
+        self.assertIn("=== Kubernetes contexts ===", out(cp))
+
+    def test_bare_run_with_a_readable_last_candidate_also_exits_0(self) -> None:
+        self.box.tools(["head"])
+        self.box.stub("find", "exit 0")
+        self.box.stub("grep", "exit 1")
+        last = self.box.fix / "kubeconfig"
+        last.write_text("apiVersion: v1\n", encoding="utf-8")
+        cp = self.box.run(self.SCRIPT, rewrites=[("/var/lib/kubelet/kubeconfig", str(last))])
+        self.assertRc(cp, 0, "bare creds-hunt, last candidate readable")
+        self.assertIn("[+] %s" % last, out(cp))
+
+
+class JuicyFilesHunt(BoxCase):
+    """The last statement was the cloud/kubernetes presence loop, so a clean run exited with its last `[ -r ]` test."""
+
+    SCRIPT = "juicy-files-hunt.sh"
+
+    def _fixture(self) -> Path:
+        data = self.box.fix / "data"
+        data.mkdir()
+        (data / "app.env").write_text("password=hunter2\n", encoding="utf-8")
+        return data
+
+    def _run(self, *paths: str) -> subprocess.CompletedProcess:
+        self.box.tools(["find", "grep", "head"])
+        none = str(self.box.fix / "no-such-kube-config")
+        return self.box.run(self.SCRIPT, args=["--paths", " ".join(paths)],
+                            rewrites=[("/home/*/.kube/config", none)])
+
+    def test_clean_run_exits_0_and_reports(self) -> None:
+        data = self._fixture()
+        cp = self._run(str(data))
+        self.assertRc(cp, 0, "run over a fixture tree")
+        text = out(cp)
+        self.assertIn("app.env", text)  # it did collect; a finding is not a failure
+        self.assertIn("=== Cloud / Kubernetes Config Presence ===", text)
+
+    def test_run_where_nothing_is_found_still_exits_0(self) -> None:
+        empty = self.box.fix / "empty"
+        empty.mkdir()
+        self.assertRc(self._run(str(empty)), 0, "empty tree")
+
+
+class SudoEnum(BoxCase):
+    """The last statement was a grep for wildcards/scripts in the sudo rules; no match meant exit 1."""
+
+    SCRIPT = "sudo-enum.sh"
+
+    def _run(self, sudo_l: str) -> subprocess.CompletedProcess:
+        self.box.tools(["head", "grep", "sort", "basename", "cat"])
+        self.box.stub("sudo", 'case "$1" in\n  -V) echo "Sudo version 1.9.16p2" ;;\n  -n) cat <<\'EOF\'\n%s\nEOF\n  ;;\nesac' % sudo_l)
+        return self.box.run(self.SCRIPT)
+
+    def test_rules_without_a_wildcard_or_script_exit_0(self) -> None:
+        cp = self._run("User tester may run the following commands:\n    (root) NOPASSWD: /usr/bin/vim")
+        self.assertRc(cp, 0, "no wildcard in the rule list")
+        self.assertIn("NOPASSWD found", out(cp))
+
+    def test_rules_with_a_wildcard_exit_0(self) -> None:
+        cp = self._run("User tester may run the following commands:\n    (root) NOPASSWD: /usr/bin/tar *")
+        self.assertRc(cp, 0, "wildcard in the rule list")
+        self.assertIn("/usr/bin/tar *", out(cp))
+
+    def test_no_passwordless_rules_still_exit_0(self) -> None:
+        cp = self._run("")
+        self.assertRc(cp, 0, "sudo -n -l prints nothing")
+        self.assertIn("requires password", out(cp))
+
+
+class ImdsCheck(BoxCase):
+    """The last statement was `[ "$a" = "200" ] && printf`, so a reachable non-Azure endpoint exited 1.
+
+    curl is a stub that answers from a table, so these runs never leave the machine."""
+
+    SCRIPT = "imds-check.sh"
+
+    def _run(self, answers: Mapping[str, str]) -> subprocess.CompletedProcess:
+        table = "\n".join("  *%s) echo %s ;;" % (frag, code) for frag, code in answers.items())
+        self.box.stub("curl", 'for last; do :; done\ncase "$last" in\n%s\n  *) echo 000 ;;\nesac' % table)
+        return self.box.run(self.SCRIPT)
+
+    def test_reachable_non_azure_endpoint_exits_0(self) -> None:
+        cp = self._run({"/metadata/instance?api-version=2021-02-01": "404", "/latest/meta-data/": "404",
+                        "/latest/api/token": "404", "http://169.254.169.254/": "200"})
+        self.assertRc(cp, 0, "169.254.169.254 answers, Azure does not")
+        self.assertIn("169.254.169.254 reachable", out(cp))
+        self.assertNotIn("Azure IMDS reachable", out(cp))
+
+    def test_azure_endpoint_exits_0(self) -> None:
+        cp = self._run({"/metadata/instance?api-version=2021-02-01": "200", "http://169.254.169.254/": "200"})
+        self.assertRc(cp, 0, "Azure answers")
+        self.assertIn("Azure IMDS reachable", out(cp))
+
+    def test_unreachable_endpoint_exits_0(self) -> None:
+        cp = self._run({})
+        self.assertRc(cp, 0, "nothing answers")
+        self.assertIn("not reachable", out(cp))
 
 
 # --------------------------------------------------------------------------------------------------------------

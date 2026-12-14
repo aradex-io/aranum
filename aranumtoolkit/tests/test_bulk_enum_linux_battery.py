@@ -169,7 +169,11 @@ def test_active_standalones_restored_and_creds_bare_behavior_matches_base(tmp_pa
                          timeout=30, env=env)
     new = subprocess.run(["bash", str(REPO / "standalones/linux/creds-hunt.sh")],
                          text=True, capture_output=True, timeout=30, env=env)
-    assert (new.returncode, new.stdout, new.stderr) == (old.returncode, old.stdout, old.stderr)
+    # Output is unchanged. The base ended with `exit $?`, leaking the last `[ -r ] && ...` status (1 here); ADR-008
+    # section 2.5 makes a clean bare run exit 0, which is the only permitted difference.
+    assert (new.stdout, new.stderr) == (old.stdout, old.stderr)
+    assert old.returncode in (0, 1)
+    assert new.returncode == 0
 
 
 def test_direct_battery_keeps_tagged_forgery_as_unusable_evidence(tmp_path):

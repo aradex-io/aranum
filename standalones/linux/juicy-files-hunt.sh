@@ -118,3 +118,4 @@ for f in \
     /home/*/.config/gcloud/credentials.db /home/*/.kube/config; do
     [ -r "$f" ] && echo "[+] $f"
 done
+exit 0   # ran to completion; the loop's last [ -r ] test must not become the exit code (ADR-008 s2.5)

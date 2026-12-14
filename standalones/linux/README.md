@@ -37,3 +37,7 @@ Collectors that exit `77`, and when:
 | `proc-hardening-check.sh` | no sysctl under `/proc/sys` is readable |
 | `looney-check.sh` | the glibc version cannot be determined |
 | `pwnkit-check.sh` | `pkexec` is absent, or present without the setuid bit |
+
+`creds-hunt.sh` (bare mode), `juicy-files-hunt.sh`, `sudo-enum.sh` and `imds-check.sh` end in an
+explicit `exit 0`: a clean run is `completed` even when the last test or `grep` in the script found
+nothing (they used to exit `1` in that case, which the wrapper would record as `error`).

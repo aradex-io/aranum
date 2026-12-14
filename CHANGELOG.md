@@ -18,6 +18,7 @@ See `CLAUDE.md` §6 for the entry style guide.
 
 ### Fixed
 - `linux/apt-source-check.sh`, `linux/container-detect.sh`, `linux/io-uring-check.sh`, `linux/namespaces-check.sh`, `linux/overlayfs-check.sh`, `linux/proc-hardening-check.sh`, `linux/looney-check.sh`, `linux/pwnkit-check.sh`: exit `77` (not applicable) instead of `0` on the paths where the check does not apply to the host (no `apt-get`, no container marker, kernel older than 5.1, no `unshare`, a kernel outside the Ubuntu `5.15.0`/`6.2.0` `-generic` series, no readable `/proc/sys`, no detectable glibc, `pkexec` absent or not setuid), so the wrapper records `skipped_not_applicable` instead of a false `completed`; measured negatives (userns blocked, `io_uring_disabled=2`, patched kernel) still exit `0`. Covered by `aranumtoolkit/tests/test_linux_collector_exit_codes.py`, and the exit-code contract is documented in `standalones/linux/README.md`.
+- `linux/creds-hunt.sh`, `linux/juicy-files-hunt.sh`, `linux/sudo-enum.sh`, `linux/imds-check.sh`: end in an explicit `exit 0` instead of leaking the status of their last test or `grep` (`exit $?` in bare `creds-hunt`; the non-matching `grep` in `sudo-enum`; the last `[ -r ] &&` of `juicy-files-hunt`; a reachable non-Azure endpoint in `imds-check`), so a clean run is recorded `completed` rather than `error rc=1`; output is unchanged.
 
 ## [v0.36.31] — 2026-12-13
 
